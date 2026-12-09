@@ -8,6 +8,14 @@ export const SESSION_IDLE_MS = 30 * 60 * 1000;
 
 const PERSIST_KEY = 'persistence';
 
+/** A write aimed at a session that has ended (or does not exist). Nothing was written. */
+export class SessionClosedError extends Error {
+  constructor(sessionId: string) {
+    super(`Session ${sessionId} has ended`);
+    this.name = 'SessionClosedError';
+  }
+}
+
 function newId(): string {
   return crypto.randomUUID();
 }
@@ -40,11 +48,14 @@ function buildEvent(i: {
   return e;
 }
 
-/** Inside an rw transaction over sessions: marks activity on an active session. */
+/**
+ * Inside an rw transaction over sessions: marks activity on the session a mark is written to.
+ * Marks are only ever attached to an active session; anything else throws SessionClosedError, so
+ * the whole write rolls back (e.g. a tap racing a Finish from another tab).
+ */
 async function bumpSession(sessionId: string, at: number, page?: number): Promise<Session> {
   const s = await db.sessions.get(sessionId);
-  if (!s) throw new Error(`Unknown session ${sessionId}`);
-  if (s.endedAt !== null) return s;
+  if (!s || s.endedAt !== null) throw new SessionClosedError(sessionId);
   const pages = page !== undefined && isPage(page) && !s.pages.includes(page) ? [...s.pages, page].sort((a, b) => a - b) : s.pages;
   const lastActiveAt = Math.max(s.lastActiveAt, at);
   await db.sessions.update(sessionId, { lastActiveAt, pages });
@@ -65,6 +76,7 @@ export async function markMistake(i: {
     if (sessionId !== null) await bumpSession(sessionId, e.at);
     await db.mistakes.add(e);
   });
+  afterWrite();
   return e;
 }
 
@@ -72,24 +84,35 @@ export async function undoMistake(id: string): Promise<void> {
   await db.mistakes.delete(id);
 }
 
-/** If this session already has an event for wordKey, delete the latest one ('removed'); else add one. */
-export async function toggleSessionMistake(
+/**
+ * In a session every tap is a mark: adds one event for wordKey (the same word can be marked
+ * several times in one session) and returns it with the word's count in this session, read inside
+ * the same transaction so fast taps never report a stale count.
+ */
+export async function addSessionMistake(
   wordKey: WordKey,
   page: number,
   sessionId: string,
-): Promise<{ action: 'added' | 'removed'; event: MistakeEvent }> {
+): Promise<{ event: MistakeEvent; count: number }> {
   const at = Date.now();
-  const candidate = buildEvent({ wordKey, page, sessionId, at });
-  return db.transaction('rw', db.mistakes, db.sessions, async () => {
+  const event = buildEvent({ wordKey, page, sessionId, at });
+  const count = await db.transaction('rw', db.mistakes, db.sessions, async () => {
     await bumpSession(sessionId, at);
-    const existing = await db.mistakes.where('wordKey').equals(wordKey).filter((e) => e.sessionId === sessionId).toArray();
-    if (existing.length > 0) {
-      const latest = existing.reduce((a, b) => (b.at > a.at || (b.at === a.at && b.id > a.id) ? b : a));
-      await db.mistakes.delete(latest.id);
-      return { action: 'removed' as const, event: latest };
-    }
-    await db.mistakes.add(candidate);
-    return { action: 'added' as const, event: candidate };
+    await db.mistakes.add(event);
+    return db.mistakes.where('wordKey').equals(wordKey).filter((e) => e.sessionId === sessionId).count();
+  });
+  afterWrite();
+  return { event, count };
+}
+
+/** Deletes the latest mark of wordKey in that session (the live session's mistake list); null if none. */
+export async function removeLatestSessionMistake(wordKey: WordKey, sessionId: string): Promise<MistakeEvent | null> {
+  return db.transaction('rw', db.mistakes, async () => {
+    const rows = await db.mistakes.where('wordKey').equals(wordKey).filter((e) => e.sessionId === sessionId).toArray();
+    if (rows.length === 0) return null;
+    const latest = rows.reduce((a, b) => (b.at > a.at || (b.at === a.at && b.id > a.id) ? b : a));
+    await db.mistakes.delete(latest.id);
+    return latest;
   });
 }
 
@@ -120,6 +143,9 @@ export async function markRange(words: { wordKey: WordKey; page: number }[], ses
       .map((w) => buildEvent({ wordKey: w.wordKey, page: w.page, sessionId, at }));
     if (added.length) await db.mistakes.bulkAdd(added);
     return added;
+  }).then((added) => {
+    if (added.length) afterWrite();
+    return added;
   });
 }
 
@@ -130,9 +156,24 @@ export async function deleteMistakes(ids: string[]): Promise<void> {
   });
 }
 
-/** Deletes all events of a word; returns how many were deleted. */
-export async function removeWordMistakes(wordKey: WordKey): Promise<number> {
-  return db.transaction('rw', db.mistakes, async () => db.mistakes.where('wordKey').equals(wordKey).delete());
+/** Deletes all events of a word; returns the deleted rows (for Undo with restoreMistakes). */
+export async function removeWordMistakes(wordKey: WordKey): Promise<MistakeEvent[]> {
+  return db.transaction('rw', db.mistakes, async () => {
+    const rows = await db.mistakes.where('wordKey').equals(wordKey).toArray();
+    await db.mistakes.bulkDelete(rows.map((r) => r.id));
+    return rows;
+  });
+}
+
+/** Puts deleted rows back exactly as they were (Undo). Rows whose id exists again are skipped. */
+export async function restoreMistakes(rows: MistakeEvent[]): Promise<number> {
+  if (!rows.length) return 0;
+  return db.transaction('rw', db.mistakes, async () => {
+    const existing = await db.mistakes.bulkGet(rows.map((r) => r.id));
+    const fresh = rows.filter((_, i) => existing[i] === undefined);
+    if (fresh.length) await db.mistakes.bulkAdd(fresh);
+    return fresh.length;
+  });
 }
 
 async function activeSessions(): Promise<Session[]> {
@@ -165,6 +206,7 @@ export async function startSession(i?: { range?: SessionRange | null; label?: st
     for (const a of await activeSessions()) await db.sessions.update(a.id, { endedAt: closingTime(a, now) });
     await db.sessions.add(s);
   });
+  afterWrite();
   return s;
 }
 
@@ -178,10 +220,17 @@ export async function finishSession(id: string, endedAt?: number): Promise<void>
   });
 }
 
-/** lastActiveAt = now; adds the page to the session's pages. No-op for finished sessions. */
+/**
+ * lastActiveAt = now; adds the page to the session's pages. No-op for finished sessions and for a
+ * session idle past SESSION_IDLE_MS: touching that one would stretch it over the idle time
+ * (reconcileActiveSession / the reader's keep-alive close it at its last activity instead).
+ */
 export async function touchSession(id: string, page?: number): Promise<void> {
+  const now = Date.now();
   await db.transaction('rw', db.sessions, async () => {
-    await bumpSession(id, Date.now(), page);
+    const s = await db.sessions.get(id);
+    if (!s || s.endedAt !== null || now - s.lastActiveAt > SESSION_IDLE_MS) return;
+    await bumpSession(id, now, page);
   });
 }
 
@@ -224,10 +273,18 @@ export async function reconcileActiveSession(now: number = Date.now()): Promise<
 }
 
 let persistPromise: Promise<boolean> | null = null;
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/** Browsers that show the user a permission prompt for persist() (Chromium and Safari decide silently). */
+function promptsForPersistence(): boolean {
+  return typeof navigator !== 'undefined' && /firefox/i.test(navigator.userAgent ?? '');
+}
 
 /**
- * navigator.storage.persist(), memoised for the app lifetime and recorded in kv. Once the browser
- * has said no, later calls only re-check `persisted()` unless `force` (an explicit user action).
+ * navigator.storage.persist(), asked once per app run (memoised) and recorded in kv. Chromium
+ * grants silently once the site is engaged or installed, so after an earlier "no" it is asked
+ * again on the next run; browsers that prompt (Firefox) are asked at most once a day unless
+ * `force` (an explicit user action).
  */
 export function requestPersistence(opts?: { force?: boolean }): Promise<boolean> {
   if (persistPromise && !opts?.force) return persistPromise;
@@ -238,12 +295,23 @@ export function requestPersistence(opts?: { force?: boolean }): Promise<boolean>
       await db.kv.put({ key: PERSIST_KEY, value: { granted: true, at: Date.now() } });
       return true;
     }
-    const prev = (await db.kv.get(PERSIST_KEY))?.value as { granted?: boolean } | undefined;
-    if (prev && prev.granted === false && !opts?.force) return false;
+    const prev = (await db.kv.get(PERSIST_KEY))?.value as { granted?: boolean; at?: number } | undefined;
+    const recentNo = prev?.granted === false && typeof prev.at === 'number' && Date.now() - prev.at < DAY_MS;
+    if (recentNo && promptsForPersistence() && !opts?.force) return false;
     const granted = await storage.persist();
     await db.kv.put({ key: PERSIST_KEY, value: { granted, at: Date.now() } });
     return granted;
   };
   persistPromise = run().catch(() => false);
   return persistPromise;
+}
+
+/** After the first successful write of any kind, ask for persistent storage (STACK pitfall 8). */
+function afterWrite(): void {
+  void requestPersistence();
+}
+
+/** Forgets the per-run memo (tests; a new app run). */
+export function resetPersistenceMemo(): void {
+  persistPromise = null;
 }

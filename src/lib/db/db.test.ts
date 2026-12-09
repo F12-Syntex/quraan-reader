@@ -2,21 +2,27 @@ import 'fake-indexeddb/auto';
 import Dexie from 'dexie';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
+  addSessionMistake,
   deleteSession,
   finishSession,
   markMistake,
   markRange,
   reconcileActiveSession,
+  removeLatestSessionMistake,
   removeWordMistakes,
   renameSession,
+  requestPersistence,
+  resetPersistenceMemo,
+  restoreMistakes,
   SESSION_IDLE_MS,
+  SessionClosedError,
   startSession,
-  toggleSessionMistake,
   touchSession,
   undoMistake,
 } from './actions';
-import { BackupError, exportBackup, importBackup, parseBackup, type BackupFile } from './backup';
+import { BackupError, exportBackup, importBackup, parseBackup, previewImport, type BackupFile } from './backup';
 import { aggregateByWord } from './derive';
+import { isCalendarDay, saneEvents, saneSessions } from './validate';
 import { clearAll } from './devtools';
 import { db, HifzDB, type MistakeEvent, type Session } from './schema';
 
@@ -33,45 +39,117 @@ beforeEach(async () => {
 
 afterEach(() => {
   vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+  resetPersistenceMemo();
 });
 
-describe('toggleSessionMistake', () => {
-  it('toggling twice leaves no event', async () => {
+describe('addSessionMistake (every tap adds a mark)', () => {
+  it('tapping the same word twice records two marks and reports the in-session count', async () => {
     const s = await startSession();
-    const a = await toggleSessionMistake('2:255:3', 42, s.id);
-    expect(a.action).toBe('added');
-    expect(await db.mistakes.count()).toBe(1);
-    const b = await toggleSessionMistake('2:255:3', 42, s.id);
-    expect(b.action).toBe('removed');
-    expect(b.event.id).toBe(a.event.id);
-    expect(await db.mistakes.count()).toBe(0);
+    const a = await addSessionMistake('2:255:3', 42, s.id);
+    expect(a.count).toBe(1);
+    const b = await addSessionMistake('2:255:3', 42, s.id);
+    expect(b.count).toBe(2);
+    expect(b.event.id).not.toBe(a.event.id);
+    const c = await addSessionMistake('2:255:3', 42, s.id);
+    expect(c.count).toBe(3);
+    expect(await db.mistakes.count()).toBe(3);
+    const stat = aggregateByWord(await db.mistakes.toArray(), Date.now()).get('2:255:3');
+    expect(stat?.count).toBe(3);
+    expect(stat?.sessions).toBe(1);
   });
 
-  it('same word in two sessions counts twice across two sessions', async () => {
+  it('counts per session: the same word in another session starts at 1', async () => {
     const s1 = await startSession();
-    await toggleSessionMistake('2:255:3', 42, s1.id);
+    await addSessionMistake('2:255:3', 42, s1.id);
+    await addSessionMistake('2:255:3', 42, s1.id);
     const s2 = await startSession();
-    await toggleSessionMistake('2:255:3', 42, s2.id);
-    const events = await db.mistakes.toArray();
-    expect(events).toHaveLength(2);
-    const stat = aggregateByWord(events, Date.now()).get('2:255:3');
-    expect(stat?.count).toBe(2);
+    expect((await addSessionMistake('2:255:3', 42, s2.id)).count).toBe(1);
+    const stat = aggregateByWord(await db.mistakes.toArray(), Date.now()).get('2:255:3');
+    expect(stat?.count).toBe(3);
     expect(stat?.sessions).toBe(2);
-    expect(stat?.level).toBe(2);
   });
 
   it('records the parsed key and the local day', async () => {
     const s = await startSession();
-    const { event } = await toggleSessionMistake('3:7:12', 50, s.id);
+    const { event } = await addSessionMistake('3:7:12', 50, s.id);
     expect(event).toMatchObject({ verseKey: '3:7', surah: 3, ayah: 7, word: 12, page: 50, sessionId: s.id });
     expect(event.day).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 
-  it('rejects invalid keys and unknown sessions', async () => {
+  it('rejects invalid keys, unknown sessions and finished sessions without writing', async () => {
     const s = await startSession();
-    await expect(toggleSessionMistake('115:1:1', 1, s.id)).rejects.toThrow(RangeError);
-    await expect(toggleSessionMistake('1:1:1', 1, 'nope')).rejects.toThrow();
+    await expect(addSessionMistake('115:1:1', 1, s.id)).rejects.toThrow(RangeError);
+    await expect(addSessionMistake('1:1:1', 1, 'nope')).rejects.toThrow(SessionClosedError);
+    await finishSession(s.id);
+    await expect(addSessionMistake('1:1:1', 1, s.id)).rejects.toThrow(SessionClosedError);
+    await expect(markMistake({ wordKey: '1:1:1', page: 1, sessionId: s.id })).rejects.toThrow(SessionClosedError);
+    await expect(markRange([{ wordKey: '1:1:1', page: 1 }], s.id)).rejects.toThrow(SessionClosedError);
     expect(await db.mistakes.count()).toBe(0);
+  });
+
+  it('removeLatestSessionMistake removes one mark of that word in that session only', async () => {
+    const s1 = await startSession();
+    const old = await addSessionMistake('1:2:1', 1, s1.id);
+    const s2 = await startSession();
+    const first = await addSessionMistake('1:2:1', 1, s2.id);
+    const second = await addSessionMistake('1:2:1', 1, s2.id);
+    const other = await addSessionMistake('1:2:2', 1, s2.id);
+    // two taps in the same millisecond would tie; make the second one clearly later
+    await db.mistakes.update(second.event.id, { at: first.event.at + 1 });
+    const removed = await removeLatestSessionMistake('1:2:1', s2.id);
+    expect(removed?.id).toBe(second.event.id);
+    const ids = (await db.mistakes.toArray()).map((e) => e.id).sort();
+    expect(ids).toEqual([old.event.id, first.event.id, other.event.id].sort());
+    expect(await removeLatestSessionMistake('1:2:3', s2.id)).toBeNull();
+  });
+});
+
+describe('persistence', () => {
+  function stubStorage(opts: { persisted?: boolean; grant?: boolean; ua?: string } = {}) {
+    const storage = {
+      persisted: vi.fn(async () => opts.persisted ?? false),
+      persist: vi.fn(async () => opts.grant ?? false),
+    };
+    vi.stubGlobal('navigator', { storage, userAgent: opts.ua ?? 'Mozilla/5.0 Chrome/140' });
+    return storage;
+  }
+
+  it('is requested after the first write of any kind (a popover mark, an import)', async () => {
+    const storage = stubStorage();
+    await markMistake({ wordKey: '1:2:1', page: 1 });
+    await vi.waitFor(() => expect(storage.persist).toHaveBeenCalledTimes(1));
+    resetPersistenceMemo();
+    await importBackup(parseBackup(JSON.stringify(sampleFile())));
+    await vi.waitFor(() => expect(storage.persist).toHaveBeenCalledTimes(2));
+  });
+
+  it('asks again on a later app run after an earlier "no" (silent browsers)', async () => {
+    const storage = stubStorage({ grant: false });
+    expect(await requestPersistence()).toBe(false);
+    resetPersistenceMemo(); // a new app run
+    stubStorage({ grant: true });
+    expect(await requestPersistence()).toBe(true);
+    expect(storage.persist).toHaveBeenCalledTimes(1);
+    expect((await db.kv.get('persistence'))?.value).toMatchObject({ granted: true });
+  });
+
+  it('browsers that prompt (Firefox) are asked at most once a day unless forced', async () => {
+    const ff = 'Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0';
+    const storage = stubStorage({ grant: false, ua: ff });
+    expect(await requestPersistence()).toBe(false);
+    resetPersistenceMemo();
+    expect(await requestPersistence()).toBe(false);
+    expect(storage.persist).toHaveBeenCalledTimes(1);
+    resetPersistenceMemo();
+    await requestPersistence({ force: true });
+    expect(storage.persist).toHaveBeenCalledTimes(2);
+  });
+
+  it('does not ask when storage is already persisted', async () => {
+    const storage = stubStorage({ persisted: true });
+    expect(await requestPersistence()).toBe(true);
+    expect(storage.persist).not.toHaveBeenCalled();
   });
 });
 
@@ -84,19 +162,34 @@ describe('markMistake / undo / remove', () => {
     expect(await db.mistakes.count()).toBe(0);
   });
 
-  it('removeWordMistakes deletes every event of one word only', async () => {
-    await markMistake({ wordKey: '1:2:1', page: 1 });
-    await markMistake({ wordKey: '1:2:1', page: 1 });
+  it('removeWordMistakes deletes every event of one word only and returns them', async () => {
+    const a = await markMistake({ wordKey: '1:2:1', page: 1 });
+    const b = await markMistake({ wordKey: '1:2:1', page: 1, note: 'n' });
     await markMistake({ wordKey: '1:2:2', page: 1 });
-    expect(await removeWordMistakes('1:2:1')).toBe(2);
+    const removed = await removeWordMistakes('1:2:1');
+    expect(removed.map((e) => e.id).sort()).toEqual([a.id, b.id].sort());
     expect((await db.mistakes.toArray()).map((e) => e.wordKey)).toEqual(['1:2:2']);
+  });
+
+  it('restoreMistakes puts removed rows back exactly and never overwrites', async () => {
+    const s = await startSession();
+    await addSessionMistake('1:2:1', 1, s.id);
+    await markMistake({ wordKey: '1:2:1', page: 1, note: 'kept' });
+    const before = await db.mistakes.toArray();
+    const removed = await removeWordMistakes('1:2:1');
+    expect(await db.mistakes.count()).toBe(0);
+    expect(await restoreMistakes(removed)).toBe(2);
+    const sortById = (xs: MistakeEvent[]) => [...xs].sort((x, y) => (x.id < y.id ? -1 : 1));
+    expect(sortById(await db.mistakes.toArray())).toEqual(sortById(before));
+    expect(await restoreMistakes(removed)).toBe(0);
+    expect(await db.mistakes.count()).toBe(2);
   });
 });
 
 describe('markRange', () => {
   it('skips words already marked in the session and returns only added events', async () => {
     const s = await startSession();
-    await toggleSessionMistake('1:2:2', 1, s.id);
+    await addSessionMistake('1:2:2', 1, s.id);
     const added = await markRange(
       [
         { wordKey: '1:2:1', page: 1 },
@@ -147,6 +240,15 @@ describe('sessions', () => {
     expect(active[0].label).toBe('Juz Amma');
   });
 
+  it('touchSession leaves a session idle past the limit alone (it is closed elsewhere)', async () => {
+    const s = await startSession();
+    const lastActiveAt = Date.now() - 31 * MIN;
+    await db.sessions.update(s.id, { startedAt: lastActiveAt - MIN, lastActiveAt });
+    const before = await db.sessions.get(s.id);
+    await touchSession(s.id, 51);
+    expect(await db.sessions.get(s.id)).toEqual(before);
+  });
+
   it('rejects an invalid range', async () => {
     await expect(startSession({ range: { kind: 'juz', juz: 31 } })).rejects.toThrow(RangeError);
     expect(await db.sessions.count()).toBe(0);
@@ -171,8 +273,8 @@ describe('sessions', () => {
 
   it('deleteSession without deleteMistakes keeps events with sessionId null', async () => {
     const s = await startSession();
-    await toggleSessionMistake('1:2:1', 1, s.id);
-    await toggleSessionMistake('1:2:2', 1, s.id);
+    await addSessionMistake('1:2:1', 1, s.id);
+    await addSessionMistake('1:2:2', 1, s.id);
     const other = await markMistake({ wordKey: '1:3:1', page: 1 });
     await deleteSession(s.id, { deleteMistakes: false });
     expect(await db.sessions.get(s.id)).toBeUndefined();
@@ -184,10 +286,10 @@ describe('sessions', () => {
 
   it('deleteSession with deleteMistakes removes exactly that session\'s events', async () => {
     const s1 = await startSession();
-    await toggleSessionMistake('1:2:1', 1, s1.id);
-    await toggleSessionMistake('1:2:2', 1, s1.id);
+    await addSessionMistake('1:2:1', 1, s1.id);
+    await addSessionMistake('1:2:2', 1, s1.id);
     const s2 = await startSession();
-    await toggleSessionMistake('1:2:1', 1, s2.id);
+    await addSessionMistake('1:2:1', 1, s2.id);
     const loose = await markMistake({ wordKey: '1:3:1', page: 1 });
     await deleteSession(s1.id, { deleteMistakes: true });
     const left = await db.mistakes.toArray();
@@ -258,6 +360,69 @@ describe('backup', () => {
     expect(() => parseBackup(JSON.stringify(mismatch))).toThrow(BackupError);
   });
 
+  it('parseBackup rejects timestamps and days that are out of range or not real dates', () => {
+    const cases: [string, (f: BackupFile) => void][] = [
+      ['at too large', (f) => (f.mistakes[0].at = 8.64e15 + 1)],
+      ['at far past', (f) => (f.mistakes[0].at = -1e17)],
+      ['at before 2000', (f) => (f.mistakes[0].at = Date.UTC(1999, 11, 31))],
+      ['at in the future', (f) => (f.mistakes[0].at = Date.now() + 3 * 24 * 60 * MIN)],
+      ['day month 00', (f) => (f.mistakes[0].day = '2026-00-00')],
+      ['day 30 Feb', (f) => (f.mistakes[0].day = '2026-02-30')],
+      ['session day', (f) => (f.sessions[0].day = '2026-13-01')],
+      ['startedAt huge', (f) => (f.sessions[0].startedAt = 8.64e15 + 1)],
+      ['endedAt huge', (f) => (f.sessions[0].endedAt = 1e300)],
+      ['lastActiveAt huge', (f) => (f.sessions[1].lastActiveAt = 1e300)],
+      ['ended before it started', (f) => (f.sessions[0].endedAt = f.sessions[0].startedAt - MIN)],
+      ['exportedAt nonsense', (f) => (f.exportedAt = -1)],
+    ];
+    for (const [label, mutate] of cases) {
+      const f = sampleFile();
+      mutate(f);
+      expect(() => parseBackup(JSON.stringify(f)), label).toThrow(BackupError);
+    }
+  });
+
+  it('parseBackup rejects words that do not exist, ayah-end markers and wrong pages', () => {
+    const word = (wordKey: string, page: number) => {
+      const [surah, ayah, w] = wordKey.split(':').map(Number);
+      const f = sampleFile();
+      f.mistakes[0] = { ...f.mistakes[0], wordKey: wordKey as never, verseKey: `${surah}:${ayah}` as never, surah, ayah, word: w, page };
+      return JSON.stringify(f);
+    };
+    expect(() => parseBackup(word('1:1:99', 1))).toThrow(BackupError); // beyond the verse
+    expect(() => parseBackup(word('1:1:5', 1))).toThrow(BackupError); // the ayah-end marker of 1:1
+    expect(() => parseBackup(word('1:1:1', 300))).toThrow(BackupError); // page that does not hold it
+    expect(() => parseBackup(word('1:1:4', 1))).not.toThrow(); // last real word
+    expect(() => parseBackup(word('2:282:128', 48))).not.toThrow();
+  });
+
+  it('counts imported marks whose session is in neither the file nor the database', async () => {
+    const f = sampleFile();
+    f.mistakes[1] = { ...f.mistakes[1], sessionId: 'gone' };
+    const res = await importBackup(parseBackup(JSON.stringify(f)));
+    expect(res).toEqual({ sessionsAdded: 2, mistakesAdded: 2, skipped: 0, unlinked: 1 });
+    expect((await db.mistakes.get('m2'))?.sessionId).toBe('gone');
+  });
+
+  it('previewImport reports what a merge would add without writing', async () => {
+    const file = parseBackup(JSON.stringify(sampleFile()));
+    expect(await previewImport(file)).toEqual({ sessions: 2, mistakes: 2, skipped: 0 });
+    expect(await db.mistakes.count()).toBe(0);
+    await importBackup(file);
+    expect(await previewImport(file)).toEqual({ sessions: 0, mistakes: 0, skipped: 4 });
+  });
+
+  it('export leaves out rows a backup could not be imported with, so the file stays importable', async () => {
+    await importBackup(parseBackup(JSON.stringify(sampleFile())));
+    const bad: MistakeEvent = { ...sampleFile().mistakes[0], id: 'bad', at: 8.64e15 + 1 };
+    await db.mistakes.add(bad);
+    await db.sessions.add({ ...sampleFile().sessions[0], id: 'bad-s', day: '2026-00-00' });
+    const file = await exportBackup();
+    expect(file.mistakes.map((m) => m.id).sort()).toEqual(['m1', 'm2']);
+    expect(file.sessions.map((x) => x.id).sort()).toEqual(['s1', 's2']);
+    expect(() => parseBackup(JSON.stringify(file))).not.toThrow();
+  });
+
   it('parseBackup drops unknown fields', () => {
     const raw = JSON.parse(JSON.stringify(sampleFile()));
     raw.mistakes[0].evil = '<script>';
@@ -270,7 +435,7 @@ describe('backup', () => {
   it('import merges, never overwrites, and is idempotent', async () => {
     const file = parseBackup(JSON.stringify(sampleFile()));
     const first = await importBackup(file);
-    expect(first).toEqual({ sessionsAdded: 2, mistakesAdded: 2, skipped: 0 });
+    expect(first).toEqual({ sessionsAdded: 2, mistakesAdded: 2, skipped: 0, unlinked: 0 });
     // an imported active session is stored finished at lastActiveAt
     const s2 = await db.sessions.get('s2');
     expect(s2?.endedAt).toBe(s2?.lastActiveAt);
@@ -278,7 +443,7 @@ describe('backup', () => {
     await db.mistakes.update('m2', { note: 'local' });
     const snapshot = { s: await db.sessions.toArray(), m: await db.mistakes.toArray() };
     const second = await importBackup(file);
-    expect(second).toEqual({ sessionsAdded: 0, mistakesAdded: 0, skipped: 4 });
+    expect(second).toEqual({ sessionsAdded: 0, mistakesAdded: 0, skipped: 4, unlinked: 0 });
     expect({ s: await db.sessions.toArray(), m: await db.mistakes.toArray() }).toEqual(snapshot);
     expect((await db.mistakes.get('m2'))?.note).toBe('local');
   });
@@ -288,7 +453,7 @@ describe('backup', () => {
     const file = sampleFile();
     file.mistakes.push({ ...file.mistakes[0] });
     const res = await importBackup(parseBackup(JSON.stringify(file)));
-    expect(res).toEqual({ sessionsAdded: 2, mistakesAdded: 2, skipped: 1 });
+    expect(res).toEqual({ sessionsAdded: 2, mistakesAdded: 2, skipped: 1, unlinked: 0 });
     expect(await db.mistakes.get(mine.id)).toBeTruthy();
     expect(await db.mistakes.count()).toBe(3);
   });
@@ -296,7 +461,7 @@ describe('backup', () => {
   it('export -> clearAll -> import round-trips to deep-equal data', async () => {
     const s = await startSession({ range: { kind: 'pages', from: 50, to: 52 }, label: 'R' });
     await touchSession(s.id, 50);
-    await toggleSessionMistake('3:1:1', 50, s.id);
+    await addSessionMistake('3:1:1', 50, s.id);
     await markRange([{ wordKey: '3:2:1', page: 50 }, { wordKey: '3:2:2', page: 50 }], s.id);
     await finishSession(s.id);
     await markMistake({ wordKey: '3:3:1', page: 50, note: 'x', type: 'tashkeel' });
@@ -310,6 +475,38 @@ describe('backup', () => {
     const sortById = <T extends { id: string }>(xs: T[]) => [...xs].sort((a, b) => (a.id < b.id ? -1 : 1));
     expect(sortById(await db.sessions.toArray())).toEqual(sortById(before.s));
     expect(sortById(await db.mistakes.toArray())).toEqual(sortById(before.m));
+  });
+});
+
+describe('rows already in the database are read defensively', () => {
+  it('saneEvents / saneSessions drop rows that would crash a screen and keep the rest', () => {
+    const good = sampleFile();
+    const events: MistakeEvent[] = [
+      ...good.mistakes,
+      { ...good.mistakes[0], id: 'x1', at: 8.64e15 + 1 },
+      { ...good.mistakes[0], id: 'x2', day: '2026-00-00' },
+      { ...good.mistakes[0], id: 'x3', at: Number.NaN },
+      { ...good.mistakes[0], id: 'x4', wordKey: '1:1:99' as never },
+      { ...good.mistakes[0], id: 'x5', page: 0 },
+    ];
+    expect(saneEvents(events).map((e) => e.id)).toEqual(['m1', 'm2']);
+    const sessions: Session[] = [
+      ...good.sessions,
+      { ...good.sessions[0], id: 'y1', startedAt: 8.64e15 + 1 },
+      { ...good.sessions[0], id: 'y2', endedAt: 1e300 },
+      { ...good.sessions[0], id: 'y3', day: 'yesterday' },
+      { ...good.sessions[0], id: 'y4', pages: null as never },
+    ];
+    expect(saneSessions(sessions).map((x) => x.id)).toEqual(['s1', 's2']);
+  });
+
+  it('isCalendarDay accepts real local days only', () => {
+    expect(isCalendarDay('2026-12-09')).toBe(true);
+    expect(isCalendarDay('2024-02-29')).toBe(true);
+    expect(isCalendarDay('2026-02-29')).toBe(false);
+    expect(isCalendarDay('2026-00-10')).toBe(false);
+    expect(isCalendarDay('26-1-1')).toBe(false);
+    expect(isCalendarDay(20261209 as never)).toBe(false);
   });
 });
 

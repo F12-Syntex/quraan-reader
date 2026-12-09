@@ -15,7 +15,10 @@ import {
   type Totals,
   type WordStat,
 } from './derive';
-import { dayKey } from './validate';
+import { dayKey, isSaneSession, saneEvents, saneSessions } from './validate';
+
+// Every query below reads stored rows through saneEvents / saneSessions, so one damaged row can
+// never crash a screen (it is simply not shown).
 
 // `undefined` everywhere below = the live query is still loading.
 
@@ -36,7 +39,7 @@ function useStatsContext(): MistakeStatsValue {
 export function MistakeStatsProvider({ children }: { children: React.ReactNode }): React.JSX.Element {
   // Derivation runs inside the querier (not during render): `now` is read when the data changes.
   const result = useLiveQuery(async () => {
-    const rows = await db.mistakes.toArray();
+    const rows = saneEvents(await db.mistakes.toArray());
     rows.sort((a, b) => b.at - a.at || (a.id < b.id ? 1 : -1));
     return { events: rows, stats: aggregateByWord(rows, Date.now()) };
   }, []);
@@ -63,7 +66,7 @@ export function useMistakeEvents(): MistakeEvent[] | undefined {
 /** The active session (endedAt === null), `null` when none. */
 export function useActiveSession(): Session | null | undefined {
   return useLiveQuery(async () => {
-    const active = await db.sessions.filter((s) => s.endedAt === null).toArray();
+    const active = saneSessions(await db.sessions.filter((s) => s.endedAt === null).toArray());
     if (active.length === 0) return null;
     return active.reduce((a, b) => (b.startedAt > a.startedAt ? b : a));
   }, []);
@@ -84,7 +87,7 @@ export function useSessionWordKeys(sessionId: string | null | undefined): Set<Wo
 export function useSessions(): (Session & { mistakeCount: number })[] | undefined {
   return useLiveQuery(async () => {
     const [sessions, sessionKeys] = await Promise.all([
-      db.sessions.toArray(),
+      db.sessions.toArray().then(saneSessions),
       db.mistakes.orderBy('sessionId').keys(),
     ]);
     const counts = new Map<string, number>();
@@ -99,8 +102,8 @@ export function useSessions(): (Session & { mistakeCount: number })[] | undefine
 export function useSession(id: string): (Session & { mistakes: MistakeEvent[] }) | null | undefined {
   return useLiveQuery(async () => {
     const s = await db.sessions.get(id);
-    if (!s) return null;
-    const mistakes = await db.mistakes.where('sessionId').equals(id).toArray();
+    if (!s || !isSaneSession(s)) return null;
+    const mistakes = saneEvents(await db.mistakes.where('sessionId').equals(id).toArray());
     mistakes.sort((a, b) => a.surah - b.surah || a.ayah - b.ayah || a.word - b.word || a.at - b.at);
     return { ...s, mistakes };
   }, [id]);
@@ -108,7 +111,7 @@ export function useSession(id: string): (Session & { mistakes: MistakeEvent[] })
 
 export function useActivity(): { days: Map<string, DayActivity>; totals: Totals } | undefined {
   return useLiveQuery(async () => {
-    const [sessions, events] = await Promise.all([db.sessions.toArray(), db.mistakes.toArray()]);
+    const [sessions, events] = await Promise.all([db.sessions.toArray().then(saneSessions), db.mistakes.toArray().then(saneEvents)]);
     const now = Date.now();
     const days = dailyActivity(sessions, events, now);
     return { days, totals: totals(days, aggregateByWord(events, now), dayKey(now)) };

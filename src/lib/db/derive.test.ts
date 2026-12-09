@@ -3,6 +3,7 @@ import {
   aggregateByWord,
   dailyActivity,
   intensityLevel,
+  isTrivialSession,
   juzCounts,
   pageDensity,
   sessionMinutes,
@@ -130,6 +131,32 @@ describe('aggregation and activity', () => {
     expect(act.get('2026-12-08')).toEqual({ day: '2026-12-08', sessions: 1, minutes: 25, mistakes: 0 });
     expect(act.get('2026-12-09')).toEqual({ day: '2026-12-09', sessions: 1, minutes: 20, mistakes: 0 });
     expect(act.get('2026-12-07')).toEqual({ day: '2026-12-07', sessions: 0, minutes: 0, mistakes: 1 });
+  });
+
+  it('an accidental session (no marks, under 30 s, finished) is not activity', () => {
+    const base = { range: null, pages: [] as number[] };
+    const sessions: Session[] = [
+      { ...base, id: 'blip', startedAt: NOW - DAY, endedAt: NOW - DAY + 4000, lastActiveAt: NOW - DAY + 4000, day: '2026-12-08' },
+      { ...base, id: 'marked', startedAt: NOW - 2 * DAY, endedAt: NOW - 2 * DAY + 5000, lastActiveAt: NOW - 2 * DAY + 5000, day: '2026-12-07' },
+      { ...base, id: 'quiet', startedAt: NOW - 3 * DAY, endedAt: NOW - 3 * DAY + 5 * 60000, lastActiveAt: NOW - 3 * DAY + 5 * 60000, day: '2026-12-06' },
+      { ...base, id: 'live', startedAt: NOW - 2000, endedAt: null, lastActiveAt: NOW - 2000, day: '2026-12-09' },
+    ];
+    expect(isTrivialSession(sessions[0], 0)).toBe(true);
+    expect(isTrivialSession(sessions[1], 1)).toBe(false);
+    expect(isTrivialSession(sessions[2], 0)).toBe(false);
+    expect(isTrivialSession(sessions[3], 0)).toBe(false); // still running
+    const act = dailyActivity(sessions, [ev({ wordKey: '1:1:1', day: '2026-12-07', sessionId: 'marked' })], NOW);
+    expect(act.has('2026-12-08')).toBe(false);
+    expect(act.get('2026-12-07')?.sessions).toBe(1);
+    expect(act.get('2026-12-06')?.sessions).toBe(1);
+    expect(act.get('2026-12-09')?.sessions).toBe(1);
+  });
+
+  it('juzCounts uses the verse, so a juz that starts mid-page is exact', () => {
+    // page 62 holds 3:92 (juz 3) and 3:93.. (juz 4)
+    const juzs = juzCounts([ev({ wordKey: '3:92:1', page: 62 }), ev({ wordKey: '3:93:1', page: 62 })]);
+    expect(juzs[2]).toBe(1);
+    expect(juzs[3]).toBe(1);
   });
 
   it('density arrays have fixed lengths', () => {

@@ -1,5 +1,5 @@
 import { addDays, format, parseISO } from 'date-fns';
-import { juzOfPage, SURAHS, TOTAL_PAGES } from '@/lib/quran/meta';
+import { juzOfVerse, SURAHS, TOTAL_PAGES } from '@/lib/quran/meta';
 import type { VerseKey, WordKey } from '@/lib/quran/types';
 import type { MistakeEvent, Session } from './schema';
 
@@ -53,9 +53,18 @@ export function sessionMinutes(s: Session, now: number): number {
   return Math.max(0, Math.round((end - s.startedAt) / 60000));
 }
 
+/** Shorter than this, with no marks, a finished session is an accidental Start → Finish. */
+export const TRIVIAL_SESSION_MS = 30 * 1000;
+
+/** A finished session with no marks that lasted under 30 s: not recitation, not activity. */
+export function isTrivialSession(s: Session, mistakeCount: number): boolean {
+  return s.endedAt !== null && mistakeCount === 0 && s.endedAt - s.startedAt < TRIVIAL_SESSION_MS;
+}
+
 /**
- * Activity per local day. A session counts on its start day. A day is "active" if it has
- * >= 1 session OR >= 1 mistake event (see isActiveDay).
+ * Activity per local day. A session counts on its start day; accidental sessions
+ * (isTrivialSession) do not count. A day is "active" if it has >= 1 session OR >= 1 mistake event
+ * (see isActiveDay).
  */
 export function dailyActivity(sessions: Session[], events: MistakeEvent[], now: number): Map<string, DayActivity> {
   const days = new Map<string, DayActivity>();
@@ -64,7 +73,10 @@ export function dailyActivity(sessions: Session[], events: MistakeEvent[], now: 
     if (!d) days.set(day, (d = { day, sessions: 0, minutes: 0, mistakes: 0 }));
     return d;
   };
+  const marks = new Map<string, number>();
+  for (const e of events) if (e.sessionId !== null) marks.set(e.sessionId, (marks.get(e.sessionId) ?? 0) + 1);
   for (const s of sessions) {
+    if (isTrivialSession(s, marks.get(s.id) ?? 0)) continue;
     const d = get(s.day);
     d.sessions++;
     d.minutes += sessionMinutes(s, now);
@@ -129,9 +141,14 @@ export function surahCounts(events: MistakeEvent[]): number[] {
   return out;
 }
 
-/** Events per juz (via juzOfPage of the event's page); length 30. */
+/** Events per juz (by the event's verse, like the Mistakes juz filter); length 30. */
 export function juzCounts(events: MistakeEvent[]): number[] {
   const out = new Array<number>(30).fill(0);
-  for (const e of events) if (e.page >= 1 && e.page <= TOTAL_PAGES) out[juzOfPage(e.page) - 1]++;
+  const memo = new Map<string, number>();
+  for (const e of events) {
+    let j = memo.get(e.verseKey);
+    if (j === undefined) memo.set(e.verseKey, (j = juzOfVerse(e.verseKey)));
+    out[j - 1]++;
+  }
   return out;
 }
