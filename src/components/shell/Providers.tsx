@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { ThemeProvider } from 'next-themes';
 import { Toaster } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
@@ -9,15 +9,25 @@ import '@/lib/db/devtools';
 import { MistakeStatsProvider } from '@/lib/db/hooks';
 import { ClientOnly } from './ClientOnly';
 
-let reconciled = false;
+let startup: Promise<void> | null = null;
 
-function StartupTasks(): null {
+/**
+ * Runs reconcileActiveSession() once per app load and renders children only afterwards, so no
+ * reader effect (e.g. touchSession) can revive a stale session before it is finished.
+ */
+function AfterStartup({ children }: { children: React.ReactNode }): React.JSX.Element | null {
+  const [done, setDone] = useState(false);
   useEffect(() => {
-    if (reconciled) return;
-    reconciled = true;
-    reconcileActiveSession().catch((e: unknown) => console.warn('reconcileActiveSession failed', e));
+    let alive = true;
+    startup ??= reconcileActiveSession().catch((e: unknown) => console.warn('reconcileActiveSession failed', e));
+    startup.then(() => {
+      if (alive) setDone(true);
+    });
+    return () => {
+      alive = false;
+    };
   }, []);
-  return null;
+  return done ? <>{children}</> : null;
 }
 
 /** App-wide providers. Everything that touches IndexedDB or localStorage mounts client-side only. */
@@ -27,8 +37,7 @@ export function Providers({ children }: { children: React.ReactNode }): React.JS
       <ClientOnly>
         <MistakeStatsProvider>
           <TooltipProvider delayDuration={400}>
-            <StartupTasks />
-            {children}
+            <AfterStartup>{children}</AfterStartup>
             <Toaster position="bottom-center" visibleToasts={1} />
           </TooltipProvider>
         </MistakeStatsProvider>

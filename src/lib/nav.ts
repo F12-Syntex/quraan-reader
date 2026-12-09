@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo } from 'react';
+import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { isVerseKey, pageOfVerse, TOTAL_PAGES } from '@/lib/quran/meta';
 import type { VerseKey } from '@/lib/quran/types';
@@ -53,16 +53,24 @@ export function useReaderLocation(): ReaderLocation {
     if (useSettings.getState().lastPage !== page) setSetting('lastPage', page);
   }, [page, setSetting]);
 
+  // Target of a navigation not yet reflected in the URL, so quick repeated next/prev calls
+  // (key repeat, double tap) step from the pending page instead of the stale rendered one.
+  const pending = useRef<number | null>(null);
+  useEffect(() => {
+    pending.current = null;
+  }, [page]);
+
   const goToPage = useCallback(
     (p: number) => {
       const target = clampPage(p);
+      pending.current = target;
       setSetting('lastPage', target);
       router.replace(readerHref({ page: target }), { scroll: false });
     },
     [router, setSetting],
   );
-  const next = useCallback(() => goToPage(page + 1), [goToPage, page]);
-  const prev = useCallback(() => goToPage(page - 1), [goToPage, page]);
+  const next = useCallback(() => goToPage((pending.current ?? page) + 1), [goToPage, page]);
+  const prev = useCallback(() => goToPage((pending.current ?? page) - 1), [goToPage, page]);
 
   return useMemo(() => ({ page, focus, goToPage, next, prev }), [page, focus, goToPage, next, prev]);
 }
