@@ -148,10 +148,26 @@ async function desktopPass(browser, theme) {
     await page.getByText('Marked', { exact: true }).waitFor({ timeout: 3000 });
     await shot(page, `${tag}-02-marked-toast`);
 
-    // tap A again -> 0 events
+    // tap A again -> a second mark on A (every tap is a mark), "Marked ×2"
     await word(page, A).click();
-    await waitCount(page, 0, 'click A again');
-    await waitSel(page, 'main [data-s]', 0, 'click A again');
+    await waitCount(page, 2, 'click A again');
+    await page.getByText('Marked ×2', { exact: true }).waitFor({ timeout: 3000 });
+    await waitSel(page, 'main [data-s]', 1, 'click A again');
+    assert((await events(page)).every((e) => e.wordKey === A && e.sessionId === sid), 'both marks on A in this session');
+
+    // the session bar opens the live list: A ×2; "−" removes one mark at a time, session stays live
+    await page.locator('[data-session-toggle]').click();
+    await page.locator(`[data-live-mark="${A}"][data-count="2"]`).waitFor({ state: 'visible' });
+    await shot(page, `${tag}-02b-live-list`);
+    await page.locator(`[data-remove-mark="${A}"]`).click();
+    await waitCount(page, 1, 'remove one mark from the list');
+    await page.locator(`[data-live-mark="${A}"][data-count="1"]`).waitFor();
+    await page.locator(`[data-remove-mark="${A}"]`).click();
+    await waitCount(page, 0, 'remove the last mark from the list');
+    await waitSel(page, 'main [data-s]', 0, 'list removal clears the session mark');
+    await page.waitForSelector('[data-session-bar="active"]');
+    await page.locator('[data-session-toggle]').click();
+    await page.locator('[data-live-panel]').waitFor({ state: 'detached' });
 
     // shift-click A, then click D -> 4 events
     await word(page, A).click({ modifiers: ['Shift'] });
@@ -242,6 +258,15 @@ async function desktopPass(browser, theme) {
     await page.getByRole('button', { name: 'Clear marks' }).click();
     await page.getByRole('alertdialog').getByRole('button', { name: 'Clear marks' }).click();
     await waitCount(page, 5, 'clear marks of B');
+    // Clear marks has Undo: the two rows come back exactly
+    await page.getByText('Cleared 2 marks').waitFor({ timeout: 3000 });
+    await page.getByRole('button', { name: 'Undo' }).click();
+    await waitCount(page, 7, 'undo clear marks');
+    await page.waitForTimeout(300);
+    await word(page, B).click();
+    await page.getByRole('button', { name: 'Clear marks' }).click();
+    await page.getByRole('alertdialog').getByRole('button', { name: 'Clear marks' }).click();
+    await waitCount(page, 5, 'clear marks of B again');
 
     // scoped start from the dialog: pages 50–52 with a label
     await page.getByRole('button', { name: /Start a recitation of a surah/ }).click();
@@ -392,13 +417,13 @@ async function mobilePass(browser, theme) {
     await waitSel(page, 'main [data-anchor]', 0, 'chip cancels');
     await waitCount(page, 6, 'chip cancel marks nothing');
 
-    // tap a marked word = unmark; Undo in the toast restores it
+    // tap a marked word again = a second mark ("Marked ×2"); Undo in the toast removes just that one
     await page.tap(`main [data-word-key="${keys[8]}"]`);
-    await waitCount(page, 5, 'unmark');
-    await page.getByText('Unmarked', { exact: true }).waitFor();
+    await waitCount(page, 7, 'second mark');
+    await page.getByText('Marked ×2', { exact: true }).waitFor();
     await page.getByRole('button', { name: 'Undo' }).tap();
-    await waitCount(page, 6, 'undo unmark');
-    await waitSel(page, 'main [data-s]', 6, 'undo unmark');
+    await waitCount(page, 6, 'undo second mark');
+    await waitSel(page, 'main [data-s]', 6, 'undo second mark');
 
     await page.getByRole('button', { name: 'Finish' }).tap();
     await page.waitForSelector('[data-session-summary]');
