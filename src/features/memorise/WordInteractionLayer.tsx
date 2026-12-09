@@ -31,6 +31,8 @@ interface Gesture {
   moved: boolean;
   longPressed: boolean;
   timer: number | undefined;
+  /** The session as it was when the finger went down (it may be closed as idle a moment later). */
+  session: Session | null | undefined;
 }
 
 interface WordHit {
@@ -82,8 +84,7 @@ export function WordInteractionLayer({ children }: { children: React.ReactNode }
   const replacing = useRef<Promise<Session> | null>(null);
 
   /** The session a write should go to; a session idle past the limit is closed and replaced first. */
-  const liveSession = useCallback(async (): Promise<Session | null> => {
-    const s = activeRef.current;
+  const liveSession = useCallback(async (s: Session | null | undefined): Promise<Session | null> => {
     if (!s) return null;
     if (!isStale(s)) return s;
     replacing.current ??= replaceStaleSession(s).finally(() => {
@@ -95,9 +96,9 @@ export function WordInteractionLayer({ children }: { children: React.ReactNode }
   }, []);
 
   const toggleInSession = useCallback(
-    async (w: WordHit) => {
+    async (w: WordHit, s: Session) => {
       try {
-        const session = await liveSession();
+        const session = await liveSession(s);
         if (!session) return;
         vibrate(8);
         const r = await toggleSessionMistake(w.wordKey, w.page, session.id);
@@ -119,7 +120,7 @@ export function WordInteractionLayer({ children }: { children: React.ReactNode }
   );
 
   const completeRange = useCallback(
-    async (anchorKey: WordKey, target: WordHit) => {
+    async (anchorKey: WordKey, target: WordHit, s: Session | null | undefined) => {
       setRangeAnchor(null);
       const root = rootRef.current;
       if (!root) return;
@@ -137,7 +138,7 @@ export function WordInteractionLayer({ children }: { children: React.ReactNode }
         .map((w) => ({ wordKey: w.wordKey, page: w.page }));
       if (words.length === 0) return;
       try {
-        const session = await liveSession();
+        const session = await liveSession(s);
         vibrate(12);
         const added = await markRange(words, session?.id ?? null);
         if (added.length === 0) {
@@ -157,12 +158,12 @@ export function WordInteractionLayer({ children }: { children: React.ReactNode }
 
   /** Long-press / shift-click: set the range start, cancel it (same word), or finish the range. */
   const rangeGesture = useCallback(
-    (w: WordHit) => {
+    (w: WordHit, s: Session | null | undefined) => {
       const current = useUi.getState().rangeAnchor;
       if (current === w.wordKey) {
         setRangeAnchor(null);
       } else if (current) {
-        void completeRange(current, w);
+        void completeRange(current, w, s);
       } else if (!w.isEnd) {
         setPopover(null);
         vibrate(15);
@@ -173,10 +174,10 @@ export function WordInteractionLayer({ children }: { children: React.ReactNode }
   );
 
   const tap = useCallback(
-    (w: WordHit) => {
+    (w: WordHit, s: Session | null | undefined) => {
       const current = useUi.getState().rangeAnchor;
       if (current) {
-        void completeRange(current, w);
+        void completeRange(current, w, s);
         return;
       }
       if (w.isEnd) {
@@ -184,9 +185,8 @@ export function WordInteractionLayer({ children }: { children: React.ReactNode }
         openAyah(verseKeyOf(w.wordKey));
         return;
       }
-      const s = activeRef.current;
       if (s === undefined) return; // session state still loading: do nothing rather than guess
-      if (s) void toggleInSession(w);
+      if (s) void toggleInSession(w, s);
       else setPopover({ el: w.el, wordKey: w.wordKey, page: w.page });
     },
     [completeRange, openAyah, toggleInSession],
@@ -220,7 +220,16 @@ export function WordInteractionLayer({ children }: { children: React.ReactNode }
       gesture.current = null;
       return;
     }
-    const next: Gesture = { pointerId: e.pointerId, pointerType: e.pointerType, x: e.clientX, y: e.clientY, moved: false, longPressed: false, timer: undefined };
+    const next: Gesture = {
+      pointerId: e.pointerId,
+      pointerType: e.pointerType,
+      x: e.clientX,
+      y: e.clientY,
+      moved: false,
+      longPressed: false,
+      timer: undefined,
+      session: activeRef.current,
+    };
     gesture.current = next;
     const w = wordFrom(e.target);
     if (!w || w.isEnd) return;
@@ -228,7 +237,7 @@ export function WordInteractionLayer({ children }: { children: React.ReactNode }
       next.timer = undefined;
       if (next.moved || gesture.current !== next) return;
       next.longPressed = true;
-      rangeGesture(w);
+      rangeGesture(w, next.session);
     }, LONG_PRESS_MS);
   };
 
@@ -260,13 +269,17 @@ export function WordInteractionLayer({ children }: { children: React.ReactNode }
     const w = wordFrom(e.target);
     if (!w) return;
     e.preventDefault();
-    if (e.shiftKey) rangeGesture(w);
-    else tap(w);
+    // Decide with the session as it was at pointer-down: the keep-alive may close an idle session
+    // on that same pointer-down, and the tap must then go to a fresh session, not to the popover.
+    const s = g && g.session !== undefined ? g.session : activeRef.current;
+    if (e.shiftKey) rangeGesture(w, s);
+    else tap(w, s);
   };
 
   const onContextMenu = (e: React.MouseEvent<HTMLDivElement>) => {
     // a touch long-press on a word is ours (range start), not the browser's menu
-    if (gesture.current?.pointerType !== 'mouse' && wordFrom(e.target)) e.preventDefault();
+    const type = gesture.current?.pointerType;
+    if ((type === 'touch' || type === 'pen') && wordFrom(e.target)) e.preventDefault();
   };
 
   // Esc cancels a pending range.

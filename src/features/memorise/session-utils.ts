@@ -1,7 +1,7 @@
 'use client';
 
 import { toast } from 'sonner';
-import { reconcileActiveSession, SESSION_IDLE_MS, startSession } from '@/lib/db/actions';
+import { SESSION_IDLE_MS, startSession } from '@/lib/db/actions';
 import type { Session, SessionRange } from '@/lib/db/schema';
 import { JUZS, pagesOfJuz, SURAHS } from '@/lib/quran/meta';
 
@@ -13,19 +13,22 @@ const UNDO_TOAST_MS = 2500;
  * The Toaster sits bottom-centre, where the session bar lives; lift our toasts above the bar.
  * (Absolute `bottom: 0` + margin-bottom moves the toast up without touching sonner's transforms.)
  */
-const LIFT = { marginBottom: 'calc(3.75rem + env(safe-area-inset-bottom))' } as const;
+const LIFT = { marginBottom: 'calc(3.75rem + env(safe-area-inset-bottom))', pointerEvents: 'none' } as const;
+/** Only the toast's button takes taps, so a toast never swallows a tap meant for a word under it. */
+const CLASSES = { actionButton: 'pointer-events-auto', cancelButton: 'pointer-events-auto' } as const;
 
 export function undoToast(message: string, onUndo: () => void): void {
   toast(message, {
     id: MEMORISE_TOAST_ID,
     duration: UNDO_TOAST_MS,
     style: LIFT,
+    classNames: CLASSES,
     action: { label: 'Undo', onClick: onUndo },
   });
 }
 
 export function infoToast(message: string, opts?: { action?: { label: string; onClick(): void }; duration?: number }): void {
-  toast(message, { id: MEMORISE_TOAST_ID, duration: opts?.duration ?? 4000, style: LIFT, action: opts?.action });
+  toast(message, { id: MEMORISE_TOAST_ID, duration: opts?.duration ?? 4000, style: LIFT, classNames: CLASSES, action: opts?.action });
 }
 
 /** Never fail silently when a write did not reach IndexedDB. */
@@ -105,11 +108,12 @@ export function isStale(s: Pick<Session, 'endedAt' | 'lastActiveAt'>, now: numbe
 }
 
 /**
- * Finishes a stale session at its last activity (via reconcileActiveSession) and starts a fresh
- * one with the same scope, so a tap after a long idle never stretches the old session overnight.
+ * Starts a fresh session with the same scope as a stale one. startSession closes the stale session
+ * at its last activity (closingTime) and adds the new one in ONE transaction, so the live query
+ * never reports "no session" in between and a tap after a long idle never stretches the old
+ * session overnight.
  */
 export async function replaceStaleSession(s: Session): Promise<Session> {
-  await reconcileActiveSession();
   const next = await startSession({ range: s.range, label: s.label });
   infoToast('Your earlier session ended after 30 idle minutes. A new one has started.');
   return next;

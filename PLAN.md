@@ -571,7 +571,7 @@ Per-task gate: `npm run typecheck && npm run lint` + the smoke commands listed (
   no horizontal overflow at 390 px (`document.documentElement.scrollWidth <= 390`).
 
 ## T9 — Memorise layer: sessions, tap-to-mark, range, undo
-- **Tier:** implementer · **Risk:** HIGH (writes user history) · **Owns:** `src/features/memorise/**`
+- **Tier:** implementer · **Risk:** HIGH (writes user history) · **Owns:** `src/features/memorise/**` · **Status:** done
 - **Consumes:** actions (`toggleSessionMistake`, `markMistake`, `markRange`, `undoMistake`,
   `deleteMistakes`, `removeWordMistakes`, `startSession`, `finishSession`, `requestPersistence`),
   `useActiveSession`, `useSessionWordKeys`, `useWordStat`, `useUi`, `useReaderLocation`,

@@ -274,6 +274,53 @@ async function desktopPass(browser, theme) {
     assert(kahf.range && kahf.range.kind === 'surah' && kahf.range.surah === 18, `kahf range ${JSON.stringify(kahf.range)}`);
     await page.waitForSelector('[data-reader-ready="true"]', { timeout: TIMEOUT, state: 'attached' });
     await shot(page, `${tag}-12-kahf-session`);
+
+    // --- a session left idle > 30 min (tab open overnight), no reload -----------------------
+    const backdate = (id) =>
+      page.evaluate(async (sid) => {
+        const now = Date.now();
+        const lastActiveAt = now - 31 * 60 * 1000;
+        await window.__hifz.db.sessions.update(sid, { startedAt: now - 40 * 60 * 1000, lastActiveAt });
+        return lastActiveAt;
+      }, id);
+
+    // a tap closes the stale session at its last activity and marks into a fresh one (same scope)
+    const staleAt = await backdate(kahf.id);
+    await page.waitForTimeout(300);
+    const before = (await events(page)).length;
+    const k293 = (await wordKeys(page))[3];
+    await word(page, k293).click();
+    await waitCount(page, before + 1, 'tap on a stale session');
+    const after = await sessions(page);
+    const old = after.find((x) => x.id === kahf.id);
+    const fresh = after.filter((x) => x.endedAt === null);
+    assert(old.endedAt === staleAt, `stale session endedAt ${old.endedAt} != lastActiveAt ${staleAt}`);
+    assert(fresh.length === 1 && fresh[0].id !== kahf.id, `expected one new active session, got ${fresh.length}`);
+    assert(fresh[0].range && fresh[0].range.kind === 'surah' && fresh[0].range.surah === 18, 'new session keeps the scope');
+    const marked = (await events(page)).find((e) => e.wordKey === k293);
+    assert(marked && marked.sessionId === fresh[0].id, `mark went to ${marked && marked.sessionId}, not the new session`);
+    await waitSel(page, 'main [data-s]', 1, 'mark shown in the new session');
+
+    // a scroll (no word, no page turn) on a stale session just closes it
+    const staleAt2 = await backdate(fresh[0].id);
+    await page.waitForTimeout(300);
+    await page.mouse.move(200, 400);
+    await page.mouse.wheel(0, 120);
+    await page.waitForSelector('[data-session-bar="idle"]', { timeout: 5000 });
+    const closed = (await sessions(page)).find((x) => x.id === fresh[0].id);
+    assert(closed.endedAt === staleAt2, `scroll: endedAt ${closed.endedAt} != ${staleAt2}`);
+
+    // tab coming back (visibilitychange) closes a stale session too
+    await page.getByRole('button', { name: 'Start recitation', exact: true }).click();
+    await page.waitForSelector('[data-session-bar="active"]');
+    const sid3 = await page.getAttribute('[data-session-bar="active"]', 'data-session-id');
+    const staleAt3 = await backdate(sid3);
+    await page.waitForTimeout(300);
+    await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+    await page.waitForSelector('[data-session-bar="idle"]', { timeout: 5000 });
+    const closed3 = (await sessions(page)).find((x) => x.id === sid3);
+    assert(closed3.endedAt === staleAt3, `visibility: endedAt ${closed3.endedAt} != ${staleAt3}`);
+    assert((await sessions(page)).every((x) => x.endedAt !== null), 'no session left active');
   } finally {
     await context.close();
   }
