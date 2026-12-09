@@ -91,7 +91,7 @@ clientWidth` in all 240 cases, so there is no horizontal overflow at either widt
   Arabic footer "٥٠" (`MushafView.tsx:87`) and the pager "‹ 50 / 604 ›" (`PageNav.tsx:71`), all
   above the session pill (`mushaf-uthmani-light-390-p50-sess-seed.png`). Expected: keep the header
   and the quiet Arabic folio, and make the pager arrows-only or drop its number.
-  Resolved (T16): the pager is arrows-only (number kept for screen readers); header and folio remain.
+  Resolved (T16): the pager is arrows-only (number kept for screen readers); in mushaf layout the header shows only the juz, so the printed folio under the page is the one page number (verse view, which has no folio, keeps it in the header).
 - [P2] Session bar / desktop — The floating pill sits centred over the Arabic column, so while
   scrolling it covers words in the bottom lines (`mushaf-uthmani-light-1440-p604-sess-seed.png`,
   `mushaf-tajweed-dark-1440-p77-sess-seed.png`). The `pb-28` lets the last line scroll clear, but

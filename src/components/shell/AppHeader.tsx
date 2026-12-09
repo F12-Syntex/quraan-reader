@@ -29,6 +29,8 @@ const NAV = [
 function ReaderTitle(): React.JSX.Element {
   const { page } = useReaderLocation();
   const setJumpOpen = useUi((s) => s.setJumpOpen);
+  // The mushaf prints its folio under the page, so the header names the page only in verse view.
+  const showPage = useSettings((s) => s.layout) !== 'mushaf';
   const surah = surahsOfPage(page)[0];
   return (
     <button
@@ -40,7 +42,8 @@ function ReaderTitle(): React.JSX.Element {
     >
       {surah !== undefined && <SurahName id={surah} className="text-[1.45rem] translate-y-[0.06em]" />}
       <span className="text-xs tabular-nums text-muted-foreground whitespace-nowrap">
-        Juz {juzOfPage(page)} · Page {page}
+        Juz {juzOfPage(page)}
+        {showPage && ` · Page ${page}`}
       </span>
     </button>
   );
