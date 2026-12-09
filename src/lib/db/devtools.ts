@@ -1,10 +1,12 @@
 /**
- * Attaches window.__hifz = { db, actions, derive, backup, seedDemo, clearAll } in the browser.
+ * Attaches window.__hifz = { db, actions, derive, backup, stores, seedDemo, clearAll } in the browser.
  * Used by the smoke script, Phase 2 check scripts and reviewers. Not gated on NODE_ENV on
  * purpose: checks run against the production preview too.
  */
 import { addDays, startOfDay } from 'date-fns';
 import { fetchPage } from '@/lib/quran/data';
+import { useSettings } from '@/lib/store/settings';
+import { useUi } from '@/lib/store/ui';
 import type { WordKey } from '@/lib/quran/types';
 import * as actions from './actions';
 import * as backup from './backup';
@@ -17,6 +19,8 @@ export interface HifzDevtools {
   actions: typeof actions;
   derive: typeof derive;
   backup: typeof backup;
+  /** zustand stores, e.g. __hifz.stores.ui.getState().setRangeAnchor('3:7:1') */
+  stores: { ui: typeof useUi; settings: typeof useSettings };
   seedDemo(): Promise<{ sessions: number; mistakes: number }>;
   clearAll(): Promise<void>;
 }
@@ -160,5 +164,5 @@ export async function seedDemo(): Promise<{ sessions: number; mistakes: number }
 }
 
 if (typeof window !== 'undefined') {
-  window.__hifz = { db, actions, derive, backup, seedDemo, clearAll };
+  window.__hifz = { db, actions, derive, backup, stores: { ui: useUi, settings: useSettings }, seedDemo, clearAll };
 }

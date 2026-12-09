@@ -53,7 +53,7 @@ At the end of Phase 1 every path named below exists, `npm run build` passes, and
 with placeholder feature components.
 
 ## T1 — Scaffold
-- **Tier:** scaffold · **Risk:** low · **Depends on:** —
+- **Tier:** scaffold · **Risk:** low · **Depends on:** — · **Status:** done
 - **Owns:** `package.json`, lockfile, `next.config.ts`, `tsconfig.json`, `eslint.config.mjs`,
   `vitest.config.ts`, `.gitignore`, `components.json`, `src/components/ui/**`, `src/lib/utils.ts`.
 - **Spec:** ESLint must ignore `**/*.cjs` (Playwright check scripts use `require`). Follow `STACK.md` exactly (scaffold command, `next.config.ts` edits, pinned
@@ -64,7 +64,7 @@ with placeholder feature components.
 - **Accept:** `npm run typecheck && npm run lint && npm run build` exit 0; `ls out/index.html`.
 
 ## T2 — Quran data + fonts
-- **Tier:** implementer · **Risk:** medium · **Depends on:** T1
+- **Tier:** implementer · **Risk:** medium · **Depends on:** T1 · **Status:** done
 - **Owns:** `scripts/fetch-data.ts`, `scripts/validate-data.ts`, `scripts/fetch-fonts.ts`,
   `public/data/**`, `public/fonts/**`, `src/lib/quran/types.ts`, `src/lib/quran/meta.json`.
 
@@ -187,7 +187,7 @@ skip files already valid, verify `wOF2` magic bytes and size > 5 KB):
   `{n:1,t:'surah',s:3}` and line 2 is the basmala slot.
 
 ## T3 — Quran library (meta, loaders, tajweed parser, navigation)
-- **Tier:** implementer · **Risk:** low · **Depends on:** T2
+- **Tier:** implementer · **Risk:** low · **Depends on:** T2 · **Status:** done
 - **Owns:** `src/lib/quran/meta.ts`, `src/lib/quran/data.ts`, `src/lib/quran/tajweed.ts`,
   `src/lib/quran/*.test.ts`, `src/lib/nav.ts`.
 
@@ -241,7 +241,7 @@ export function useReaderLocation(): ReaderLocation;        // must be called un
 - **Accept:** `npm test` green; `npm run typecheck`.
 
 ## T4 — Persistence: Dexie schema, actions, derived selectors, backup
-- **Tier:** implementer · **Risk:** HIGH (persistence, delete, import, migration) · **Depends on:** T3
+- **Tier:** implementer · **Risk:** HIGH (persistence, delete, import, migration) · **Depends on:** T3 · **Status:** done
 - **Owns:** `src/lib/db/**`.
 
 ```ts
@@ -355,7 +355,7 @@ export function importBackup(file: BackupFile): Promise<{ sessionsAdded: number;
 - **Accept:** `npm test` green (all cases above present); `npm run typecheck`.
 
 ## T5 — Fonts, stores, design tokens, shared Quran components
-- **Tier:** implementer · **Risk:** medium · **Depends on:** T2 (NOTES.md), T3
+- **Tier:** implementer · **Risk:** medium · **Depends on:** T2 (NOTES.md), T3 · **Status:** done
 - **Owns:** `src/lib/fonts/**`, `src/lib/store/**`, `src/app/globals.css`, `src/components/quran/**`.
 
 ```ts
@@ -435,7 +435,7 @@ export function WordToken(p: WordTokenProps): React.JSX.Element;
   shows `loadPageFont(50,'qpc')` resolves and `document.fonts.check("20px p50-v2")` is true.
 
 ## T6 — App shell, routes, placeholders, smoke script
-- **Tier:** implementer · **Risk:** low · **Depends on:** T4, T5
+- **Tier:** implementer · **Risk:** low · **Depends on:** T4, T5 · **Status:** done
 - **Owns:** `src/app/**` (except `globals.css`), `src/components/shell/**`, `scripts/smoke.cjs`,
   the **initial placeholder** version of every Phase 2 entry file listed below, and a minimal
   valid placeholder `public/manifest.webmanifest` (name + `start_url` only; T11 replaces it) so no
