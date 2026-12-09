@@ -11,6 +11,8 @@
  * - live resize 1440 -> 390 re-fits without overflow; ArrowLeft page turn lands ready on page 51
  * - seeded data: at least one [data-m]
  * - page font delayed 2 s: no glyph text visible and the reader is not ready meanwhile
+ * - text modes (IndoPak; Tajweed without COLRv1 -> tajweed-css): flowing page, every word once, no overflow
+ * - page font fails on a page turn: retry message, no word tokens; "Try again" recovers
  * Exits 1 on any failure, pageerror or console.error.
  */
 const { chromium } = require('playwright');
@@ -29,8 +31,16 @@ function check(cond, msg) {
   }
 }
 
-async function open(browser, { width = 390, script = 'uthmani', theme = 'light', route = '/?p=50', beforeGoto } = {}) {
-  const context = await browser.newContext({ viewport: { width, height: HEIGHT[width] }, colorScheme: theme });
+async function open(browser, { width = 390, script = 'uthmani', theme = 'light', route = '/?p=50', beforeGoto, noColr = false } = {}) {
+  // Service workers would serve fonts behind page.route's back (production build): block them.
+  const context = await browser.newContext({ viewport: { width, height: HEIGHT[width] }, colorScheme: theme, serviceWorkers: 'block' });
+  if (noColr) {
+    // A browser without COLRv1 (iOS Safari): tajweed must fall back to rule-coloured text.
+    await context.addInitScript(() => {
+      const orig = CSS.supports.bind(CSS);
+      CSS.supports = (...a) => (a.some((x) => String(x).includes('COLRv1')) ? false : orig(...a));
+    });
+  }
   const settings = { state: { script, layout: 'mushaf', fontScale: 1, showTranslation: true, showWordByWord: false, mistakeOverlay: 'full', lastPage: 1 }, version: 1 };
   await context.addInitScript(
     ([s, t]) => {
@@ -197,6 +207,49 @@ async function main() {
       const after = await page.evaluate(() => [...document.querySelectorAll('[data-glyph-page] [data-word-key]')].every((t) => getComputedStyle(t).visibility === 'visible'));
       check(after, `${label}: glyphs visible once ready`);
       check(errors.length === 0, `${label}: no console errors ${errors.join(' | ')}`);
+      await context.close();
+    }
+    for (const c of [
+      { label: 'text mode indopak 390', script: 'indopak', mode: 'indopak' },
+      { label: 'text mode tajweed without COLRv1 390', script: 'tajweed', mode: 'tajweed-css', noColr: true },
+    ]) {
+      console.log(c.label);
+      const { context, page, errors } = await open(browser, { script: c.script, noColr: c.noColr, theme: 'dark' });
+      await ready(page);
+      const r = await page.evaluate(() => ({
+        mode: document.querySelector('[data-reader-ready]')?.getAttribute('data-render-mode'),
+        flow: !!document.querySelector('[data-flow-page]'),
+        glyph: !!document.querySelector('[data-glyph-page]'),
+        words: document.querySelectorAll('[data-word-key]').length,
+        tj: document.querySelectorAll('[data-flow-page] [class*="tj-"]').length,
+        scrollWidth: document.documentElement.scrollWidth,
+      }));
+      check(r.mode === c.mode, `${c.label}: render mode ${r.mode}`);
+      check(r.flow && !r.glyph, `${c.label}: flowing page, no glyph page`);
+      check(r.words === p50.words.length, `${c.label}: [data-word-key] count ${r.words} = words.length ${p50.words.length}`);
+      if (c.mode === 'tajweed-css') check(r.tj > 0, `${c.label}: tajweed rule spans present (${r.tj})`);
+      check(r.scrollWidth <= 390, `${c.label}: no horizontal overflow (${r.scrollWidth})`);
+      check(errors.length === 0, `${c.label}: no console errors ${errors.join(' | ')}`);
+      await context.close();
+    }
+
+    {
+      const label = 'font failure on page turn';
+      console.log(label);
+      let fail = true;
+      const { context, page } = await open(browser, {
+        beforeGoto: (pg) => pg.route('**/fonts/qpc-v2/p51.woff2', (route) => (fail ? route.abort() : route.continue())),
+      });
+      await ready(page);
+      await page.keyboard.press('ArrowLeft');
+      const retryButton = page.locator('[data-page="51"] [role="alert"]').getByRole('button', { name: 'Try again' });
+      await retryButton.waitFor({ timeout: 20000 });
+      const tokens = await page.evaluate(() => document.querySelectorAll('[data-word-key]').length);
+      check(tokens === 0, `${label}: error shown with no word tokens (${tokens})`);
+      fail = false;
+      await retryButton.click();
+      await page.waitForFunction(() => document.querySelector('[data-reader-ready="true"]')?.getAttribute('data-page') === '51', null, { timeout: 20000 });
+      check(true, `${label}: "Try again" recovers page 51`);
       await context.close();
     }
   } finally {
