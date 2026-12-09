@@ -35,7 +35,7 @@ export function ClearMarksDialog({
           <AlertDialogTitle>Clear this word&rsquo;s marks?</AlertDialogTitle>
           <AlertDialogDescription>
             {target
-              ? `This deletes all ${plural(target.count, 'recorded mistake')} on ${target.wordKey}, from every session. It cannot be undone.`
+              ? `This deletes all ${plural(target.count, 'recorded mistake')} on ${target.wordKey}, from every session. You can undo this right after.`
               : ''}
           </AlertDialogDescription>
         </AlertDialogHeader>

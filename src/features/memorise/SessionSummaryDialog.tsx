@@ -4,8 +4,10 @@ import { format } from 'date-fns';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { deleteSession } from '@/lib/db/actions';
+import { isTrivialSession } from '@/lib/db/derive';
 import { useSession } from '@/lib/db/hooks';
-import { formatDuration, formatPages, sessionTitle } from './session-utils';
+import { formatDuration, formatPages, saveFailed, sessionTitle } from './session-utils';
 
 /** Compact summary shown right after "Finish". Reads the finished session live from the DB. */
 export function SessionSummaryDialog({ sessionId, onClose }: { sessionId: string | null; onClose(): void }): React.JSX.Element {
@@ -28,6 +30,33 @@ function SummaryBody({ id, onClose }: { id: string; onClose(): void }): React.JS
   const s = useSession(id);
   const end = s ? (s.endedAt ?? s.lastActiveAt) : 0;
   const pages = s ? formatPages(s.pages) : '';
+
+  // An accidental Start → Finish (no marks, under 30 s): offer to drop it rather than keep a
+  // record that would count as a day of recitation.
+  if (s && isTrivialSession(s, s.mistakes.length)) {
+    const discard = () => {
+      onClose();
+      deleteSession(id, { deleteMistakes: false }).catch(saveFailed);
+    };
+    return (
+      <>
+        <DialogHeader>
+          <DialogTitle>Nothing was recorded</DialogTitle>
+          <DialogDescription>
+            This session lasted {formatDuration(end - s.startedAt)} with no marks. Discard it, or keep it in your history?
+          </DialogDescription>
+        </DialogHeader>
+        <DialogFooter className="gap-2 sm:justify-between">
+          <Button variant="outline" className="h-10" onClick={onClose} data-keep-session>
+            Keep
+          </Button>
+          <Button className="h-10 px-6" onClick={discard} autoFocus data-discard-session>
+            Discard
+          </Button>
+        </DialogFooter>
+      </>
+    );
+  }
 
   return (
     <>

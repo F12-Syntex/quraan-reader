@@ -2,11 +2,13 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
+  addSessionMistake,
   deleteMistakes,
   markMistake,
   markRange,
   removeWordMistakes,
-  toggleSessionMistake,
+  restoreMistakes,
+  SessionClosedError,
   undoMistake,
 } from '@/lib/db/actions';
 import { useActiveSession } from '@/lib/db/hooks';
@@ -17,6 +19,8 @@ import { useUi } from '@/lib/store/ui';
 import { ClearMarksDialog } from './ClearMarksDialog';
 import { RangeHint } from './RangeHint';
 import { infoToast, isStale, plural, replaceStaleSession, saveFailed, undoToast } from './session-utils';
+
+const NEW_SESSION_NOTE = 'new session (the earlier one ended after 30 idle min)';
 import { WordPopover, type PopoverTarget } from './WordPopover';
 
 const LONG_PRESS_MS = 450;
@@ -61,7 +65,8 @@ function vibrate(ms: number): void {
  * The one delegated interaction layer around a reader view. Renderers only emit WordToken spans
  * (data-word-key, data-page, data-end); every tap, long-press and shift-click is handled here.
  *
- * In a session: tap = mark (tap again = unmark), with an Undo toast. Long-press / shift-click =
+ * In a session: every tap = one more mark on that word (×2, ×3 …), with an Undo toast; single
+ * marks are removed from the session bar's list. Long-press / shift-click =
  * range start; the next tap marks every word in between. Ayah markers open the ayah sheet.
  * Outside a session: tap opens a small popover (gloss, count, Mark mistake, Clear marks).
  * A pointer that moved more than 8 px (scroll, swipe) never marks anything.
@@ -83,37 +88,35 @@ export function WordInteractionLayer({ children }: { children: React.ReactNode }
   const gesture = useRef<Gesture | null>(null);
   const replacing = useRef<Promise<Session> | null>(null);
 
-  /** The session a write should go to; a session idle past the limit is closed and replaced first. */
-  const liveSession = useCallback(async (s: Session | null | undefined): Promise<Session | null> => {
-    if (!s) return null;
-    if (!isStale(s)) return s;
+  /**
+   * The session a write should go to; a session idle past the limit is closed and replaced first
+   * (`replaced` = true, so the mark's toast can say so: one toast, not two racing for one slot).
+   */
+  const liveSession = useCallback(async (s: Session | null | undefined): Promise<{ session: Session | null; replaced: boolean }> => {
+    if (!s) return { session: null, replaced: false };
+    if (!isStale(s)) return { session: s, replaced: false };
     replacing.current ??= replaceStaleSession(s).finally(() => {
       replacing.current = null;
     });
     const next = await replacing.current;
     activeRef.current = next;
-    return next;
+    return { session: next, replaced: true };
   }, []);
 
-  const toggleInSession = useCallback(
+  const markInSession = useCallback(
     async (w: WordHit, s: Session) => {
       try {
-        const session = await liveSession(s);
+        const { session, replaced } = await liveSession(s);
         if (!session) return;
         vibrate(8);
-        const r = await toggleSessionMistake(w.wordKey, w.page, session.id);
-        if (r.action === 'added') {
-          undoToast('Marked', () => {
-            undoMistake(r.event.id).catch(saveFailed);
-          });
-        } else {
-          const e = r.event;
-          undoToast('Unmarked', () => {
-            markMistake({ wordKey: e.wordKey, page: e.page, sessionId: e.sessionId, at: e.at, note: e.note, type: e.type }).catch(saveFailed);
-          });
-        }
+        const { event, count } = await addSessionMistake(w.wordKey, w.page, session.id);
+        const marked = count > 1 ? `Marked ×${count}` : 'Marked';
+        undoToast(replaced ? `${marked} · ${NEW_SESSION_NOTE}` : marked, () => {
+          undoMistake(event.id).catch(saveFailed);
+        });
       } catch (e) {
-        saveFailed(e);
+        if (e instanceof SessionClosedError) infoToast('That session has ended. Start a new one to keep marking.');
+        else saveFailed(e);
       }
     },
     [liveSession],
@@ -138,7 +141,7 @@ export function WordInteractionLayer({ children }: { children: React.ReactNode }
         .map((w) => ({ wordKey: w.wordKey, page: w.page }));
       if (words.length === 0) return;
       try {
-        const session = await liveSession(s);
+        const { session, replaced } = await liveSession(s);
         vibrate(12);
         const added = await markRange(words, session?.id ?? null);
         if (added.length === 0) {
@@ -146,11 +149,13 @@ export function WordInteractionLayer({ children }: { children: React.ReactNode }
           return;
         }
         const ids = added.map((e) => e.id);
-        undoToast(`${plural(added.length, 'word')} marked`, () => {
+        const msg = `${plural(added.length, 'word')} marked`;
+        undoToast(replaced ? `${msg} · ${NEW_SESSION_NOTE}` : msg, () => {
           deleteMistakes(ids).catch(saveFailed);
         });
       } catch (e) {
-        saveFailed(e);
+        if (e instanceof SessionClosedError) infoToast('That session has ended. Start a new one to keep marking.');
+        else saveFailed(e);
       }
     },
     [liveSession, setRangeAnchor],
@@ -186,10 +191,10 @@ export function WordInteractionLayer({ children }: { children: React.ReactNode }
         return;
       }
       if (s === undefined) return; // session state still loading: do nothing rather than guess
-      if (s) void toggleInSession(w, s);
+      if (s) void markInSession(w, s);
       else setPopover({ el: w.el, wordKey: w.wordKey, page: w.page });
     },
-    [completeRange, openAyah, toggleInSession],
+    [completeRange, openAyah, markInSession],
   );
 
   const wordFrom = (target: EventTarget | null): WordHit | null => {
@@ -276,6 +281,18 @@ export function WordInteractionLayer({ children }: { children: React.ReactNode }
     else tap(w, s);
   };
 
+  /** Keyboard: Enter / Space on a focused word or ayah marker acts like a tap (Shift = range). */
+  const onKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const target = e.target instanceof HTMLElement && e.target.matches(WORD_SELECTOR) ? e.target : null;
+    const w = target && rootRef.current?.contains(target) ? readWord(target) : null;
+    if (!w) return;
+    e.preventDefault();
+    if (e.shiftKey) rangeGesture(w, activeRef.current);
+    else tap(w, activeRef.current);
+  };
+
   const onContextMenu = (e: React.MouseEvent<HTMLDivElement>) => {
     // a touch long-press on a word is ours (range start), not the browser's menu
     const type = gesture.current?.pointerType;
@@ -327,8 +344,10 @@ export function WordInteractionLayer({ children }: { children: React.ReactNode }
     setClearTarget(null);
     if (!t) return;
     try {
-      const n = await removeWordMistakes(t.wordKey);
-      infoToast(`Cleared ${plural(n, 'mark')}.`);
+      const removed = await removeWordMistakes(t.wordKey);
+      undoToast(`Cleared ${plural(removed.length, 'mark')}`, () => {
+        restoreMistakes(removed).catch(saveFailed);
+      });
     } catch (err) {
       saveFailed(err);
     }
@@ -343,6 +362,7 @@ export function WordInteractionLayer({ children }: { children: React.ReactNode }
       onPointerUp={onPointerUp}
       onPointerCancel={onPointerCancel}
       onClick={onClick}
+      onKeyDown={onKeyDown}
       onContextMenu={onContextMenu}
       className="[&_[data-word-key]]:cursor-pointer"
     >

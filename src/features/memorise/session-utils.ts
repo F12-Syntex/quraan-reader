@@ -31,6 +31,11 @@ export function infoToast(message: string, opts?: { action?: { label: string; on
   toast(message, { id: MEMORISE_TOAST_ID, duration: opts?.duration ?? 4000, style: LIFT, classNames: CLASSES, action: opts?.action });
 }
 
+/** Clears this feature's toast (e.g. so the range chip never sits under a stale "Marked · Undo"). */
+export function dismissMemoriseToast(): void {
+  toast.dismiss(MEMORISE_TOAST_ID);
+}
+
 /** Never fail silently when a write did not reach IndexedDB. */
 export function saveFailed(e: unknown): void {
   console.warn('memorise: write failed', e);
@@ -111,10 +116,8 @@ export function isStale(s: Pick<Session, 'endedAt' | 'lastActiveAt'>, now: numbe
  * Starts a fresh session with the same scope as a stale one. startSession closes the stale session
  * at its last activity (closingTime) and adds the new one in ONE transaction, so the live query
  * never reports "no session" in between and a tap after a long idle never stretches the old
- * session overnight.
+ * session overnight. The caller says so in the toast of the mark that triggered it.
  */
 export async function replaceStaleSession(s: Session): Promise<Session> {
-  const next = await startSession({ range: s.range, label: s.label });
-  infoToast('Your earlier session ended after 30 idle minutes. A new one has started.');
-  return next;
+  return startSession({ range: s.range, label: s.label });
 }

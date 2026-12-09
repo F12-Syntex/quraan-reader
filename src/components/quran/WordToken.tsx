@@ -39,6 +39,9 @@ function WordTokenImpl({ word, page, className, children }: WordTokenProps): Rea
       data-m={level}
       data-s={!isEnd && sessionWords.has(word.k) ? '1' : undefined}
       data-anchor={anchored ? '1' : undefined}
+      tabIndex={0}
+      role={isEnd ? 'button' : undefined}
+      aria-label={isEnd ? `Verse ${verseKeyOf(word.k)}` : undefined}
       className={cn('word-token', className)}
     >
       {children}
