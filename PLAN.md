@@ -547,7 +547,7 @@ Per-task gate: `npm run typecheck && npm run lint` + the smoke commands listed (
   delayed 2 s (route interception) no glyph text is visible.
 
 ## T8 — Verse-by-verse view + ayah sheet
-- **Tier:** implementer · **Risk:** low · **Owns:** `src/features/verses/**`
+- **Tier:** implementer · **Risk:** low · **Owns:** `src/features/verses/**` · **Status:** done
 - **Consumes:** `usePageVerses`, `usePage`, `usePageFont`, `useRenderMode`, `pageOfVerse`,
   `fetchPage`, `WordToken`, `TajweedText`, `SurahName`, `useSettings`, `useUi`, `useWordStats`.
 - **Spec:**
