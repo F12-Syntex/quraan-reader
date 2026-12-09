@@ -286,11 +286,23 @@ async function backupFlow(browser, width) {
   check((await snapshot(page)) === snapGood, '{"foo":1} changes nothing');
   const bad = path.join(tmp, 'bad.json');
   const broken = JSON.parse(text);
-  broken.mistakes[3].wordKey = '115:1:1';
+  // a damaged row is left out; a row stamped by a wrong clock is kept with its date corrected
+  broken.mistakes[3] = { ...broken.mistakes[3], id: 'bad-row', wordKey: '115:1:1' };
+  broken.mistakes[4] = { ...broken.mistakes[4], id: 'clock-row', at: Date.now() + 5 * 864e5 };
   fs.writeFileSync(bad, JSON.stringify(broken));
+  const countsGood = await dbCounts(page);
   await importFile(page, bad);
-  await page.waitForFunction(() => /wordKey/.test(document.querySelector('[data-backup-error]')?.textContent || ''), null, { timeout: T });
-  check((await confirm.count()) === 0 && (await snapshot(page)) === snapGood, 'one bad row rejects the whole file, nothing imported');
+  await confirm.waitFor({ timeout: T });
+  const msg = await confirm.innerText();
+  check(/Merge 0 sessions and 1 mistake\?/.test(msg), `confirm counts only the kept new row (${msg.split('\n')[0]})`);
+  check(/1 entry had an impossible date/.test(msg), 'confirm says one date was corrected');
+  check(/1 damaged entry cannot be read and will be left out/.test(msg), 'confirm says one damaged row is left out');
+  await page.locator('[data-import-merge]').click();
+  await confirm.waitFor({ state: 'detached', timeout: T });
+  const after2 = await dbCounts(page);
+  check(after2.mistakes === countsGood.mistakes + 1 && after2.sessions === countsGood.sessions, 'only the corrected row was added');
+  const rows = await page.evaluate(async () => [await window.__hifz.db.mistakes.get('bad-row'), await window.__hifz.db.mistakes.get('clock-row')]);
+  check(!rows[0] && rows[1] && rows[1].at <= Date.now(), 'damaged row absent, clock row stored with a corrected time');
   const notJson = path.join(tmp, 'notes.json');
   fs.writeFileSync(notJson, 'hello');
   await importFile(page, notJson);

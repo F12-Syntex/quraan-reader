@@ -21,9 +21,9 @@ import {
   touchSession,
   undoMistake,
 } from './actions';
-import { BackupError, exportBackup, importBackup, parseBackup, previewImport, type BackupFile } from './backup';
-import { aggregateByWord } from './derive';
-import { isCalendarDay, saneEvents, saneSessions } from './validate';
+import { BackupError, exportBackup, importBackup, parseBackup, parseBackupReport, previewImport, type BackupFile } from './backup';
+import { aggregateByWord, juzCounts } from './derive';
+import { isCalendarDay, isDateTime, isSaneTime, isWordKey, saneEvents, saneSessions } from './validate';
 import { clearAll } from './devtools';
 import { db, HifzDB, type MistakeEvent, type Session } from './schema';
 
@@ -354,26 +354,36 @@ describe('backup', () => {
     expect(() => parseBackup('[]')).toThrow(BackupError);
     expect(() => parseBackup(JSON.stringify({ ...sampleFile(), app: 'other' }))).toThrow(BackupError);
     expect(() => parseBackup(JSON.stringify({ ...sampleFile(), version: 2 }))).toThrow(BackupError);
-    const bad = sampleFile();
-    bad.mistakes[0] = { ...bad.mistakes[0], wordKey: '115:1:1', verseKey: '115:1', surah: 115 };
-    expect(() => parseBackup(JSON.stringify(bad))).toThrow(BackupError);
-    const badNum = JSON.parse(JSON.stringify(sampleFile()));
-    badNum.mistakes[0].at = 'yesterday';
-    expect(() => parseBackup(JSON.stringify(badNum))).toThrow(BackupError);
-    const badId = JSON.parse(JSON.stringify(sampleFile()));
-    badId.sessions[0].id = 7;
-    expect(() => parseBackup(JSON.stringify(badId))).toThrow(BackupError);
-    const mismatch = JSON.parse(JSON.stringify(sampleFile()));
-    mismatch.mistakes[0].verseKey = '3:2';
-    expect(() => parseBackup(JSON.stringify(mismatch))).toThrow(BackupError);
+    expect(() => parseBackup(JSON.stringify({ ...sampleFile(), sessions: 'x' }))).toThrow(BackupError);
+    expect(() => parseBackup(JSON.stringify({ ...sampleFile(), exportedAt: 'today' }))).toThrow(BackupError);
   });
 
-  it('parseBackup rejects timestamps and days that are out of range or not real dates', () => {
+  it('leaves out only structurally broken rows, counts them, and keeps the rest', () => {
+    type RawRows = { mistakes: Record<string, unknown>[]; sessions: Record<string, unknown>[] };
+    const cases: [string, (f: RawRows) => void][] = [
+      ['unknown surah', (f) => (f.mistakes[0] = { ...f.mistakes[0], wordKey: '115:1:1', verseKey: '115:1', surah: 115 })],
+      ['at not a number', (f) => (f.mistakes[0].at = 'yesterday')],
+      ['session id not a string', (f) => (f.sessions[0].id = 7)],
+      ['verseKey contradicts wordKey', (f) => (f.mistakes[0].verseKey = '3:2')],
+      ['row not an object', (f) => ((f.mistakes as unknown[])[0] = 5)],
+    ];
+    for (const [label, mutate] of cases) {
+      const f = JSON.parse(JSON.stringify(sampleFile()));
+      mutate(f);
+      const r = parseBackupReport(JSON.stringify(f));
+      expect(r.rejected, label).toBe(1);
+      expect(r.file.sessions.length + r.file.mistakes.length, label).toBe(3);
+    }
+  });
+
+  it('normalises impossible dates instead of rejecting the row, and says how many', () => {
+    const now = Date.now();
     const cases: [string, (f: BackupFile) => void][] = [
+      ['at time 0', (f) => (f.mistakes[0].at = 0)],
       ['at too large', (f) => (f.mistakes[0].at = 8.64e15 + 1)],
       ['at far past', (f) => (f.mistakes[0].at = -1e17)],
       ['at before 2000', (f) => (f.mistakes[0].at = Date.UTC(1999, 11, 31))],
-      ['at in the future', (f) => (f.mistakes[0].at = Date.now() + 3 * 24 * 60 * MIN)],
+      ['at days ahead', (f) => (f.mistakes[0].at = now + 3 * 24 * 60 * MIN)],
       ['day month 00', (f) => (f.mistakes[0].day = '2026-00-00')],
       ['day 30 Feb', (f) => (f.mistakes[0].day = '2026-02-30')],
       ['session day', (f) => (f.sessions[0].day = '2026-13-01')],
@@ -381,27 +391,60 @@ describe('backup', () => {
       ['endedAt huge', (f) => (f.sessions[0].endedAt = 1e300)],
       ['lastActiveAt huge', (f) => (f.sessions[1].lastActiveAt = 1e300)],
       ['ended before it started', (f) => (f.sessions[0].endedAt = f.sessions[0].startedAt - MIN)],
-      ['exportedAt nonsense', (f) => (f.exportedAt = -1)],
     ];
     for (const [label, mutate] of cases) {
       const f = sampleFile();
       mutate(f);
-      expect(() => parseBackup(JSON.stringify(f)), label).toThrow(BackupError);
+      const r = parseBackupReport(JSON.stringify(f));
+      expect(r.rejected, label).toBe(0);
+      expect(r.adjusted, label).toBe(1);
+      expect(r.file.mistakes).toHaveLength(2);
+      expect(r.file.sessions).toHaveLength(2);
+      for (const m of r.file.mistakes) {
+        expect(isSaneTime(m.at), label).toBe(true);
+        expect(isCalendarDay(m.day), label).toBe(true);
+      }
+      for (const x of r.file.sessions) {
+        expect(isSaneTime(x.startedAt) && isSaneTime(x.lastActiveAt), label).toBe(true);
+        expect(x.endedAt === null || (isSaneTime(x.endedAt) && x.endedAt >= x.startedAt), label).toBe(true);
+        expect(isCalendarDay(x.day), label).toBe(true);
+      }
     }
+    const silly = { ...sampleFile(), exportedAt: -1 };
+    expect(() => parseBackup(JSON.stringify(silly))).not.toThrow();
+    expect(parseBackupReport(JSON.stringify(sampleFile()))).toMatchObject({ adjusted: 0, rejected: 0 });
   });
 
-  it('parseBackup rejects words that do not exist, ayah-end markers and wrong pages', () => {
-    const word = (wordKey: string, page: number) => {
+  it('rejects words that do not exist, ayah-end markers, wrong pages and non-canonical keys', () => {
+    const word = (wordKey: string, page: number, verseKey?: string) => {
       const [surah, ayah, w] = wordKey.split(':').map(Number);
       const f = sampleFile();
-      f.mistakes[0] = { ...f.mistakes[0], wordKey: wordKey as never, verseKey: `${surah}:${ayah}` as never, surah, ayah, word: w, page };
-      return JSON.stringify(f);
+      f.mistakes[0] = { ...f.mistakes[0], wordKey: wordKey as never, verseKey: (verseKey ?? `${surah}:${ayah}`) as never, surah, ayah, word: w, page };
+      return parseBackupReport(JSON.stringify(f)).rejected;
     };
-    expect(() => parseBackup(word('1:1:99', 1))).toThrow(BackupError); // beyond the verse
-    expect(() => parseBackup(word('1:1:5', 1))).toThrow(BackupError); // the ayah-end marker of 1:1
-    expect(() => parseBackup(word('1:1:1', 300))).toThrow(BackupError); // page that does not hold it
-    expect(() => parseBackup(word('1:1:4', 1))).not.toThrow(); // last real word
-    expect(() => parseBackup(word('2:282:128', 48))).not.toThrow();
+    expect(word('1:1:99', 1)).toBe(1); // beyond the verse
+    expect(word('1:1:5', 1)).toBe(1); // the ayah-end marker of 1:1
+    expect(word('1:1:1', 300)).toBe(1); // page that does not hold it
+    expect(word('2:255:01', 42, '2:255')).toBe(1); // leading zero
+    expect(word('002:255:1', 42, '2:255')).toBe(1);
+    expect(word('1:1:4', 1)).toBe(0); // last real word
+    expect(word('2:282:128', 48)).toBe(0);
+  });
+
+  it('derives verseKey, surah, ayah, word and page from the word key when missing', () => {
+    const f = JSON.parse(JSON.stringify(sampleFile()));
+    for (const k of ['verseKey', 'surah', 'ayah', 'word', 'page']) delete f.mistakes[0][k];
+    const r = parseBackupReport(JSON.stringify(f));
+    expect(r).toMatchObject({ rejected: 0, adjusted: 1 });
+    expect(r.file.mistakes[0]).toMatchObject({ wordKey: '3:1:1', verseKey: '3:1', surah: 3, ayah: 1, word: 1, page: 50 });
+  });
+
+  it('isWordKey accepts canonical keys only', () => {
+    expect(isWordKey('2:255:1')).toBe(true);
+    expect(isWordKey('2:255:01')).toBe(false);
+    expect(isWordKey('002:255:1')).toBe(false);
+    expect(isWordKey('2:0255:1')).toBe(false);
+    expect(isWordKey('2:255:0')).toBe(false);
   });
 
   it('counts imported marks whose session is in neither the file nor the database', async () => {
@@ -420,15 +463,33 @@ describe('backup', () => {
     expect(await previewImport(file)).toEqual({ sessions: 0, mistakes: 0, skipped: 4 });
   });
 
-  it('export leaves out rows a backup could not be imported with, so the file stays importable', async () => {
+  it('export keeps every stored row, even ones stamped while the clock was wrong', async () => {
     await importBackup(parseBackup(JSON.stringify(sampleFile())));
-    const bad: MistakeEvent = { ...sampleFile().mistakes[0], id: 'bad', at: 8.64e15 + 1 };
-    await db.mistakes.add(bad);
-    await db.sessions.add({ ...sampleFile().sessions[0], id: 'bad-s', day: '2026-00-00' });
+    await db.mistakes.add({ ...sampleFile().mistakes[0], id: 'huge', at: 8.64e15 + 1 });
+    await db.sessions.add({ ...sampleFile().sessions[0], id: 'bad-day', day: '2026-00-00' });
     const file = await exportBackup();
-    expect(file.mistakes.map((m) => m.id).sort()).toEqual(['m1', 'm2']);
-    expect(file.sessions.map((x) => x.id).sort()).toEqual(['s1', 's2']);
-    expect(() => parseBackup(JSON.stringify(file))).not.toThrow();
+    expect(file.mistakes.map((m) => m.id).sort()).toEqual(['huge', 'm1', 'm2']);
+    expect(file.sessions.map((x) => x.id).sort()).toEqual(['bad-day', 's1', 's2']);
+    const r = parseBackupReport(JSON.stringify(file));
+    expect(r).toMatchObject({ rejected: 0, adjusted: 2 });
+  });
+
+  it('a time-0 mark and a mark days ahead survive export -> clearAll -> import (0 rows lost)', async () => {
+    const s = await startSession();
+    await addSessionMistake('3:1:1', 50, s.id);
+    await finishSession(s.id);
+    // written while the device clock was wrong
+    await markMistake({ wordKey: '3:2:1', page: 50, at: 0 });
+    await markMistake({ wordKey: '3:3:1', page: 50, at: Date.now() + 5 * 24 * 60 * MIN });
+    const before = { s: await db.sessions.count(), m: await db.mistakes.count() };
+    const text = JSON.stringify(await exportBackup());
+    await clearAll();
+    const report = parseBackupReport(text);
+    expect(report).toMatchObject({ rejected: 0, adjusted: 2 });
+    const res = await importBackup(report.file);
+    expect(res).toMatchObject({ sessionsAdded: before.s, mistakesAdded: before.m, skipped: 0 });
+    expect(await db.mistakes.count()).toBe(before.m);
+    for (const m of await db.mistakes.toArray()) expect(isSaneTime(m.at)).toBe(true);
   });
 
   it('parseBackup drops unknown fields', () => {
@@ -487,7 +548,7 @@ describe('backup', () => {
 });
 
 describe('rows already in the database are read defensively', () => {
-  it('saneEvents / saneSessions drop rows that would crash a screen and keep the rest', () => {
+  it('saneEvents / saneSessions keep rows with odd dates (made safe to show) and drop only rows naming no word', () => {
     const good = sampleFile();
     const events: MistakeEvent[] = [
       ...good.mistakes,
@@ -496,16 +557,35 @@ describe('rows already in the database are read defensively', () => {
       { ...good.mistakes[0], id: 'x3', at: Number.NaN },
       { ...good.mistakes[0], id: 'x4', wordKey: '1:1:99' as never },
       { ...good.mistakes[0], id: 'x5', page: 0 },
+      { ...good.mistakes[0], id: 'x6', at: 0, day: '1970-01-01' },
+      { ...good.mistakes[0], id: 'x7', verseKey: undefined as never },
     ];
-    expect(saneEvents(events).map((e) => e.id)).toEqual(['m1', 'm2']);
+    const read = saneEvents(events);
+    expect(read.map((e) => e.id)).toEqual(['m1', 'm2', 'x1', 'x2', 'x3', 'x5', 'x6', 'x7']);
+    for (const e of read) {
+      expect(isDateTime(e.at)).toBe(true);
+      expect(isCalendarDay(e.day)).toBe(true);
+      expect(e.verseKey).toBe(`${e.surah}:${e.ayah}`);
+      expect(e.page).toBe(50);
+    }
+    expect(read.find((e) => e.id === 'x6')?.at).toBe(0); // a formattable odd time is shown as stored
+    expect(() => juzCounts(read)).not.toThrow();
     const sessions: Session[] = [
       ...good.sessions,
       { ...good.sessions[0], id: 'y1', startedAt: 8.64e15 + 1 },
       { ...good.sessions[0], id: 'y2', endedAt: 1e300 },
       { ...good.sessions[0], id: 'y3', day: 'yesterday' },
       { ...good.sessions[0], id: 'y4', pages: null as never },
+      { ...good.sessions[0], id: 7 as never },
     ];
-    expect(saneSessions(sessions).map((x) => x.id)).toEqual(['s1', 's2']);
+    const rs = saneSessions(sessions);
+    expect(rs.map((x) => x.id)).toEqual(['s1', 's2', 'y1', 'y2', 'y3', 'y4']);
+    for (const x of rs) {
+      expect(isDateTime(x.startedAt) && isDateTime(x.lastActiveAt)).toBe(true);
+      expect(x.endedAt === null || isDateTime(x.endedAt)).toBe(true);
+      expect(isCalendarDay(x.day)).toBe(true);
+      expect(Array.isArray(x.pages)).toBe(true);
+    }
   });
 
   it('isCalendarDay accepts real local days only', () => {

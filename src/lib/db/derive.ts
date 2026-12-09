@@ -1,5 +1,5 @@
 import { addDays, format, parseISO } from 'date-fns';
-import { juzOfVerse, SURAHS, TOTAL_PAGES } from '@/lib/quran/meta';
+import { isVerseKey, juzOfVerse, SURAHS, TOTAL_PAGES } from '@/lib/quran/meta';
 import type { VerseKey, WordKey } from '@/lib/quran/types';
 import type { MistakeEvent, Session } from './schema';
 
@@ -141,14 +141,23 @@ export function surahCounts(events: MistakeEvent[]): number[] {
   return out;
 }
 
+function verseOfWordKey(k: unknown): VerseKey | null {
+  if (typeof k !== 'string') return null;
+  const vk = k.split(':').slice(0, 2).join(':');
+  return isVerseKey(vk) ? vk : null;
+}
+
 /** Events per juz (by the event's verse, like the Mistakes juz filter); length 30. */
 export function juzCounts(events: MistakeEvent[]): number[] {
   const out = new Array<number>(30).fill(0);
   const memo = new Map<string, number>();
   for (const e of events) {
-    let j = memo.get(e.verseKey);
-    if (j === undefined) memo.set(e.verseKey, (j = juzOfVerse(e.verseKey)));
-    out[j - 1]++;
+    // defensive: a row without a usable verseKey falls back to its word key; anything else is skipped
+    const vk = typeof e.verseKey === 'string' && isVerseKey(e.verseKey) ? e.verseKey : verseOfWordKey(e.wordKey);
+    if (!vk) continue;
+    let j = memo.get(vk);
+    if (j === undefined) memo.set(vk, (j = juzOfVerse(vk)));
+    if (j >= 1 && j <= 30) out[j - 1]++;
   }
   return out;
 }

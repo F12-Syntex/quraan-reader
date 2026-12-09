@@ -15,7 +15,7 @@ import {
   type Totals,
   type WordStat,
 } from './derive';
-import { dayKey, isSaneSession, saneEvents, saneSessions } from './validate';
+import { dayKey, readStoredSession, saneEvents, saneSessions } from './validate';
 
 // Every query below reads stored rows through saneEvents / saneSessions, so one damaged row can
 // never crash a screen (it is simply not shown).
@@ -101,8 +101,9 @@ export function useSessions(): (Session & { mistakeCount: number })[] | undefine
 /** One session with its mistakes in reading order; `null` when it does not exist. */
 export function useSession(id: string): (Session & { mistakes: MistakeEvent[] }) | null | undefined {
   return useLiveQuery(async () => {
-    const s = await db.sessions.get(id);
-    if (!s || !isSaneSession(s)) return null;
+    const stored = await db.sessions.get(id);
+    const s = stored ? readStoredSession(stored) : null;
+    if (!s) return null;
     const mistakes = saneEvents(await db.mistakes.where('sessionId').equals(id).toArray());
     mistakes.sort((a, b) => a.surah - b.surah || a.ayah - b.ayah || a.word - b.word || a.at - b.at);
     return { ...s, mistakes };

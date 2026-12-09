@@ -159,6 +159,18 @@ describe('aggregation and activity', () => {
     expect(juzs[3]).toBe(1);
   });
 
+  it('juzCounts falls back to the word key when a row has no verseKey, and never throws', () => {
+    const rows = [
+      { ...ev({ wordKey: '3:93:1', page: 62 }), verseKey: undefined as never },
+      { ...ev({ wordKey: '3:93:1', page: 62 }), verseKey: 'nonsense' as never },
+      { ...ev({ wordKey: '3:93:1', page: 62 }), verseKey: undefined as never, wordKey: 'x' as never },
+    ];
+    let juzs: number[] = [];
+    expect(() => (juzs = juzCounts(rows))).not.toThrow();
+    expect(juzs[3]).toBe(2);
+    expect(juzs.reduce((a, b) => a + b, 0)).toBe(2);
+  });
+
   it('density arrays have fixed lengths', () => {
     const events = [ev({ wordKey: '3:1:1', page: 50 }), ev({ wordKey: '114:1:1', page: 604 }), ev({ wordKey: '114:2:1', page: 604 })];
     const pages = pageDensity(events);

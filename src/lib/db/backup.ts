@@ -1,9 +1,9 @@
 import { format } from 'date-fns';
 import { parseWordKey } from '@/lib/quran/meta';
 import type { VerseKey } from '@/lib/quran/types';
-import { db, type MistakeEvent, type Session } from './schema';
+import { db, type MistakeEvent, type Session, type SessionRange } from './schema';
 import { requestPersistence } from './actions';
-import { cleanRange, isCalendarDay, isFiniteNumber, isPage, isRealWordKey, isSaneTime, isSessionRange, isWordKey, pageOfWord } from './validate';
+import { cleanRange, dayKey, isCalendarDay, isFiniteNumber, isPage, isRealWordKey, isSaneTime, isSessionRange, isWordKey, MIN_TIME, pageOfWord } from './validate';
 
 export interface BackupFile { app: 'hifz-reader'; version: 1; exportedAt: number; sessions: Session[]; mistakes: MistakeEvent[] }
 
@@ -15,29 +15,16 @@ export class BackupError extends Error {
 }
 
 /**
- * Every row, except rows that could not be imported again (parseBackup is all-or-nothing, so one
- * such row would make the whole file useless). Those are left out and reported in the console.
+ * Every stored row, exactly as stored. Nothing is ever left out: a row with an odd date (written
+ * while the device clock was wrong) is normalised when it is imported, not dropped here.
  */
 export async function exportBackup(): Promise<BackupFile> {
   return db.transaction('r', db.sessions, db.mistakes, async () => {
-    const [allSessions, allMistakes] = await Promise.all([db.sessions.toArray(), db.mistakes.toArray()]);
-    const now = Date.now();
-    const importable = <T>(rows: T[], parse: (raw: unknown, i: number, now: number) => unknown): T[] =>
-      rows.filter((r, i) => {
-        try {
-          parse(r, i, now);
-          return true;
-        } catch {
-          return false;
-        }
-      });
-    const sessions = importable(allSessions, parseSession);
-    const mistakes = importable(allMistakes, parseMistake);
-    const left = allSessions.length - sessions.length + allMistakes.length - mistakes.length;
-    if (left > 0) console.warn(`backup: ${left} damaged row(s) left out of the export`);
-    sessions.sort((a, b) => a.startedAt - b.startedAt);
-    mistakes.sort((a, b) => a.at - b.at);
-    return { app: 'hifz-reader' as const, version: 1 as const, exportedAt: now, sessions, mistakes };
+    const [sessions, mistakes] = await Promise.all([db.sessions.toArray(), db.mistakes.toArray()]);
+    const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? v : 0);
+    sessions.sort((a, b) => num(a.startedAt) - num(b.startedAt));
+    mistakes.sort((a, b) => num(a.at) - num(b.at));
+    return { app: 'hifz-reader' as const, version: 1 as const, exportedAt: Date.now(), sessions, mistakes };
   });
 }
 
@@ -61,78 +48,103 @@ function isObj(v: unknown): v is Obj {
   return !!v && typeof v === 'object' && !Array.isArray(v);
 }
 
+/** A row that cannot be imported at all (wrong types, no such word, contradicting fields). */
+class RowError extends Error {}
+
+/** Collects what parsing changed or left out, for the confirm dialog. */
+interface Notes {
+  now: number;
+  adjusted: boolean;
+}
+
 function optString(o: Obj, key: string, where: string): string | undefined {
   const v = o[key];
   if (v === undefined) return undefined;
-  if (typeof v !== 'string') throw new BackupError(`${where}: ${key} must be a string`);
+  if (typeof v !== 'string') throw new RowError(`${where}: ${key} must be a string`);
   return v;
 }
 
 function optNumber(o: Obj, key: string, where: string): number | undefined {
   const v = o[key];
   if (v === undefined) return undefined;
-  if (!isFiniteNumber(v)) throw new BackupError(`${where}: ${key} must be a finite number`);
+  if (!isFiniteNumber(v)) throw new RowError(`${where}: ${key} must be a finite number`);
   return v;
 }
 
 function reqId(o: Obj, where: string): string {
-  if (typeof o.id !== 'string' || !o.id) throw new BackupError(`${where}: id must be a non-empty string`);
+  if (typeof o.id !== 'string' || !o.id) throw new RowError(`${where}: id must be a non-empty string`);
   return o.id;
 }
 
-/** A time between 2000-01-01 and a day after now (anything else cannot be a real mark). */
-function reqTime(o: Obj, key: string, where: string, now: number): number {
-  if (!isFiniteNumber(o[key])) throw new BackupError(`${where}: ${key} must be a finite number`);
-  if (!isSaneTime(o[key], now)) throw new BackupError(`${where}: ${key} is not a plausible date`);
-  return o[key] as number;
+/** Earliest/latest plausible time: before 2000 becomes 2000-01-01, later than now becomes now. */
+function clampTime(v: number, n: Notes): number {
+  if (isSaneTime(v, n.now)) return v;
+  n.adjusted = true;
+  return v < MIN_TIME ? MIN_TIME : n.now;
 }
 
-function reqDay(o: Obj, where: string): string {
-  if (!isCalendarDay(o.day)) throw new BackupError(`${where}: day must be a real yyyy-MM-dd date`);
-  return o.day;
+/** A number is required (structure); an implausible one is clamped (a wrong device clock). */
+function reqTime(o: Obj, key: string, where: string, n: Notes): number {
+  if (!isFiniteNumber(o[key])) throw new RowError(`${where}: ${key} must be a finite number`);
+  return clampTime(o[key] as number, n);
 }
 
-function parseSession(raw: unknown, i: number, now: number): Session {
-  const where = `sessions[${i}]`;
-  if (!isObj(raw)) throw new BackupError(`${where}: not an object`);
+/** The stored day if it is a real day and the time was kept; otherwise the day of the time. */
+function dayOf(o: Obj, time: number, timeKept: boolean, n: Notes): string {
+  if (timeKept && isCalendarDay(o.day)) return o.day;
+  if (timeKept) n.adjusted = true;
+  return dayKey(time);
+}
+
+function parseSession(raw: unknown, where: string, n: Notes): Session {
+  if (!isObj(raw)) throw new RowError(`${where}: not an object`);
   const id = reqId(raw, where);
-  const startedAt = reqTime(raw, 'startedAt', where, now);
-  const lastActiveAt = reqTime(raw, 'lastActiveAt', where, now);
-  const endedAt = raw.endedAt === null ? null : reqTime(raw, 'endedAt', where, now);
-  if (endedAt !== null && endedAt < startedAt) throw new BackupError(`${where}: ends before it starts`);
-  const day = reqDay(raw, where);
-  if (raw.range !== null && !isSessionRange(raw.range)) throw new BackupError(`${where}: invalid range`);
-  if (!Array.isArray(raw.pages) || !raw.pages.every(isPage)) throw new BackupError(`${where}: pages must be page numbers`);
-  const s: Session = {
-    id,
-    startedAt,
-    endedAt,
-    lastActiveAt,
-    day,
-    range: raw.range === null ? null : cleanRange(raw.range),
-    pages: [...new Set(raw.pages as number[])].sort((a, b) => a - b),
-  };
+  const startedAt = reqTime(raw, 'startedAt', where, n);
+  let lastActiveAt = raw.lastActiveAt === undefined ? startedAt : reqTime(raw, 'lastActiveAt', where, n);
+  let endedAt = raw.endedAt === null || raw.endedAt === undefined ? null : reqTime(raw, 'endedAt', where, n);
+  if (endedAt !== null && endedAt < startedAt) {
+    endedAt = startedAt;
+    n.adjusted = true;
+  }
+  if (lastActiveAt < startedAt) {
+    lastActiveAt = startedAt;
+    n.adjusted = true;
+  }
+  const day = dayOf(raw, startedAt, startedAt === raw.startedAt, n);
+  let range: SessionRange | null = null;
+  if (raw.range !== null && raw.range !== undefined) {
+    if (isSessionRange(raw.range)) range = cleanRange(raw.range);
+    else n.adjusted = true; // unknown scope: kept as a free recitation
+  }
+  let pages: number[] = [];
+  if (Array.isArray(raw.pages)) {
+    pages = [...new Set(raw.pages.filter(isPage))].sort((a, b) => a - b);
+    if (pages.length !== raw.pages.length && raw.pages.some((p) => !isPage(p))) n.adjusted = true;
+  } else if (raw.pages !== undefined) n.adjusted = true;
+  const s: Session = { id, startedAt, endedAt, lastActiveAt, day, range, pages };
   const label = optString(raw, 'label', where);
   if (label !== undefined) s.label = label;
   return s;
 }
 
-function parseMistake(raw: unknown, i: number, now: number): MistakeEvent {
-  const where = `mistakes[${i}]`;
-  if (!isObj(raw)) throw new BackupError(`${where}: not an object`);
+function parseMistake(raw: unknown, where: string, n: Notes): MistakeEvent {
+  if (!isObj(raw)) throw new RowError(`${where}: not an object`);
   const id = reqId(raw, where);
-  if (!isWordKey(raw.wordKey)) throw new BackupError(`${where}: invalid wordKey ${JSON.stringify(raw.wordKey)}`);
+  if (!isWordKey(raw.wordKey)) throw new RowError(`${where}: invalid wordKey ${JSON.stringify(raw.wordKey)}`);
   const wordKey = raw.wordKey;
-  if (!isRealWordKey(wordKey)) throw new BackupError(`${where}: ${wordKey} is not a word of that verse`);
+  if (!isRealWordKey(wordKey)) throw new RowError(`${where}: ${wordKey} is not a word of that verse`);
   const { surah, ayah, word } = parseWordKey(wordKey);
   const verseKey = `${surah}:${ayah}` as VerseKey;
-  if (raw.verseKey !== verseKey) throw new BackupError(`${where}: verseKey does not match wordKey`);
-  if (raw.surah !== surah || raw.ayah !== ayah || raw.word !== word) throw new BackupError(`${where}: surah/ayah/word do not match wordKey`);
-  if (!isPage(raw.page)) throw new BackupError(`${where}: invalid page`);
-  if (raw.page !== pageOfWord(wordKey)) throw new BackupError(`${where}: ${wordKey} is not on page ${raw.page}`);
-  if (raw.sessionId !== null && (typeof raw.sessionId !== 'string' || !raw.sessionId)) {
-    throw new BackupError(`${where}: sessionId must be a string or null`);
+  // derived fields: filled in when missing, but a row that contradicts its own word key is ambiguous
+  const derived: [string, unknown][] = [['verseKey', verseKey], ['surah', surah], ['ayah', ayah], ['word', word], ['page', pageOfWord(wordKey)]];
+  for (const [key, value] of derived) {
+    if (raw[key] === undefined) n.adjusted = true;
+    else if (raw[key] !== value) throw new RowError(`${where}: ${key} does not match ${wordKey}`);
   }
+  if (raw.sessionId !== null && raw.sessionId !== undefined && (typeof raw.sessionId !== 'string' || !raw.sessionId)) {
+    throw new RowError(`${where}: sessionId must be a string or null`);
+  }
+  const at = reqTime(raw, 'at', where, n);
   const e: MistakeEvent = {
     id,
     wordKey,
@@ -140,10 +152,10 @@ function parseMistake(raw: unknown, i: number, now: number): MistakeEvent {
     surah,
     ayah,
     word,
-    page: raw.page,
-    sessionId: raw.sessionId,
-    at: reqTime(raw, 'at', where, now),
-    day: reqDay(raw, where),
+    page: pageOfWord(wordKey),
+    sessionId: typeof raw.sessionId === 'string' ? raw.sessionId : null,
+    at,
+    day: dayOf(raw, at, at === raw.at, n),
   };
   const note = optString(raw, 'note', where);
   const type = optString(raw, 'type', where);
@@ -156,8 +168,23 @@ function parseMistake(raw: unknown, i: number, now: number): MistakeEvent {
   return e;
 }
 
-/** Parses and validates every row; throws BackupError on anything malformed or foreign. */
-export function parseBackup(text: string): BackupFile {
+export interface BackupReport {
+  file: BackupFile;
+  /** Rows kept with a corrected date or a filled-in field. */
+  adjusted: number;
+  /** Rows left out because they cannot be imported (no such word, wrong types, contradictions). */
+  rejected: number;
+  /** One message per rejected row (for the console). */
+  problems: string[];
+}
+
+/**
+ * Parses a backup. Throws BackupError only when the file itself is not a Hifz Reader backup.
+ * Rows are taken one by one: impossible dates are clamped (before 2000 → 2000-01-01, ahead of now →
+ * now) and missing derivable fields filled in (counted as adjusted); only structurally broken rows
+ * are left out (counted as rejected).
+ */
+export function parseBackupReport(text: string): BackupReport {
   let raw: unknown;
   try {
     raw = JSON.parse(text);
@@ -167,16 +194,34 @@ export function parseBackup(text: string): BackupFile {
   if (!isObj(raw)) throw new BackupError('Not a Hifz Reader backup');
   if (raw.app !== 'hifz-reader') throw new BackupError('Not a Hifz Reader backup');
   if (raw.version !== 1) throw new BackupError(`Unsupported backup version ${String(raw.version)}`);
-  const now = Date.now();
-  if (!isSaneTime(raw.exportedAt, now)) throw new BackupError('exportedAt must be a plausible date');
+  if (!isFiniteNumber(raw.exportedAt)) throw new BackupError('exportedAt must be a number');
   if (!Array.isArray(raw.sessions) || !Array.isArray(raw.mistakes)) throw new BackupError('sessions and mistakes must be arrays');
-  return {
-    app: 'hifz-reader',
-    version: 1,
-    exportedAt: raw.exportedAt,
-    sessions: raw.sessions.map((r, i) => parseSession(r, i, now)),
-    mistakes: raw.mistakes.map((r, i) => parseMistake(r, i, now)),
+  const now = Date.now();
+  let adjusted = 0;
+  const problems: string[] = [];
+  const take = <T>(rows: unknown[], name: string, parse: (r: unknown, where: string, n: Notes) => T): T[] => {
+    const out: T[] = [];
+    rows.forEach((r, i) => {
+      const n: Notes = { now, adjusted: false };
+      try {
+        out.push(parse(r, `${name}[${i}]`, n));
+        if (n.adjusted) adjusted++;
+      } catch (e) {
+        if (!(e instanceof RowError)) throw e;
+        problems.push(e.message);
+      }
+    });
+    return out;
   };
+  const sessions = take(raw.sessions, 'sessions', parseSession);
+  const mistakes = take(raw.mistakes, 'mistakes', parseMistake);
+  const exportedAt = isSaneTime(raw.exportedAt, now) ? raw.exportedAt : now;
+  return { file: { app: 'hifz-reader', version: 1, exportedAt, sessions, mistakes }, adjusted, rejected: problems.length, problems };
+}
+
+/** parseBackupReport without the report. */
+export function parseBackup(text: string): BackupFile {
+  return parseBackupReport(text).file;
 }
 
 /**

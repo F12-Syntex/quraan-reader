@@ -16,12 +16,18 @@ import {
 } from '@/components/ui/alert-dialog';
 import { Button } from '@/components/ui/button';
 import { requestPersistence } from '@/lib/db/actions';
-import { BackupError, downloadBackup, importBackup, parseBackup, previewImport, type BackupFile } from '@/lib/db/backup';
+import { BackupError, downloadBackup, importBackup, parseBackupReport, previewImport, type BackupFile } from '@/lib/db/backup';
 import { db } from '@/lib/db/schema';
 
 const MAX_BYTES = 50 * 1024 * 1024;
 
-type Pending = { file: BackupFile; name: string; fresh: { sessions: number; mistakes: number; skipped: number } };
+type Pending = {
+  file: BackupFile;
+  name: string;
+  fresh: { sessions: number; mistakes: number; skipped: number };
+  adjusted: number;
+  rejected: number;
+};
 type Result = { sessionsAdded: number; mistakesAdded: number; skipped: number; unlinked: number };
 
 function plural(n: number, one: string, many = `${one}s`): string {
@@ -113,8 +119,9 @@ export function BackupSection(): React.JSX.Element {
     setReading(true);
     try {
       const text = await picked.text();
-      const file = parseBackup(text);
-      setPending({ file, name: picked.name, fresh: await previewImport(file) });
+      const { file, adjusted, rejected, problems } = parseBackupReport(text);
+      if (problems.length) console.warn('backup: rows left out', problems);
+      setPending({ file, name: picked.name, fresh: await previewImport(file), adjusted, rejected });
     } catch (err) {
       setError(`${errorText(err)}. Nothing was imported.`);
     } finally {
@@ -155,6 +162,8 @@ export function BackupSection(): React.JSX.Element {
   const nSessions = pending?.fresh.sessions ?? 0;
   const nMistakes = pending?.fresh.mistakes ?? 0;
   const nSkipped = pending?.fresh.skipped ?? 0;
+  const nAdjusted = pending?.adjusted ?? 0;
+  const nRejected = pending?.rejected ?? 0;
 
   return (
     <div className="flex flex-col gap-3" data-backup-section>
@@ -251,6 +260,9 @@ export function BackupSection(): React.JSX.Element {
               Nothing will be deleted. Entries already on this device are kept exactly as they are; only new ones are
               added{pending ? ` from ${pending.name}` : ''}.
               {nSkipped > 0 && ` ${plural(nSkipped, 'entry', 'entries')} already here will be skipped.`}
+              {nAdjusted > 0 &&
+                ` ${plural(nAdjusted, 'entry', 'entries')} had an impossible date (a wrong device clock) and will be kept with the date corrected.`}
+              {nRejected > 0 && ` ${plural(nRejected, 'damaged entry', 'damaged entries')} cannot be read and will be left out.`}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

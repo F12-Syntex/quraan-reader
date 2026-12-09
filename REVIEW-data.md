@@ -75,3 +75,14 @@ writes are in `rw` transactions; import is one transaction and merge-only; no UI
 - `f-p{48,50,604}-{uthmani,tajweed,tajweed-css,indopak}-{mushaf,verses}-session-390.png`, `f-p{48,50}-…-1440.png` — marks on the same words in every script and layout
 - `h-rows-mistakes-390.png`, `h-rows-sessions-390.png` — mistake rows show the right word
 - `g-no-indexeddb-390.png`, `i-noidb-tap-390.png`, `i-noidb-mistakes-390.png` — storage unavailable
+
+## Follow-up review of the T16 fix pass
+
+- [P1] Export dropped rows stamped while the device clock was wrong; import rejected out-of-range times.
+  Resolved (T16): `exportBackup` writes every stored row as stored. `parseBackupReport` takes rows one by one: impossible times are clamped (before 2000 → 2000-01-01, ahead of now → now) with the day recomputed, missing derivable fields are filled in, and only structurally broken rows are left out. The confirm dialog says how many were corrected and left out. Stored rows with odd dates are shown (made formattable), not hidden. Vitest: round trip with a time-0 and a future mark loses 0 rows. settings.cjs checks the dialog and the merge.
+- [P2] `isSaneEvent` ignored verseKey; `juzCounts` threw on a row without one.
+  Resolved (T16): import checks verseKey/surah/ayah/word/page against the word key (filled in when missing, rejected when contradicting); reads derive them; `juzCounts` falls back to the word key and skips unusable rows. Vitest cases.
+- [P2] Non-canonical word keys ("2:255:01", "002:255:1") were accepted.
+  Resolved (T16): `isWordKey` requires the canonical form; with `isRealWordKey` this also excludes positions beyond the verse and ayah-end markers. Vitest cases.
+- [P2] The Clear marks Undo lasted 2.5 s and the next toast replaced it.
+  Resolved (T16): `destructiveUndoToast` shows it for 8 s at the top, apart from routine toasts, which never dismiss it. memorise.cjs checks it survives a routine mark and 3 s.

@@ -43,10 +43,10 @@ export function isPage(v: unknown): v is number {
   return isInt(v, 1, TOTAL_PAGES);
 }
 
-/** "s:a:w" where s:a is a real verse and w >= 1. */
+/** Canonical "s:a:w" (no leading zeros) where s:a is a real verse and w >= 1. */
 export function isWordKey(k: unknown): k is WordKey {
   if (typeof k !== 'string') return false;
-  const m = /^(\d{1,3}):(\d{1,3}):(\d{1,3})$/.exec(k);
+  const m = /^([1-9]\d{0,2}):([1-9]\d{0,2}):([1-9]\d{0,2})$/.exec(k);
   if (!m) return false;
   return isVerseKey(`${m[1]}:${m[2]}`) && Number(m[3]) >= 1;
 }
@@ -64,17 +64,19 @@ export function pageOfWord(k: WordKey): number {
   return pageOfVerse(`${surah}:${ayah}` as VerseKey);
 }
 
-/**
- * Rows already stored are read through these, so one bad row (an old import, a hand-edited
- * database) can never crash a screen: rows whose fields could not be formatted or placed are left
- * out of what is shown. Nothing is deleted. Deliberately looser than import validation (a row
- * written while the device clock was wrong is still shown).
- */
+/** verseKey/surah/ayah/word agree with the word key. */
+function partsMatch(e: MistakeEvent): boolean {
+  const { surah, ayah, word } = parseWordKey(e.wordKey);
+  return e.verseKey === `${surah}:${ayah}` && e.surah === surah && e.ayah === ayah && e.word === word;
+}
+
+/** Fast path for reads: a stored row that every screen can use as it is. */
 export function isSaneEvent(e: MistakeEvent): boolean {
   return (
     !!e &&
     typeof e.id === 'string' &&
     isRealWordKey(e.wordKey) &&
+    partsMatch(e) &&
     isPage(e.page) &&
     isDateTime(e.at) &&
     isCalendarDay(e.day) &&
@@ -96,12 +98,72 @@ export function isSaneSession(s: Session): boolean {
   );
 }
 
+/**
+ * A stored time made safe to format. Odd but formattable times (e.g. 0 from a wrong device clock)
+ * are kept as they are; only values `new Date()` cannot hold are replaced.
+ */
+export function readableTime(v: unknown, now: number = Date.now()): number {
+  if (isDateTime(v)) return v;
+  if (typeof v === 'number' && v > 0) return now; // too far ahead to be a date
+  return 0;
+}
+
+/**
+ * Rows already stored are read through these, so a bad row (an old import, a wrong device clock, a
+ * hand-edited database) can never crash a screen. Nothing is deleted and rows are not hidden for
+ * odd dates: the copy that is shown gets a formattable time, a real day, and fields derived from
+ * its word key. Only rows that name no word of the Quran (or have no id) are left out.
+ */
+export function readStoredEvent(e: MistakeEvent, now: number = Date.now()): MistakeEvent | null {
+  if (!e || typeof e !== 'object' || typeof e.id !== 'string' || !isRealWordKey(e.wordKey)) return null;
+  if (isSaneEvent(e)) return e;
+  const { surah, ayah, word } = parseWordKey(e.wordKey);
+  const at = readableTime(e.at, now);
+  return {
+    ...e,
+    verseKey: `${surah}:${ayah}` as VerseKey,
+    surah,
+    ayah,
+    word,
+    page: isPage(e.page) ? e.page : pageOfWord(e.wordKey),
+    at,
+    day: isCalendarDay(e.day) && at === e.at ? e.day : dayKey(at),
+    sessionId: typeof e.sessionId === 'string' ? e.sessionId : null,
+  };
+}
+
+export function readStoredSession(s: Session, now: number = Date.now()): Session | null {
+  if (!s || typeof s !== 'object' || typeof s.id !== 'string') return null;
+  if (isSaneSession(s)) return s;
+  const startedAt = readableTime(s.startedAt, now);
+  return {
+    ...s,
+    startedAt,
+    lastActiveAt: s.lastActiveAt === undefined ? startedAt : readableTime(s.lastActiveAt, now),
+    endedAt: s.endedAt === null ? null : readableTime(s.endedAt, now),
+    day: isCalendarDay(s.day) && startedAt === s.startedAt ? s.day : dayKey(startedAt),
+    pages: Array.isArray(s.pages) ? s.pages.filter(isPage) : [],
+    range: s.range !== null && isSessionRange(s.range) ? s.range : null,
+  };
+}
+
+function readAll<T>(rows: T[], sane: (r: T) => boolean, read: (r: T, now: number) => T | null): T[] {
+  if (rows.every(sane)) return rows;
+  const now = Date.now();
+  const out: T[] = [];
+  for (const r of rows) {
+    const x = read(r, now);
+    if (x) out.push(x);
+  }
+  return out;
+}
+
 export function saneEvents(rows: MistakeEvent[]): MistakeEvent[] {
-  return rows.every(isSaneEvent) ? rows : rows.filter(isSaneEvent);
+  return readAll(rows, isSaneEvent, readStoredEvent);
 }
 
 export function saneSessions(rows: Session[]): Session[] {
-  return rows.every(isSaneSession) ? rows : rows.filter(isSaneSession);
+  return readAll(rows, isSaneSession, readStoredSession);
 }
 
 export function isSessionRange(r: unknown): r is SessionRange {
