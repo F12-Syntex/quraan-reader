@@ -656,7 +656,7 @@ Per-task gate: `npm run typecheck && npm run lint` + the smoke commands listed (
   horizontal overflow at 390 px.
 
 ## T11 — Settings sheet, jump palette, backup UI, PWA
-- **Tier:** worker · **Risk:** medium (HIGH for import) ·
+- **Tier:** worker · **Risk:** medium (HIGH for import) · **Status:** done ·
   **Owns:** `src/features/settings/**`, `src/features/jump/**`, `src/features/backup/**`,
   `src/features/pwa/**`, `public/manifest.webmanifest`, `public/icons/**`, `public/sw.js`
 - **Consumes:** `useSettings`, `useUi`, `next-themes`, `downloadBackup`, `parseBackup`,
