@@ -19,6 +19,8 @@ const PAGE_LEGEND: { level: Level; label: string }[] = [
   { level: 4, label: '>10' },
 ];
 
+const JUZ_START = new Map(JUZS.map((j) => [j.page, j.id]));
+
 const CELL =
   'outline-none transition-[box-shadow] duration-150 hover:ring-1 hover:ring-foreground/40 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background';
 
@@ -32,10 +34,10 @@ function PageGrid({ pages }: { pages: number[] }): React.JSX.Element {
     () =>
       Array.from({ length: TOTAL_PAGES }, (_, i) => {
         const p = i + 1;
-        const juz = juzOfPage(p);
-        const juzStart = p === 1 || juzOfPage(p - 1) !== juz;
+        // A juz can begin mid-page (e.g. juz 4 at 3:93 on page 62), so starts come from JUZS, not juzOfPage.
+        const startsJuz = JUZ_START.get(p);
         const surah = SURAHS[surahsOfPage(p)[0] - 1];
-        return { p, juz, juzStart, surahName: surah?.name ?? '' };
+        return { p, juz: startsJuz ?? juzOfPage(p), juzStart: startsJuz !== undefined, surahName: surah?.name ?? '' };
       }),
     [],
   );

@@ -93,7 +93,7 @@ export function MistakesScreen(): React.JSX.Element {
               <ToggleGroupItem value="recurring" className="px-3" data-chip="recurring">Recurring</ToggleGroupItem>
               <ToggleGroupItem value="week" className="px-3" data-chip="week">Last 7 days</ToggleGroupItem>
             </ToggleGroup>
-            <div className="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap">
+            <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
               <Select value={filters.sort} onValueChange={(v) => set('sort', v as SortKey)}>
                 <SelectTrigger size="sm" className="w-full sm:w-auto" aria-label="Sort">
                   <SelectValue />
@@ -107,7 +107,7 @@ export function MistakesScreen(): React.JSX.Element {
                 value={filters.surah === null ? ALL : String(filters.surah)}
                 onValueChange={(v) => set('surah', v === ALL ? null : Number(v))}
               >
-                <SelectTrigger size="sm" className="w-full sm:w-auto" aria-label="Surah">
+                <SelectTrigger size="sm" className="order-last col-span-2 w-full sm:order-none sm:w-auto" aria-label="Surah">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
