@@ -1,7 +1,354 @@
 'use client';
 
-// PLACEHOLDER (Phase 1, T6). T9 replaces this file with the delegated tap/long-press layer.
+import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  deleteMistakes,
+  markMistake,
+  markRange,
+  removeWordMistakes,
+  toggleSessionMistake,
+  undoMistake,
+} from '@/lib/db/actions';
+import { useActiveSession } from '@/lib/db/hooks';
+import type { Session } from '@/lib/db/schema';
+import { verseKeyOf } from '@/lib/quran/meta';
+import type { WordKey } from '@/lib/quran/types';
+import { useUi } from '@/lib/store/ui';
+import { ClearMarksDialog } from './ClearMarksDialog';
+import { RangeHint } from './RangeHint';
+import { infoToast, isStale, plural, replaceStaleSession, saveFailed, undoToast } from './session-utils';
+import { WordPopover, type PopoverTarget } from './WordPopover';
 
+const LONG_PRESS_MS = 450;
+const MOVE_TOLERANCE_PX = 8;
+const WORD_SELECTOR = '[data-word-key]';
+
+interface Gesture {
+  pointerId: number;
+  pointerType: string;
+  x: number;
+  y: number;
+  moved: boolean;
+  longPressed: boolean;
+  timer: number | undefined;
+}
+
+interface WordHit {
+  el: HTMLElement;
+  wordKey: WordKey;
+  page: number;
+  isEnd: boolean;
+}
+
+function readWord(el: HTMLElement): WordHit | null {
+  const wordKey = el.dataset.wordKey as WordKey | undefined;
+  const page = Number(el.dataset.page);
+  if (!wordKey || !Number.isInteger(page)) return null;
+  return { el, wordKey, page, isEnd: el.hasAttribute('data-end') };
+}
+
+function vibrate(ms: number): void {
+  try {
+    navigator.vibrate?.(ms);
+  } catch {
+    // not supported / not allowed: ignore
+  }
+}
+
+/**
+ * The one delegated interaction layer around a reader view. Renderers only emit WordToken spans
+ * (data-word-key, data-page, data-end); every tap, long-press and shift-click is handled here.
+ *
+ * In a session: tap = mark (tap again = unmark), with an Undo toast. Long-press / shift-click =
+ * range start; the next tap marks every word in between. Ayah markers open the ayah sheet.
+ * Outside a session: tap opens a small popover (gloss, count, Mark mistake, Clear marks).
+ * A pointer that moved more than 8 px (scroll, swipe) never marks anything.
+ */
 export function WordInteractionLayer({ children }: { children: React.ReactNode }): React.JSX.Element {
-  return <>{children}</>;
+  const rootRef = useRef<HTMLDivElement>(null);
+  const active = useActiveSession();
+  const activeRef = useRef<Session | null | undefined>(active);
+  useEffect(() => {
+    activeRef.current = active;
+  }, [active]);
+
+  const anchor = useUi((s) => s.rangeAnchor);
+  const setRangeAnchor = useUi((s) => s.setRangeAnchor);
+  const openAyah = useUi((s) => s.openAyah);
+
+  const [popover, setPopover] = useState<PopoverTarget | null>(null);
+  const [clearTarget, setClearTarget] = useState<{ wordKey: WordKey; count: number } | null>(null);
+  const gesture = useRef<Gesture | null>(null);
+  const replacing = useRef<Promise<Session> | null>(null);
+
+  /** The session a write should go to; a session idle past the limit is closed and replaced first. */
+  const liveSession = useCallback(async (): Promise<Session | null> => {
+    const s = activeRef.current;
+    if (!s) return null;
+    if (!isStale(s)) return s;
+    replacing.current ??= replaceStaleSession(s).finally(() => {
+      replacing.current = null;
+    });
+    const next = await replacing.current;
+    activeRef.current = next;
+    return next;
+  }, []);
+
+  const toggleInSession = useCallback(
+    async (w: WordHit) => {
+      try {
+        const session = await liveSession();
+        if (!session) return;
+        vibrate(8);
+        const r = await toggleSessionMistake(w.wordKey, w.page, session.id);
+        if (r.action === 'added') {
+          undoToast('Marked', () => {
+            undoMistake(r.event.id).catch(saveFailed);
+          });
+        } else {
+          const e = r.event;
+          undoToast('Unmarked', () => {
+            markMistake({ wordKey: e.wordKey, page: e.page, sessionId: e.sessionId, at: e.at, note: e.note, type: e.type }).catch(saveFailed);
+          });
+        }
+      } catch (e) {
+        saveFailed(e);
+      }
+    },
+    [liveSession],
+  );
+
+  const completeRange = useCallback(
+    async (anchorKey: WordKey, target: WordHit) => {
+      setRangeAnchor(null);
+      const root = rootRef.current;
+      if (!root) return;
+      const tokens = Array.from(root.querySelectorAll<HTMLElement>(WORD_SELECTOR));
+      const a = tokens.findIndex((t) => t.dataset.wordKey === anchorKey);
+      const b = tokens.indexOf(target.el);
+      if (a < 0 || b < 0) {
+        infoToast('The first word of the range is no longer on this page.');
+        return;
+      }
+      const words = tokens
+        .slice(Math.min(a, b), Math.max(a, b) + 1)
+        .map(readWord)
+        .filter((w): w is WordHit => w !== null && !w.isEnd)
+        .map((w) => ({ wordKey: w.wordKey, page: w.page }));
+      if (words.length === 0) return;
+      try {
+        const session = await liveSession();
+        vibrate(12);
+        const added = await markRange(words, session?.id ?? null);
+        if (added.length === 0) {
+          infoToast('Those words are already marked in this session.');
+          return;
+        }
+        const ids = added.map((e) => e.id);
+        undoToast(`${plural(added.length, 'word')} marked`, () => {
+          deleteMistakes(ids).catch(saveFailed);
+        });
+      } catch (e) {
+        saveFailed(e);
+      }
+    },
+    [liveSession, setRangeAnchor],
+  );
+
+  /** Long-press / shift-click: set the range start, cancel it (same word), or finish the range. */
+  const rangeGesture = useCallback(
+    (w: WordHit) => {
+      const current = useUi.getState().rangeAnchor;
+      if (current === w.wordKey) {
+        setRangeAnchor(null);
+      } else if (current) {
+        void completeRange(current, w);
+      } else if (!w.isEnd) {
+        setPopover(null);
+        vibrate(15);
+        setRangeAnchor(w.wordKey);
+      }
+    },
+    [completeRange, setRangeAnchor],
+  );
+
+  const tap = useCallback(
+    (w: WordHit) => {
+      const current = useUi.getState().rangeAnchor;
+      if (current) {
+        void completeRange(current, w);
+        return;
+      }
+      if (w.isEnd) {
+        setPopover(null);
+        openAyah(verseKeyOf(w.wordKey));
+        return;
+      }
+      const s = activeRef.current;
+      if (s === undefined) return; // session state still loading: do nothing rather than guess
+      if (s) void toggleInSession(w);
+      else setPopover({ el: w.el, wordKey: w.wordKey, page: w.page });
+    },
+    [completeRange, openAyah, toggleInSession],
+  );
+
+  const wordFrom = (target: EventTarget | null): WordHit | null => {
+    const root = rootRef.current;
+    if (!(target instanceof Element) || !root) return null;
+    const el = target.closest<HTMLElement>(WORD_SELECTOR);
+    return el && root.contains(el) ? readWord(el) : null;
+  };
+
+  const clearGestureTimer = () => {
+    const g = gesture.current;
+    if (g?.timer !== undefined) {
+      window.clearTimeout(g.timer);
+      g.timer = undefined;
+    }
+  };
+
+  const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    const g = gesture.current;
+    if (!e.isPrimary) {
+      // a second finger (pinch) cancels everything
+      clearGestureTimer();
+      if (g) g.moved = true;
+      return;
+    }
+    clearGestureTimer();
+    if (e.pointerType === 'mouse' && e.button !== 0) {
+      gesture.current = null;
+      return;
+    }
+    const next: Gesture = { pointerId: e.pointerId, pointerType: e.pointerType, x: e.clientX, y: e.clientY, moved: false, longPressed: false, timer: undefined };
+    gesture.current = next;
+    const w = wordFrom(e.target);
+    if (!w || w.isEnd) return;
+    next.timer = window.setTimeout(() => {
+      next.timer = undefined;
+      if (next.moved || gesture.current !== next) return;
+      next.longPressed = true;
+      rangeGesture(w);
+    }, LONG_PRESS_MS);
+  };
+
+  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const g = gesture.current;
+    if (!g || g.pointerId !== e.pointerId || g.moved) return;
+    if (Math.hypot(e.clientX - g.x, e.clientY - g.y) > MOVE_TOLERANCE_PX) {
+      g.moved = true;
+      clearGestureTimer();
+    }
+  };
+
+  const onPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    const g = gesture.current;
+    if (!g || g.pointerId !== e.pointerId) return;
+    clearGestureTimer();
+    if (Math.hypot(e.clientX - g.x, e.clientY - g.y) > MOVE_TOLERANCE_PX) g.moved = true;
+  };
+
+  const onPointerCancel = () => {
+    clearGestureTimer();
+    if (gesture.current) gesture.current.moved = true;
+  };
+
+  const onClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    const g = gesture.current;
+    gesture.current = null;
+    if (g && (g.moved || g.longPressed)) return;
+    const w = wordFrom(e.target);
+    if (!w) return;
+    e.preventDefault();
+    if (e.shiftKey) rangeGesture(w);
+    else tap(w);
+  };
+
+  const onContextMenu = (e: React.MouseEvent<HTMLDivElement>) => {
+    // a touch long-press on a word is ours (range start), not the browser's menu
+    if (gesture.current?.pointerType !== 'mouse' && wordFrom(e.target)) e.preventDefault();
+  };
+
+  // Esc cancels a pending range.
+  useEffect(() => {
+    if (!anchor) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setRangeAnchor(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [anchor, setRangeAnchor]);
+
+  // Starting or finishing a session closes an open popover (taps now mean something else).
+  // (State adjusted during render, React's recommended alternative to a syncing effect.)
+  const activeId = active?.id ?? null;
+  const [popoverSession, setPopoverSession] = useState(activeId);
+  if (popoverSession !== activeId) {
+    setPopoverSession(activeId);
+    setPopover(null);
+  }
+
+  useEffect(
+    () => () => {
+      const t = gesture.current?.timer;
+      if (t !== undefined) window.clearTimeout(t);
+    },
+    [],
+  );
+
+  const markFromPopover = useCallback(async (t: PopoverTarget) => {
+    setPopover(null);
+    try {
+      const e = await markMistake({ wordKey: t.wordKey, page: t.page, sessionId: null });
+      vibrate(8);
+      undoToast('Marked', () => {
+        undoMistake(e.id).catch(saveFailed);
+      });
+    } catch (err) {
+      saveFailed(err);
+    }
+  }, []);
+
+  const confirmClear = useCallback(async () => {
+    const t = clearTarget;
+    setClearTarget(null);
+    if (!t) return;
+    try {
+      const n = await removeWordMistakes(t.wordKey);
+      infoToast(`Cleared ${plural(n, 'mark')}.`);
+    } catch (err) {
+      saveFailed(err);
+    }
+  }, [clearTarget]);
+
+  return (
+    <div
+      ref={rootRef}
+      data-memorise={activeId ? 'session' : 'reading'}
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={onPointerUp}
+      onPointerCancel={onPointerCancel}
+      onClick={onClick}
+      onContextMenu={onContextMenu}
+      className="[&_[data-word-key]]:cursor-pointer"
+    >
+      {children}
+      <WordPopover
+        target={popover}
+        onClose={() => setPopover(null)}
+        onMark={markFromPopover}
+        onClear={(wordKey, count) => {
+          setPopover(null);
+          setClearTarget({ wordKey, count });
+        }}
+        onMeaning={(wordKey) => {
+          setPopover(null);
+          openAyah(verseKeyOf(wordKey));
+        }}
+      />
+      <ClearMarksDialog target={clearTarget} onCancel={() => setClearTarget(null)} onConfirm={confirmClear} />
+      {anchor && <RangeHint onCancel={() => setRangeAnchor(null)} />}
+    </div>
+  );
 }

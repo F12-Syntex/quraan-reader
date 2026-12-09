@@ -1,0 +1,400 @@
+/**
+ * T9 check: memorise layer (sessions, tap-to-mark, range, undo, popover).
+ *
+ *   node src/features/memorise/__checks__/memorise.cjs [--base http://localhost:3103]
+ *        [--out .screenshots/t9] [--layout mushaf|verses] [--only desktop|mobile] [--theme light|dark]
+ *
+ * Runs a desktop pass (1440x900, mouse) and a mobile pass (390x844, touch) in light and dark.
+ * Each pass uses a fresh browser context (own IndexedDB). Exits 1 on any failed assertion,
+ * pageerror or console.error. Screenshots of every UI state are written to --out.
+ */
+const fs = require('fs');
+const path = require('path');
+const { chromium } = require('playwright');
+
+function parseArgs(argv) {
+  const o = { base: 'http://localhost:3103', out: '.screenshots/t9', layout: 'mushaf', only: null, theme: null };
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    const v = () => argv[++i];
+    if (a === '--base') o.base = v().replace(/\/$/, '');
+    else if (a === '--out') o.out = v();
+    else if (a === '--layout') o.layout = v();
+    else if (a === '--only') o.only = v();
+    else if (a === '--theme') o.theme = v();
+    else throw new Error(`Unknown argument ${a}`);
+  }
+  return o;
+}
+
+const opts = parseArgs(process.argv.slice(2));
+fs.mkdirSync(opts.out, { recursive: true });
+const TIMEOUT = 20000;
+
+class CheckError extends Error {}
+function assert(cond, msg) {
+  if (!cond) throw new CheckError(msg);
+}
+
+async function newPass(browser, { width, theme, touch }) {
+  const context = await browser.newContext({
+    viewport: { width, height: width < 768 ? 844 : 900 },
+    colorScheme: theme,
+    hasTouch: touch,
+    isMobile: touch,
+    deviceScaleFactor: touch ? 2 : 1,
+  });
+  const settings = {
+    state: { script: 'uthmani', layout: opts.layout, fontScale: 1, showTranslation: true, showWordByWord: false, mistakeOverlay: 'full', lastPage: 50 },
+    version: 1,
+  };
+  await context.addInitScript(
+    ([s, t]) => {
+      try {
+        if (!sessionStorage.getItem('t9-init')) {
+          localStorage.setItem('hifz-settings', s);
+          localStorage.setItem('theme', t);
+          sessionStorage.setItem('t9-init', '1');
+        }
+      } catch {
+        /* ignore */
+      }
+    },
+    [JSON.stringify(settings), theme],
+  );
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
+  page.on('console', (m) => {
+    if (m.type() === 'error') errors.push(`console.error: ${m.text()}`);
+  });
+  return { context, page, errors };
+}
+
+async function openReader(page, route = '/?p=50') {
+  await page.goto(opts.base + route, { waitUntil: 'domcontentloaded' });
+  await page.waitForSelector('[data-reader-ready="true"]', { timeout: TIMEOUT, state: 'attached' });
+  await page.waitForFunction(() => !!window.__hifz, null, { timeout: TIMEOUT });
+  await page.waitForSelector('[data-session-bar]', { timeout: TIMEOUT });
+}
+
+const events = (page) => page.evaluate(() => window.__hifz.db.mistakes.toArray());
+const sessions = (page) => page.evaluate(() => window.__hifz.db.sessions.toArray());
+
+async function waitCount(page, n, label) {
+  try {
+    await page.waitForFunction(async (want) => (await window.__hifz.db.mistakes.count()) === want, n, { timeout: 5000, polling: 50 });
+  } catch {
+    const got = (await events(page)).length;
+    throw new CheckError(`${label}: expected ${n} events, found ${got}`);
+  }
+}
+
+async function waitSel(page, sel, n, label) {
+  try {
+    await page.waitForFunction(([s, want]) => document.querySelectorAll(s).length === want, [sel, n], { timeout: 5000, polling: 50 });
+  } catch {
+    const got = await page.locator(sel).count();
+    throw new CheckError(`${label}: expected ${n} × ${sel}, found ${got}`);
+  }
+}
+
+/** Non-end word keys on screen, in DOM (reading) order. */
+const wordKeys = (page) =>
+  page.$$eval('main [data-reader-ready="true"] [data-word-key]:not([data-end])', (els) => [...new Set(els.map((e) => e.dataset.wordKey))]);
+
+const word = (page, k) => page.locator(`main [data-word-key="${k}"]`).first();
+
+async function center(page, k) {
+  const el = word(page, k);
+  await el.scrollIntoViewIfNeeded();
+  const b = await el.boundingBox();
+  assert(b, `no box for ${k}`);
+  return { x: b.x + b.width / 2, y: b.y + b.height / 2 };
+}
+
+async function shot(page, name) {
+  await page.waitForTimeout(250); // let 150–200 ms transitions settle
+  await page.screenshot({ path: path.join(opts.out, `${name}.png`) });
+}
+
+// ------------------------------------------------------------------ desktop (mouse) pass
+async function desktopPass(browser, theme) {
+  const tag = `desktop-${theme}`;
+  const { context, page, errors } = await newPass(browser, { width: 1440, theme, touch: false });
+  try {
+    await openReader(page);
+    await page.evaluate(() => window.__hifz.clearAll());
+    await page.waitForSelector('[data-session-bar="idle"]');
+    await shot(page, `${tag}-01-idle`);
+
+    // start via the bar
+    await page.getByRole('button', { name: 'Start recitation', exact: true }).click();
+    await page.waitForSelector('[data-session-bar="active"]');
+    const sid = await page.getAttribute('[data-session-bar="active"]', 'data-session-id');
+    assert(sid, 'active bar has no session id');
+
+    const keys = await wordKeys(page);
+    assert(keys.length > 20, `too few words on page (${keys.length})`);
+    const A = keys[10];
+    const D = keys[13];
+
+    // tap A -> 1 event in this session, [data-s] on A
+    await word(page, A).click();
+    await waitCount(page, 1, 'click A');
+    const [e1] = await events(page);
+    assert(e1.wordKey === A && e1.sessionId === sid, `event mismatch ${JSON.stringify(e1)}`);
+    await waitSel(page, 'main [data-s]', 1, 'click A');
+    await page.getByText('Marked', { exact: true }).waitFor({ timeout: 3000 });
+    await shot(page, `${tag}-02-marked-toast`);
+
+    // tap A again -> 0 events
+    await word(page, A).click();
+    await waitCount(page, 0, 'click A again');
+    await waitSel(page, 'main [data-s]', 0, 'click A again');
+
+    // shift-click A, then click D -> 4 events
+    await word(page, A).click({ modifiers: ['Shift'] });
+    await waitSel(page, 'main [data-anchor]', 1, 'shift-click A');
+    await page.locator('[data-range-hint]').waitFor({ state: 'visible' });
+    await shot(page, `${tag}-03-range-anchor`);
+    await word(page, D).click();
+    await waitCount(page, 4, 'range A..D');
+    const rangeKeys = (await events(page)).map((e) => e.wordKey).sort();
+    assert(JSON.stringify(rangeKeys) === JSON.stringify(keys.slice(10, 14).sort()), `range words ${rangeKeys} != ${keys.slice(10, 14)}`);
+    await waitSel(page, 'main [data-anchor]', 0, 'anchor cleared');
+    await waitSel(page, 'main [data-s]', 4, 'range marked');
+    await page.getByText('4 words marked').waitFor({ timeout: 3000 });
+    await shot(page, `${tag}-04-range-toast`);
+
+    // Undo in the toast -> 0
+    await page.getByRole('button', { name: 'Undo' }).click();
+    await waitCount(page, 0, 'undo range');
+
+    // Esc cancels a pending range
+    await word(page, A).click({ modifiers: ['Shift'] });
+    await waitSel(page, 'main [data-anchor]', 1, 'anchor again');
+    await page.keyboard.press('Escape');
+    await waitSel(page, 'main [data-anchor]', 0, 'Esc cancels anchor');
+    await waitCount(page, 0, 'Esc marks nothing');
+
+    // rapid multi-tap: 5 different words quickly -> 5 events, in order
+    const rapid = keys.slice(20, 25);
+    for (const k of rapid) await word(page, k).click({ delay: 0 });
+    await waitCount(page, 5, 'rapid taps');
+    await waitSel(page, 'main [data-s]', 5, 'rapid taps');
+    await page.waitForFunction(() => document.querySelector('[data-session-count]')?.getAttribute('data-session-count') === '5');
+    await shot(page, `${tag}-05-five-marked`);
+
+    // reload mid-session -> still active, marks still shown
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('[data-reader-ready="true"]', { timeout: TIMEOUT, state: 'attached' });
+    await page.waitForSelector('[data-session-bar="active"]', { timeout: TIMEOUT });
+    assert((await page.getAttribute('[data-session-bar="active"]', 'data-session-id')) === sid, 'reload: different session');
+    await waitSel(page, 'main [data-s]', 5, 'after reload');
+
+    // ayah marker opens the ayah sheet state, marks nothing
+    const endKey = await page.$eval('main [data-reader-ready="true"] [data-end]', (e) => e.dataset.wordKey);
+    await word(page, endKey).click();
+    const sheet = await page.evaluate(() => window.__hifz.stores.ui.getState().ayahSheet);
+    assert(sheet === endKey.split(':').slice(0, 2).join(':'), `ayahSheet ${sheet} for ${endKey}`);
+    await waitCount(page, 5, 'end marker marks nothing');
+    await page.evaluate(() => window.__hifz.stores.ui.getState().closeAyah());
+    await page.keyboard.press('Escape');
+
+    // finish -> endedAt set, summary visible
+    await page.getByRole('button', { name: 'Finish' }).click();
+    await page.waitForSelector('[data-session-summary]');
+    const s = (await sessions(page)).find((x) => x.id === sid);
+    assert(s && s.endedAt !== null, 'finish: endedAt not set');
+    await page.getByText('Session finished').waitFor();
+    await shot(page, `${tag}-06-summary`);
+    await page.getByRole('button', { name: 'Done' }).click();
+    await page.waitForSelector('[data-session-bar="idle"]');
+    await waitCount(page, 5, 'finish keeps events');
+
+    // outside a session: popover -> Mark mistake -> sessionId null
+    const B = keys[30];
+    await word(page, B).click();
+    await page.locator(`[data-word-popover="${B}"]`).waitFor({ state: 'visible' });
+    await shot(page, `${tag}-07-popover`);
+    await page.getByRole('button', { name: 'Mark mistake' }).click();
+    await waitCount(page, 6, 'popover mark');
+    const outside = (await events(page)).filter((e) => e.wordKey === B);
+    assert(outside.length === 1 && outside[0].sessionId === null, `outside mark ${JSON.stringify(outside)}`);
+    await page.waitForFunction((k) => !!document.querySelector(`main [data-word-key="${k}"][data-m]`), B);
+
+    // mark again (count grows), then the popover shows the count and Clear marks
+    await page.waitForTimeout(300);
+    await word(page, B).click();
+    await page.getByRole('button', { name: 'Mark mistake' }).click();
+    await waitCount(page, 7, 'popover mark again');
+    await page.waitForTimeout(300);
+    await word(page, B).click();
+    await page.getByText('2 mistakes').waitFor();
+    await shot(page, `${tag}-08-popover-count`);
+    await page.getByRole('button', { name: 'Clear marks' }).click();
+    await page.getByRole('alertdialog').waitFor();
+    await shot(page, `${tag}-09-clear-confirm`);
+    await page.getByRole('alertdialog').getByRole('button', { name: 'Keep' }).click();
+    await waitCount(page, 7, 'Keep clears nothing');
+    await word(page, B).click();
+    await page.getByRole('button', { name: 'Clear marks' }).click();
+    await page.getByRole('alertdialog').getByRole('button', { name: 'Clear marks' }).click();
+    await waitCount(page, 5, 'clear marks of B');
+
+    // scoped start from the dialog: pages 50–52 with a label
+    await page.getByRole('button', { name: /Start a recitation of a surah/ }).click();
+    await page.waitForSelector('[data-start-session-dialog]');
+    await shot(page, `${tag}-10-start-dialog`);
+    await page.getByRole('tab', { name: 'Pages' }).click();
+    await page.fill('#session-from', '52');
+    await page.fill('#session-to', '50');
+    await page.fill('#session-label', 'Check run');
+    await shot(page, `${tag}-11-start-dialog-pages`);
+    await page.getByRole('button', { name: 'Start', exact: true }).click();
+    await page.waitForSelector('[data-session-bar="active"]');
+    const scoped = (await sessions(page)).find((x) => x.endedAt === null);
+    assert(scoped && scoped.range && scoped.range.kind === 'pages' && scoped.range.from === 50 && scoped.range.to === 52, `scoped range ${JSON.stringify(scoped && scoped.range)}`);
+    assert(scoped.label === 'Check run', 'scoped label');
+    await page.waitForURL(/\?p=50$/);
+    await page.getByText('Check run').waitFor();
+
+    // surah tab: search and pick Al-Kahf -> navigates to its first page (293)
+    await page.evaluate(() => window.__hifz.stores.ui.getState().setStartSessionOpen(true));
+    await page.waitForSelector('[data-start-session-dialog]');
+    await page.getByPlaceholder('Search surah by name or number').fill('kahf');
+    await page.getByRole('option', { name: /Al-Kahf/ }).click();
+    await page.getByText('Your current session will be finished first').waitFor();
+    await page.getByRole('button', { name: 'Start', exact: true }).click();
+    await page.waitForURL(/\?p=293$/);
+    const all = await sessions(page);
+    assert(all.filter((x) => x.endedAt === null).length === 1, 'exactly one active session');
+    const kahf = all.find((x) => x.endedAt === null);
+    assert(kahf.range && kahf.range.kind === 'surah' && kahf.range.surah === 18, `kahf range ${JSON.stringify(kahf.range)}`);
+    await page.waitForSelector('[data-reader-ready="true"]', { timeout: TIMEOUT, state: 'attached' });
+    await shot(page, `${tag}-12-kahf-session`);
+  } finally {
+    await context.close();
+  }
+  return errors;
+}
+
+// ------------------------------------------------------------------ mobile (touch) pass
+async function touchAt(cdp, type, p) {
+  await cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: p.x, y: p.y }] });
+}
+
+async function mobilePass(browser, theme) {
+  const tag = `mobile-${theme}`;
+  const { context, page, errors } = await newPass(browser, { width: 390, theme, touch: true });
+  try {
+    const cdp = await context.newCDPSession(page);
+    await openReader(page);
+    await page.evaluate(() => window.__hifz.clearAll());
+    await page.waitForSelector('[data-session-bar="idle"]');
+    await shot(page, `${tag}-01-idle`);
+
+    // outside a session a tap opens the popover
+    const keys = await wordKeys(page);
+    await page.tap(`main [data-word-key="${keys[5]}"]`);
+    await page.locator(`[data-word-popover="${keys[5]}"]`).waitFor({ state: 'visible' });
+    await shot(page, `${tag}-02-popover`);
+    await page.keyboard.press('Escape');
+    await page.locator('[data-word-popover]').waitFor({ state: 'detached' });
+    await waitCount(page, 0, 'popover alone marks nothing');
+
+    await page.getByRole('button', { name: 'Start recitation', exact: true }).tap();
+    await page.waitForSelector('[data-session-bar="active"]');
+
+    // one tap = one mark
+    await page.tap(`main [data-word-key="${keys[8]}"]`);
+    await waitCount(page, 1, 'tap');
+    await waitSel(page, 'main [data-s]', 1, 'tap');
+    await shot(page, `${tag}-03-marked`);
+
+    // a drag that starts on a word (scroll / swipe) never marks
+    const c = await center(page, keys[12]);
+    await touchAt(cdp, 'touchStart', c);
+    for (let i = 1; i <= 6; i++) await touchAt(cdp, 'touchMove', { x: c.x, y: c.y - i * 8 });
+    await touchAt(cdp, 'touchEnd', c);
+    await page.waitForTimeout(400);
+    await waitCount(page, 1, 'drag on a word');
+
+    // long-press = range start; tap = range end
+    const lp = await center(page, keys[15]);
+    await touchAt(cdp, 'touchStart', lp);
+    await page.waitForTimeout(650);
+    await touchAt(cdp, 'touchEnd', lp);
+    await waitSel(page, 'main [data-anchor]', 1, 'long-press anchor');
+    await waitCount(page, 1, 'long-press marks nothing yet');
+    await page.locator('[data-range-hint]').waitFor({ state: 'visible' });
+    await shot(page, `${tag}-04-range-anchor`);
+    await page.tap(`main [data-word-key="${keys[19]}"]`);
+    await waitCount(page, 6, 'touch range 15..19');
+    await waitSel(page, 'main [data-s]', 6, 'touch range');
+    await shot(page, `${tag}-05-range-toast`);
+
+    // chip cancels a pending range
+    const lp2 = await center(page, keys[25]);
+    await touchAt(cdp, 'touchStart', lp2);
+    await page.waitForTimeout(650);
+    await touchAt(cdp, 'touchEnd', lp2);
+    await waitSel(page, 'main [data-anchor]', 1, 'second anchor');
+    await page.tap('[data-range-hint]');
+    await waitSel(page, 'main [data-anchor]', 0, 'chip cancels');
+    await waitCount(page, 6, 'chip cancel marks nothing');
+
+    // tap a marked word = unmark; Undo in the toast restores it
+    await page.tap(`main [data-word-key="${keys[8]}"]`);
+    await waitCount(page, 5, 'unmark');
+    await page.getByText('Unmarked', { exact: true }).waitFor();
+    await page.getByRole('button', { name: 'Undo' }).tap();
+    await waitCount(page, 6, 'undo unmark');
+    await waitSel(page, 'main [data-s]', 6, 'undo unmark');
+
+    await page.getByRole('button', { name: 'Finish' }).tap();
+    await page.waitForSelector('[data-session-summary]');
+    await page.getByText('Session finished').waitFor();
+    await shot(page, `${tag}-06-summary`);
+    await page.getByRole('button', { name: 'Done' }).tap();
+    await page.waitForSelector('[data-session-bar="idle"]');
+
+    await page.getByRole('button', { name: /Start a recitation of a surah/ }).tap();
+    await page.waitForSelector('[data-start-session-dialog]');
+    await shot(page, `${tag}-07-start-dialog`);
+
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth);
+    assert(overflow <= 390, `horizontal overflow ${overflow}px`);
+  } finally {
+    await context.close();
+  }
+  return errors;
+}
+
+(async () => {
+  const browser = await chromium.launch();
+  let failed = 0;
+  const themes = opts.theme ? [opts.theme] : ['light', 'dark'];
+  const passes = [];
+  for (const theme of themes) {
+    if (opts.only !== 'mobile') passes.push([`desktop-${theme}`, () => desktopPass(browser, theme)]);
+    if (opts.only !== 'desktop') passes.push([`mobile-${theme}`, () => mobilePass(browser, theme)]);
+  }
+  for (const [name, run] of passes) {
+    try {
+      const errors = await run();
+      if (errors.length) {
+        failed++;
+        console.log(`FAIL ${name}`);
+        for (const e of errors) console.log(`     ${e}`);
+      } else console.log(`PASS ${name}`);
+    } catch (e) {
+      failed++;
+      console.log(`FAIL ${name}: ${e instanceof CheckError ? e.message : e.stack || e}`);
+    }
+  }
+  await browser.close();
+  console.log(`${passes.length - failed}/${passes.length} passes; screenshots in ${path.resolve(opts.out)}`);
+  process.exit(failed ? 1 : 0);
+})();
