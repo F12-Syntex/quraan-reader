@@ -736,7 +736,7 @@ Per-task gate: `npm run typecheck && npm run lint` + the smoke commands listed (
 - **Accept:** three review files exist, each with a screenshot index and a findings list.
 
 ## T16 — Fix pass
-- **Tier:** implementer · **Risk:** HIGH where fixes touch `src/lib/db/**` · **Depends on:** T13–T15
+- **Tier:** implementer · **Risk:** HIGH where fixes touch `src/lib/db/**` · **Depends on:** T13–T15 · **Status:** done
 - Fix every P0 and P1 (P2 if trivial). One implementer, serial, so cross-folder edits are
   allowed now. Any change to `src/lib/db/**` needs a new or updated Vitest case first. Any
   schema change = new Dexie version + upgrade + migration test. Append a "Resolved" line per

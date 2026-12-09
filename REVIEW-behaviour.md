@@ -83,54 +83,67 @@ No P0: no data loss, wrong text, garbage glyphs or broken core flow was seen in 
   - **Caveat for T16:** the self-cancel was reproduced with CDP-emulated touch. That emulation delivers a `click` on release and no `contextmenu`, and a real phone may not send that click after a long-press. Check the self-cancel on a device. The other half, the chip covering the first visible line so those words cannot end a range, does not depend on emulation: `elementFromPoint` at the word returned the chip. The fix is the same either way.
   - **Where:** `src/features/memorise/RangeHint.tsx:8-12`; `03-rangehint-covers-anchor-390.png`.
   - **Expected:** the hint never sits over the text. Put it by the session bar or in the header, or ignore the click that ends a long-press, so a long-press anywhere starts a range and any visible word can end it.
+  - **Resolved (T16):** the chip now sits above the session bar at the bottom (right-aligned on desktop), never over the first lines; it cancels only on a press that started on the chip (or keyboard), so the click ending a long-press cannot cancel it. memorise.cjs range checks pass at 390 and 1440.
 - **F2 [P1] reader / page turn — in mushaf view the next or previous page opens at the old scroll position, not at its top.**
   - **What:** `goToPage` calls `router.replace(…, { scroll: false })`. On a laptop the mushaf page is taller than the viewport, so after scrolling down to the Next button (or pressing ArrowLeft) page 51 opens with scrollY 391 and its first ~5 lines hidden above. At 390 the offset was 85 px. Someone reciting starts mid-page and has to scroll up on every page turn. Verse view opened at the top in both runs.
   - **Reproduced:** at both widths.
   - **Where:** `src/lib/nav.ts:68`; `04-after-next-mushaf-1440.png`.
   - **Expected:** a page turn scrolls to the top of the new page. Keep `scroll:false` only for the `?v=&w=` focus jumps.
+  - **Resolved (T16):** `goToPage` in `src/lib/nav.ts` scrolls to the top after the page change; `?v=&w=` jumps keep their focus scroll.
 - **F3 [P2] keyboard — no keyboard path to a word.**
   - **What:** Tab cycles header → page nav → session bar → back to the header. `[data-word-key]` elements have no `tabindex` (0 focusable). Inside a session there is no key that marks a word, and outside it nothing opens the popover or the ayah sheet; Space only scrolls. Mouse and trackpad users are fine (click and shift-click range work).
   - **Where:** `src/components/quran/WordToken.tsx:35`; `12-keyboard-focus-1440.png`.
   - **Expected:** at least ayah markers as focusable buttons, and in a session a roving focus (arrow keys, Enter to mark).
+  - **Resolved (T16), partly:** every word and ayah marker is focusable (Tab) with a visible ring; Enter or Space acts as a tap (marks in a session, popover or ayah sheet outside), Shift+Enter starts a range. Arrow-key roving focus is deferred: arrows already turn pages, and Tab order works.
 - **F4 [P2] sessions / activity — an accidental Start → Finish is stored as a session and counts toward activity.**
   - **What:** It records a 0 s, 0-mistake session that counts as an active day and starts a streak ("Current streak 1 day"). The big Start pill sits where the thumb rests, so this will happen.
   - **Where:** `03-zero-session-summary-390.png`, `03-zero-session-progress-390.png`.
   - **Expected:** drop, or offer to discard, sessions with no marks shorter than ~30 s; at minimum, leave them out of streaks and active days.
+  - **Resolved (T16):** finished sessions under 30 s with no marks are left out of active days and streaks (`isTrivialSession` in derive.ts, Vitest case), and the finish summary offers Keep / Discard for them.
 - **F5 [P2] sessions / resume — the live session cannot be reached from anywhere but the reader.**
   - **What:** The session bar only exists on `/`. `/sessions` lists the live session ("In progress", "live"), but its detail page has no "Back to recitation" link. A finished session has no "Recite again" button that starts a new session with the same scope. The spec asks for sessions that are "easy to resume and to create new ones".
   - **Where:** `src/features/sessions/SessionDetail.tsx:180-230`; `13-sessions-during-active-1440.png`.
   - **Expected:** a "Continue" link on the live session to the reader at its last page, and a "Recite again" button (same range and label) on finished sessions.
+  - **Resolved (T16):** the header shows "Continue recitation" on every other screen while a session is live; the session detail shows "Continue recitation" for the live session and "Recite again" (same range and label) for finished ones.
 - **F6 [P2] memorise / idle replacement — the "earlier session ended, a new one has started" notice is never seen.**
   - **What:** `replaceStaleSession` shows an info toast, and the mark's "Marked · Undo" toast replaces it straight away because both use the same toast id. The data outcome is correct.
   - **Where:** `src/features/memorise/session-utils.ts:9,118`, `WordInteractionLayer.tsx:94-99`; `15-idle-session-replaced-390.png`.
   - **Expected:** one combined toast ("Marked · new session started · Undo"), or show the notice after the undo window.
+  - **Resolved (T16):** one combined toast: "Marked · new session (the earlier one ended after 30 idle min)" with Undo.
 - **F7 [P2] progress — Back from a heatmap jump returns to `/progress` scrolled to the top.**
   - **What:** Seeded data, cell for page 600 scrolled into view. On Back, scrollY went 765 → 0 at 390 and 568 → 0 at 1440, so every heatmap round trip loses the place. The Mistakes list does restore its scroll (3991 px kept).
   - **Where:** journey 9b; `src/features/progress/QuranHeatmap.tsx:53`.
   - **Expected:** scroll restored on Back, as `/mistakes` does.
+  - Deferred: the progress screen renders after its live queries resolve, so the browser's restore runs on an empty page; a fix needs saved scroll state per screen. Low impact for daily use.
 - **F8 [P2] jump — a surah result goes to the surah's first page, not the surah.**
   - **What:** "kahf" → `/?p=293`. The header then shows surah 017 (the page opens with the end of Al-Isra), and nothing pulses at 18:1. The same applies to every surah that starts mid-page.
   - **Where:** `src/features/jump/jump-query.ts:51`.
   - **Expected:** `readerHref({ verse: \`${id}:1\` })`, so the reader focuses the surah's first verse.
+  - **Resolved (T16):** surah results go to `/?v=N:1` and juz results to the juz's first verse; settings.cjs expectations updated.
 - **F9 [P2] jump — common spellings find nothing.**
   - **What:** "yaseen" and "juz amma" return "Nothing matches". "yasin", "mulk", "nas", `الكهف`, "cow", "114" and "p604" all work.
   - **Where:** `src/features/jump/jump-query.ts` (`scoreSurah`, juz regex).
   - **Expected:** a small alias list for common transliterations and named juz (Amma, Tabarak).
+  - **Resolved (T16):** aliases added (yaseen, yaasin and similar; amma / juz amma → 30, tabarak → 29, qad sami → 28).
 - **F10 [P2] PWA — offline page turns do a full reload.**
   - **What:** The RSC payload for `/?p=N` is not cached, so Next logs `Failed to fetch RSC payload … Falling back to browser navigation` (console.error) and reloads the app on every offline page turn. It still works, because the HTML and data are cached.
   - **Where:** `public/sw.js` (only visited RSC requests are cached); `14-offline-p51-390.png`.
   - **Expected:** either cache the reader route's RSC payload once (it is the same shell for every `?p=`), or turn pages without a router fetch, so offline turns stay instant and the console stays clean.
+  - Deferred: offline page turns work (full reload from cache); changing RSC caching or routing is a larger change than this pass should take.
 - **F11 [P2] progress — activity-calendar days are not actionable.**
   - **What:** Day cells are `role="img"` with a tooltip only, so you cannot open that day's sessions.
   - **Where:** `src/features/progress/ActivityCalendar.tsx:99`.
   - **Expected (nice-to-have):** a click on a day with activity opens `/sessions` filtered to that day.
+  - Deferred: needs a day filter on `/sessions`, a new feature rather than a fix.
 - **F12 [P2] memorise / toast — the Undo toast covers about 58 px of text just above the session bar on phones for 2.5 s after every mark.**
   - **What:** Taps pass through it correctly (verified), but while reciting fast the words under it are hidden, so the next mistake can fall under the toast.
   - **Where:** `src/features/memorise/session-utils.ts:16`; `02-word-under-toast-before-390.png`.
   - **Expected:** a compact toast that does not cover the reading column (for example, folded into the session bar as "Marked · Undo"), or a translucent one.
+  - Deferred: taps already pass through the toast to the word below; folding Undo into the session bar is a design change. The toast is now cleared when the live list or range chip opens.
 - **F13 [P2] marking accuracy — some mushaf word targets are very narrow on a phone.**
   - **What:** Particles on p. 2 at 390 are about 11×33 px, and nothing makes the tap area bigger than the glyph. No mis-tap happened in the tests, which tapped word centres, but a thumb will miss. Overlaps with T13's tap-target check.
   - **Where:** `02-session-10marks-390.png`.
   - **Expected:** hit-testing that picks the nearest word within a few px, or padding inside the line that does not change the justification.
+  - Deferred: nearest-word hit-testing needs geometry per line and device testing; no mis-taps were seen. Range marking and the live list make misses cheap to fix.
 
 Counts: P0 0 · P1 2 · P2 11.
