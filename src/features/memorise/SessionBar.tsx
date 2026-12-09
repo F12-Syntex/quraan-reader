@@ -10,7 +10,7 @@ import { useUi } from '@/lib/store/ui';
 import { cn } from '@/lib/utils';
 import { LiveMarks } from './LiveMarks';
 import { SessionSummaryDialog } from './SessionSummaryDialog';
-import { formatClock, plural, saveFailed, sessionTitle } from './session-utils';
+import { dismissMemoriseToast, formatClock, plural, saveFailed, sessionTitle } from './session-utils';
 import { useSessionKeepAlive } from './useSessionKeepAlive';
 
 /**
@@ -93,6 +93,8 @@ function ActiveBar({ session, onFinished }: { session: Session; onFinished(id: s
 
   useEffect(() => {
     if (!open) return;
+    // The latest "Marked" toast would sit over the list; the list's own − button undoes marks.
+    dismissMemoriseToast();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setOpen(false);
     };

@@ -17,11 +17,13 @@ const LIFT = { marginBottom: 'calc(3.75rem + env(safe-area-inset-bottom))', poin
 /** Only the toast's button takes taps, so a toast never swallows a tap meant for a word under it. */
 const CLASSES = { actionButton: 'pointer-events-auto', cancelButton: 'pointer-events-auto' } as const;
 
-export function undoToast(message: string, onUndo: () => void): void {
+/** `top`: for toasts raised from the open live-marks panel, which fills the space above the bar. */
+export function undoToast(message: string, onUndo: () => void, opts?: { top?: boolean }): void {
   toast(message, {
     id: MEMORISE_TOAST_ID,
     duration: UNDO_TOAST_MS,
-    style: LIFT,
+    position: opts?.top ? 'top-center' : undefined,
+    style: opts?.top ? { pointerEvents: 'none' } : LIFT,
     classNames: CLASSES,
     action: { label: 'Undo', onClick: onUndo },
   });

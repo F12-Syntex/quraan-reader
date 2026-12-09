@@ -56,7 +56,7 @@ export function LiveMarks({ sessionId, events, onJump }: { sessionId: string; ev
       if (!removed) return;
       undoToast(w.count > 1 ? `Removed one mark (×${w.count - 1} left)` : 'Mark removed', () => {
         restoreMistakes([removed]).catch(saveFailed);
-      });
+      }, { top: true });
     } catch (e) {
       saveFailed(e);
     }
