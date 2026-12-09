@@ -25,7 +25,8 @@ shared `WordToken`; all tap behaviour lives in one delegated interaction layer.
   it: work around it inside your own folder and report it under `CONTRACT-ISSUE:` in your handback.
 - **Parallel execution (Phase 2):** preferred = one git worktree per task
   (`git worktree add ../qr-<id> -b phase2/<id>` then `npm ci`); files are disjoint so merges are
-  trivial. Fallback = one tree with the per-task `NEXT_DIST_DIR`/port below. Either way, Phase 2
+  trivial. Fallback = one tree with the per-task `NEXT_DIST_DIR`/port below (`next dev` only — never set
+  `NEXT_DIST_DIR` for `next build`: under `output: 'export'` it renames the export folder). Either way, Phase 2
   tasks do **not** run `npm run build`; their gate is typecheck + lint + smoke screenshot.
 
 | Task | Port | NEXT_DIST_DIR |
@@ -55,10 +56,10 @@ with placeholder feature components.
 - **Tier:** scaffold · **Risk:** low · **Depends on:** —
 - **Owns:** `package.json`, lockfile, `next.config.ts`, `tsconfig.json`, `eslint.config.mjs`,
   `vitest.config.ts`, `.gitignore`, `components.json`, `src/components/ui/**`, `src/lib/utils.ts`.
-- **Spec:** follow `STACK.md` exactly (scaffold command, `next.config.ts` edits, pinned
+- **Spec:** ESLint must ignore `**/*.cjs` (Playwright check scripts use `require`). Follow `STACK.md` exactly (scaffold command, `next.config.ts` edits, pinned
   versions, shadcn init with neutral base colour + CSS variables, the full shadcn component
   list, all scripts from the Commands section). `.gitignore` adds `.next*`, `out`,
-  `.screenshots`. ESLint ignores `public/**`, `out/**`, `.next*/**`. Delete the generated
+  `.screenshots`. ESLint ignores `public/**`, `out/**`, `.next*/**`, `**/*.cjs`, `.cache/**`. `.gitignore` also adds `.cache`. Delete the generated
   `AGENTS.md`, `README.md` boilerplate and default page content.
 - **Accept:** `npm run typecheck && npm run lint && npm run build` exit 0; `ls out/index.html`.
 
@@ -120,8 +121,23 @@ export interface QuranMeta {
 }
 ```
 
-**`scripts/fetch-data.ts`:** GET the by_page URL from the spec for pages 1..604 (concurrency 6,
-5 retries with exponential backoff, follow `pagination.next_page`), plus `/chapters`.
+**`scripts/fetch-data.ts`:** for `n` = 1..604 GET
+`https://api.quran.com/api/v4/verses/by_page/{n}?words=true&word_fields=text_uthmani,code_v2,line_number,page_number,v2_page,line_v2,text_indopak,text_uthmani_tajweed&translations=20&per_page=50`
+(concurrency 6, 5 retries with exponential backoff, follow `pagination.next_page`), plus
+`https://api.quran.com/api/v4/chapters`.
+
+**Verified on the full 604-page sweep (2026-12-09) — the script asserts each of these:**
+- The `by_page/{n}` *request* paginates by the older V1 layout; each word's `page_number` /
+  `line_number` are the V2 layout (equal to `v2_page` / `line_v2`) that the V2 and V4 fonts need.
+  On 25 requests (e.g. n=121 returns 5:77, whose words are on page 120) they differ. So: collect
+  all words from all responses, **dedupe by word `id`**, and place every word by its own
+  `page_number`/`line_number`. Never trust the request number.
+- 83,665 word rows in total; `char_type_name` is only `word` or `end`; 6236 verses; no verse has
+  words on two pages (the `cont`/`more` flags stay in the schema as a guard only).
+- Placed this way: 584 pages use lines up to 15, 18 pages end at line 14 (line 15 is the next
+  surah's header), pages 1–2 have 8 lines; there are exactly 226 empty lines = 114 headers +
+  112 basmalas, each run sitting immediately before a surah's first word.
+If an assertion fails because the API changed, stop and report; do not loosen it silently.
 Raw responses are cached under `.cache/api/` (git-ignored) so reruns are offline. Build:
 - `public/data/page/{p}.json` (`PageData`), grouping **by each word's `page_number`**.
 - `public/data/surah/{s}.json` (`SurahData`).
@@ -155,7 +171,8 @@ skip files already valid, verify `wOF2` magic bytes and size > 5 KB):
 `raw.githubusercontent.com/quran/quran.com-frontend-next/master/...`):
 1. Confirm in Chromium that V4 renders the same `code_v2` codepoints as V2 (screenshot page 1 and 50).
 2. How quran.com handles V4 ink colour in dark mode (`font-palette` / `@font-palette-values`);
-   give the exact CSS for T5.
+   give the exact CSS for T5. quran.com avoids COLRv1 in Firefox dark mode (it serves an OT-SVG
+   build we do not host); here that case uses `tajweed-css`.
 3. How the surah-name font is addressed (quran.com renders the zero-padded id, e.g. `001`, in
    font `surahnames`; confirm and note any prefix/suffix ligature).
 4. The list of centre-aligned mushaf lines (pages 1–2 fully; expected extra lines:
@@ -295,8 +312,8 @@ export function pageDensity(events: MistakeEvent[]): number[];   // length 604, 
 export function surahCounts(events: MistakeEvent[]): number[];   // length 114
 export function juzCounts(events: MistakeEvent[]): number[];     // length 30 (via juzOfPage)
 
-// hooks.ts — useLiveQuery wrappers; `undefined` = still loading
-export function MistakeStatsProvider(p: { children: React.ReactNode }): JSX.Element;  // one live query over all events
+// hooks.tsx — useLiveQuery wrappers; `undefined` = still loading
+export function MistakeStatsProvider(p: { children: React.ReactNode }): React.JSX.Element;  // one live query over all events
 export function useWordStats(): Map<WordKey, WordStat> | undefined;
 export function useWordStat(k: WordKey): WordStat | undefined;
 export function useActiveSession(): Session | null | undefined;
@@ -346,6 +363,7 @@ export function importBackup(file: BackupFile): Promise<{ sessionsAdded: number;
 export type RenderMode = 'qpc' | 'tajweed-colr' | 'tajweed-css' | 'indopak';
 export function supportsColrV1(): boolean;                         // memoised; false during SSR
 export function useRenderMode(): RenderMode;                       // from settings.script + supportsColrV1()
+//   tajweed -> 'tajweed-colr' only if COLRv1 is supported AND NOT (Firefox with resolved dark theme); else 'tajweed-css'
 export function pageFontFamily(page: number, mode: 'qpc' | 'tajweed-colr'): string;   // 'p50-v2' | 'p50-v4'
 export function loadPageFont(page: number, mode: 'qpc' | 'tajweed-colr'): Promise<void>;  // cached per family
 export type FontStatus = 'loading' | 'ready' | 'error';
@@ -401,16 +419,16 @@ its own colours; only the box behind it is tinted.
 ```tsx
 // components/quran/WordToken.tsx — the ONLY element renderers use for a word
 export interface WordTokenProps { word: Word; page: number; className?: string; children: React.ReactNode }
-export function WordToken(p: WordTokenProps): JSX.Element;
+export function WordToken(p: WordTokenProps): React.JSX.Element;
 // <span data-word-key data-verse-key data-page [data-end] [data-m] [data-s] [data-anchor]> children </span>
 // data-m from useWordStat(level) unless settings.mistakeOverlay === 'off' or word.e;
 // data-s from the active session's word set (context provided by ReaderScreen);
 // no event handlers (delegation lives in WordInteractionLayer). React.memo.
 
-// components/quran/SurahName.tsx      export function SurahName(p: { id: number; className?: string }): JSX.Element   // surah-names font
-// components/quran/TajweedText.tsx    export function TajweedText(p: { raw: string }): JSX.Element                    // parseTajweed -> <span class="tj-…">
-// components/quran/PageSkeleton.tsx   export function PageSkeleton(p: { lines?: number }): JSX.Element                // quiet pulsing bars
-// components/quran/ReaderError.tsx    export function ReaderError(p: { onRetry(): void }): JSX.Element
+// components/quran/SurahName.tsx      export function SurahName(p: { id: number; className?: string }): React.JSX.Element   // surah-names font
+// components/quran/TajweedText.tsx    export function TajweedText(p: { raw: string }): React.JSX.Element                    // parseTajweed -> <span class="tj-…">
+// components/quran/PageSkeleton.tsx   export function PageSkeleton(p: { lines?: number }): React.JSX.Element                // quiet pulsing bars
+// components/quran/ReaderError.tsx    export function ReaderError(p: { onRetry(): void }): React.JSX.Element
 ```
 
 - **Accept:** `npm run typecheck && npm run lint`; a temporary Playwright check (not committed)
@@ -419,7 +437,9 @@ export function WordToken(p: WordTokenProps): JSX.Element;
 ## T6 — App shell, routes, placeholders, smoke script
 - **Tier:** implementer · **Risk:** low · **Depends on:** T4, T5
 - **Owns:** `src/app/**` (except `globals.css`), `src/components/shell/**`, `scripts/smoke.cjs`,
-  and the **initial placeholder** version of every Phase 2 entry file listed below.
+  the **initial placeholder** version of every Phase 2 entry file listed below, and a minimal
+  valid placeholder `public/manifest.webmanifest` (name + `start_url` only; T11 replaces it) so no
+  route logs a 404.
 
 **Routes** (each `page.tsx` = `<Suspense><ClientOnly><Screen/></ClientOnly></Suspense>`):
 `/` → `ReaderScreen` (shell) · `/progress` → `ProgressScreen` · `/mistakes` → `MistakesScreen` ·

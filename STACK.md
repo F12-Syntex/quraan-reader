@@ -45,7 +45,7 @@ Then in `next.config.ts`: remove the generated `cacheComponents` and `partialPre
 ```ts
 output: 'export',
 images: { unoptimized: true },
-distDir: process.env.NEXT_DIST_DIR ?? '.next',   // lets parallel dev servers share one tree
+distDir: process.env.NEXT_DIST_DIR ?? '.next',   // for parallel `next dev` only; never set it for `next build`
 ```
 
 shadcn components to add in Phase 1 (nobody adds more later):
@@ -132,8 +132,9 @@ src/features/mushaf/  verses/  memorise/  progress/  mistakes/  sessions/  setti
    `display: inline-block` so mistake tints get a clean box.
 5. **Line slots.** Word data has no entries for surah-header and basmala lines (page 50 starts
    at line 3). The data script emits explicit `lines` slots; renderers must not infer them.
-6. **Page membership.** Words carry their own `page_number`; page files are built from the
-   word's page, not the verse's. Madani pages end on ayah boundaries, so no verse is expected to
+6. **Page membership.** The API's `by_page/{n}` request paginates by the V1 layout, while each
+   word's `page_number`/`line_number` are the V2 layout the fonts need (25 requests differ).
+   Page files are built from the word's own page, deduped by word `id`; never from the request number. Madani pages end on ayah boundaries, so no verse is expected to
    span pages, but the schema's `cont` / `more` flags must still be honoured if present.
 7. **Hydration.** Settings (localStorage) and Dexie are unavailable during prerender. Render
    reader/feature content inside `<ClientOnly>` (mounted gate) — never branch on `window` during
