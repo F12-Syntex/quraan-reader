@@ -19,7 +19,7 @@ Reading and memorising are **one interface**: memorising is a layer on top of th
   - **Verse-by-verse** — ayahs with translation (English, Saheeh International by default) and
     optional word-by-word meaning.
 - **Word-level mistakes**, quick to add: tap a word to mark it; mark several words fast
-  (tap-start → tap-end range, or a "marking mode" where every tap toggles). The same word can be
+  (tap-start → tap-end range; in a session every tap adds a mark). The same word can be
   marked again in a later (or same) session → occurrence count increases.
 - Mistake visibility: past mistakes tinted on the text with intensity by count/recency;
   can be toggled off (e.g. to test yourself clean).
@@ -79,7 +79,9 @@ Reading and memorising are **one interface**: memorising is a layer on top of th
 - **Backup**: Settings → Export JSON / Import JSON (merge). Request `navigator.storage.persist()`.
 - **Tap behaviour**: outside a session, tap a word → small popover (meaning, "mark mistake");
   tap ayah number → ayah sheet. Inside a session (memorise mode), tap a word = mark mistake
-  instantly (tap again within the session = undo); long-press/shift-click = range marking.
+  instantly; every further tap on the same word adds another mark ("Marked ×N · Undo" toast).
+  Single marks are removed from the live session's mistake list (expand the session bar) or by
+  Undo; long-press/shift-click = range marking. (Changed in T16; tap-again-unmarks was removed.)
   Drag-selection is avoided (fights scrolling on phones).
 
 ## Approaches considered

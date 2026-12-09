@@ -279,6 +279,8 @@ export function markMistake(i: { wordKey: WordKey; page: number; sessionId?: str
 export function undoMistake(id: string): Promise<void>;
 export function toggleSessionMistake(wordKey: WordKey, page: number, sessionId: string): Promise<{ action: 'added' | 'removed'; event: MistakeEvent }>;
 //   if this session already has an event for wordKey -> delete the latest one ('removed'), else add.
+//   T16: replaced by addSessionMistake (every tap adds; returns {event, count}) and
+//   removeLatestSessionMistake(wordKey, sessionId) for the live mark list.
 export function markRange(words: { wordKey: WordKey; page: number }[], sessionId: string | null): Promise<MistakeEvent[]>;
 //   adds one event per word not already marked in this session; returns only the added events.
 export function deleteMistakes(ids: string[]): Promise<void>;
@@ -582,6 +584,8 @@ Per-task gate: `npm run typecheck && npm run lint` + the smoke commands listed (
     - **In a session:** tap word → `toggleSessionMistake` immediately (optimistic feel: no
       dialog, no confirm; `navigator.vibrate?.(8)`). Tap again = undo. After each add, a sonner
       toast "Marked · Undo" (2.5 s, one at a time).
+      **T16 (lead decision):** every tap adds a mark (`addSessionMistake`, toast "Marked ×N ·
+      Undo"); single marks are removed from the live list behind the session bar.
     - **Range:** long-press (≥ 450 ms without > 8 px movement) or shift-click a word sets
       `rangeAnchor` (WordToken shows `[data-anchor]`; a slim hint chip "Tap the last word" with
       cancel). The next tap marks every non-end word between anchor and target in DOM order
