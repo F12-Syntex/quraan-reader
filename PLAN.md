@@ -613,7 +613,7 @@ Per-task gate: `npm run typecheck && npm run lint` + the smoke commands listed (
   the active session. Smoke with `--session --seed` at 390 and 1440, light and dark, exits 0.
 
 ## T10 — Progress, Mistakes, Sessions screens
-- **Tier:** implementer · **Risk:** medium (HIGH for the delete-session path) ·
+- **Tier:** implementer · **Risk:** medium (HIGH for the delete-session path) · **Status:** done ·
   **Owns:** `src/features/progress/**`, `src/features/mistakes/**`, `src/features/sessions/**`
 - **Consumes:** `useActivity`, `useDensity`, `useWordStats`, `useSessions`, `useSession`,
   `deleteSession`, `renameSession`, `deleteMistakes`, `useSurah`, `SURAHS`, `JUZS`, `PAGES`,
