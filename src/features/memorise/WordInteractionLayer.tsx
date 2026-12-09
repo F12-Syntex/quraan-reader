@@ -18,7 +18,7 @@ import type { WordKey } from '@/lib/quran/types';
 import { useUi } from '@/lib/store/ui';
 import { ClearMarksDialog } from './ClearMarksDialog';
 import { RangeHint } from './RangeHint';
-import { infoToast, isStale, plural, replaceStaleSession, saveFailed, undoToast } from './session-utils';
+import { destructiveUndoToast, infoToast, isStale, plural, replaceStaleSession, saveFailed, undoToast } from './session-utils';
 
 const NEW_SESSION_NOTE = 'new session (the earlier one ended after 30 idle min)';
 import { WordPopover, type PopoverTarget } from './WordPopover';
@@ -342,7 +342,7 @@ export function WordInteractionLayer({ children }: { children: React.ReactNode }
     if (!t) return;
     try {
       const removed = await removeWordMistakes(t.wordKey);
-      undoToast(`Cleared ${plural(removed.length, 'mark')}`, () => {
+      destructiveUndoToast(`Cleared ${plural(removed.length, 'mark')}`, () => {
         restoreMistakes(removed).catch(saveFailed);
       });
     } catch (err) {

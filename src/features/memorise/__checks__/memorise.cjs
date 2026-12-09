@@ -275,10 +275,23 @@ async function desktopPass(browser, theme) {
     await page.getByRole('button', { name: 'Clear marks' }).click();
     await page.getByRole('alertdialog').getByRole('button', { name: 'Clear marks' }).click();
     await waitCount(page, 5, 'clear marks of B');
-    // Clear marks has Undo: the two rows come back exactly
-    await liveToast(page, 'Cleared 2 marks').waitFor({ timeout: 3000 });
-    await liveUndo(page).click();
-    await waitCount(page, 7, 'undo clear marks');
+    // Clear marks has Undo: the two rows come back exactly. Its Undo lasts 8 s and a routine toast
+    // (another mark) does not replace it.
+    const cleared = liveToast(page, 'Cleared 2 marks');
+    await cleared.waitFor({ timeout: 3000 });
+    const C = keys[31];
+    await word(page, C).click();
+    await page.getByRole('button', { name: 'Mark mistake' }).click();
+    await waitCount(page, 6, 'routine mark while the Clear Undo is up');
+    await liveToast(page, /^Marked/).waitFor({ timeout: 3000 });
+    await page.waitForTimeout(3200);
+    assert(await cleared.isVisible(), 'Clear marks Undo still on screen after a routine toast and 3 s');
+    await shot(page, `${tag}-09b-clear-undo-kept`);
+    await cleared.getByRole('button', { name: 'Undo' }).click();
+    await waitCount(page, 8, 'undo clear marks');
+    const cIds = (await events(page)).filter((e) => e.wordKey === C).map((e) => e.id);
+    await page.evaluate((ids) => window.__hifz.actions.deleteMistakes(ids), cIds);
+    await waitCount(page, 7, 'harness removes the routine mark');
     await page.waitForTimeout(300);
     await word(page, B).click();
     await page.getByRole('button', { name: 'Clear marks' }).click();

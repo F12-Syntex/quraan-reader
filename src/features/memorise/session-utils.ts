@@ -5,10 +5,10 @@ import { SESSION_IDLE_MS, startSession } from '@/lib/db/actions';
 import type { Session, SessionRange } from '@/lib/db/schema';
 import { JUZS, pagesOfJuz, SURAHS } from '@/lib/quran/meta';
 
-/** Toasts from this feature share one slot, so a new mark replaces the previous "Undo". */
 /**
- * One memorise toast at a time, each with a fresh id: sonner drops a toast created with the id of
- * one that is still animating out, which lost the Undo of a range started right after a mark.
+ * Routine toasts from this feature share one slot (a new mark replaces the previous "Undo"), each
+ * with a fresh id: sonner drops a toast created with the id of one still animating out, which lost
+ * the Undo of a range started right after a mark.
  */
 let toastSeq = 0;
 let currentToastId: string | null = null;
@@ -18,6 +18,10 @@ function nextToastId(): string {
   return currentToastId;
 }
 const UNDO_TOAST_MS = 2500;
+/** Undo of a destructive action (Clear marks): long enough to notice, and never replaced. */
+const DESTRUCTIVE_UNDO_MS = 8000;
+/** The destructive Undo on screen, if any. It sits top-centre, apart from routine toasts. */
+let protectedToastId: string | null = null;
 
 /**
  * The Toaster sits bottom-centre, where the session bar lives; lift our toasts above the bar.
@@ -27,15 +31,48 @@ const LIFT = { marginBottom: 'calc(3.75rem + env(safe-area-inset-bottom))', poin
 /** Only the toast's button takes taps, so a toast never swallows a tap meant for a word under it. */
 const CLASSES = { actionButton: 'pointer-events-auto', cancelButton: 'pointer-events-auto' } as const;
 
-/** `top`: for toasts raised from the open live-marks panel, which fills the space above the bar. */
+/**
+ * `top`: for toasts raised from the open live-marks panel, which fills the space above the bar
+ * (unless a destructive Undo holds the top; then it goes to the bottom like the rest).
+ */
 export function undoToast(message: string, onUndo: () => void, opts?: { top?: boolean }): void {
+  const top = opts?.top && protectedToastId === null;
   toast(message, {
     id: nextToastId(),
     duration: UNDO_TOAST_MS,
-    position: opts?.top ? 'top-center' : undefined,
-    style: opts?.top ? { pointerEvents: 'none' } : LIFT,
+    position: top ? 'top-center' : undefined,
+    style: top ? { pointerEvents: 'none' } : LIFT,
     classNames: CLASSES,
     action: { label: 'Undo', onClick: onUndo },
+  });
+}
+
+/**
+ * Undo for an action that deletes history: shown for 8 s at the top, where routine toasts (marks,
+ * notices) never go, so the next mark cannot push it away.
+ */
+export function destructiveUndoToast(message: string, onUndo: () => void): void {
+  if (protectedToastId) toast.dismiss(protectedToastId);
+  const id = `memorise-keep-${++toastSeq}`;
+  protectedToastId = id;
+  const release = () => {
+    if (protectedToastId === id) protectedToastId = null;
+  };
+  toast(message, {
+    id,
+    duration: DESTRUCTIVE_UNDO_MS,
+    position: 'top-center',
+    style: { pointerEvents: 'none' },
+    classNames: CLASSES,
+    action: {
+      label: 'Undo',
+      onClick: () => {
+        release();
+        onUndo();
+      },
+    },
+    onDismiss: release,
+    onAutoClose: release,
   });
 }
 
