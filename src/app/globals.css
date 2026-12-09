@@ -88,7 +88,7 @@
   --secondary: #efe9dc;
   --secondary-foreground: #1f1b16;
   --muted: #efe9dc;
-  --muted-foreground: #8a8274;
+  --muted-foreground: #756e61;
   --accent: #ece5d6;
   --accent-foreground: #1f1b16;
   --destructive: #c8472d;
@@ -177,6 +177,12 @@ main[data-layout] {
   transition: background-color 160ms ease, outline-color 160ms ease;
 }
 
+/* IndoPak: a word ending in a waqf / ruku sign (zero-advance, drawn past the word's end) gets
+   room for it inside its own box (src/lib/quran/indopak.ts). */
+.word-token.waqf-end {
+  padding-inline-end: 0.45em;
+}
+
 /* ------------------------------------------------------------------ Tajweed V4 colour font palettes
    The @font-palette-values rules (they must name the 604 p{N}-v4 families) are injected at runtime
    by page-fonts.ts: --hifz-v4-light = base palette 0, --hifz-v4-dark = base palette 1, both with the
@@ -235,24 +241,38 @@ main[data-layout] {
 /* ------------------------------------------------------------------ mistake overlay (WordToken attributes)
    [data-m] tint by level; under [data-overlay="subtle"] a 2px dot row instead; [data-s] outline for
    the active session (always visible); [data-anchor] dashed range start; [data-focus] pulse. */
-[data-m="1"] { --m-alpha: 14%; }
-[data-m="2"] { --m-alpha: 26%; }
-[data-m="3"] { --m-alpha: 40%; }
-[data-m="4"] { --m-alpha: 56%; }
+[data-m="1"] { --m-alpha: 14%; --m-sub-alpha: 50%; --m-dot: 0.9px; }
+[data-m="2"] { --m-alpha: 24%; --m-sub-alpha: 66%; --m-dot: 1.1px; }
+[data-m="3"] { --m-alpha: 32%; --m-sub-alpha: 82%; --m-dot: 1.3px; }
+[data-m="4"] { --m-alpha: 40%; --m-sub-alpha: 100%; --m-dot: 1.5px; }
 
 [data-m] {
   background-color: color-mix(in oklab, var(--mistake) var(--m-alpha), transparent);
   border-radius: 0.3em;
 }
 
-[data-overlay="subtle"] [data-m] {
+/* On the text the tint is inset vertically, so it reads as a highlight behind the word rather
+   than a row-tall block, and stays off the glyph overhangs above and below. */
+.word-token[data-m] {
   background-color: transparent;
+  background-image: linear-gradient(
+    color-mix(in oklab, var(--mistake) var(--m-alpha), transparent),
+    color-mix(in oklab, var(--mistake) var(--m-alpha), transparent)
+  );
+  background-size: 100% 74%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Subtle: a dotted underline whose strength and dot size grow with the level (level 1 is still
+   clearly visible at DPR 1 and in dark mode). */
+[data-overlay="subtle"] .word-token[data-m] {
   background-image: radial-gradient(
     circle at center,
-    color-mix(in oklab, var(--mistake) var(--m-alpha), transparent) 0.9px,
-    transparent 1.15px
+    color-mix(in oklab, var(--mistake) var(--m-sub-alpha), transparent) var(--m-dot),
+    transparent calc(var(--m-dot) + 0.35px)
   );
-  background-size: 5px 2px;
+  background-size: 5px calc(var(--m-dot) * 2 + 1px);
   background-repeat: repeat-x;
   background-position: 0 100%;
 }
@@ -261,6 +281,16 @@ main[data-layout] {
   outline: 1.5px solid var(--mistake);
   outline-offset: 1px;
   border-radius: 0.3em;
+}
+
+/* keyboard focus on a word or ayah marker (Tab; Enter / Space = tap). A ring, not an outline, so
+   a session mark's outline stays visible on the focused word. */
+.word-token:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2.5px var(--ring);
+}
+.word-token[data-s]:focus-visible {
+  outline: 1.5px solid var(--mistake);
 }
 
 [data-anchor] {

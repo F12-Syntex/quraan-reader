@@ -68,8 +68,9 @@ export function PageNav({ page, onPrev, onNext }: { page: number; onPrev(): void
       >
         <ChevronLeft className="size-5" />
       </Button>
-      <span className="text-xs tabular-nums text-muted-foreground" aria-live="polite">
-        {page} / {TOTAL_PAGES}
+      {/* The page number is in the header (and the mushaf folio); here it is for screen readers only. */}
+      <span className="sr-only" aria-live="polite">
+        Page {page} of {TOTAL_PAGES}
       </span>
       <Button
         variant="ghost"

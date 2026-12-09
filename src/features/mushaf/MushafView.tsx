@@ -12,10 +12,23 @@ import { GlyphPage, PAGE_ROWS, REF_LINE_EM, ROW_EM } from './GlyphPage';
 import { toArabicDigits } from './SlotHeaders';
 
 /**
- * Column width of the mushaf: min(100% of the reader − 2.5rem, 34rem × fontScale). `cqw` resolves
- * against the `@container` wrapper (the full reader width, scrollbar excluded).
+ * Column width of the flowing (IndoPak / CSS tajweed) page: min(100% of the reader − 2.5rem,
+ * 34rem × fontScale). `cqw` resolves against the `@container` wrapper (the full reader width,
+ * scrollbar excluded).
  */
-const COLUMN = 'min(calc(100cqw - 2.5rem), calc(34rem * var(--mushaf-scale)))';
+const FLOW_COLUMN = 'min(calc(100cqw - 2.5rem), calc(34rem * var(--mushaf-scale)))';
+
+/**
+ * Column width of the glyph page, also fitted to the screen height so a laptop shows the whole
+ * page without scrolling: a 15-row page is ROW_EM × 15 = 28.5 em tall at a font size of
+ * column / ~15.4–15.75 em, i.e. about 1.85 × the column. The height budget is the small viewport
+ * height (stable while mobile browser bars move) minus the header, top padding and folio (8rem).
+ * A floor of 22rem keeps glyphs readable on short windows (they then scroll), and fontScale
+ * multiplies the fitted size, so Text size works wherever the width allows it. On phones in
+ * portrait the width is the limit, as before.
+ */
+const GLYPH_COLUMN =
+  'min(calc(100cqw - 2.5rem), calc(min(34rem, max(22rem, (100svh - 8rem) * 0.54)) * var(--mushaf-scale)))';
 
 /**
  * The Madani page `page` in the current script. Glyph scripts (QPC V2, Tajweed V4 COLR) draw
@@ -48,6 +61,7 @@ export function MushafView({ page }: { page: number }): React.JSX.Element {
   const fontReady = font === 'ready';
   const ready = !failed && !!data && data.p === page && fontReady && (!glyph || fittedFamily === pageFontFamily(page, mode));
   const rows = data?.lines.length ?? (page <= 2 ? 8 : PAGE_ROWS);
+  const COLUMN = glyph ? GLYPH_COLUMN : FLOW_COLUMN;
 
   return (
     <div
@@ -84,7 +98,7 @@ export function MushafView({ page }: { page: number }): React.JSX.Element {
             )}
           </div>
         )}
-        <footer className="pt-6 pb-1 text-center text-[0.8rem] leading-none tabular-nums text-muted-foreground/80" aria-label={`Page ${page}`}>
+        <footer className="pt-4 pb-1 text-center text-[0.8rem] leading-none tabular-nums text-muted-foreground/80" aria-label={`Page ${page}`}>
           <span aria-hidden>{toArabicDigits(page)}</span>
         </footer>
       </div>

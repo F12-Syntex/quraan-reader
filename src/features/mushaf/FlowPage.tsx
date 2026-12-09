@@ -3,6 +3,7 @@
 import { Fragment } from 'react';
 import { TajweedText } from '@/components/quran/TajweedText';
 import { WordToken } from '@/components/quran/WordToken';
+import { endsWithWaqfSign, indopakText } from '@/lib/quran/indopak';
 import type { PageData, Word } from '@/lib/quran/types';
 import { cn } from '@/lib/utils';
 import { BasmalaLine, SurahHeader } from './SlotHeaders';
@@ -45,8 +46,8 @@ function AyahNumber({ word }: { word: Word }): React.JSX.Element {
 }
 
 /**
- * IndoPak / CSS-tajweed rendering of a Madani page: the same words, as justified flowing
- * paragraphs (these scripts have no per-page glyph layout to reproduce).
+ * IndoPak / CSS-tajweed rendering of a Madani page: the same words, as flowing paragraphs
+ * (these scripts have no per-page glyph layout to reproduce).
  */
 export function FlowPage({ data, mode }: { data: PageData; mode: TextMode }): React.JSX.Element {
   const page = data.p;
@@ -71,15 +72,25 @@ export function FlowPage({ data, mode }: { data: PageData; mode: TextMode }): Re
           return <BasmalaLine key={b.key} className={cn('mb-[0.35em] leading-normal', indopak ? 'text-[0.9em]' : 'text-[0.96em]')} />;
         }
         return (
-          <p key={b.key} className="m-0" style={{ textAlign: 'justify', textAlignLast: 'center' }}>
-            {b.words.map((w, i) => (
-              <Fragment key={w.k}>
-                {i > 0 && ' '}
-                <WordToken word={w} page={page} className="mushaf-flow-word px-[0.06em] leading-[1.6]">
-                  {w.e ? <AyahNumber word={w} /> : indopak ? w.i : <TajweedText raw={w.tj} />}
-                </WordToken>
-              </Fragment>
-            ))}
+          // Justified only where lines carry many words (wide columns); on a phone 4–5 words per line
+          // justify into big gaps, so lines are set ragged instead.
+          <p key={b.key} className="m-0 text-start @min-[36rem]:text-justify @min-[36rem]:[text-align-last:center]">
+            {b.words.map((w, i) => {
+              const ip = indopak && !w.e ? indopakText(w.i) : '';
+              return (
+                <Fragment key={w.k}>
+                  {/* a no-break space keeps the ayah number on its verse's last line */}
+                  {i > 0 && (w.e ? '\u00a0' : ' ')}
+                  <WordToken
+                    word={w}
+                    page={page}
+                    className={cn('mushaf-flow-word px-[0.06em] leading-[1.6]', ip && endsWithWaqfSign(ip) && 'waqf-end')}
+                  >
+                    {w.e ? <AyahNumber word={w} /> : indopak ? ip : <TajweedText raw={w.tj} />}
+                  </WordToken>
+                </Fragment>
+              );
+            })}
           </p>
         );
       })}

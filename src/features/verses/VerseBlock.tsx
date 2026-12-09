@@ -5,6 +5,7 @@ import { TajweedText } from '@/components/quran/TajweedText';
 import { WordToken } from '@/components/quran/WordToken';
 import { pageFontFamily, type RenderMode } from '@/lib/fonts/page-fonts';
 import type { FullVerse } from '@/lib/quran/data';
+import { endsWithWaqfSign, indopakText } from '@/lib/quran/indopak';
 import type { Word, WordKey } from '@/lib/quran/types';
 import { useUi } from '@/lib/store/ui';
 import { cn } from '@/lib/utils';
@@ -31,7 +32,7 @@ function WordGap({ glyph }: { glyph: boolean }): React.JSX.Element | string {
 /** The visible text of one word in the current render mode (glyph modes: the page font's code). */
 function wordText(word: Word, mode: RenderMode): React.ReactNode {
   if (isGlyph(mode)) return word.c;
-  if (mode === 'indopak') return word.e ? indopakAyahMarker(word.k) : word.i;
+  if (mode === 'indopak') return word.e ? indopakAyahMarker(word.k) : indopakText(word.i);
   // Uthmanic Hafs draws the ornamented ayah marker by itself from the plain digits.
   return word.e ? word.u : <TajweedText raw={word.tj} />;
 }
@@ -46,8 +47,9 @@ interface ArabicWordProps {
 /** A word through WordToken; a word from a neighbour page gets its own page font family. */
 function ArabicWord({ word, page, viewPage, mode }: ArabicWordProps): React.JSX.Element {
   const text = wordText(word, mode);
+  const waqf = mode === 'indopak' && typeof text === 'string' && !word.e && endsWithWaqfSign(text);
   return (
-    <WordToken word={word} page={page}>
+    <WordToken word={word} page={page} className={waqf ? 'waqf-end' : undefined}>
       {isGlyph(mode) && page !== viewPage ? <span style={{ fontFamily: `'${pageFontFamily(page, mode)}'` }}>{text}</span> : text}
     </WordToken>
   );

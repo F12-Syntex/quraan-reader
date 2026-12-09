@@ -20,7 +20,7 @@ export function readerHref(t: ReaderTarget): string {
 export interface ReaderLocation {
   page: number;                                             // resolved: ?p, else pageOfVerse(?v), else settings.lastPage
   focus: { verseKey: VerseKey; word?: number } | null;      // from ?v/&w
-  goToPage(p: number): void;                                // clamps 1..604, router.replace(readerHref, {scroll:false}), saves lastPage
+  goToPage(p: number): void;                                // clamps 1..604, router.replace(readerHref, {scroll:false}), saves lastPage, scrolls to the top
   next(): void;
   prev(): void;
 }
@@ -66,6 +66,9 @@ export function useReaderLocation(): ReaderLocation {
       pending.current = target;
       setSetting('lastPage', target);
       router.replace(readerHref({ page: target }), { scroll: false });
+      // A page turn starts at the top of the new page. (Only here: `?v=&w=` jumps keep their own
+      // focus scroll, and a reload or Back keeps the browser's restored position.)
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     },
     [router, setSetting],
   );

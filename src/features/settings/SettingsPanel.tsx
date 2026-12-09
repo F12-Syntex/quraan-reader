@@ -9,6 +9,7 @@ import { supportsColrV1 } from '@/lib/fonts/page-fonts';
 import type { Layout, Script } from '@/lib/quran/types';
 import { useSettings, type Settings } from '@/lib/store/settings';
 import { Segmented, type SegmentedOption } from './Segmented';
+import { useIsNarrow } from './useIsDesktop';
 
 const SCRIPTS: readonly SegmentedOption<Script>[] = [
   { value: 'uthmani', label: 'Uthmani' },
@@ -81,6 +82,10 @@ export function SettingsPanel(): React.JSX.Element {
   const { theme, setTheme } = useTheme();
   const themeValue: ThemeChoice = theme === 'light' || theme === 'dark' ? theme : 'system';
   const colr = supportsColrV1();
+  const narrow = useIsNarrow();
+  // The glyph mushaf (Uthmani, colour Tajweed) is fitted to the column, and on a phone the column
+  // is the screen width: a larger size has nowhere to go there.
+  const glyphMushaf = layout === 'mushaf' && (script === 'uthmani' || (script === 'tajweed' && colr));
 
   return (
     <div className="flex flex-col gap-7">
@@ -135,6 +140,12 @@ export function SettingsPanel(): React.JSX.Element {
             بِسْمِ ٱللَّهِ
           </p>
         </div>
+        {glyphMushaf && narrow && (
+          <p className="text-[0.75rem] leading-5 text-muted-foreground" data-size-note>
+            The mushaf page already fills the width of this screen, so it can only get smaller here. Larger sizes apply to verse by
+            verse and to wider screens.
+          </p>
+        )}
       </Section>
 
       <div className="flex flex-col gap-1">
