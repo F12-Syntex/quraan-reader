@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   description: 'A calm Quran reader for memorisation.',
   manifest: '/manifest.webmanifest',
   applicationName: 'Hifz Reader',
+  icons: { apple: [{ url: '/icons/apple-touch-icon.png', sizes: '180x180' }] },
 };
 
 export const viewport: Viewport = {

@@ -4,18 +4,20 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { format } from 'date-fns';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Play, RotateCcw } from 'lucide-react';
 import { toast } from 'sonner';
 import { SurahName } from '@/components/quran/SurahName';
+import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
-import { deleteSession, renameSession } from '@/lib/db/actions';
+import { deleteSession, renameSession, startSession } from '@/lib/db/actions';
 import { sessionMinutes } from '@/lib/db/derive';
-import { useSession, useWordStats } from '@/lib/db/hooks';
+import { useActiveSession, useSession, useWordStats } from '@/lib/db/hooks';
 import type { MistakeEvent, Session } from '@/lib/db/schema';
 import { useSurah } from '@/lib/quran/data';
 import { SURAHS } from '@/lib/quran/meta';
 import { readerHref } from '@/lib/nav';
+import { firstPageOfRange } from '@/lib/db/validate';
 import { DeleteSessionDialog } from './DeleteSessionDialog';
 import { formatMinutes, pagesText, rangeText } from './format';
 import { SessionMistakeRow, type SessionWord } from './SessionMistakeRow';
@@ -115,6 +117,46 @@ function wordsOf(mistakes: MistakeEvent[], stats: ReturnType<typeof useWordStats
   return bySurah;
 }
 
+/**
+ * Back into recitation from a session: "Continue recitation" while it is live (the reader reopens
+ * the last page read), "Recite again" for a finished one (a new session, same range and label).
+ */
+function SessionActions({ session }: { session: Session }): React.JSX.Element | null {
+  const router = useRouter();
+  const active = useActiveSession();
+  const [busy, setBusy] = useState(false);
+  if (active === undefined) return null;
+  const live = session.endedAt === null;
+  if (live || active) {
+    return (
+      <Button asChild className="h-10 rounded-full px-5" data-continue-session>
+        <Link href="/">
+          <Play className="size-4 fill-current" aria-hidden />
+          Continue recitation
+        </Link>
+      </Button>
+    );
+  }
+  const again = async () => {
+    if (busy) return;
+    setBusy(true);
+    try {
+      await startSession({ range: session.range, label: session.label });
+      const page = session.range ? firstPageOfRange(session.range) : session.pages[0];
+      router.push(page !== undefined ? readerHref({ page }) : '/');
+    } catch {
+      setBusy(false);
+      toast.error('Could not start the session');
+    }
+  };
+  return (
+    <Button variant="outline" className="h-10 rounded-full px-5" onClick={again} disabled={busy} data-recite-again>
+      <RotateCcw className="size-4" aria-hidden />
+      Recite again
+    </Button>
+  );
+}
+
 /** One session: stats, editable label, its mistakes in reading order, delete. */
 export function SessionDetail({ id }: { id: string }): React.JSX.Element {
   const router = useRouter();
@@ -204,6 +246,10 @@ export function SessionDetail({ id }: { id: string }): React.JSX.Element {
           </div>
         ))}
       </dl>
+
+      <div className="mt-8">
+        <SessionActions session={session} />
+      </div>
 
       <section className="mt-12" aria-labelledby="session-mistakes">
         <h2 id="session-mistakes" className="mb-3 text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">

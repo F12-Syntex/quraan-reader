@@ -28,11 +28,8 @@ async function register(): Promise<void> {
   reg.active?.postMessage({ type: 'warm', urls: loadedResources() });
 }
 
-/**
- * Registers /sw.js in production builds only, and adds the iOS home-screen icon link (React
- * hoists <link> into <head>; the root layout's metadata has no apple icon).
- */
-export function PwaRegister(): React.JSX.Element {
+/** Registers /sw.js in production builds only (the iOS icon is in the root layout's metadata). */
+export function PwaRegister(): null {
   useEffect(() => {
     if (process.env.NODE_ENV !== 'production' || !('serviceWorker' in navigator)) return;
     const go = () => {
@@ -46,5 +43,5 @@ export function PwaRegister(): React.JSX.Element {
     return () => window.removeEventListener('load', go);
   }, []);
 
-  return <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" sizes="180x180" />;
+  return null;
 }

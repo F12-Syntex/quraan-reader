@@ -48,12 +48,25 @@ function surahResult(id: number, label?: string): JumpResult {
     label: label ?? `${id}. ${s.name}`,
     hint: `${s.meaning} · p. ${s.page}`,
     arabic: s.nameAr,
-    run: { href: readerHref({ page: s.page }) },
+    // the surah's first verse, not its first page: most surahs start mid-page (F8)
+    run: { href: readerHref({ verse: `${id}:1` }) },
   };
 }
 
+/** Common transliterations the names in the data do not match (normalised spellings). */
+const SURAH_ALIASES: Record<string, number> = {
+  yaseen: 36, yasin: 36, yaasin: 36, yaaseen: 36, yasien: 36,
+  fatiha: 1, fatihah: 1, baqara: 2, imran: 3, aleimran: 3, nisa: 4, maida: 5, maidah: 5, anam: 6, araf: 7,
+  tawba: 9, taubah: 9, tauba: 9, kahaf: 18, maryam: 19, taha: 20, nur: 24, noor: 24, furqan: 25,
+  sajda: 32, sajdah: 32, rahman: 55, rehman: 55, waqia: 56, waqiah: 56, waqiya: 56, hadid: 57,
+  mulk: 67, tabarak: 67, muzzammil: 73, muzammil: 73, muddathir: 74, naba: 78, ikhlas: 112,
+  falaq: 113, nas: 114, naas: 114,
+};
+const JUZ_ALIASES: Record<string, number> = { amma: 30, juzamma: 30, tabarakjuz: 29, juztabarak: 29, qadsami: 28, juzqadsami: 28 };
+
 function scoreSurah(e: SurahIndex, q: string): number {
   if (!q) return 0;
+  if (SURAH_ALIASES[q] === e.id) return 90;
   if (e.bare === q || e.name === q) return 100;
   if (e.bare.startsWith(q) || e.name.startsWith(q)) return 80;
   const qa = q.replace(/^ال/, '');
@@ -94,7 +107,7 @@ function juzResult(j: number): JumpResult {
     group: 'Go to',
     label: `Juz ${j}`,
     hint: `Starts at ${juz.verse} · p. ${juz.page}`,
-    run: { href: readerHref({ page: juz.page }) },
+    run: { href: readerHref({ verse: juz.verse }) },
   };
 }
 
@@ -148,6 +161,8 @@ export function searchJump(raw: string): JumpResult[] {
 
   const q = normalize(query);
   if (!q) return [];
+  const juzAlias = JUZ_ALIASES[q];
+  if (juzAlias) return [juzResult(juzAlias)];
   const surahs = INDEX.map((e) => ({ e, score: scoreSurah(e, q) }))
     .filter((x) => x.score > 0)
     .sort((a, b) => b.score - a.score || a.e.id - b.e.id)

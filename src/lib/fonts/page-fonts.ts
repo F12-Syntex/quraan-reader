@@ -120,7 +120,18 @@ export function pageFontFamily(page: number, mode: GlyphMode): string {
   return `p${page}-${mode === 'qpc' ? 'v2' : 'v4'}`;
 }
 
-function pageFontUrl(page: number, mode: GlyphMode): string {
+/**
+ * Where the 1,208 per-page fonts (~145 MB, most of the static export) come from. Unset (default):
+ * self-hosted, `/fonts/qpc-v2/p{N}.woff2` and `/fonts/tajweed-v4/p{N}.woff2` from public/fonts.
+ * Set at build time, e.g. NEXT_PUBLIC_FONT_BASE=https://verses.quran.foundation/fonts/quran/hafs,
+ * they load from that base in the Quran Foundation CDN layout (`v2/woff2/p{N}.woff2`,
+ * `v4/colrv1/woff2/p{N}.woff2`, CORS-enabled) and `npm run build` leaves them out of `out/`
+ * (scripts/prune-page-fonts.cjs). The small text fonts stay self-hosted either way.
+ */
+const FONT_BASE = (process.env.NEXT_PUBLIC_FONT_BASE ?? '').trim().replace(/\/+$/, '');
+
+export function pageFontUrl(page: number, mode: GlyphMode): string {
+  if (FONT_BASE) return mode === 'qpc' ? `${FONT_BASE}/v2/woff2/p${page}.woff2` : `${FONT_BASE}/v4/colrv1/woff2/p${page}.woff2`;
   return mode === 'qpc' ? `/fonts/qpc-v2/p${page}.woff2` : `/fonts/tajweed-v4/p${page}.woff2`;
 }
 

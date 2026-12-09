@@ -12,6 +12,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { useActiveSession } from '@/lib/db/hooks';
 import { useReaderLocation } from '@/lib/nav';
 import { juzOfPage, surahsOfPage } from '@/lib/quran/meta';
 import { useSettings } from '@/lib/store/settings';
@@ -42,6 +43,22 @@ function ReaderTitle(): React.JSX.Element {
         Juz {juzOfPage(page)} · Page {page}
       </span>
     </button>
+  );
+}
+
+/** Off the reader, while a session runs: the way back to it (the reader reopens the last page). */
+function LiveSessionLink(): React.JSX.Element | null {
+  const active = useActiveSession();
+  if (!active) return null;
+  return (
+    <Link
+      href="/"
+      className="flex h-10 items-center gap-2 rounded-full border border-border bg-card px-3.5 text-sm text-foreground transition-colors hover:bg-muted"
+      data-live-session-link
+    >
+      <span className="size-2 rounded-full bg-foreground/70" aria-hidden />
+      Continue recitation
+    </Link>
   );
 }
 
@@ -92,7 +109,7 @@ export function AppHeader(): React.JSX.Element {
           </DropdownMenu>
         </div>
 
-        <div className="flex min-w-0 justify-center">{isReader && <ReaderTitle />}</div>
+        <div className="flex min-w-0 justify-center">{isReader ? <ReaderTitle /> : <LiveSessionLink />}</div>
 
         <div className="flex items-center justify-end gap-0.5">
           {isReader && (

@@ -172,8 +172,8 @@ async function settingsAndPalette(browser) {
   const selected = (await page.locator('[cmdk-item][aria-selected="true"]').innerText()).replace(/\s+/g, ' ');
   check(/Al-Kahf/.test(first) && /Al-Kahf/.test(selected), `kahf -> first item Al-Kahf (${first})`);
   await page.keyboard.press('Enter');
-  await page.waitForURL((u) => u.search === '?p=293', { timeout: T });
-  check(true, 'kahf, Enter -> /?p=293');
+  await page.waitForURL((u) => u.search === '?v=18:1', { timeout: T });
+  check(true, 'kahf, Enter -> /?v=18:1 (the surah, not just its first page)');
   await page.waitForSelector('[data-jump-palette]', { state: 'detached', timeout: T });
 
   // "/" opens; p 50 / j 30 / bare number
@@ -185,8 +185,8 @@ async function settingsAndPalette(browser) {
   await page.keyboard.type('j 30');
   check(/Juz 30/.test(await page.locator('[cmdk-item][aria-selected="true"]').innerText()), 'j 30 -> Juz 30');
   await page.keyboard.press('Enter');
-  await page.waitForURL((u) => u.search === '?p=582', { timeout: T });
-  check(true, 'j 30 -> /?p=582');
+  await page.waitForURL((u) => u.search === '?v=78:1', { timeout: T });
+  check(true, 'j 30 -> /?v=78:1 (page 582)');
   await page.waitForSelector('[data-jump-palette]', { state: 'detached', timeout: T });
   await page.keyboard.press('Control+k');
   await page.waitForSelector('[data-jump-palette]', { state: 'visible', timeout: T });
