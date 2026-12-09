@@ -144,12 +144,9 @@ export function WordInteractionLayer({ children }: { children: React.ReactNode }
         const { session, replaced } = await liveSession(s);
         vibrate(12);
         const added = await markRange(words, session?.id ?? null);
-        if (added.length === 0) {
-          infoToast('Those words are already marked in this session.');
-          return;
-        }
+        if (added.length === 0) return;
         const ids = added.map((e) => e.id);
-        const msg = `${plural(added.length, 'word')} marked`;
+        const msg = `Marked ${plural(added.length, 'word')}`;
         undoToast(replaced ? `${msg} · ${NEW_SESSION_NOTE}` : msg, () => {
           deleteMistakes(ids).catch(saveFailed);
         });

@@ -283,6 +283,8 @@ export function toggleSessionMistake(wordKey: WordKey, page: number, sessionId: 
 //   removeLatestSessionMistake(wordKey, sessionId) for the live mark list.
 export function markRange(words: { wordKey: WordKey; page: number }[], sessionId: string | null): Promise<MistakeEvent[]>;
 //   adds one event per word not already marked in this session; returns only the added events.
+//   T16 (lead decision): adds one event per word every time, already-marked words included;
+//   the returned events are one Undo batch ("Marked N words · Undo").
 export function deleteMistakes(ids: string[]): Promise<void>;
 export function removeWordMistakes(wordKey: WordKey): Promise<number>;        // all events of a word; returns count
 export function startSession(i?: { range?: SessionRange | null; label?: string }): Promise<Session>;  // finishes any active session first
@@ -344,7 +346,7 @@ export function importBackup(file: BackupFile): Promise<{ sessionsAdded: number;
 - **Tests (Vitest + fake-indexeddb), required:**
   - `toggleSessionMistake` twice → 0 events; same word in two sessions → count 2, `sessions` 2.
     (T16: now `addSessionMistake` twice → 2 events, count 2; `removeLatestSessionMistake` removes one.)
-  - `markRange` skips words already marked in the session; whole range is atomic.
+  - `markRange` skips words already marked in the session; whole range is atomic. (T16: no longer skips; every word gets one more mark.)
   - `deleteSession(id,{deleteMistakes:false})` keeps events with `sessionId === null`;
     `{deleteMistakes:true}` removes exactly that session's events.
   - `startSession` while one is active → previous has `endedAt` set; exactly one active.

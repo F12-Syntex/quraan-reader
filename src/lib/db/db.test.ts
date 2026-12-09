@@ -3,6 +3,7 @@ import Dexie from 'dexie';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   addSessionMistake,
+  deleteMistakes,
   deleteSession,
   finishSession,
   markMistake,
@@ -187,7 +188,7 @@ describe('markMistake / undo / remove', () => {
 });
 
 describe('markRange', () => {
-  it('skips words already marked in the session and returns only added events', async () => {
+  it('adds one mark per word every time, even for words already marked in the session', async () => {
     const s = await startSession();
     await addSessionMistake('1:2:2', 1, s.id);
     const added = await markRange(
@@ -199,8 +200,15 @@ describe('markRange', () => {
       ],
       s.id,
     );
-    expect(added.map((e) => e.wordKey)).toEqual(['1:2:1', '1:2:3']);
-    expect(await db.mistakes.count()).toBe(3);
+    expect(added.map((e) => e.wordKey)).toEqual(['1:2:1', '1:2:2', '1:2:3']);
+    expect(await db.mistakes.count()).toBe(4);
+    const again = await markRange([{ wordKey: '1:2:1', page: 1 }, { wordKey: '1:2:2', page: 1 }], s.id);
+    expect(again).toHaveLength(2);
+    expect(await db.mistakes.where('wordKey').equals('1:2:2').count()).toBe(3);
+    // Undo of a batch removes exactly that batch
+    await deleteMistakes(again.map((e) => e.id));
+    expect(await db.mistakes.count()).toBe(4);
+    expect(await db.mistakes.where('wordKey').equals('1:2:2').count()).toBe(2);
   });
 
   it('is all-or-nothing: an invalid key writes nothing', async () => {

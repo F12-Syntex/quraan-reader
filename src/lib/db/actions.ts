@@ -117,8 +117,8 @@ export async function removeLatestSessionMistake(wordKey: WordKey, sessionId: st
 }
 
 /**
- * Adds one event per word not already marked in this session (duplicates in the input count once).
- * With sessionId null only input duplicates are skipped. All-or-nothing. Returns the added events.
+ * Adds one event per word in the range, including words already marked in this session (a word
+ * listed twice in the input counts once). All-or-nothing. Returns the added events (one Undo batch).
  */
 export async function markRange(words: { wordKey: WordKey; page: number }[], sessionId: string | null): Promise<MistakeEvent[]> {
   const at = Date.now();
@@ -132,15 +132,9 @@ export async function markRange(words: { wordKey: WordKey; page: number }[], ses
     unique.push(w);
   }
   return db.transaction('rw', db.mistakes, db.sessions, async () => {
-    let already = new Set<WordKey>();
-    if (sessionId !== null) {
-      await bumpSession(sessionId, at);
-      const rows = await db.mistakes.where('sessionId').equals(sessionId).toArray();
-      already = new Set(rows.map((r) => r.wordKey));
-    }
-    const added = unique
-      .filter((w) => !already.has(w.wordKey))
-      .map((w) => buildEvent({ wordKey: w.wordKey, page: w.page, sessionId, at }));
+    // Like single taps (T16): every word in the range gets one more mark, even if already marked.
+    if (sessionId !== null) await bumpSession(sessionId, at);
+    const added = unique.map((w) => buildEvent({ wordKey: w.wordKey, page: w.page, sessionId, at }));
     if (added.length) await db.mistakes.bulkAdd(added);
     return added;
   }).then((added) => {

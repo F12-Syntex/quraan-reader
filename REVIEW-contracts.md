@@ -30,7 +30,7 @@ Integration gate on the single tree: typecheck, lint, test, build → pass;
   reach ×2, ×3 in one run), with toast "Marked ×N · Undo". Accidental marks are removed with
   Undo, and individual marks can also be removed from the live session's mistake list (session
   bar → expand) without leaving the session. Tap-again-to-unmark is removed.
-  Resolved (T16): `addSessionMistake` (count returned) and `removeLatestSessionMistake` in actions.ts with Vitest cases; toast "Marked ×N · Undo"; `LiveMarks` list behind the session bar toggle with a − per word and Undo; `toggleSessionMistake` removed; memorise.cjs updated and passing.
+  Resolved (T16): `addSessionMistake` (count returned) and `removeLatestSessionMistake` in actions.ts with Vitest cases; toast "Marked ×N · Undo"; `LiveMarks` list behind the session bar toggle with a − per word and Undo; `toggleSessionMistake` removed; memorise.cjs updated and passing. Follow-up decision: a range in a session also adds one mark per word every time ("Marked N words · Undo", Undo removes that batch); Vitest and memorise.cjs cover it.
 - **Font hosting switch (P2).** `out/` is ~163 MB because page fonts are self-hosted. Add an
   optional `NEXT_PUBLIC_FONT_BASE` (default: self-hosted `/fonts`) so the deploy can point at
   `https://verses.quran.foundation/fonts/quran/hafs/...`-equivalent paths if the host rejects

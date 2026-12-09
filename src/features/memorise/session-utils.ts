@@ -6,7 +6,17 @@ import type { Session, SessionRange } from '@/lib/db/schema';
 import { JUZS, pagesOfJuz, SURAHS } from '@/lib/quran/meta';
 
 /** Toasts from this feature share one slot, so a new mark replaces the previous "Undo". */
-export const MEMORISE_TOAST_ID = 'memorise';
+/**
+ * One memorise toast at a time, each with a fresh id: sonner drops a toast created with the id of
+ * one that is still animating out, which lost the Undo of a range started right after a mark.
+ */
+let toastSeq = 0;
+let currentToastId: string | null = null;
+function nextToastId(): string {
+  if (currentToastId) toast.dismiss(currentToastId);
+  currentToastId = `memorise-${++toastSeq}`;
+  return currentToastId;
+}
 const UNDO_TOAST_MS = 2500;
 
 /**
@@ -20,7 +30,7 @@ const CLASSES = { actionButton: 'pointer-events-auto', cancelButton: 'pointer-ev
 /** `top`: for toasts raised from the open live-marks panel, which fills the space above the bar. */
 export function undoToast(message: string, onUndo: () => void, opts?: { top?: boolean }): void {
   toast(message, {
-    id: MEMORISE_TOAST_ID,
+    id: nextToastId(),
     duration: UNDO_TOAST_MS,
     position: opts?.top ? 'top-center' : undefined,
     style: opts?.top ? { pointerEvents: 'none' } : LIFT,
@@ -30,18 +40,18 @@ export function undoToast(message: string, onUndo: () => void, opts?: { top?: bo
 }
 
 export function infoToast(message: string, opts?: { action?: { label: string; onClick(): void }; duration?: number }): void {
-  toast(message, { id: MEMORISE_TOAST_ID, duration: opts?.duration ?? 4000, style: LIFT, classNames: CLASSES, action: opts?.action });
+  toast(message, { id: nextToastId(), duration: opts?.duration ?? 4000, style: LIFT, classNames: CLASSES, action: opts?.action });
 }
 
 /** Clears this feature's toast (e.g. so the range chip never sits under a stale "Marked · Undo"). */
 export function dismissMemoriseToast(): void {
-  toast.dismiss(MEMORISE_TOAST_ID);
+  if (currentToastId) toast.dismiss(currentToastId);
 }
 
 /** Never fail silently when a write did not reach IndexedDB. */
 export function saveFailed(e: unknown): void {
   console.warn('memorise: write failed', e);
-  toast.error('Could not save that change. Please try again.', { id: MEMORISE_TOAST_ID, style: LIFT, duration: 5000 });
+  toast.error('Could not save that change. Please try again.', { id: nextToastId(), style: LIFT, duration: 5000 });
 }
 
 export function rangeLabel(range: SessionRange | null | undefined): string | null {

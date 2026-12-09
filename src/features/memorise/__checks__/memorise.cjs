@@ -79,6 +79,9 @@ async function openReader(page, route = '/?p=50') {
 }
 
 const events = (page) => page.evaluate(() => window.__hifz.db.mistakes.toArray());
+/** The front toast (a replaced one may still be in the DOM, animating out) and its Undo button. */
+const liveToast = (page, text) => page.locator('[data-sonner-toast][data-front="true"]', { hasText: text });
+const liveUndo = (page) => page.locator('[data-sonner-toast][data-front="true"]').getByRole('button', { name: 'Undo' });
 const sessions = (page) => page.evaluate(() => window.__hifz.db.sessions.toArray());
 
 async function waitCount(page, n, label) {
@@ -145,13 +148,13 @@ async function desktopPass(browser, theme) {
     const [e1] = await events(page);
     assert(e1.wordKey === A && e1.sessionId === sid, `event mismatch ${JSON.stringify(e1)}`);
     await waitSel(page, 'main [data-s]', 1, 'click A');
-    await page.getByText('Marked', { exact: true }).waitFor({ timeout: 3000 });
+    await liveToast(page, /^Marked(Undo)?$/).waitFor({ timeout: 3000 });
     await shot(page, `${tag}-02-marked-toast`);
 
     // tap A again -> a second mark on A (every tap is a mark), "Marked ×2"
     await word(page, A).click();
     await waitCount(page, 2, 'click A again');
-    await page.getByText('Marked ×2', { exact: true }).waitFor({ timeout: 3000 });
+    await liveToast(page, 'Marked ×2').waitFor({ timeout: 3000 });
     await waitSel(page, 'main [data-s]', 1, 'click A again');
     assert((await events(page)).every((e) => e.wordKey === A && e.sessionId === sid), 'both marks on A in this session');
 
@@ -180,12 +183,26 @@ async function desktopPass(browser, theme) {
     assert(JSON.stringify(rangeKeys) === JSON.stringify(keys.slice(10, 14).sort()), `range words ${rangeKeys} != ${keys.slice(10, 14)}`);
     await waitSel(page, 'main [data-anchor]', 0, 'anchor cleared');
     await waitSel(page, 'main [data-s]', 4, 'range marked');
-    await page.getByText('4 words marked').waitFor({ timeout: 3000 });
+    await liveToast(page, 'Marked 4 words').waitFor({ timeout: 3000 });
     await shot(page, `${tag}-04-range-toast`);
+    const firstBatch = (await events(page)).map((e) => e.id).sort();
 
-    // Undo in the toast -> 0
-    await page.getByRole('button', { name: 'Undo' }).click();
-    await waitCount(page, 0, 'undo range');
+    // the same range again adds one more mark per word (T16 decision) -> 8
+    await word(page, A).click({ modifiers: ['Shift'] });
+    await waitSel(page, 'main [data-anchor]', 1, 'shift-click A again');
+    await word(page, D).click();
+    await waitCount(page, 8, 'range A..D again adds 4 more');
+    await liveToast(page, 'Marked 4 words').waitFor({ timeout: 3000 });
+
+    // Undo in the toast removes exactly the second batch -> 4, the first batch's ids
+    await liveUndo(page).click();
+    await waitCount(page, 4, 'undo second range');
+    const left = (await events(page)).map((e) => e.id).sort();
+    assert(JSON.stringify(left) === JSON.stringify(firstBatch), 'undo removed marks outside its batch');
+
+    // clear the first batch (harness) -> 0
+    await page.evaluate((ids) => window.__hifz.actions.deleteMistakes(ids), firstBatch);
+    await waitCount(page, 0, 'clear first range');
 
     // Esc cancels a pending range
     await word(page, A).click({ modifiers: ['Shift'] });
@@ -259,8 +276,8 @@ async function desktopPass(browser, theme) {
     await page.getByRole('alertdialog').getByRole('button', { name: 'Clear marks' }).click();
     await waitCount(page, 5, 'clear marks of B');
     // Clear marks has Undo: the two rows come back exactly
-    await page.getByText('Cleared 2 marks').waitFor({ timeout: 3000 });
-    await page.getByRole('button', { name: 'Undo' }).click();
+    await liveToast(page, 'Cleared 2 marks').waitFor({ timeout: 3000 });
+    await liveUndo(page).click();
     await waitCount(page, 7, 'undo clear marks');
     await page.waitForTimeout(300);
     await word(page, B).click();
@@ -420,8 +437,8 @@ async function mobilePass(browser, theme) {
     // tap a marked word again = a second mark ("Marked ×2"); Undo in the toast removes just that one
     await page.tap(`main [data-word-key="${keys[8]}"]`);
     await waitCount(page, 7, 'second mark');
-    await page.getByText('Marked ×2', { exact: true }).waitFor();
-    await page.getByRole('button', { name: 'Undo' }).tap();
+    await liveToast(page, 'Marked ×2').waitFor();
+    await liveUndo(page).tap();
     await waitCount(page, 6, 'undo second mark');
     await waitSel(page, 'main [data-s]', 6, 'undo second mark');
 
