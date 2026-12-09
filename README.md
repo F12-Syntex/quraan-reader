@@ -87,7 +87,7 @@ the build:
 NEXT_PUBLIC_FONT_BASE=https://verses.quran.foundation/fonts/quran/hafs
 ```
 
-With it set, `npm run build` leaves the page fonts out of `out/` (about 18 MB remains) and the
+With it set, `npm run build` leaves the page fonts out of `out/` (about 20 MB remains) and the
 browser fetches each page's font from the CDN the first time that page is opened; the service
 worker then keeps it for offline use. The small text fonts (Uthmanic Hafs, IndoPak, surah
 names) stay self-hosted either way.

@@ -343,6 +343,7 @@ export function importBackup(file: BackupFile): Promise<{ sessionsAdded: number;
 
 - **Tests (Vitest + fake-indexeddb), required:**
   - `toggleSessionMistake` twice → 0 events; same word in two sessions → count 2, `sessions` 2.
+    (T16: now `addSessionMistake` twice → 2 events, count 2; `removeLatestSessionMistake` removes one.)
   - `markRange` skips words already marked in the session; whole range is atomic.
   - `deleteSession(id,{deleteMistakes:false})` keeps events with `sessionId === null`;
     `{deleteMistakes:true}` removes exactly that session's events.
@@ -574,7 +575,7 @@ Per-task gate: `npm run typecheck && npm run lint` + the smoke commands listed (
 
 ## T9 — Memorise layer: sessions, tap-to-mark, range, undo
 - **Tier:** implementer · **Risk:** HIGH (writes user history) · **Owns:** `src/features/memorise/**` · **Status:** done
-- **Consumes:** actions (`toggleSessionMistake`, `markMistake`, `markRange`, `undoMistake`,
+- **Consumes:** actions (`toggleSessionMistake` (T16: `addSessionMistake`, `removeLatestSessionMistake`), `markMistake`, `markRange`, `undoMistake`,
   `deleteMistakes`, `removeWordMistakes`, `startSession`, `finishSession`, `requestPersistence`),
   `useActiveSession`, `useSessionWordKeys`, `useWordStat`, `useUi`, `useReaderLocation`,
   `SURAHS`, `JUZS`, `pagesOfJuz`, `readerHref`, `fetchPage`.
