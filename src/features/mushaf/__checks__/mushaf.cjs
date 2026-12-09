@@ -1,0 +1,212 @@
+#!/usr/bin/env node
+/**
+ * Mushaf renderer checks (T7). Needs a running server.
+ *
+ *   node src/features/mushaf/__checks__/mushaf.cjs [--base http://localhost:3101]
+ *
+ * - page 50: 15 rows, row 1 = surah slot, row 2 = basmala; [data-word-key] count = words.length
+ * - glyph modes (uthmani, tajweed) x widths 390/1440: every text row has scrollWidth <= clientWidth + 1,
+ *   non-centred rows span the column within 2 px, centred rows are centred
+ * - pages 1, 2, 77, 604: one row per line slot, rows fit
+ * - live resize 1440 -> 390 re-fits without overflow; ArrowLeft page turn lands ready on page 51
+ * - seeded data: at least one [data-m]
+ * - page font delayed 2 s: no glyph text visible and the reader is not ready meanwhile
+ * Exits 1 on any failure, pageerror or console.error.
+ */
+const { chromium } = require('playwright');
+
+const args = process.argv.slice(2);
+const baseIdx = args.indexOf('--base');
+const base = (baseIdx >= 0 && args[baseIdx + 1] ? args[baseIdx + 1] : 'http://localhost:3101').replace(/\/$/, '');
+const HEIGHT = { 390: 844, 1440: 900 };
+let failures = 0;
+
+function check(cond, msg) {
+  if (cond) console.log(`  ok   ${msg}`);
+  else {
+    failures++;
+    console.log(`  FAIL ${msg}`);
+  }
+}
+
+async function open(browser, { width = 390, script = 'uthmani', theme = 'light', route = '/?p=50', beforeGoto } = {}) {
+  const context = await browser.newContext({ viewport: { width, height: HEIGHT[width] }, colorScheme: theme });
+  const settings = { state: { script, layout: 'mushaf', fontScale: 1, showTranslation: true, showWordByWord: false, mistakeOverlay: 'full', lastPage: 1 }, version: 1 };
+  await context.addInitScript(
+    ([s, t]) => {
+      localStorage.setItem('hifz-settings', s);
+      localStorage.setItem('theme', t);
+    },
+    [JSON.stringify(settings), theme],
+  );
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
+  page.on('console', (m) => m.type() === 'error' && errors.push(`console.error: ${m.text()}`));
+  if (beforeGoto) await beforeGoto(page);
+  await page.goto(base + route, { waitUntil: 'domcontentloaded' });
+  return { context, page, errors };
+}
+
+const ready = (page) => page.waitForSelector('[data-reader-ready="true"]', { timeout: 20000, state: 'attached' });
+
+/** Row geometry of the rendered glyph page. */
+function rowReport(page) {
+  return page.evaluate(() => {
+    const root = document.querySelector('[data-glyph-page]');
+    if (!root) return null;
+    const rows = [...root.children].map((r) => {
+      const kind = r.getAttribute('data-row');
+      const rect = r.getBoundingClientRect();
+      const tokens = [...r.querySelectorAll('[data-word-key]')].map((t) => t.getBoundingClientRect());
+      const left = tokens.length ? Math.min(...tokens.map((t) => t.left)) : rect.left;
+      const right = tokens.length ? Math.max(...tokens.map((t) => t.right)) : rect.right;
+      return {
+        kind,
+        line: Number(r.getAttribute('data-line')),
+        centered: r.hasAttribute('data-centered'),
+        scrollWidth: r.scrollWidth,
+        clientWidth: r.clientWidth,
+        span: right - left,
+        leftGap: left - rect.left,
+        rightGap: rect.right - right,
+      };
+    });
+    return { rows, words: root.querySelectorAll('[data-word-key]').length };
+  });
+}
+
+function checkRows(report, label) {
+  const text = report.rows.filter((r) => r.kind === 'text');
+  const overflow = text.filter((r) => r.scrollWidth > r.clientWidth + 1);
+  check(overflow.length === 0, `${label}: no text row overflows (${overflow.map((r) => r.line).join(',') || 'none'})`);
+  const loose = text.filter((r) => !r.centered && Math.abs(r.span - r.clientWidth) > 2);
+  check(loose.length === 0, `${label}: non-centred rows span the column within 2px${loose.length ? ` (bad: ${loose.map((r) => `${r.line}:${(r.clientWidth - r.span).toFixed(1)}`).join(' ')})` : ''}`);
+  const offCentre = text.filter((r) => r.centered && Math.abs(r.leftGap - r.rightGap) > 2);
+  check(offCentre.length === 0, `${label}: centred rows are centred`);
+}
+
+async function main() {
+  const browser = await chromium.launch();
+  const pageData = async (p) => (await fetch(`${base}/data/page/${p}.json`)).json();
+  try {
+    const p50 = await pageData(50);
+
+    for (const script of ['uthmani', 'tajweed']) {
+      for (const width of [390, 1440]) {
+        const label = `p50 ${script} ${width}`;
+        console.log(label);
+        const { context, page, errors } = await open(browser, { width, script, theme: width === 390 ? 'dark' : 'light' });
+        await ready(page);
+        const report = await rowReport(page);
+        check(!!report, `${label}: glyph page rendered`);
+        if (report) {
+          check(report.rows.length === 15, `${label}: 15 rows (got ${report.rows.length})`);
+          check(report.rows[0].kind === 'surah' && report.rows[1].kind === 'basmala', `${label}: row 1 surah slot, row 2 basmala`);
+          check(report.words === p50.words.length, `${label}: [data-word-key] count ${report.words} = words.length ${p50.words.length}`);
+          checkRows(report, label);
+        }
+        check(errors.length === 0, `${label}: no console errors ${errors.join(' | ')}`);
+        await context.close();
+      }
+    }
+
+    for (const p of [1, 2, 77, 604]) {
+      const label = `p${p} uthmani 390`;
+      console.log(label);
+      const data = await pageData(p);
+      const { context, page, errors } = await open(browser, { route: `/?p=${p}` });
+      await ready(page);
+      const report = await rowReport(page);
+      check(report && report.rows.length === data.lines.length, `${label}: ${data.lines.length} rows`);
+      check(report && report.words === data.words.length, `${label}: every word rendered once`);
+      if (report) checkRows(report, label);
+      check(errors.length === 0, `${label}: no console errors ${errors.join(' | ')}`);
+      await context.close();
+    }
+
+    {
+      const label = 'resize + page turn';
+      console.log(label);
+      const { context, page, errors } = await open(browser, { width: 1440 });
+      await ready(page);
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+      checkRows(await rowReport(page), `${label}: after resize to 390`);
+      await page.keyboard.press('ArrowLeft');
+      await page.waitForFunction(() => document.querySelector('[data-reader-ready="true"]')?.getAttribute('data-page') === '51', null, { timeout: 20000 });
+      checkRows(await rowReport(page), `${label}: page 51`);
+      check(errors.length === 0, `${label}: no console errors ${errors.join(' | ')}`);
+      await context.close();
+    }
+
+    {
+      const label = 'seeded overlay';
+      console.log(label);
+      const { context, page, errors } = await open(browser);
+      await page.waitForFunction(() => !!window.__hifz, null, { timeout: 20000 });
+      await page.evaluate(() => window.__hifz.seedDemo());
+      await page.reload({ waitUntil: 'domcontentloaded' });
+      await ready(page);
+      await page.waitForSelector('[data-m]', { timeout: 5000, state: 'attached' }).catch(() => {});
+      const marked = await page.locator('[data-m]').count();
+      check(marked > 0, `${label}: [data-m] present (${marked})`);
+      await page.evaluate(() => window.__hifz.clearAll());
+      check(errors.length === 0, `${label}: no console errors ${errors.join(' | ')}`);
+      await context.close();
+    }
+
+    for (const script of ['uthmani', 'tajweed']) {
+      const label = `delayed font ${script}`;
+      console.log(label);
+      const dir = script === 'uthmani' ? 'qpc-v2' : 'tajweed-v4';
+      let released = false;
+      const { context, page, errors } = await open(browser, {
+        script,
+        beforeGoto: (pg) =>
+          pg.route(`**/fonts/${dir}/p50.woff2`, async (route) => {
+            await new Promise((r) => setTimeout(r, 2000));
+            released = true;
+            await route.continue();
+          }),
+      });
+      const samples = [];
+      const t0 = Date.now();
+      while (!released && Date.now() - t0 < 4000) {
+        samples.push(
+          await page.evaluate(() => {
+            const tokens = [...document.querySelectorAll('[data-glyph-page] [data-word-key]')];
+            const visible = tokens.filter((t) => getComputedStyle(t).visibility !== 'hidden').length;
+            return {
+              tokens: tokens.length,
+              visible,
+              mounted: !!document.querySelector('[data-reader-ready]'),
+              ready: !!document.querySelector('[data-reader-ready="true"]'),
+              skeleton: !!document.querySelector('[data-skeleton]'),
+            };
+          }),
+        );
+        await page.waitForTimeout(150);
+      }
+      check(samples.length >= 5, `${label}: sampled ${samples.length} times during the delay`);
+      check(samples.every((s) => s.visible === 0), `${label}: no glyph text visible while the font loads`);
+      check(samples.every((s) => !s.ready), `${label}: reader not ready while the font loads`);
+      const mounted = samples.filter((s) => s.mounted);
+      check(mounted.length >= 3 && mounted.every((s) => s.skeleton), `${label}: skeleton shown while the font loads (${mounted.length} samples after mount)`);
+      await ready(page);
+      const after = await page.evaluate(() => [...document.querySelectorAll('[data-glyph-page] [data-word-key]')].every((t) => getComputedStyle(t).visibility === 'visible'));
+      check(after, `${label}: glyphs visible once ready`);
+      check(errors.length === 0, `${label}: no console errors ${errors.join(' | ')}`);
+      await context.close();
+    }
+  } finally {
+    await browser.close();
+  }
+  console.log(failures ? `${failures} check(s) failed` : 'all mushaf checks passed');
+  process.exit(failures ? 1 : 0);
+}
+
+main().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});

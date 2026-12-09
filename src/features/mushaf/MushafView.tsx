@@ -1,57 +1,93 @@
 'use client';
 
-// PLACEHOLDER (Phase 1, T6). T7 replaces this file; keep the export name and props.
-// Renders the page's words as plain Uthmani text through WordToken and sets data-reader-ready
-// only when page data and fonts are ready (the ready contract).
-
+import { useCallback, useEffect, useState } from 'react';
 import { PageSkeleton } from '@/components/quran/PageSkeleton';
 import { ReaderError } from '@/components/quran/ReaderError';
-import { SurahName } from '@/components/quran/SurahName';
-import { WordToken } from '@/components/quran/WordToken';
-import { retryPageFont, usePageFont } from '@/lib/fonts/page-fonts';
-import { usePage } from '@/lib/quran/data';
+import { pageFontFamily, retryPageFont, usePageFont, useRenderMode } from '@/lib/fonts/page-fonts';
+import { TOTAL_PAGES } from '@/lib/quran/meta';
+import { prefetchPage, usePage } from '@/lib/quran/data';
+import { useSettings } from '@/lib/store/settings';
+import { FlowPage } from './FlowPage';
+import { GlyphPage, PAGE_ROWS, REF_LINE_EM, ROW_EM } from './GlyphPage';
+import { toArabicDigits } from './SlotHeaders';
 
+/**
+ * Column width of the mushaf: min(100% of the reader − 2.5rem, 34rem × fontScale). `cqw` resolves
+ * against the `@container` wrapper (the full reader width, scrollbar excluded).
+ */
+const COLUMN = 'min(calc(100cqw - 2.5rem), calc(34rem * var(--mushaf-scale)))';
+
+/**
+ * The Madani page `page` in the current script. Glyph scripts (QPC V2, Tajweed V4 COLR) draw
+ * the exact 15-line page; IndoPak and CSS tajweed flow the same words as justified text. Nothing
+ * is shown in the page's glyphs until its font is ready: a skeleton stands in, and font errors
+ * show a retry — never a fallback font.
+ */
 export function MushafView({ page }: { page: number }): React.JSX.Element {
+  const mode = useRenderMode();
+  const fontScale = useSettings((s) => s.fontScale);
   const { data, error, retry } = usePage(page);
-  const font = usePageFont(page, 'tajweed-css');
-  if (error || font === 'error') {
-    return (
-      <ReaderError
-        onRetry={() => {
-          retry();
-          retryPageFont(page, 'tajweed-css');
-        }}
-      />
-    );
-  }
-  const ready = !!data && font === 'ready';
+  const font = usePageFont(page, mode);
+  const glyph = mode === 'qpc' || mode === 'tajweed-colr';
+  const [fittedFamily, setFittedFamily] = useState<string | null>(null);
+  const onFitted = useCallback((family: string | null) => setFittedFamily(family), []);
+
+  // Neighbour pages' data (their fonts are preloaded by usePageFont) so a page turn is instant.
+  useEffect(() => {
+    if (!data) return;
+    if (page > 1) prefetchPage(page - 1);
+    if (page < TOTAL_PAGES) prefetchPage(page + 1);
+  }, [data, page]);
+
+  const onRetry = useCallback(() => {
+    retry();
+    retryPageFont(page, mode);
+  }, [retry, page, mode]);
+
+  const failed = !!error || font === 'error';
+  const fontReady = font === 'ready';
+  const ready = !failed && !!data && data.p === page && fontReady && (!glyph || fittedFamily === pageFontFamily(page, mode));
+  const rows = data?.lines.length ?? (page <= 2 ? 8 : PAGE_ROWS);
+
   return (
-    <div className="mx-auto max-w-[34rem] px-5 pt-6 sm:px-8" data-reader-ready={ready ? 'true' : 'false'} data-page={page}>
-      {!ready || !data ? (
-        <PageSkeleton lines={page <= 2 ? 8 : 15} />
-      ) : (
-        <div dir="rtl" lang="ar" translate="no" className="font-uthmani text-[1.6rem] leading-[2.2]">
-          {data.lines.map((line) =>
-            line.t === 'text' ? (
-              <div key={line.n} className="flex flex-wrap justify-between gap-x-1">
-                {data.words.slice(line.from, line.to).map((w) => (
-                  <WordToken key={w.k} word={w} page={page}>
-                    {w.u}
-                  </WordToken>
-                ))}
+    <div
+      className="@container w-full"
+      data-reader-ready={ready ? 'true' : 'false'}
+      data-page={page}
+      data-render-mode={mode}
+      style={{ ['--mushaf-scale' as string]: String(fontScale), ['--mushaf-col' as string]: COLUMN }}
+    >
+      <div className="mx-auto pt-4 sm:pt-8" style={{ width: COLUMN }}>
+        {failed ? (
+          <ReaderError onRetry={onRetry} />
+        ) : (
+          <div className="relative">
+            {!ready && (
+              <div
+                className="absolute inset-x-0 top-0 z-10 flex flex-col justify-center"
+                style={glyph ? { fontSize: `calc(${COLUMN} / ${REF_LINE_EM})`, height: `${PAGE_ROWS * ROW_EM}em` } : undefined}
+              >
+                <PageSkeleton lines={rows} />
               </div>
-            ) : line.t === 'surah' ? (
-              <div key={line.n} className="py-2 text-center text-3xl">
-                <SurahName id={line.s} />
-              </div>
+            )}
+            {data && data.p === page ? (
+              glyph ? (
+                <GlyphPage key={`${page}-${mode}`} data={data} mode={mode} fontReady={fontReady} onFitted={onFitted} />
+              ) : (
+                <div style={{ visibility: ready ? 'visible' : 'hidden' }}>
+                  <FlowPage data={data} mode={mode} />
+                </div>
+              )
             ) : (
-              <div key={line.n} className="text-center">
-                بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ
-              </div>
-            ),
-          )}
-        </div>
-      )}
+              // reserve the page's height while its data loads
+              <div aria-hidden style={{ fontSize: `calc(${COLUMN} / ${REF_LINE_EM})`, height: `${PAGE_ROWS * ROW_EM}em` }} />
+            )}
+          </div>
+        )}
+        <footer className="pt-6 pb-1 text-center text-[0.8rem] leading-none tabular-nums text-muted-foreground/80" aria-label={`Page ${page}`}>
+          <span aria-hidden>{toArabicDigits(page)}</span>
+        </footer>
+      </div>
     </div>
   );
 }

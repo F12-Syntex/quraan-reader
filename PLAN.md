@@ -516,7 +516,7 @@ private files next to them, keep export names/props, obey the ready contract, ha
 Per-task gate: `npm run typecheck && npm run lint` + the smoke commands listed (use your port).
 
 ## T7 — Mushaf page renderer
-- **Tier:** implementer · **Risk:** medium · **Owns:** `src/features/mushaf/**`
+- **Tier:** implementer · **Risk:** medium · **Owns:** `src/features/mushaf/**` · **Status:** done
 - **Consumes:** `usePage`, `usePageFont`, `useRenderMode`, `pageFontFamily`, `CENTERED_LINES`,
   `WordToken`, `SurahName`, `TajweedText`, `PageSkeleton`, `ReaderError`, `useSettings`.
 - **Spec:**
