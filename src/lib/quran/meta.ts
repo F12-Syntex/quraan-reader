@@ -86,6 +86,29 @@ export function pagesOfJuz(juz: number): { from: number; to: number } {
   return { from: j.page, to: startsPage ? next.page - 1 : next.page };
 }
 
+/** Words in the verse, ayah-end marker excluded; 0 for an unknown verse. */
+export function wordsInVerse(k: VerseKey): number {
+  if (!isVerseKey(k)) return 0;
+  const { surah, ayah } = parseVerseKey(k);
+  return META.verseWords[surah - 1]?.[ayah - 1] ?? 0;
+}
+
+function verseOrdinal(k: VerseKey): number {
+  const { surah, ayah } = parseVerseKey(k);
+  return surah * 1000 + ayah;
+}
+
+/** Juz the verse belongs to (by the juz start verses, so a juz that starts mid-page is exact). */
+export function juzOfVerse(k: VerseKey): number {
+  const o = verseOrdinal(k);
+  let juz = 1;
+  for (const j of JUZS) {
+    if (verseOrdinal(j.verse) <= o) juz = j.id;
+    else break;
+  }
+  return juz;
+}
+
 export function compareWordKeys(a: WordKey, b: WordKey): number {
   const x = parseWordKey(a);
   const y = parseWordKey(b);

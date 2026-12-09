@@ -34,3 +34,15 @@ export function parseTajweed(raw: string): TajweedSegment[] {
   push(plain(raw.slice(cursor)));
   return out;
 }
+
+/**
+ * Plain Uthmani text for the Uthmanic Hafs font: the tajweed text with its rule tags dropped.
+ * `text_uthmani` uses code points this font does not shape (U+06DF after waw draws a dotted
+ * circle, e.g. 3:7:45), while the tajweed text uses the font's own encoding. Every Uthmanic Hafs rendering of Uthmani text goes through this (or the surah files'
+ * `w`, which are built with it).
+ */
+export function stripTajweed(raw: string): string {
+  return parseTajweed(raw)
+    .map((s) => s.text)
+    .join('');
+}

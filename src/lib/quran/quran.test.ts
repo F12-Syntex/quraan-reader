@@ -13,9 +13,50 @@ import {
   JUZS,
   PAGES,
   verseKeyOf,
+  juzOfVerse,
+  wordsInVerse,
 } from './meta';
-import { parseTajweed } from './tajweed';
+import { parseTajweed, stripTajweed } from './tajweed';
+import { endsWithWaqfSign, indopakText } from './indopak';
 import { readerHref } from '../nav';
+
+describe('verse words and juz of a verse', () => {
+  it('knows how many words each verse has (end marker excluded)', () => {
+    expect(wordsInVerse('1:1')).toBe(4);
+    expect(wordsInVerse('2:282')).toBe(128);
+    expect(wordsInVerse('114:6')).toBe(3);
+    expect(wordsInVerse('115:1' as never)).toBe(0);
+  });
+
+  it('juzOfVerse follows the juz start verse, also mid-page', () => {
+    expect(juzOfVerse('1:1')).toBe(1);
+    expect(juzOfVerse('2:141')).toBe(1);
+    expect(juzOfVerse('2:142')).toBe(2);
+    expect(juzOfVerse('114:6')).toBe(30);
+    const mid = JUZS.find((j) => PAGES[j.page - 1].first !== j.verse);
+    expect(mid).toBeDefined();
+    if (mid) {
+      expect(juzOfVerse(PAGES[mid.page - 1].first)).toBe(mid.id - 1);
+      expect(juzOfVerse(mid.verse)).toBe(mid.id);
+    }
+  });
+
+  it('stripTajweed gives the Uthmanic Hafs encoding (no U+06DF)', () => {
+    const t = stripTajweed('أُ<rule class=slnt>وۡ</rule>لُو<rule class=slnt>اۡ</rule>');
+    expect(t).toBe('أُوۡلُواۡ');
+    expect(t).not.toMatch(/\u06DF/);
+  });
+});
+
+describe('indopak text', () => {
+  it('attaches waqf signs to their word', () => {
+    const t = indopakText('يَلِدۡ\uE021 \u2002 ۙ');
+    expect(t).toBe('يَلِدۡ\uE021ۙ');
+    expect(endsWithWaqfSign(t)).toBe(true);
+    expect(indopakText('اَحَدٌ\u200B ۚ\u200F')).toBe('اَحَدٌۚ');
+    expect(endsWithWaqfSign(indopakText('قُلۡ'))).toBe(false);
+  });
+});
 
 describe('meta', () => {
   it('has the pinned counts', () => {

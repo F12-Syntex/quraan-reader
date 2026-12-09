@@ -2,7 +2,7 @@
 
 import type { FullVerse } from '@/lib/quran/data';
 import { parseWordKey, TOTAL_PAGES } from '@/lib/quran/meta';
-import { parseTajweed } from '@/lib/quran/tajweed';
+import { stripTajweed } from '@/lib/quran/tajweed';
 import type { PageData, Word, WordKey } from '@/lib/quran/types';
 
 /**
@@ -42,7 +42,5 @@ export function indopakAyahMarker(k: WordKey): string {
  * text uses the font's own encoding, so its rule tags are dropped instead.
  */
 export function uthmanicText(word: Word): string {
-  return parseTajweed(word.tj)
-    .map((s) => s.text)
-    .join('');
+  return stripTajweed(word.tj);
 }

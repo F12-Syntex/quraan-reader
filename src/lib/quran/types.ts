@@ -31,7 +31,8 @@ export interface PageData {
   verses: PageVerse[];        // every verse with >= 1 word on this page
 }
 export interface SurahVerse { k: VerseKey; p: number; w: string[]; tr: string }
-// w[i] = text_uthmani of word position i+1 (end marker excluded); p = page of the first word
+// w[i] = Uthmani text of word position i+1 for the Uthmanic Hafs font (text_uthmani_tajweed with its
+// rule tags stripped; see stripTajweed), end marker excluded; p = page of the first word
 export interface SurahData { s: number; verses: SurahVerse[] }
 
 export interface SurahMeta {
@@ -45,4 +46,5 @@ export interface QuranMeta {
   juzs: { id: number; page: number; verse: VerseKey }[]; // 30, first verse of each juz
   pages: PageMeta[];                                     // 604, index = page - 1
   versePage: number[][];                                 // versePage[s-1][a-1] = page of the verse's first word
+  verseWords: number[][];                                // verseWords[s-1][a-1] = words in the verse (end marker excluded)
 }

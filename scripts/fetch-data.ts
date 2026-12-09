@@ -21,6 +21,7 @@ import type {
   WordKey,
 } from "../src/lib/quran/types";
 import { EXPECTED, linesOnPage, validateBuilt } from "./validate-data";
+import { stripTajweed } from "../src/lib/quran/tajweed";
 
 const API = "https://api.quran.com/api/v4";
 const WORD_FIELDS = "text_uthmani,code_v2,line_number,page_number,v2_page,line_v2,text_indopak,text_uthmani_tajweed";
@@ -350,7 +351,7 @@ async function main(): Promise<void> {
     if (fw.word.e) continue;
     const sv = surahs[fw.surah - 1].verses[fw.ayah - 1];
     assert(sv && sv.k === `${fw.surah}:${fw.ayah}`, `${fw.word.k}: surah verse missing`);
-    sv.w.push(fw.word.u);
+    sv.w.push(stripTajweed(fw.word.tj)); // Uthmanic Hafs encoding (see stripTajweed)
   }
 
   // ---------- meta
@@ -386,7 +387,8 @@ async function main(): Promise<void> {
     surahs: [...new Set(pg.verses.map((v) => Number(v.k.split(":")[0])))],
   }));
   const versePage: number[][] = surahs.map((sd) => sd.verses.map((v) => v.p));
-  const meta: QuranMeta = { surahs: surahMeta, juzs, pages: pageMeta, versePage };
+  const verseWords: number[][] = surahs.map((sd) => sd.verses.map((v) => v.w.length));
+  const meta: QuranMeta = { surahs: surahMeta, juzs, pages: pageMeta, versePage, verseWords };
 
   // ---------- full validation of the built result, then write
   const result = validateBuilt(pages, surahs, meta);

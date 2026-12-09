@@ -6,6 +6,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { PageData, QuranMeta, SurahData, VerseKey, WordKey } from "../src/lib/quran/types";
+import { stripTajweed } from "../src/lib/quran/tajweed";
 
 export const EXPECTED = { surahs: 114, ayahs: 6236, pages: 604, juzs: 30, surahSlots: 114, basmalaSlots: 112 };
 
@@ -100,7 +101,7 @@ export function validateBuilt(pages: PageData[], surahs: SurahData[], meta: Qura
         if (word.e) {
           acc.endCount++;
           acc.endLast = true;
-        } else acc.u.push(word.u);
+        } else acc.u.push(stripTajweed(word.tj));
         if (!word.c || !word.u || !word.i || !word.tj) err(`word ${word.k}: empty c/u/i/tj`);
       }
     });
@@ -182,6 +183,7 @@ export function validateBuilt(pages: PageData[], surahs: SurahData[], meta: Qura
       if (v.tr !== acc.tr) err(`surah file ${v.k}: translation differs`);
       if (v.w.length !== acc.u.length || v.w.some((w, x) => w !== acc.u[x])) err(`surah file ${v.k}: words differ`);
       if (meta.versePage[sd.s - 1]?.[j] !== v.p) err(`versePage ${v.k}`);
+      if (meta.verseWords?.[sd.s - 1]?.[j] !== v.w.length) err(`verseWords ${v.k}`);
     });
   });
 

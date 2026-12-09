@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Popover, PopoverAnchor, PopoverContent } from '@/components/ui/popover';
 import { useWordStat } from '@/lib/db/hooks';
 import { usePage } from '@/lib/quran/data';
+import { stripTajweed } from '@/lib/quran/tajweed';
 import type { WordKey } from '@/lib/quran/types';
 import { plural } from './session-utils';
 
@@ -84,7 +85,7 @@ function WordPopoverBody({
         </div>
         {word && (
           <span dir="rtl" lang="ar" translate="no" className="shrink-0 font-uthmani text-2xl leading-[1.6] text-foreground">
-            {word.u}
+            {stripTajweed(word.tj)}
           </span>
         )}
       </div>
