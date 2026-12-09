@@ -21,11 +21,12 @@ Not re-reported: the known issues in `REVIEW-contracts.md`, the planned repeated
 | 2b | Tap a word that sits under the Undo toast | Pass. The tap goes through the toast and marks the word, but the toast hides the word (F12) |
 | 2c | Scoped start from the chevron: Juz tab → Juz 30 → Start | Pass. Reader moved to p. 582 and the bar showed "Juz 30" |
 | 3 | Range by long-press then tap, in verse view | Pass. Exactly the 8 contiguous words were marked. Undo removed all 8 |
-| 3b | Range by long-press then tap, in mushaf view | **Fail** when the start word is near the top of the screen (F1). Passes elsewhere on the page |
+| 3b | Range by long-press then tap, in mushaf view | **Fail** when the start word is near the top of the screen (F1). Lower on the page it works: on dark p. 604 a range from 113:5:4 across the An-Nas header to 114:1:3 marked exactly those 5 words |
 | 3c | Range by shift-click at 1440 | Pass (7 words) |
 | 3d | Finish → summary dialog (duration, mistakes, pages) → View session / Done | Pass |
 | 3e | Start, then Finish right away | A 0 s session is recorded and counts as an active day and a streak (F4) |
-| 4 | Turn the page after scrolling down, with the button and with ArrowLeft | **Fail** in mushaf: the new page opens scrolled down (F2). Verse view opens at the top |
+| 4 | Turn the page after scrolling down, with the button and with ArrowLeft | **Fail** in mushaf: the new page opens scrolled down (F2). Verse view opened at the top in both runs |
+| 4b | p. 604: Next button and swipe-next | Pass. Next is disabled. A swipe toward next does nothing and marks nothing |
 | 5 | Gesture safety: vertical drag starting on a word; horizontal swipes | Pass. The drag scrolled and marked nothing. Swipe right went to the next page, swipe left to the previous one |
 | 5b | Tap outside a session | Pass. Popover shows gloss, "Mark mistake" and "Meaning of verse"; "Mark mistake" writes one row with `sessionId: null` |
 | 5c | Tap an ayah marker inside a session | Pass. It opens the ayah sheet and does not mark |
@@ -33,12 +34,14 @@ Not re-reported: the known issues in `REVIEW-contracts.md`, the planned repeated
 | 7 | Mid-session, through the Aa sheet: Uthmani/Tajweed/IndoPak × Mushaf/Verses (6 switches) | Pass. Same 6 word keys marked each time. Same session id, page stayed at 50 |
 | 8 | Past-mistakes overlay Off / Subtle / Full (seeded) | Pass. Off removes `data-m` (0 tokens). Subtle and Full give 12 tokens, levels 1/2/4. Subtle shows dots, Full shows tints |
 | 9 | Mistakes row → reader, both layouts, both widths | Pass. Lands on `/?v=3:2&w=3` with the word focused and pulsed, mid-screen and clear of the session bar. Back restores the list scroll |
-| 9b | Page-heatmap cell → reader at 390 | Pass. One tap navigates. Back returns to `/progress` at the top, not where you were (F7) |
+| 9b | Page-heatmap cell (page 600) → reader, both widths | Pass on navigation: one tap or click navigates. Back returns to `/progress` at the top: scrollY was 765 → 0 at 390 and 568 → 0 at 1440 (F7) |
 | 10 | ⌘K: `2:255`, `p 50`, `j 30`, `50`, `114`, names, Arabic `الكهف`, `cow`, screens, actions, `/` to open, Ctrl+K to close, "Start recitation" from `/mistakes` | Pass, with gaps (F8, F9) |
 | 11 | Keyboard only at 1440 | Partial. The header, page nav and session bar are reachable with visible focus, and arrows turn pages. No word can be focused or marked (F3) |
 | 12 | Resume: visit other routes while a session is active | Partial. Progress shows "Active" and Sessions shows an "In progress" row, but no route leads back into the recitation (F5) |
 | 13 | Idle limit: session aged by 40 min, then a word tapped | Pass on data: the old session closed at its last activity and the mark went to a new session. The notice about it is lost (F6) |
 | 14 | Offline reload after one visit (service worker) | Pass. A fetch of uncached `/data/page/300.json` fails, so the test really was offline. p. 50 reloads with fonts loaded. A session can start. p. 51 (preloaded) renders. Uncached p. 300 shows "This page could not be loaded… Try again" with no garbage glyphs. `/progress`, `/mistakes` and `/sessions` load. Each offline page turn is a full reload (F10) |
+
+Scope: dark theme was checked once (p. 604, in a session). Page 77, and the full theme × page matrix, are left to T13's visual sweep.
 
 No `pageerror` in any journey. The only `console.error` lines appeared in the offline run (F10).
 
@@ -68,6 +71,7 @@ No `pageerror` in any journey. The only `console.error` lines appeared in the of
 | `13-sessions-during-active-1440.png` | **F5**: live session listed, no way back to it |
 | `14-offline-reload-p50-*.png`, `14-offline-p51-*.png`, `14-offline-p300-uncached-*.png` | Offline |
 | `15-idle-session-replaced-390.png`, `15-ayah-sheet-in-session-390.png` | **F6**: idle replacement (only "Marked" toast); ayah sheet in a session |
+| `16-dark-p604-range-across-surah-390.png` | Dark theme, p. 604: touch range across a surah header (5 words, exact) |
 
 ## Findings
 
@@ -76,10 +80,11 @@ No P0: no data loss, wrong text, garbage glyphs or broken core flow was seen in 
 - **F1 [P1] memorise / range — a long-press on a word in the top ~100 px of the screen cancels its own range, and words under the chip cannot be the range end.**
   - **What:** `RangeHint` is a fixed chip at the top of the screen (`top: 3.5rem`, 235×40 px at x 77–312, z-40). It appears as soon as the long-press fires, which is under the finger when the anchor word is in that band. When the finger lifts, the `click` lands on the chip's `onClick={onCancel}`, so the anchor is set and then cleared at once. The store trace was `null → 2:6:3 → null`. The chip also covers the first visible line, so a word there cannot be tapped as the range end.
   - **Reproduced:** 3 times in fresh contexts, mushaf p. 3 at 390, word 2:6:3 at y = 86 (the first line of the page just under the header, or of any scrolled view).
+  - **Caveat for T16:** the self-cancel was reproduced with CDP-emulated touch. That emulation delivers a `click` on release and no `contextmenu`, and a real phone may not send that click after a long-press. Check the self-cancel on a device. The other half, the chip covering the first visible line so those words cannot end a range, does not depend on emulation: `elementFromPoint` at the word returned the chip. The fix is the same either way.
   - **Where:** `src/features/memorise/RangeHint.tsx:8-12`; `03-rangehint-covers-anchor-390.png`.
   - **Expected:** the hint never sits over the text. Put it by the session bar or in the header, or ignore the click that ends a long-press, so a long-press anywhere starts a range and any visible word can end it.
 - **F2 [P1] reader / page turn — in mushaf view the next or previous page opens at the old scroll position, not at its top.**
-  - **What:** `goToPage` calls `router.replace(…, { scroll: false })`. On a laptop the mushaf page is taller than the viewport, so after scrolling down to the Next button (or pressing ArrowLeft) page 51 opens with scrollY 391 and its first ~5 lines hidden above. At 390 the offset was 85 px. Someone reciting starts mid-page and has to scroll up on every page turn. Verse view is unaffected only because its content shrinks to a skeleton first.
+  - **What:** `goToPage` calls `router.replace(…, { scroll: false })`. On a laptop the mushaf page is taller than the viewport, so after scrolling down to the Next button (or pressing ArrowLeft) page 51 opens with scrollY 391 and its first ~5 lines hidden above. At 390 the offset was 85 px. Someone reciting starts mid-page and has to scroll up on every page turn. Verse view opened at the top in both runs.
   - **Reproduced:** at both widths.
   - **Where:** `src/lib/nav.ts:68`; `04-after-next-mushaf-1440.png`.
   - **Expected:** a page turn scrolls to the top of the new page. Keep `scroll:false` only for the `?v=&w=` focus jumps.
@@ -100,8 +105,8 @@ No P0: no data loss, wrong text, garbage glyphs or broken core flow was seen in 
   - **Where:** `src/features/memorise/session-utils.ts:9,118`, `WordInteractionLayer.tsx:94-99`; `15-idle-session-replaced-390.png`.
   - **Expected:** one combined toast ("Marked · new session started · Undo"), or show the notice after the undo window.
 - **F7 [P2] progress — Back from a heatmap jump returns to `/progress` scrolled to the top.**
-  - **What:** On a phone the page heatmap is far down, so every round trip loses the place. The Mistakes list does restore its scroll (3991 px kept).
-  - **Where:** journey 9b.
+  - **What:** Seeded data, cell for page 600 scrolled into view. On Back, scrollY went 765 → 0 at 390 and 568 → 0 at 1440, so every heatmap round trip loses the place. The Mistakes list does restore its scroll (3991 px kept).
+  - **Where:** journey 9b; `src/features/progress/QuranHeatmap.tsx:53`.
   - **Expected:** scroll restored on Back, as `/mistakes` does.
 - **F8 [P2] jump — a surah result goes to the surah's first page, not the surah.**
   - **What:** "kahf" → `/?p=293`. The header then shows surah 017 (the page opens with the end of Al-Isra), and nothing pulses at 18:1. The same applies to every surah that starts mid-page.
