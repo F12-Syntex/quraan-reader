@@ -747,7 +747,7 @@ Per-task gate: `npm run typecheck && npm run lint` + the smoke commands listed (
 - **Accept:** all P0/P1 marked resolved; affected check scripts (`__checks__/*.cjs`) still pass.
 
 ## T17 — Final gate
-- **Tier:** worker · **Risk:** low · **Depends on:** T16
+- **Tier:** worker · **Risk:** low · **Depends on:** T16 · **Status:** done (data:validate, typecheck, lint, 73 tests, build, smoke 60/60, all five feature checks pass; out/ 164 MB, ~20 MB with NEXT_PUBLIC_FONT_BASE)
 - **Accept (all must exit 0, output pasted in the handback):**
   ```bash
   npm run data:validate && npm run typecheck && npm run lint && npm test && npm run build
