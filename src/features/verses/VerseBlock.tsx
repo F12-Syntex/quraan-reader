@@ -23,10 +23,9 @@ const WBW_LINE_HEIGHT: Record<RenderMode, number> = { qpc: 1.75, 'tajweed-colr':
  * modes the separator space is set in the UI font; text fonts keep their own spacing.
  */
 
-/** Space between words; a no-break space before the ayah marker so it never wraps alone. */
-function WordGap({ glyph, keepWithPrevious }: { glyph: boolean; keepWithPrevious: boolean }): React.JSX.Element | string {
-  const space = keepWithPrevious ? '\u00a0' : ' ';
-  return glyph ? <span className="font-sans">{space}</span> : space;
+/** Space between words (in the UI font for glyph modes, see above). */
+function WordGap({ glyph }: { glyph: boolean }): React.JSX.Element | string {
+  return glyph ? <span className="font-sans"> </span> : ' ';
 }
 
 /** The visible text of one word in the current render mode (glyph modes: the page font's code). */
@@ -54,6 +53,36 @@ function ArabicWord({ word, page, viewPage, mode }: ArabicWordProps): React.JSX.
   );
 }
 
+/** Word-by-word column: the Arabic word on top, its English gloss beneath (none for ayah markers). */
+function GlossedWord(props: ArabicWordProps): React.JSX.Element {
+  const { word } = props;
+  return (
+    <span className="inline-flex flex-col items-center">
+      <ArabicWord {...props} />
+      {!word.e && (
+        <span
+          dir="ltr"
+          lang="en"
+          translate="yes"
+          className="mt-1 max-w-[7.5rem] text-center font-sans text-xs leading-[1.35] tracking-normal text-balance text-foreground/60"
+          data-gloss
+        >
+          {word.t.trim()}
+        </span>
+      )}
+    </span>
+  );
+}
+
+/**
+ * The last word and the ayah marker stay together (a marker never wraps onto a line alone);
+ * `tail` holds them, `body` the words before.
+ */
+function splitTail(words: Word[]): { body: Word[]; tail: Word[] } {
+  const cut = words.length >= 2 && words[words.length - 1].e ? words.length - 2 : words.length;
+  return { body: words.slice(0, cut), tail: words.slice(cut) };
+}
+
 function arabicFamily(mode: RenderMode, page: number): string {
   if (isGlyph(mode)) return `'${pageFontFamily(page, mode)}'`;
   return mode === 'indopak' ? 'IndoPak' : 'UthmanicHafs';
@@ -72,6 +101,8 @@ export interface VerseBlockProps {
 /** One ayah: verse key (opens the ayah sheet), the Arabic, word-by-word glosses, translation. */
 function VerseBlockImpl({ verse, page, wordPage, mode, showTranslation, showWordByWord, divided }: VerseBlockProps): React.JSX.Element {
   const openAyah = useUi((s) => s.openAyah);
+  const { body, tail } = splitTail(verse.words);
+  const glyph = isGlyph(mode);
   const arabicStyle: React.CSSProperties = {
     fontFamily: arabicFamily(mode, page),
     fontSize: ARABIC_SIZE,
@@ -83,11 +114,11 @@ function VerseBlockImpl({ verse, page, wordPage, mode, showTranslation, showWord
       data-verse-block={verse.k}
       aria-label={`Verse ${verse.k}`}
     >
-      <div className="mb-1 flex items-center sm:mb-2">
+      <div className="flex items-center sm:mb-1">
         <button
           type="button"
           onClick={() => openAyah(verse.k)}
-          className="-ml-2 inline-flex h-9 min-w-10 items-center justify-center rounded-md px-2 text-[0.72rem] font-medium tracking-[0.08em] text-muted-foreground tabular-nums transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60"
+          className="-ml-2 inline-flex h-10 min-w-10 items-center justify-center rounded-md px-2 text-[0.72rem] font-medium tracking-[0.08em] text-muted-foreground tabular-nums transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60"
           aria-label={`Verse ${verse.k}: meaning and words`}
           aria-haspopup="dialog"
           data-verse-key-button={verse.k}
@@ -98,31 +129,38 @@ function VerseBlockImpl({ verse, page, wordPage, mode, showTranslation, showWord
 
       {showWordByWord ? (
         <div dir="rtl" lang="ar" translate="no" className="flex flex-wrap items-start gap-x-[0.42em] gap-y-[0.7em]" style={arabicStyle}>
-          {verse.words.map((w) => (
-            <span key={w.k} className="inline-flex flex-col items-center">
-              <ArabicWord word={w} page={wordPage.get(w.k) ?? page} viewPage={page} mode={mode} />
-              {!w.e && (
-                <span
-                  dir="ltr"
-                  lang="en"
-                  translate="yes"
-                  className="mt-1 max-w-[7.5rem] text-center font-sans text-xs leading-[1.35] tracking-normal text-balance text-foreground/60"
-                  data-gloss
-                >
-                  {w.t.trim()}
-                </span>
-              )}
-            </span>
+          {body.map((w) => (
+            <GlossedWord key={w.k} word={w} page={wordPage.get(w.k) ?? page} viewPage={page} mode={mode} />
           ))}
+          {tail.length > 0 && (
+            <span className="inline-flex items-start gap-x-[0.42em]">
+              {tail.map((w) => (
+                <GlossedWord key={w.k} word={w} page={wordPage.get(w.k) ?? page} viewPage={page} mode={mode} />
+              ))}
+            </span>
+          )}
         </div>
       ) : (
         <p dir="rtl" lang="ar" translate="no" className="text-start [&_.word-token]:leading-[1.55]" style={arabicStyle}>
-          {verse.words.map((w, i) => (
+          {body.map((w, i) => (
             <Fragment key={w.k}>
-              {i > 0 && <WordGap glyph={isGlyph(mode)} keepWithPrevious={w.e === 1} />}
+              {i > 0 && <WordGap glyph={glyph} />}
               <ArabicWord word={w} page={wordPage.get(w.k) ?? page} viewPage={page} mode={mode} />
             </Fragment>
           ))}
+          {tail.length > 0 && (
+            <>
+              {body.length > 0 && <WordGap glyph={glyph} />}
+              <span className="whitespace-nowrap">
+                {tail.map((w, i) => (
+                  <Fragment key={w.k}>
+                    {i > 0 && <WordGap glyph={glyph} />}
+                    <ArabicWord word={w} page={wordPage.get(w.k) ?? page} viewPage={page} mode={mode} />
+                  </Fragment>
+                ))}
+              </span>
+            </>
+          )}
         </p>
       )}
 

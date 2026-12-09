@@ -34,6 +34,7 @@ async function open(browser, { width = 390, theme = 'light', ...over } = {}) {
     deviceScaleFactor: 1,
     colorScheme: theme,
     hasTouch: width < 768,
+    serviceWorkers: 'block', // route interception must see font/data requests (production SW caches them)
   });
   await context.addInitScript(
     ([s, t]) => {
@@ -172,6 +173,28 @@ async function main() {
       ok((await page.locator('[data-word-key]').count()) > 0, 'font arrived: words rendered');
       ok(await page.evaluate(() => document.fonts.check('20px "p50-v2"')), 'font arrived: p50-v2 loaded');
       ok(errors.length === 0, `delayed font: no console errors ${errors.join(' | ')}`);
+      await context.close();
+    }
+
+    // 6. A failed page fetch or font load shows the retry state (never glyph text) and recovers.
+    for (const [label, pattern] of [
+      ['data', '**/data/page/51.json'],
+      ['font', '**/fonts/qpc-v2/p51.woff2'],
+    ]) {
+      const { context, page } = await open(browser, {});
+      await page.route(pattern, (route) => route.abort());
+      await page.goto(`${base}/?p=51`);
+      const alert = page.locator('[role="alert"]');
+      await alert.waitFor({ state: 'visible', timeout: TIMEOUT }).catch(() => {});
+      ok(await alert.isVisible(), `${label} failure: retry message shown`);
+      ok((await page.locator('[data-word-key]').count()) === 0, `${label} failure: no words rendered`);
+      await page.unroute(pattern);
+      await page.getByRole('button', { name: 'Try again' }).click().catch(() => {});
+      const recovered = await page
+        .waitForSelector(READY, { timeout: TIMEOUT, state: 'attached' })
+        .then(() => true)
+        .catch(() => false);
+      ok(recovered, `${label} failure: "Try again" loads the page`);
       await context.close();
     }
   } finally {
