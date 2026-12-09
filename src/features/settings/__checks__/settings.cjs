@@ -123,14 +123,39 @@ async function settingsAndPalette(browser) {
   await page.keyboard.press('ArrowRight');
   await page.keyboard.press('ArrowRight');
   check(Math.abs((await settingsState(page)).fontScale - 1.2) < 1e-9, 'text size slider 1.0 -> 1.2');
+  // pointer drag on the slider inside the phone drawer changes the size and does not drag the drawer
+  const thumb = await page.locator('[data-setting="fontScale"] [role="slider"]').boundingBox();
+  await page.mouse.move(thumb.x + thumb.width / 2, thumb.y + thumb.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(thumb.x + thumb.width / 2 + 60, thumb.y + thumb.height / 2 + 4, { steps: 8 });
+  await page.mouse.up();
+  await page.waitForTimeout(300);
+  const dragged = (await settingsState(page)).fontScale;
+  check(dragged > 1.2 && (await page.locator('[data-settings-sheet]').isVisible()), `slider drag -> ${dragged}, sheet still open`);
   // restore
+  await page.locator('[data-setting="fontScale"] [role="slider"]').focus();
+  await page.evaluate(() => window.__hifz.stores.settings.getState().set('fontScale', 1));
   await page.locator('[data-setting="script"] [data-option="uthmani"]').click();
   await page.locator('[data-setting="mistakeOverlay"] [data-option="full"]').click();
   await page.locator('[data-setting="showWordByWord"]').click();
   await page.locator('[data-setting="theme"] [data-option="light"]').click();
   await closeOverlay(page);
 
-  // ⌘K palette
+  // ⌘K palette: Ctrl+K inside the palette closes it, and the query is cleared on reopen
+  await page.keyboard.press('Control+k');
+  await page.waitForSelector('[data-jump-palette]', { state: 'visible', timeout: T });
+  await page.keyboard.type('kah');
+  await page.keyboard.press('Control+k');
+  await page.waitForSelector('[data-jump-palette]', { state: 'detached', timeout: 5000 }).then(
+    () => check(true, 'Ctrl+K inside the palette closes it'),
+    () => check(false, 'Ctrl+K inside the palette closes it'),
+  );
+  await page.keyboard.press('Control+k');
+  await page.waitForSelector('[data-jump-palette]', { state: 'visible', timeout: T });
+  check((await page.locator('[cmdk-input]').inputValue()) === '', 'query is cleared on reopen');
+  await closeOverlay(page);
+  await page.waitForSelector('[data-jump-palette]', { state: 'detached', timeout: T });
+
   await page.keyboard.press('Control+k');
   await page.waitForSelector('[data-jump-palette]', { state: 'visible', timeout: T });
   await page.keyboard.type('2:255');
