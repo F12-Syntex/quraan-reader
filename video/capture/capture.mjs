@@ -32,6 +32,7 @@ const CONFIG = {
   SETTLE_MS: 700,
 };
 
+const VERSE_VIEWPORT = { width: 400, height: 900 };
 const here = path.dirname(fileURLToPath(import.meta.url));
 const MASTERS = path.join(here, 'masters');
 const CUT = path.resolve(here, '../public/cut');
@@ -411,16 +412,31 @@ async function captureFocus() {
 // Set 4 · verse-by-verse blocks 3:1, 3:2 (normal + English muted, for the word-by-word darkening)
 // ---------------------------------------------------------------------------------------------
 async function captureVerses() {
-  const { ctx, page } = await newContext();
+  // Phone-width reader (400 px): the product's own narrow layout, so a block shown at ×2.15 keeps
+  // the English at ≥ 32 px on screen and still fits beside the parked page (DESIGN §12).
+  const ctx = await browser.newContext({ viewport: VERSE_VIEWPORT, deviceScaleFactor: CONFIG.DSF, timezoneId: 'UTC', locale: 'en-GB', colorScheme: 'light', reducedMotion: 'no-preference' });
+  const page = await ctx.newPage();
+  await page.clock.install({ time: T0 });
   await prepare(page, { seed: true, settings: { script: 'uthmani', layout: 'verses', mistakeOverlay: 'full', showTranslation: true } });
   await openReader(page, '/?p=50');
-  layout.elements.verses = {};
+  await assertFonts(page, ['UthmanicHafs']);
+  layout.elements.verses = { viewport: VERSE_VIEWPORT };
   for (const k of ['3:1', '3:2']) {
     const sel = `[data-verse-block="${k}"]`;
     await page.$eval(sel, (e) => e.scrollIntoView({ block: 'center' }));
     await settle(page, 500);
-    const el = await page.$(sel);
-    const block = await boxOf(page, sel);
+    const blockBox = await boxOf(page, sel);
+    // content box: union of every visible descendant (verse label, Arabic line, English), padded
+    const content = await page.$eval(sel, (e) => {
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      for (const c of e.querySelectorAll('*')) {
+        const r = c.getBoundingClientRect();
+        if (r.width < 1 || r.height < 1) continue;
+        x0 = Math.min(x0, r.x); y0 = Math.min(y0, r.y); x1 = Math.max(x1, r.right); y1 = Math.max(y1, r.bottom);
+      }
+      return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+    });
+    const block = roundOut({ x: Math.max(0, Math.min(blockBox.x, content.x) - 12), y: content.y - 16, w: Math.max(blockBox.w, content.w) + 24, h: content.h + 32 });
     const para = await boxOf(page, `${sel} [data-translation]`);
     const words = await page.$eval(`${sel} [data-translation]`, (p) => {
       const out = [];
@@ -438,16 +454,18 @@ async function captureVerses() {
       }
       return out;
     });
+    const fontSize = await page.$eval(`${sel} [data-translation]`, (p) => getComputedStyle(p).fontSize);
     const rel = (r) => ({ ...r, x: r.x - block.x, y: r.y - block.y });
-    await mouseAway(page);
-    await el.screenshot({ path: path.join(CUT, `verse-${k.replace(':', '-')}.png`) });
+    await page.mouse.move(VERSE_VIEWPORT.width - 4, 4);
+    const clip = { x: block.x, y: block.y, width: block.w, height: block.h };
+    await page.screenshot({ path: path.join(CUT, `verse-${k.replace(':', '-')}.png`), clip });
     await page.addStyleTag({ content: `${sel} [data-translation]{color:color-mix(in oklab, var(--foreground) 24%, transparent) !important}` });
     await page.waitForTimeout(200);
-    await el.screenshot({ path: path.join(CUT, `verse-${k.replace(':', '-')}-muted.png`) });
+    await page.screenshot({ path: path.join(CUT, `verse-${k.replace(':', '-')}-muted.png`), clip });
     await page.evaluate(() => document.querySelectorAll('style').forEach((s) => { if (s.textContent.includes('[data-translation]{color:color-mix')) s.remove(); }));
     const marked = await page.$$eval(`${sel} .word-token[data-m]`, (es) => es.map((e) => [e.getAttribute('data-word-key'), e.getAttribute('data-m')]));
-    layout.elements.verses[k] = { block, para: rel(para), words: words.map(rel), marked, text: await page.$eval(`${sel} [data-translation]`, (p) => p.textContent) };
-    console.log('verse', k, block, words.length, 'words');
+    layout.elements.verses[k] = { block, para: rel(para), words: words.map(rel), marked, fontSize, text: await page.$eval(`${sel} [data-translation]`, (p) => p.textContent) };
+    console.log('verse', k, block, words.length, 'words', fontSize);
   }
   await ctx.close();
 }
@@ -543,14 +561,17 @@ async function captureSettings() {
   }
 }
 
+// ONLY=verses,... re-captures the named sets and merges them into the existing layout.json.
+const SETS = { session: captureSession, seeded: captureSeededReader, focus: captureFocus, verses: captureVerses, progress: captureProgress, mistakes: captureMistakes, settings: captureSettings };
+const only = process.env.ONLY ? process.env.ONLY.split(',') : Object.keys(SETS);
+if (process.env.ONLY) {
+  const prev = JSON.parse(fs.readFileSync(LAYOUT, 'utf8'));
+  layout.textures = prev.textures;
+  layout.elements = prev.elements;
+  layout.sessionClock = prev.sessionClock;
+}
 try {
-  await captureSession();
-  await captureSeededReader();
-  await captureFocus();
-  await captureVerses();
-  await captureProgress();
-  await captureMistakes();
-  await captureSettings();
+  for (const k of only) await SETS[k]();
   fs.writeFileSync(LAYOUT, JSON.stringify(layout, null, 1));
   console.log('wrote', LAYOUT);
 } finally {
