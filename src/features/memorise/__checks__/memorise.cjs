@@ -267,6 +267,11 @@ async function desktopPass(browser, theme) {
     const s = (await sessions(page)).find((x) => x.id === sid);
     assert(s && s.endedAt !== null, 'finish: endedAt not set');
     await page.getByText('Session finished').waitFor();
+    // GATE4 D5: the Pages tile is a count and the pages are listed in full under it, never cut
+    const pagesLine = await page.locator('[data-summary-pages]').textContent();
+    const want = [...new Set(s.pages)].length;
+    assert((await page.locator('[data-summary-page-count]').textContent()).includes(String(want)), 'summary page count');
+    assert(pagesLine && !pagesLine.includes('…') && pagesLine.includes(String(s.pages[0])), `summary pages line "${pagesLine}"`);
     await shot(page, `${tag}-06-summary`);
     await page.getByRole('button', { name: 'Done' }).click();
     await page.waitForSelector('[data-session-bar="idle"]');
@@ -530,6 +535,12 @@ async function mobilePass(browser, theme) {
     await page.getByRole('button', { name: 'Finish' }).tap();
     await page.waitForSelector('[data-session-summary]');
     await page.getByText('Session finished').waitFor();
+    const s = (await sessions(page)).sort((a, b) => b.startedAt - a.startedAt)[0];
+    // GATE4 D5: the Pages tile is a count and the pages are listed in full under it, never cut
+    const pagesLine = await page.locator('[data-summary-pages]').textContent();
+    const want = [...new Set(s.pages)].length;
+    assert((await page.locator('[data-summary-page-count]').textContent()).includes(String(want)), 'summary page count');
+    assert(pagesLine && !pagesLine.includes('…') && pagesLine.includes(String(s.pages[0])), `summary pages line "${pagesLine}"`);
     await shot(page, `${tag}-06-summary`);
     await page.getByRole('button', { name: 'Done' }).tap();
     await page.waitForSelector('[data-session-bar="idle"]');

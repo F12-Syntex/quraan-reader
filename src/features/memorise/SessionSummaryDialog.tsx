@@ -41,6 +41,7 @@ function SummaryBody({ id, onClose }: { id: string; onClose(): void }): React.JS
   const s = useSession(id);
   const end = s ? (s.endedAt ?? s.lastActiveAt) : 0;
   const pages = s ? formatPages(s.pages) : '';
+  const pageCount = s ? new Set(s.pages).size : 0;
 
   // An accidental Start → Finish (no marks, under 30 s): offer to drop it rather than keep a
   // record that would count as a day of recitation.
@@ -81,9 +82,19 @@ function SummaryBody({ id, onClose }: { id: string; onClose(): void }): React.JS
           {mistakes ?? '–'}
         </p>
       </div>
-      <div className="grid grid-cols-2 gap-2">
-        <StatTile label="Duration" value={s ? formatDuration(end - s.startedAt) : '–'} />
-        <StatTile label={s && s.pages.length === 1 ? 'Page' : 'Pages'} value={<span className="block truncate" title={pages}>{s ? pages || '–' : '–'}</span>} />
+      <div className="flex flex-col gap-2">
+        <div className="grid grid-cols-2 gap-2">
+          <StatTile label="Duration" value={s ? formatDuration(end - s.startedAt) : '–'} />
+          {/* A count; the pages themselves are listed in full under the tiles, never cut or hidden
+              behind a tooltip (GATE4 D5, as in the session detail). */}
+          <StatTile label={pageCount === 1 ? 'Page' : 'Pages'} value={s ? String(pageCount) : '–'} data-summary-page-count />
+        </div>
+        {s && pageCount > 0 && (
+          <p data-summary-pages className="px-1 text-subhead text-label-secondary tabular-nums">
+            {pageCount === 1 ? 'Read on page ' : 'Read on pages '}
+            <span className="font-semibold text-label">{pages}</span>
+          </p>
+        )}
       </div>
       <div className="flex flex-col gap-1">
         <GlassButton variant="filled" size="lg" className="w-full" onClick={onClose} autoFocus>
