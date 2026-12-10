@@ -385,6 +385,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   :root {
+    --dur-fast: 120ms;
     --dur-base: 120ms;
     --dur-slow: 120ms;
     --dur-page: 120ms;
@@ -399,6 +400,7 @@
   }
 }
 [data-motion="reduce"] {
+  --dur-fast: 120ms;
   --dur-base: 120ms;
   --dur-slow: 120ms;
   --dur-page: 120ms;
@@ -854,3 +856,4 @@ main[data-layout] {
   .countdown-ring { animation: none; }
 }
 [data-motion="reduce"] .countdown-ring { animation: none; }
+[data-motion="reduce"] .animate-ping { animation: none; }

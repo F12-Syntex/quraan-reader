@@ -281,7 +281,7 @@ is the spring's settle time, so always pair a spring with its own `--dur-spring-
 
 Under `prefers-reduced-motion: reduce` (or the `[data-motion="reduce"]` preview switch):
 
-- Every duration token drops to **120 ms**, and every spring becomes `linear`.
+- Every duration token above 100 ms drops to **120 ms** (`--dur-micro` stays 100 ms), and every spring becomes `linear`.
 - `--motion-distance` becomes 0, so rise, pop, sheet-up and page turn keep only their fade, with no travel.
 - `--press-scale` becomes 1.
 - vaul sheets fade in and out over 120 ms instead of sliding. This needs `!important`, because vaul
@@ -319,6 +319,8 @@ All of these clear the 3:1 non-text minimum (WCAG 1.4.11).
 | tint on canvas | 5.52 | 8.43 |
 | mistake-text on canvas | 5.39 | 7.14 |
 | tint-foreground on tint | 6.12 | 8.43 |
+| tint on tint-fill (tinted button, over canvas) | 4.68 | 6.38 |
+| active tab label: tint on the lens (fill-tertiary over regular glass) | 4.91 | 5.65 |
 
 ### Text on glass
 

@@ -83,7 +83,7 @@ export function AppHeader(): React.JSX.Element | null {
   }, []);
 
   // The design-system showcase (/showcase, unlinked) draws its own chrome.
-  if (pathname === '/showcase') return null;
+  if (pathname?.replace(/\/$/, '') === '/showcase') return null;
 
   const current = NAV.find((n) => n.href === pathname)?.label ?? 'Reader';
 

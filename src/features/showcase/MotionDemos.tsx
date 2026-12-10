@@ -178,7 +178,7 @@ export function MotionSection(): React.JSX.Element {
       <Card>
         <h3 className="text-headline text-label">Reduced motion</h3>
         <p className="mt-1 text-footnote text-label-secondary">
-          Under prefers-reduced-motion every duration token drops to 120 ms, springs become linear fades, travel distance goes to
+          Under prefers-reduced-motion every duration above 100 ms drops to 120 ms, springs become linear fades, travel distance goes to
           zero, the ambient field stops and countdown rings hold still. Use the switch at the top to preview it here.
         </p>
       </Card>
