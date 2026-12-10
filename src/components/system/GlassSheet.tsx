@@ -21,6 +21,7 @@ export function SheetSurface({
   children,
   footer,
   titleSlot,
+  grabber = true,
   className,
 }: {
   title: string;
@@ -29,11 +30,13 @@ export function SheetSurface({
   footer?: React.ReactNode;
   /** Replace the plain title node (e.g. vaul's Drawer.Title for the accessible name). */
   titleSlot?: React.ReactNode;
+  /** Off for centred sheets and inspectors (they are not dragged). */
+  grabber?: boolean;
   className?: string;
 }): React.JSX.Element {
   return (
     <div data-sheet className={cn('glass-thick corner-continuous flex max-h-full flex-col overflow-hidden rounded-[var(--radius-4xl)]', className)}>
-      <div aria-hidden className="mx-auto mt-2 h-[5px] w-9 shrink-0 rounded-full bg-fill" />
+      {grabber ? <div aria-hidden className="mx-auto mt-2 h-[5px] w-9 shrink-0 rounded-full bg-fill" /> : <div aria-hidden className="h-2 shrink-0" />}
       <div className="relative flex h-12 shrink-0 items-center justify-center px-14">
         {titleSlot ?? <h2 className="truncate text-headline text-label">{title}</h2>}
         <button

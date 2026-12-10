@@ -206,15 +206,15 @@
   --separator: rgb(64 52 32 / 0.16);
   --separator-opaque: #e6dfd0;
   /* tint (interaction) */
-  --tint: #2b5bc8;
+  --tint: #2956c0; /* Gate 2 §7.1: was #2b5bc8; ≥4.5:1 on thick glass over the page */
   --tint-pressed: #224aa6;
   --tint-foreground: #ffffff;
-  --tint-fill: rgb(43 91 200 / 0.12);
-  --focus: #2b5bc8;
+  --tint-fill: rgb(41 86 192 / 0.12);
+  --focus: #2956c0;
   --control-thumb: #ffffff;
   /* mistakes: the overlay levels keep their 14 / 24 / 32 / 40 % intensities */
   --mistake: #c8472d;
-  --mistake-text: #b03c22;
+  --mistake-text: #a8391f; /* Gate 2 §7.1: was #b03c22 */
   --mistake-1: color-mix(in oklab, var(--mistake) 14%, transparent);
   --mistake-2: color-mix(in oklab, var(--mistake) 24%, transparent);
   --mistake-3: color-mix(in oklab, var(--mistake) 32%, transparent);
@@ -329,9 +329,11 @@
   --elev-overlay: 0 2px 6px rgb(0 0 0 / 0.35), 0 18px 40px rgb(0 0 0 / 0.45), 0 40px 80px rgb(0 0 0 / 0.35);
   --elev-modal: 0 4px 12px rgb(0 0 0 / 0.4), 0 30px 70px rgb(0 0 0 / 0.6);
 
-  --ambient-a: rgb(40 52 96 / 0.75);
-  --ambient-b: rgb(64 48 30 / 0.6);
-  --ambient-c: rgb(22 52 44 / 0.65);
+  /* lapis and deep teal only, at low alpha: margins stay near-black at night. No warm bloom in dark:
+     orange reads as terracotta, which means "mistake" (Gate 2). */
+  --ambient-a: rgb(40 52 96 / 0.45);
+  --ambient-b: rgb(0 0 0 / 0);
+  --ambient-c: rgb(22 52 44 / 0.4);
   --ambient-grain-opacity: 0.9;
 
   --background: var(--canvas);
@@ -623,28 +625,26 @@ main[data-layout] {
    thin    : small controls (circles, the tab lens). Icons and 17px+ semibold labels only.
    regular : bars, the tab bar, the session pill, capsules, popover chrome.
    thick   : sheets, the palette, the word popover, anything that may sit over the page.
-   Each = tinted translucent fill + sheen + grain, backdrop blur + saturation, specular edge,
+   Each = tinted translucent fill + sheen, backdrop blur + saturation, specular edge (no grain:
+   texture lives on the ambient field only, Gate 2),
    and its default elevation (override with --glass-elevation). */
 @utility glass-thin {
   background-color: var(--glass-thin);
-  background-image: var(--glass-sheen), var(--grain);
-  background-size: 100% 100%, 160px 160px;
+  background-image: var(--glass-sheen);
   -webkit-backdrop-filter: blur(12px) saturate(170%);
   backdrop-filter: blur(12px) saturate(170%);
   box-shadow: var(--glass-edge), var(--glass-elevation, var(--elev-raised));
 }
 @utility glass {
   background-color: var(--glass-regular);
-  background-image: var(--glass-sheen), var(--grain);
-  background-size: 100% 100%, 160px 160px;
+  background-image: var(--glass-sheen);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   backdrop-filter: blur(20px) saturate(180%);
   box-shadow: var(--glass-edge), var(--glass-elevation, var(--elev-float));
 }
 @utility glass-thick {
   background-color: var(--glass-thick);
-  background-image: var(--glass-sheen), var(--grain);
-  background-size: 100% 100%, 160px 160px;
+  background-image: var(--glass-sheen);
   -webkit-backdrop-filter: blur(36px) saturate(160%);
   backdrop-filter: blur(36px) saturate(160%);
   box-shadow: var(--glass-edge), var(--glass-elevation, var(--elev-overlay));
@@ -653,13 +653,12 @@ main[data-layout] {
 @utility glass-flat {
   --glass-elevation: 0 0 #0000;
 }
-/* Edge refraction: Chromium on desktop only. GlassFilters sets data-glass-refraction="on" on <html>
-   after checking support; everywhere else this utility is a no-op and the blur recipe applies. */
-@utility glass-refract {
-  &:where(:root[data-glass-refraction="on"] *) {
-    -webkit-backdrop-filter: blur(3px) url(#hifz-glass-refraction) blur(9px) saturate(180%);
-    backdrop-filter: blur(3px) url(#hifz-glass-refraction) blur(9px) saturate(180%);
-  }
+/* bar: regular glass edge-to-edge with a bottom hairline only (scroll-edge appearance, F020) */
+@utility glass-bar {
+  background-color: var(--glass-regular);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: 0 0.5px 0 var(--separator);
 }
 /* the dimmed backdrop under a modal sheet */
 @utility glass-scrim {
@@ -675,11 +674,17 @@ main[data-layout] {
 
 /* Solid fallback: no backdrop-filter support, Reduce Transparency, or the in-app preview switch. */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-bar { background-color: var(--glass-regular-solid); }
   .glass-thin { background-color: var(--glass-thin-solid); }
   .glass { background-color: var(--glass-regular-solid); }
   .glass-thick { background-color: var(--glass-thick-solid); }
 }
 @media (prefers-reduced-transparency: reduce) {
+  .glass-bar {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background-color: var(--glass-regular-solid);
+  }
   .glass-thin, .glass, .glass-thick {
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
@@ -697,8 +702,9 @@ main[data-layout] {
 }
 :is([data-transparency="reduce"], .glass-solid) .glass-thin,
 .glass-thin.glass-solid { background-color: var(--glass-thin-solid); }
-:is([data-transparency="reduce"], .glass-solid) .glass,
+:is([data-transparency="reduce"], .glass-solid) :is(.glass, .glass-bar),
 .glass.glass-solid { background-color: var(--glass-regular-solid); }
+[data-transparency="reduce"] .glass-bar { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 :is([data-transparency="reduce"], .glass-solid) .glass-thick,
 .glass-thick.glass-solid { background-color: var(--glass-thick-solid); }
 
@@ -789,6 +795,7 @@ main[data-layout] {
   animation-name: hifz-drift-b;
   animation-duration: 92s;
 }
+.dark .ambient-bloom[data-bloom="b"] { display: none; }
 .ambient-bloom[data-bloom="c"] {
   left: -10%;
   bottom: -55%;
@@ -857,3 +864,33 @@ main[data-layout] {
 }
 [data-motion="reduce"] .countdown-ring { animation: none; }
 [data-motion="reduce"] .animate-ping { animation: none; }
+
+/* ------------------------------------------------------------------ skeleton (loading states)
+   A slow highlight sweeps across fill-tertiary blocks; still under reduced motion. */
+.skeleton {
+  background-color: var(--fill-tertiary);
+  background-image: linear-gradient(90deg, transparent 0%, var(--fill-quaternary) 50%, transparent 100%);
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+  animation: hifz-shimmer 1.6s var(--ease-standard) infinite;
+}
+@keyframes hifz-shimmer {
+  from { background-position: 150% 0; }
+  to { background-position: -50% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton { animation: none; }
+}
+[data-motion="reduce"] .skeleton { animation: none; }
+
+/* ------------------------------------------------------------------ activity ring draw-in */
+.activity-ring {
+  animation: hifz-ring-draw var(--dur-spring-smooth) var(--ease-spring-smooth) both;
+}
+@keyframes hifz-ring-draw {
+  from { stroke-dashoffset: var(--ring-c); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .activity-ring { animation: none; }
+}
+[data-motion="reduce"] .activity-ring { animation: none; }

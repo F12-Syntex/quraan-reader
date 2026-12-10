@@ -267,25 +267,24 @@ export function ScaleSection(): React.JSX.Element {
 
 /* ------------------------------------------------------------------ materials */
 
-const MATERIALS: { cls: string; name: string; recipe: string; use: string; refract?: boolean }[] = [
-  { cls: 'glass-thin', name: 'Thin', recipe: 'blur 12 · saturate 170% · 44% / 56% fill', use: 'Circles, the tab lens. Icons and large labels only.' },
-  { cls: 'glass', name: 'Regular', recipe: 'blur 20 · saturate 180% · 66% / 72% fill', use: 'Tab bar, session pill, capsules.', refract: true },
-  { cls: 'glass-thick', name: 'Thick', recipe: 'blur 36 · saturate 160% · 86% / 90% fill', use: 'Sheets, palette, popovers over the page.' },
+const MATERIALS: { cls: string; name: string; recipe: string; use: string }[] = [
+  { cls: 'glass-thin', name: 'Thin', recipe: 'blur 12 · saturate 170% · 44% / 56% fill', use: 'Icon-only circles. Never text.' },
+  { cls: 'glass', name: 'Regular', recipe: 'blur 20 · saturate 180% · 66% / 72% fill', use: 'Icon circles and label-only capsules over the canvas.' },
+  { cls: 'glass-thick', name: 'Thick', recipe: 'blur 36 · saturate 160% · 86% / 90% fill', use: 'Tab bar, pill, toasts: text over content. Sheets, menus, palette.' },
 ];
 
 export function MaterialsSection(): React.JSX.Element {
   return (
     <div className="relative overflow-hidden rounded-[var(--radius-4xl)] p-4 sm:p-6" data-materials>
       <AmbientField contained />
-      {/* high-contrast stripes behind the glass make blur, saturation and refraction visible */}
+      {/* high-contrast stripes behind the glass make blur and saturation visible */}
       <div aria-hidden className="absolute inset-x-0 top-1/2 h-24 -translate-y-1/2 opacity-80" style={{ backgroundImage: 'repeating-linear-gradient(100deg, var(--label) 0 6px, transparent 6px 26px, var(--tint) 26px 32px, transparent 32px 52px, var(--mistake) 52px 58px, transparent 58px 78px)' }} />
       <div className="relative grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         {MATERIALS.map((m) => (
-          <div key={m.name} className={cn(m.cls, 'corner-continuous flex min-h-44 flex-col justify-between rounded-[var(--radius-3xl)] p-4', m.refract && 'glass-refract')}>
+          <div key={m.name} className={cn(m.cls, 'corner-continuous flex min-h-44 flex-col justify-between rounded-[var(--radius-3xl)] p-4')}>
             <div>
               <p className="text-headline text-label">
                 {m.name}
-                {m.refract && <span className="ml-2 text-caption-1 font-normal text-label-secondary">+ edge refraction (Chromium desktop)</span>}
               </p>
               <p className="mt-1 font-mono text-caption-1 text-label-secondary">.{m.cls}</p>
             </div>
@@ -306,14 +305,8 @@ export function MaterialsSection(): React.JSX.Element {
           </div>
         </div>
       </div>
-      <div className="relative mt-4 flex flex-wrap items-center gap-3">
-        <div className="relative flex h-20 w-72 items-center justify-center overflow-hidden rounded-2xl" style={{ backgroundImage: 'repeating-linear-gradient(90deg, var(--label) 0 3px, transparent 3px 14px)' }}>
-          <div className="glass-thin glass-refract flex h-14 w-56 items-center justify-center rounded-full text-subhead font-semibold text-label">Refraction lens</div>
-        </div>
-        <p className="text-caption-1 text-label-secondary">Edge refraction bends the backdrop at the rim only (Chromium on desktop; elsewhere plain blur).</p>
-      </div>
       <p className="relative mt-4 text-caption-1 text-label-secondary">
-        At most 3 glass layers on screen on phones; glass inside glass drops its own blur. The paper is never glass.
+        Glass is sheen plus a specular edge: no grain, no refraction. At most 3 glass layers on screen on phones; glass inside glass drops its own blur. The paper is never glass.
       </p>
     </div>
   );
@@ -509,18 +502,20 @@ export function NavigationSection(): React.JSX.Element {
   const [tab, setTab] = useState('read');
   const [tabD, setTabD] = useState('progress');
   return (
-    <div className="grid grid-cols-1 gap-4 lg:grid-cols-[400px_1fr]">
-      <div className="relative h-[220px] overflow-hidden rounded-[var(--radius-4xl)] shadow-raised" data-frame="phone">
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-[390px_1fr]">
+      {/* Drawn at real phone geometry: full-bleed on a phone (390 wide), chrome 8 px from the edges,
+          so the specimen row is the same 374 px the reader gets (Gate 2, point 7). */}
+      <div className="relative -mx-4 h-[220px] overflow-hidden shadow-raised sm:mx-0 sm:w-[390px] sm:max-w-full sm:rounded-[var(--radius-4xl)]" data-frame="phone">
         <AmbientField contained />
         <div className="absolute inset-x-3 top-3 h-24 rounded-2xl paper p-3">
           <p className="font-uthmani text-[1.3rem] leading-[1.9] text-label" lang="ar" dir="rtl">
             الٓمٓ ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ
           </p>
         </div>
-        <p className="absolute top-[7.6rem] left-4 text-caption-1 text-label-secondary">Phone · bottom row, tabs 188 + idle pill</p>
-        <div className="absolute inset-x-3 bottom-3 flex gap-2">
-          <TabBar form="phone" items={TABS} value={tab} onSelect={setTab} className="w-[188px] shrink-0" />
-          <SessionPill state="idle" compact className="h-11 min-w-0 flex-1" />
+        <p className="absolute top-[7.6rem] left-4 text-caption-1 text-label-secondary">Phone at 390 · tabs 188 + idle pill; below that the tabs give way first</p>
+        <div className="absolute inset-x-2 bottom-2 flex gap-2">
+          <TabBar form="phone" items={TABS} value={tab} onSelect={setTab} className="w-[188px] min-w-0 shrink" />
+          <SessionPill state="idle" compact className="flex-1" />
         </div>
       </div>
       <div className="relative h-[220px] overflow-hidden rounded-[var(--radius-4xl)] shadow-raised" data-frame="desktop">

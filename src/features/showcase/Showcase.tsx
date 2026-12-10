@@ -4,11 +4,21 @@ import { useCallback, useEffect, useState } from 'react';
 import { useTheme } from 'next-themes';
 import { Moon, Sun, SunMoon } from 'lucide-react';
 import { AmbientField } from '@/components/system/AmbientField';
-import { GlassFilters } from '@/components/system/GlassFilters';
 import { SegmentedControl } from '@/components/system/SegmentedControl';
 import { cn } from '@/lib/utils';
 import { MistakeSpecimen } from './MistakeSpecimen';
 import { MotionSection } from './MotionDemos';
+import {
+  HeaderSection,
+  InputsSection,
+  InventorySection,
+  ListsSection,
+  MapSection,
+  MiniPillDemo,
+  OverlaysSection,
+  StatesSection,
+  StatsSection,
+} from './library';
 import {
   ButtonsSection,
   ColorSection,
@@ -69,7 +79,6 @@ export function Showcase(): React.JSX.Element {
       data-transparency={reduceT ? 'reduce' : undefined}
       data-motion={reduceM ? 'reduce' : undefined}
     >
-      <GlassFilters />
       <AmbientField />
       <main className="mx-auto max-w-6xl px-4 pt-[max(1.5rem,env(safe-area-inset-top))] pb-24 sm:px-8">
         <header className="flex flex-col gap-4 pt-4 pb-2 sm:flex-row sm:items-end sm:justify-between">
@@ -98,7 +107,7 @@ export function Showcase(): React.JSX.Element {
           </div>
         </header>
 
-        <Section id="materials" title="Materials" lede="Three glass weights over the ambient field, and the solid fallback. Stripes sit behind them so blur, saturation and refraction show.">
+        <Section id="materials" title="Materials" lede="Three glass weights over the ambient field, and the solid fallback. Stripes sit behind them so blur and saturation show.">
           <MaterialsSection />
         </Section>
         <Section id="mistakes" title="Mistake overlay on the page" lede="The paper is opaque. Levels keep their 14 / 24 / 32 / 40 % intensities in both themes and both overlay modes.">
@@ -124,6 +133,7 @@ export function Showcase(): React.JSX.Element {
         </Section>
         <Section id="pill" title="Session pill" lede="The mini player. Fixed anatomy so nothing moves while you mark.">
           <PillSection />
+          <MiniPillDemo />
         </Section>
         <Section id="sheet" title="Sheet" lede="Inset 8 px, thick glass, grabber, centred title, close circle, scrim behind.">
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-[400px_1fr]">
@@ -136,6 +146,30 @@ export function Showcase(): React.JSX.Element {
         </Section>
         <Section id="status" title="Status line" lede="All reader feedback sits under the page, never over ayat.">
           <StatusSection />
+        </Section>
+        <Section id="library" title="Component library" lede="Every shared piece the new screens are built from, where it came from on 21st.dev, and where it goes.">
+          <InventorySection />
+        </Section>
+        <Section id="header" title="Large title and back" lede="Tab screens open on a large title; the bar gets glass and a hairline only when content scrolls under it.">
+          <HeaderSection />
+        </Section>
+        <Section id="lists" title="Grouped lists" lede="Inset groups on the canvas, hairlines inset to the text column, 44 pt rows.">
+          <ListsSection />
+        </Section>
+        <Section id="inputs" title="Inputs, switches, slider, chips">
+          <InputsSection />
+        </Section>
+        <Section id="stats" title="Stats, ring, calendar" lede="Numbers first. The ring is the only ornament; the calendar uses the neutral ink ramp.">
+          <StatsSection />
+        </Section>
+        <Section id="map" title="Filter row and page map" lede="Mistakes in map mode: the unit control, sort and filter menu with tokens, the Map toggle, and the page grid.">
+          <MapSection />
+        </Section>
+        <Section id="overlays" title="Sheets, popover, palette, dialogs, toast">
+          <OverlaysSection />
+        </Section>
+        <Section id="states" title="Empty, error, loading">
+          <StatesSection />
         </Section>
         <Section id="focus" title="Focus">
           <FocusSection />

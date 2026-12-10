@@ -5,7 +5,8 @@
  * (https://21st.dev/@floodesign/components/liquid-glass-tab-bar) and pedro21062014
  * (https://21st.dev/@pedro21062014/components/liquid-glass-tab-bar): a floating glass capsule with
  * a lens that springs to the active tab. Rebuilt as a `nav` of links/buttons (aria-current), with a
- * CSS spring, our tokens, no web-font import and no drag physics.
+ * CSS spring, our tokens, no web-font import and no drag physics. The SVG displacement edge of the
+ * second was tried and cut at Gate 2 (only visible over stripes, Chromium-only, costs a filter).
  */
 
 import { useCallback, useLayoutEffect, useRef, useState } from 'react';
@@ -26,10 +27,16 @@ export interface TabBarProps {
   onSelect?(id: string): void;
   /** phone: bottom capsule, icon over a 10px label. desktop: top-centre capsule, icon + label inline. */
   form: 'phone' | 'desktop';
+  /**
+   * Thick by default: measured over real scrolled content (the Arabic page, list rows, calendar
+   * cells) regular glass drops secondary and tint labels below 4.5:1 (DESIGN_SYSTEM.md §7.1, Gate 2
+   * point 6). `regular` only where nothing but the canvas can ever be behind the bar.
+   */
+  material?: 'regular' | 'thick';
   className?: string;
 }
 
-export function TabBar({ items, value, onSelect, form, className }: TabBarProps): React.JSX.Element {
+export function TabBar({ items, value, onSelect, form, material = 'thick', className }: TabBarProps): React.JSX.Element {
   const list = useRef<HTMLDivElement>(null);
   const [lens, setLens] = useState<{ x: number; w: number } | null>(null);
   const [animate, setAnimate] = useState(false);
@@ -58,7 +65,7 @@ export function TabBar({ items, value, onSelect, form, className }: TabBarProps)
   const phone = form === 'phone';
 
   return (
-    <nav aria-label="Main" data-tab-bar={form} className={cn('glass rounded-full p-1', phone ? 'h-14' : 'h-11', className)}>
+    <nav aria-label="Main" data-tab-bar={form} data-material={material} className={cn(material === 'thick' ? 'glass-thick [--glass-elevation:var(--elev-float)]' : 'glass', 'rounded-full p-1', phone ? 'h-14' : 'h-11', className)}>
       <div ref={list} className="relative flex h-full items-stretch">
         {lens && (
           <span
@@ -79,7 +86,9 @@ export function TabBar({ items, value, onSelect, form, className }: TabBarProps)
           const cls = cn(
             'relative z-10 flex items-center justify-center rounded-full outline-none focus-ring-inset press',
             'transition-colors duration-[var(--dur-fast)]',
-            phone ? 'min-w-[3.75rem] flex-1 flex-col gap-0.5 px-2.5' : 'gap-1.5 px-4',
+            // phone: 60 px tabs at 188; on narrower rows the padding goes first (min 46 px), so the
+            // session pill keeps its "Start" label (Gate 2, point 7).
+            phone ? 'min-w-[2.875rem] flex-1 flex-col gap-0.5 px-1' : 'gap-1.5 px-4',
             active ? 'text-tint' : 'text-label hover:text-label-secondary',
           );
           const inner = (

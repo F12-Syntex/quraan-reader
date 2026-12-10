@@ -39,3 +39,36 @@
   anything beyond the local page JSON and fonts.
 - **Ownership:** from now on, only the UI and design-system agent edits `globals.css` tokens,
   `src/components/system/` and `src/components/ui/`.
+
+## Gate 2 conditions and Phase 3: component library
+
+- **Grain only on the field.** Glass is sheen plus the specular edge. The grain tile is gone from
+  `glass-thin`, `glass` and `glass-thick` (GATE2 point 2).
+- **Refraction cut.** `glass-refract`, `<GlassFilters/>` and the `data-glass-refraction` detection are
+  deleted (GATE2 point 3). 47161 is marked as cut in COMPONENTS_21ST.md.
+- **Idle Start is tinted.** `bg-tint-fill text-tint`, not the filled slab. Filled stays for the one
+  confirming action in a sheet (Start in the start sheet, Save in the summary) (point 4).
+- **Dark ambient: lapis and teal only.** The umber bloom is hidden in dark (point 5).
+- **Contrast over real content decides the material** (point 6). Measured with
+  `scripts/glass-contrast.cjs` over the reader page, Mistakes, Progress and Sessions with demo data:
+  regular glass fails AA for secondary, tint and mistake text (as low as 3.36), thick passes. So the
+  tab bar, session pill, mini pill, toasts and back capsule are thick by default. The light tint went
+  from `#2b5bc8` to `#2956c0` and the light mistake text from `#b03c22` to `#a8391f`: the old values
+  measured 4.52 and 4.41 on thick in the worst spot. Same hues, one step darker; every solid-surface
+  pair improves. DESIGN_SYSTEM.md §7.1 has the table.
+- **"Map" says Map.** `ToggleCircle` wraps itself in a tooltip of its label (on by default), so the
+  grid glyph is named on desktop hover (point 5 of the second list).
+- **"Start" never shrinks to ▶** (point 7). The idle pill has a 144 px floor and the Start button an
+  88 px floor with its label always rendered; on narrow phones the tab bar items shrink first (to
+  46 px). The showcase draws the phone row at real 390 geometry: tabs 188 + pill 178.
+- **Component library before screens.** Phase 3 adds 15 component modules, about 40 exports (inventory in
+  DESIGN_SYSTEM.md §9 and at the top of `/showcase`'s library section), each started from a 21st.dev
+  component and rebuilt on Radix, vaul, cmdk and sonner, which are already dependencies. No packages
+  were added. Screens are not rebuilt yet; that is Phase 4.
+- **One adaptive sheet API.** `AdaptiveSheet` gives the phone bottom sheet, the desktop right
+  inspector (non-modal, settings) and the desktop centred card (start, summary, ayah) behind one prop,
+  so screens don't branch on width.
+- **Calendar empty days use a fill, not `chart-1`.** In dark, `chart-1` (`#1d1d20`) is invisible on
+  the surface. Levels 1–4 keep `chart-2..5`.
+- **Showcase toasts use their own toaster** (`<GlassToaster id="showcase"/>` with `toasterId`), so
+  they never double up with the app's current Sonner until Phase 4 swaps it.

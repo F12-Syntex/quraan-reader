@@ -1,13 +1,14 @@
 # Hifz Reader design system
 
-Phase 2 of the Apple glass overhaul. This file is the reference for every token. The code lives in
+Phase 2 of the Apple glass overhaul, revised after Gate 2 and extended with the Phase 3 component
+library (§9). This file is the reference for every token. The code lives in
 `src/app/globals.css` (tokens and utilities) and `src/components/system/` (the shared parts). The
 live specimen is `/showcase`. It is not linked from the nav, carries `noindex`, and is screenshotted
-in `redesign-screens/phase2/`. Keep this file, the CSS and the showcase in step.
+in `redesign-screens/phase2/` and `redesign-screens/phase3/`. Keep this file, the CSS and the showcase in step.
 
 The idea in one line: **calm paper, quiet glass.** The page is opaque paper, like a printed mushaf.
 Everything around it (tab bar, session pill, sheets, status capsules) is glass floating over a slow,
-grainy ambient field. The field never sits behind or over ayat.
+grainy ambient field. The grain belongs to the field only; glass itself is clean (Gate 2). The field never sits behind or over ayat.
 
 Layers, from the bottom up:
 
@@ -68,9 +69,9 @@ the settings smoke check and the Tajweed V4 font palettes in `page-fonts.ts` all
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `tint` | `#2b5bc8` | `#82a8ff` | Selection, primary action, links, active tab (shadcn `primary`) |
+| `tint` | `#2956c0` (was `#2b5bc8`, darkened at Gate 2 for §7.1) | `#82a8ff` | Selection, primary action, links, active tab (shadcn `primary`) |
 | `tint-pressed` | `#224aa6` | `#6b93ef` | Hover and press of filled buttons |
-| `tint-foreground` | `#ffffff` | `#0b0b0c` | Text on a filled tint. White on light tint is 6.12:1; dark tint needs dark text (8.43:1) |
+| `tint-foreground` | `#ffffff` | `#0b0b0c` | Text on a filled tint. White on light tint is 6.59:1; dark tint needs dark text (8.43:1) |
 | `tint-fill` | `rgb(43 91 200 / .12)` | `rgb(130 168 255 / .18)` | Tinted button background |
 | `focus` | `= tint` | `= tint` | Focus ring (§7) |
 | `control-thumb` | `#ffffff` | `#3a3a3f` | Segmented-control thumb |
@@ -80,7 +81,7 @@ the settings smoke check and the Tajweed V4 font palettes in `page-fonts.ts` all
 | Token | Light | Dark | Use |
 |---|---|---|---|
 | `mistake` | `#c8472d` | `#e8674c` | Overlay base. Unchanged from before the redesign |
-| `mistake-text` | `#b03c22` | `#ef7a61` | Mistake counts and destructive text (AA; plain `mistake` is 4.31:1 on light canvas) |
+| `mistake-text` | `#a8391f` (was `#b03c22`, Gate 2 §7.1) | `#ef7a61` | Mistake counts and destructive text (AA; plain `mistake` is 4.31:1 on light canvas) |
 | `mistake-1` | `mistake` 14 % | 14 % | One miss |
 | `mistake-2` | 24 % | 24 % | Two misses |
 | `mistake-3` | 32 % | 32 % | Three to four misses |
@@ -190,20 +191,23 @@ per instance: `[--glass-elevation:var(--elev-raised)]`, or `glass-flat` for none
 ## 5. Glass materials
 
 There are three materials. Each one combines a translucent tone, a backdrop blur plus saturation, a
-top sheen gradient, an SVG grain, and an edge made of an inset 1 px specular top line, an inset 0.5 px
-rim and an outer 0.5 px hairline.
+top sheen gradient, and an edge made of an inset 1 px specular top line, an inset 0.5 px rim and an
+outer 0.5 px hairline. **No grain and no refraction** (both cut at Gate 2: grain speckled 11 px labels
+and the clock and turned glass into stone; the displacement edge only showed over the showcase
+stripes, was Chromium-desktop-only and cost an SVG filter on the two always-on surfaces).
 
 | Utility | Light tone | Dark tone | Backdrop | Default elevation | Use |
 |---|---|---|---|---|---|
 | `glass-thin` | `rgb(251 249 244 / .44)` | `rgb(28 28 31 / .56)` | `blur(12px) saturate(170%)` | raised | Icon-only chips over calm backdrops. **Not for text** (fails worst case) |
-| `glass` (regular) | `/ .66` | `/ .72` | `blur(20px) saturate(180%)` | float | Tab bar, session pill, circle buttons, status capsules |
-| `glass-thick` | `/ .86` | `/ .90` | `blur(36px) saturate(160%)` | overlay | Sheets, popovers, palette, anything with paragraphs |
+| `glass` (regular) | `/ .66` | `/ .72` | `blur(20px) saturate(180%)` | float | Icon circles, label-only capsules, status capsules on the canvas, the scrolled header bar |
+| `glass-thick` | `/ .86` | `/ .90` | `blur(36px) saturate(160%)` | overlay | **Tab bar, session pill, mini pill, toasts** (text over scrolling content, §7.1), sheets, popovers, menus, palette, tooltips |
+| `glass-bar` | regular tone | | `blur(20px) saturate(180%)` | none, bottom hairline only | The large-title header once content is under it |
 
 Recipe (regular):
 
 ```css
 background-color: var(--glass-regular);
-background-image: var(--glass-sheen), var(--grain);      /* specular wash + 160px noise tile */
+background-image: var(--glass-sheen);                    /* specular wash; no grain */
 backdrop-filter: blur(20px) saturate(180%);
 box-shadow: var(--glass-edge), var(--glass-elevation, var(--elev-float));
 ```
@@ -211,13 +215,8 @@ box-shadow: var(--glass-edge), var(--glass-elevation, var(--elev-float));
 - **Specular highlight.** `--glass-sheen` is a top-down white wash (.38 light, .07 dark) over the
   first 46 % of the element. `--glass-edge` adds an inset 1 px top line (.78 / .13 white) and an inset
   0.5 px rim, which together give the lit, bevelled edge.
-- **Edge refraction (`glass-refract`).** Where it is supported, an SVG `feDisplacementMap` in
-  `<GlassFilters/>` bends the backdrop in the outer 14 % of the element:
-  `backdrop-filter: blur(3px) url(#hifz-glass-refraction) blur(9px) saturate(180%)`. It is turned on
-  (`<html data-glass-refraction="on">`) only when the engine is Chromium,
-  `CSS.supports('backdrop-filter','url(#a) blur(1px)')` passes, the screen is ≥ 768 px with a fine pointer, and
-  transparency is not reduced. Everywhere else the utility does nothing and the plain recipe applies.
-  It is a subtle edge lens, not a fishbowl. Only the tab bar and the pill use it.
+- **No refraction.** The `glass-refract` utility and `<GlassFilters/>` (the 21st 47161 displacement
+  edge) were removed at Gate 2. Glass is blur, saturation, sheen and a lit edge, nothing more.
 - **No glass on glass.** Glass nested inside glass keeps its tone and edge but drops its own backdrop
   pass. Apple's rule, and it keeps GPU cost down.
 - **Cap: at most 3 backdrop-filtered layers on screen on phones.** The reading screen's budget is the
@@ -230,7 +229,7 @@ box-shadow: var(--glass-edge), var(--glass-elevation, var(--elev-float));
 
 The fallback applies when any of these hold: `prefers-reduced-transparency: reduce`, no
 `backdrop-filter` support (`@supports not`), the `[data-transparency="reduce"]` preview switch, or the
-`.glass-solid` class. Glass then becomes opaque, with no blur and no sheen or grain, while the edge and
+`.glass-solid` class. Glass then becomes opaque, with no blur and no sheen, while the edge and
 elevation stay:
 
 | Material | Light solid | Dark solid |
@@ -302,8 +301,8 @@ box-shadow ring instead, so the session outline stays visible. The ring is the t
 
 | Ring against | Light | Dark |
 |---|---|---|
-| canvas | 5.52:1 | 8.43:1 |
-| paper | 5.86:1 | 7.95:1 |
+| canvas | 5.95:1 | 8.43:1 |
+| paper | 6.32:1 | 7.95:1 |
 | regular glass over ambient | ≥ 5.34:1 | ≥ 7.05:1 |
 
 All of these clear the 3:1 non-text minimum (WCAG 1.4.11).
@@ -316,10 +315,10 @@ All of these clear the 3:1 non-text minimum (WCAG 1.4.11).
 | label-secondary on canvas / paper | 6.34 / 6.73 | 7.92 / 7.47 |
 | label-secondary on surface-elevated | 7.02 | 6.30 |
 | label-tertiary on canvas (large text and icons only) | 3.67 | 4.49 |
-| tint on canvas | 5.52 | 8.43 |
-| mistake-text on canvas | 5.39 | 7.14 |
-| tint-foreground on tint | 6.12 | 8.43 |
-| tint on tint-fill (tinted button, over canvas) | 4.68 | 6.38 |
+| tint on canvas | 5.95 | 8.43 |
+| mistake-text on canvas | 5.80 | 7.14 |
+| tint-foreground on tint | 6.59 | 8.43 |
+| tint on tint-fill (tinted button, e.g. the idle Start, over canvas) | 4.99 | 6.38 |
 | active tab label: tint on the lens (fill-tertiary over regular glass) | 4.91 | 5.65 |
 
 ### Text on glass
@@ -336,12 +335,37 @@ case* is pure black under light glass, or pure white under dark glass, which the
 | thick | worst case | 11.80 / **4.84** / 4.21 | 10.31 / **5.07** / 5.40 |
 | thin | worst case | 3.35 / 1.37 / 1.20 | 3.22 / 1.59 / 1.69 |
 
-The rules that follow from these numbers:
+(The table above is computed. §7.1 is measured over the real app, and it is what decides the
+materials.)
 
-- **Regular glass:** primary labels pass AA in every case. Secondary text and tint pass AA over
-  everything the app actually puts behind chrome (canvas, ambient, paper, page margins).
-- **Thick glass:** label-secondary passes AA even in the worst case, which is why sheets and paragraph
-  text use thick.
+### 7.1 Text on glass over real scrolled content (measured, Gate 2 point 6)
+
+`scripts/glass-contrast.cjs` loads the built app at 390×844 (DPR 2) with demo data seeded by the
+test script, hides the app's own fixed chrome, and lays two probes the size of the bottom row (tabs
+188×56 and pill 178×56) over the content at eight positions (several heights and scroll offsets) on
+the reader (`/?p=50`, `/?p=3`: Arabic page with overlay), `/mistakes`, `/progress` (calendar) and
+`/sessions`. It screenshots the glass and computes the contrast of each text colour against **every
+pixel** behind it. Below is the minimum across routes and positions (the 2nd percentile is in
+`redesign-screens/phase3/glass-contrast.txt`).
+
+| Material | Theme | label | label-secondary | tint | mistake-text |
+|---|---|---|---|---|---|
+| regular | light | 9.21 | **3.78** | **3.55** | **3.46** |
+| regular | dark | 7.57 | **3.73** | **3.97** | **3.36** |
+| thick | light | 12.64 | 5.19 | 4.87 | 4.74 |
+| thick | dark | 10.16 | 5.00 | 5.32 | 4.51 |
+
+Before Gate 2 the light tint and mistake-text were `#2b5bc8` and `#b03c22`: on thick they measured
+4.52 and **4.41**. Both were darkened a step (`#2956c0`, `#a8391f`; the hue is kept) so thick clears
+4.5 with margin; every solid-surface pair above improved too.
+
+The rules that follow:
+
+- **Any floating chrome that carries text other than primary label is thick.** `TabBar`,
+  `SessionPill` and `MiniPill` default to `material="thick"`; `GlassToaster` and `BackCapsule` are
+  thick. `material="regular"` is allowed only where nothing but the canvas can ever be behind.
+- **Regular glass:** primary label text (≥ 7.57:1 measured) and icons only. Status capsules use it
+  because they sit in flow under the page, over the canvas, never over content.
 - **Thin glass:** icons only, never text.
 
 The Reduce Transparency fallback makes every pair at least the "canvas" row.
@@ -353,8 +377,9 @@ The Reduce Transparency fallback makes every pair at least the "canvas" row.
 `<AmbientField/>` (`src/components/system/AmbientField.tsx`) is a slow grain gradient adapted from the
 Paper Shaders *Grain Gradient* (21st.dev 17835, Apache-2.0), rebuilt in CSS with no WebGL:
 
-- Three soft radial **blooms** (`--ambient-a/b/c`). Light: sand, sage, sky. Dark: lapis, umber, deep
-  teal. They sit on the canvas and drift by `transform` only, over 74 s, 92 s and 110 s, alternating.
+- Soft radial **blooms** (`--ambient-a/b/c`). Light: sand, sage, sky. Dark: lapis and deep teal
+  only; the umber bloom is hidden in dark since Gate 2 (a warm glow in the margins rhymes with
+  terracotta, which in this app means "mistake"). They sit on the canvas and drift by `transform` only, over 74 s, 92 s and 110 s, alternating.
   The motion is compositor-only, with no blur filter, no canvas and no layout work.
 - One static **grain** tile (an SVG `feTurbulence` data URI, 160 px) over the blooms. Its alpha is
   tuned so it reads as paper tooth, not noise.
@@ -364,21 +389,42 @@ Paper Shaders *Grain Gradient* (21st.dev 17835, Apache-2.0), rebuilt in CSS with
 - **Static under reduced motion:** the blooms stop where they are.
 - **Never behind or over the Arabic page.** The paper is opaque and covers it, and the field is never
   placed above paper. On the reader it shows only in the margins and through chrome.
-- This phase mounts it only in `/showcase`. Screens adopt it in Phase 3, under their chrome.
+- It is mounted only in `/showcase` so far. Screens adopt it in Phase 4, under their chrome.
 
 ---
 
 ## 9. Components (`src/components/system/`)
 
+Phase 2 built the core; Phase 3 added the library the new screens are assembled from. All of them are
+exported from `src/components/system/index.ts` and shown in `/showcase`. The 21st.dev source of each
+is in `COMPONENTS_21ST.md`.
+
 | Component | What it is |
 |---|---|
 | `GlassButton` | cva button. Variants: `filled`, `tinted`, `gray`, `glass`, `plain`, `destructive`. Sizes: `sm` 32, `md` 44, `lg` 50. Shapes: capsule, `circle`. `asChild` |
 | `SegmentedControl` | Generic radiogroup with a sliding thumb. Arrow, Home and End keys. Sizes `md` 36 and `sm` 32 |
-| `ToggleCircle` | 44 px glass circle with `aria-pressed`. When pressed it is tint-filled |
-| `TabBar` | `form="phone"` (56 px, icon over label) and `form="desktop"` (44 px, inline). Spring lens, `aria-current` |
-| `SessionPill` | Idle: Start plus a scoped chevron. Live: dot, clock, count and scope, with Finish fixed. A scope that does not fit is dropped whole, never cut |
+| `ToggleCircle` | 44 px glass circle with `aria-pressed`, tint-filled when pressed, with a tooltip of its label (the desktop "Map" tooltip, Gate 2 point 5) |
+| `Tip` | Radix tooltip as a small thick-glass capsule. 400 ms delay, no arrow. For icon-only controls |
+| `TabBar` | `form="phone"` (56 px, icon over label; items shrink to 46 px before the pill gives way) and `form="desktop"` (44 px, inline). Spring lens, `aria-current`, thick by default |
+| `SessionPill` | Idle: a **tinted** Start capsule (filled is reserved for the confirm in the start sheet) plus a scoped chevron; the label never drops below "Start" (min 88 px). Live: dot, clock, count and scope, with Finish fixed |
+| `MiniPill` | The live session on a tab screen: a link back to the reader with dot, clock, count and chevron |
 | `StatusLine` / `StatusCapsule` | Chevrons around the folio. A short message replaces the folio, long ones get two lines at column width. Undo has a countdown ring |
+| `LargeTitleHeader`, `BackCapsule`, `useScrollEdge` | 34 pt large title in the content that condenses into a 44 pt sticky bar; the bar takes `glass-bar` (glass plus bottom hairline) only when content is under it |
 | `GlassSheet` / `SheetSurface` | vaul sheet: inset 8 px, 34 px continuous corner, grabber, centred title, close circle, scrim |
-| `AmbientField`, `GlassFilters` | The signature layer, and the refraction filter plus its support detection |
+| `AdaptiveSheet` | One API, three forms: phone bottom sheet with detents; from 768 px either a non-modal right inspector (settings) or a centred card (start, summary, ayah) |
+| `GlassPopover` | Radix popover on thick glass with an arrow: the word popover |
+| `GlassPalette`, `PaletteGroup`, `PaletteItem` | cmdk palette. Desktop: centred 560 at 18vh with key hints. Phone: bottom, field last, detached close circle |
+| `ConfirmDialog` | iOS alert: 300 px thick card, Cancel focused, destructive or filled action. Import and delete |
+| `Menu` (+ `MenuContent`, `MenuRadioItem`, `MenuItem destructive`…) | Radix dropdown as a thick-glass context menu: sort and filter, row actions |
+| `FilterRow`, `FilterCircle`, `FilterToken`, `Chip` | The Mistakes control row: control, sort/filter circle with active badge, removable tokens; chips for palette grammar |
+| `ListSection`, `ListGroup`, `ListRow`, `ListLinkRow`, `ListButtonRow`, `RowIcon`, `MeterBar` | Inset grouped lists: 44 pt rows, hairlines inset to the text column, header/footer text, chevrons, destructive rows |
+| `HeroStat`, `StatTile`, `ActivityRing`, `CountBadge`, `Kbd` | Progress numbers, the single ring (draws in, static under reduced motion), mistake-level count badges |
+| `CalendarGrid`, `PageMapGrid`, `Legend` | Shells: weeks-as-columns calendar on the ink ramp; page map on the mistake scale with a juz marker column and cells as links |
+| `EmptyState`, `ErrorState`, `LoadingState`, `Skeleton` | Centred empty and error blocks with one action; skeleton lines with a shimmer that stops under reduced motion |
+| `GlassToaster` | Sonner restyled as a thick-glass capsule, one at a time, above the bottom row |
+| `GlassSwitch`, `GlassSlider` | Radix switch (51×31, tint when on) and slider (4 px track, 28 px thumb) |
+| `SearchField`, `TextField`, `NumberField` | Filled fields with focus ring, hint and error (`aria-invalid`) |
+| `AmbientField` | The signature layer (§8) |
 
-`src/components/ui/` (shadcn) is unchanged and picks up the new palette through the aliases.
+`src/components/ui/` (shadcn) is unchanged and picks up the new palette through the aliases. Screens
+should move to the system components as they are rebuilt in Phase 4.
