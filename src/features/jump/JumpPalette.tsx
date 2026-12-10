@@ -159,15 +159,16 @@ export function JumpPalette(): React.JSX.Element {
                 value={r.id}
                 onSelect={() => run(r)}
                 icon={iconFor(r)}
-                // wide: the hint trails the title on one line; phones put it on a second line
+                // wide: the hint trails the title on one line; phones put it on a second line.
+                // `data-jump-item` (F163) rides on the title, since PaletteItem takes no data hooks.
                 title={
                   wide || !r.hint ? (
-                    r.label
+                    <span data-jump-item={r.id}>{r.label}</span>
                   ) : (
-                    <>
+                    <span data-jump-item={r.id} className="block">
                       <span className="block truncate">{r.label}</span>
                       <span className="block truncate text-footnote text-label-secondary">{r.hint}</span>
-                    </>
+                    </span>
                   )
                 }
                 detail={wide ? r.hint : undefined}
