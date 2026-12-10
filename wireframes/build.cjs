@@ -217,7 +217,7 @@ const tabpill = (on) =>
 const tabcircle = `<span class="tabcircle" aria-label="Show tabs">${I.book}</span>`;
 
 const titleCap = (verses) =>
-  `<span class="title-cap" aria-label="Jump to"><img src="assets/surah-glyph.png" alt="Ali 'Imran"><span class="sm mute">Juz 3${verses ? ' · p 50' : ''}</span><span class="mute">⌄</span></span>`;
+  `<span class="title-cap" aria-label="Jump to"><img src="assets/surah-glyph.png" alt="Ali 'Imran"><span class="sm mute">Juz 3${verses ? ' · Page 50' : ''}</span><span class="mute">⌄</span></span>`;
 
 const pillIdle = (wide) =>
   `<div class="pill" data-session-bar="idle"><span class="main" aria-label="Start recitation">${I.play} <span class="only-phone">Start</span><span class="only-wide">Start recitation</span></span><span class="opt" title="Surah, pages or juz…">⌄</span></div>`;
@@ -284,16 +284,13 @@ function tabScreen({ title, tab, live = false, back = null, body, pinned = '' })
   const phoneRow = live
     ? `<div class="bottomrow only-phone" data-chrome>${tabbar(tab)}${pillMini()}</div>`
     : `<div class="bottomrow only-phone" data-chrome>${tabbar(tab)}</div>`;
-  const leading = back
-    ? `<span class="cap">‹ ${back}</span>`
-    : live
-      ? `<span class="cap" data-live-session-link><span class="dot"></span>Continue recitation <span class="num mute">12:34</span></span>`
-      : '<span></span>';
+  const leading = back ? `<span class="cap">‹ ${back}</span>` : '<span></span>';
+  const liveCap = live ? `<span class="cap" data-live-session-link><span class="dot"></span>Continue recitation <span class="num mute">12:34</span></span>` : '';
   return page(title, 'tabs', `
   <header class="toprail only-wide" data-chrome>
     ${leading}
     <span style="position:absolute;left:50%;transform:translateX(-50%)">${tabpill(tab)}</span>
-    <span class="row"><span class="cap">${I.search}<span class="sm">Search</span><span class="kbd">⌘K</span></span><span class="circle" aria-label="Settings">${I.gear}</span></span>
+    <span class="row">${liveCap}<span class="cap">${I.search}<span class="sm">Search</span><span class="kbd">⌘K</span></span><span class="circle" aria-label="Settings">${I.gear}</span></span>
   </header>
   <div class="shell">${body}</div>
   ${pinned}
@@ -362,11 +359,11 @@ S('reader-session-error', 'Reader · live + save failed', reader({ title: 'Live 
 
 // Live marks sheet
 const liveMarksBody = `
-  <div class="hd"><span class="grow"><div class="b" style="font-size:17px">This session</div><div class="sm mute num">5 marks · 4 words · 12:34</div></span><span class="fin btn sm">Finish</span></div>
-  <div style="padding:0 20px 8px"><div class="msg" style="margin:0"><span class="t">Removed 1</span><span class="act"><span class="ring"></span>Undo</span></div></div>
+  <div class="hd"><span class="grow"><div class="b" style="font-size:17px">Marked in this session</div><div class="sm mute num">5 marks · 4 words · 12:34</div></span><span class="fin btn sm">Finish</span></div>
+  <div style="padding:0 20px 8px"><div class="msg" style="margin:0"><span class="t">Removed one mark (×1 left)</span><span class="act"><span class="ring"></span>Undo</span></div></div>
   <div class="bd" style="padding-top:0">
-    <div class="inset">${['×2', '×1', '×1', '×1'].map((c, i) => `<div class="li" data-live-mark><span class="num sm mute" style="width:28px">${['3:3', '3:3', '3:4', '3:4'][i]}</span><span class="b">${c}</span><img src="assets/mrow${[5, 0, 1, 2][i]}.png" alt="" style="height:36px;margin-left:auto"><span class="btn sm" data-remove-mark>− 1</span></div>`).join('')}</div>
-    <div class="foot">Tap a row to go to the word. Tap − 1 to remove one mark.</div>
+    <div class="inset">${['×2', '×1', '×1', '×1'].map((c, i) => `<div class="li" data-live-mark><span class="num sm mute" style="width:28px">${['3:3', '3:3', '3:4', '3:4'][i]}</span><span class="b">${c}</span><img src="assets/mrow${[5, 0, 1, 2][i]}.png" alt="" style="height:36px;margin-left:auto"><span class="circle" style="width:36px;height:36px" data-remove-mark aria-label="Remove one mark">−</span></div>`).join('')}</div>
+    <div class="foot">Tap a row to go to the word. − removes one mark.</div>
   </div>`;
 S('reader-live-marks', 'Reader · live marks sheet', reader({
   title: 'Live marks', session: 'live', img: 'mushaf-session',
@@ -395,7 +392,7 @@ S('reader-error', 'Reader · error', reader({ title: 'Error', pageContent: err }
 
 // Word popover
 const popBody = `<div class="row" style="align-items:flex-start"><span class="grow"><div class="num sm mute">3:3:1</div><div class="b">He revealed</div><div class="xs mute">Missed 3× · last 2 days ago</div></span><span class="ar" style="font-size:30px" lang="ar">نَزَّلَ</span></div>
-  <div class="row"><span class="btn primary sm grow">Mark mistake</span><span class="btn sm">Verse</span><span class="btn sm">Clear</span></div>`;
+  <span class="btn primary sm block">Mark mistake</span><div class="row"><span class="btn sm grow">Meaning of verse</span><span class="btn sm grow">Clear marks</span></div>`;
 S('word-popover', 'Reader · word popover', reader({
   title: 'Word popover',
   pageExtra: `<div class="pop only-phone" data-overlay data-word-popover style="left:10px;right:10px;top:22%;--px:250px">${popBody}</div><div class="pop only-wide" data-overlay data-word-popover style="width:300px;left:30%;top:20%;--px:150px">${popBody}</div>`,
@@ -471,7 +468,7 @@ const settingsGroups = (dataOnly) => `
     <div class="li"><span class="grow">Import backup</span><span class="chev">›</span></div>
     <div class="li">${I.shield}<span class="grow">Storage is not persistent yet<div class="xs mute">The browser may clear it when space runs low.</div></span><span class="btn sm">Keep my data safe</span></div>
   </div><div class="foot" data-backup-counts>46 sessions · 404 mistakes stored on this device. Imports merge; nothing is overwritten.</div></div>`;
-const settingsSheet = (dataOnly) => `<div class="hd"><span class="grow b" style="font-size:20px">Settings</span><span class="circle" style="width:34px;height:34px">✕</span></div><div class="bd" style="gap:18px;overflow:hidden">${settingsGroups(dataOnly)}</div>`;
+const settingsSheet = (dataOnly) => `<div class="hd"><span class="grow"><div class="b" style="font-size:20px">Settings</div><div class="sm mute">Changes apply as you make them.</div></span><span class="circle" style="width:34px;height:34px">✕</span></div><div class="bd" style="gap:18px;overflow:hidden">${settingsGroups(dataOnly)}</div>`;
 S('settings', 'Settings sheet', reader({
   title: 'Settings',
   overlay: `<div class="dim only-phone"></div><div class="sheet bottom only-phone" data-overlay data-settings-sheet style="height:88vh"><div class="grab"></div>${settingsSheet(false)}</div>
@@ -511,11 +508,11 @@ const progressBody = ({ live = false } = {}) => `
   <div class="content w960 wrap"><div class="lt"><h1>Progress</h1></div>
   <div class="stack" style="margin-top:8px">
     <div class="grid12 only-desktop">
-      <div class="card hero" style="grid-column:span 4"><span class="big num">6</span><span><div class="b">day streak</div><div class="sm mute">Longest 8 days</div></span></div>
+      <div class="card hero" style="grid-column:span 4"><span><div class="sm mute">Current streak</div><span class="big num">6</span> <span class="b">days</span></span><span style="margin-left:auto;text-align:right"><div class="sm mute">Longest streak</div><div class="b">8 days</div></span></div>
       <div style="grid-column:span 8;display:grid;grid-template-columns:repeat(3,1fr);gap:24px">${[['Sessions', 46], ['Active days', 53], ['Mistakes', '404 ›']].map(([k, v]) => `<div class="card stat" data-stat><div class="sm mute">${k}</div><div class="v num">${v}</div></div>`).join('')}</div>
     </div>
     <div class="no-desktop stack" style="gap:12px">
-      <div class="card hero"><span class="big num">6</span><span><div class="b">day streak</div><div class="sm mute">Longest 8 days</div></span></div>
+      <div class="card hero"><span><div class="sm mute">Current streak</div><span class="big num">6</span> <span class="b">days</span></span><span style="margin-left:auto;text-align:right"><div class="sm mute">Longest streak</div><div class="b">8 days</div></span></div>
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">${[['Sessions', 46], ['Active days', 53], ['Mistakes', '404 ›']].map(([k, v]) => `<div class="card stat" data-stat><div class="xs mute">${k}</div><div class="v num">${v}</div></div>`).join('')}</div>
     </div>
     <div class="card" style="padding:16px 18px"><div class="row" style="margin-bottom:12px"><span class="b grow">Recitation</span><span class="xs mute">Dec 2025 – Dec 2026</span></div>
@@ -531,7 +528,7 @@ const empty = (title, sentence, tab) => tabScreen({
   title, tab, body: `${phoneBar()}<div class="content w720 wrap"><div class="lt"><h1>${title}</h1></div>
   <div class="card" style="margin-top:24px;padding:40px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px" data-empty><div style="width:64px;height:64px;border-radius:50%;background:var(--l1)"></div><div>${sentence}</div><span class="btn primary">${I.play} Start recitation</span></div></div>`,
 });
-S('progress-empty', 'Progress · empty', empty('Progress', 'No sessions yet. Your streak starts with your first recitation.', 'Progress'), 'F221: one sentence + one button.');
+S('progress-empty', 'Progress · empty', empty('Progress', 'No sessions yet. Start a recitation from the reader.', 'Progress'), 'F221: one sentence + one button.');
 
 // Mistakes
 const filterStrip = (desktop) => `<div class="row sticky-h" style="padding:8px 0"><span class="seg" style="flex:1;max-width:340px;min-width:0;margin-right:auto"><span class="on">All</span><span>Recurring</span><span>7 days</span></span><span class="circle" aria-label="Sort and filter">${I.filter}</span></div>`;
@@ -554,20 +551,20 @@ S('mistakes-map', 'Mistakes · map', tabScreen({
   <div class="no-desktop"><div class="content wrap">${mistakesHead('map')}<div class="stack" style="margin-top:12px">${mapCard(20)}<div><div class="grp-h"><b>By surah</b><span class="sm mute">12 with mistakes</span></div><div class="inset" data-surah-list>${surahRows(6)}</div><div class="foot">Show all 114 surahs (102 without mistakes)</div></div></div></div></div>
   <div class="only-desktop split" style="padding:0 24px">${surahPane}<div class="content w720" style="width:100%">${mistakesHead('map')}<div style="margin-top:12px">${mapCard(40)}</div></div></div>`,
 }), '/mistakes?view=map. F226/F227 moved here from Progress. Cells still link to the reader; By surah rows to Words filtered.');
-S('mistakes-empty', 'Mistakes · empty', empty('Mistakes', 'No mistakes yet. During a recitation, tap any word you get wrong.', 'Mistakes'), 'F241.');
+S('mistakes-empty', 'Mistakes · empty', empty('Mistakes', 'No mistakes yet. Start a recitation from the reader.', 'Mistakes'), 'F241.');
 
 // Sessions
-const sessionsList = `
-  <div class="grp-h"><b>In progress</b></div><div class="inset"><div class="li" data-live><span class="dot"></span><span class="grow"><div class="b">Ali 'Imran</div><div class="xs mute">started 12 min ago</div></span><span class="sm"><b>5</b> mistakes</span><span class="chev">›</span></div></div>
+const sessionsList = (live) => `
+  ${live ? `<div class="grp-h"><b>In progress</b></div><div class="inset"><div class="li" data-live><span class="dot"></span><span class="grow"><div class="b">Ali 'Imran</div><div class="xs mute">started 12 min ago</div></span><span class="sm"><b>5</b> mistakes</span><span class="chev">›</span></div></div>` : ''}
   <div class="grp-h"><b>December 2026</b><span class="sm mute">7 sessions</span></div><div class="inset">${sessionRows(DEC)}</div>
   <div class="grp-h"><b>November 2026</b><span class="sm mute">15 sessions</span></div><div class="inset">${sessionRows(NOV)}</div>`;
 S('sessions', 'Sessions (pushed under Progress)', tabScreen({
-  title: 'Sessions', tab: 'Progress', back: 'Progress', body: `${phoneBar('Progress')}
-  <div class="no-desktop"><div class="content wrap"><div class="lt"><h1>Sessions</h1></div>${sessionsList}</div></div>
-  <div class="only-desktop split s380" style="padding:0 24px"><div class="pane"><div class="lt"><h1>Sessions</h1></div>${sessionsList}</div>
+  title: 'Sessions', tab: 'Progress', back: 'Progress', live: true, body: `${phoneBar('Progress')}
+  <div class="no-desktop"><div class="content wrap"><div class="lt"><h1>Sessions</h1></div>${sessionsList(true)}</div></div>
+  <div class="only-desktop split s380" style="padding:0 24px"><div class="pane"><div class="lt"><h1>Sessions</h1></div>${sessionsList(true)}</div>
   <div class="card" style="margin-top:60px;min-height:420px;display:flex;align-items:center;justify-content:center" ><span class="mute">Select a session</span></div></div>`,
 }), 'F260/F261: rows get a chevron; "Free recitation" demoted, labels and ranges emphasised. Desktop: list + detail split.');
-S('sessions-empty', 'Sessions · empty', empty('Sessions', 'No sessions yet. Each recitation you start appears here.', 'Progress'), 'F262.');
+S('sessions-empty', 'Sessions · empty', empty('Sessions', 'No sessions yet. Start a recitation from the reader.', 'Progress'), 'F262.');
 const detail = (desktop) => `
   <div class="lt" ${desktop ? '' : ''}><div class="row"><h1 class="grow" data-session-label>Free recitation <span class="mute" style="font-size:18px">${I.pencil}</span></h1>${desktop ? '<span class="btn primary" data-recite-again>↺ Recite again</span><span class="circle" aria-label="More">' + I.more + '</span>' : ''}</div><div class="sub">Thu 10 Dec 2026 · 19:19 – 19:19</div></div>
   <div style="display:grid;grid-template-columns:repeat(${desktop ? 4 : 2},1fr);gap:12px;margin-top:12px">${[['Duration', '< 1 min'], ['Mistakes', '5'], ['Pages', '50'], ['Range', 'Free']].map(([k, v]) => `<div class="card stat" data-stat><div class="xs mute">${k}</div><div class="v" style="font-size:20px">${v}</div></div>`).join('')}</div>
@@ -578,7 +575,7 @@ S('session-detail', 'Session detail', tabScreen({
   title: 'Session detail', tab: 'Progress', back: 'Progress',
   body: `<div class="tbar only-phone"><span class="cap">‹ Sessions</span><span class="circle" aria-label="More">${I.more}</span></div>
   <div class="no-desktop"><div class="content wrap" style="padding-bottom:70px">${detail(false)}</div></div>
-  <div class="only-desktop split s380" style="padding:0 24px"><div class="pane"><div class="lt"><h1>Sessions</h1></div>${sessionsList.replace('<div class="li" data-session-row>', '<div class="li" data-session-row style="background:var(--l1)">')}</div><div style="padding-top:60px">${detail(true)}</div></div>`,
+  <div class="only-desktop split s380" style="padding:0 24px"><div class="pane"><div class="lt"><h1>Sessions</h1></div>${sessionsList(false).replace('<div class="li" data-session-row>', '<div class="li" data-session-row style="background:var(--l1)">')}</div><div style="padding-top:60px">${detail(true)}</div></div>`,
   pinned: `<div class="pinned only-phone" data-chrome><span class="btn primary block" style="height:52px" data-recite-again>↺ Recite again</span></div>`,
 }), 'F263/F264/F208: Recite again is the pinned primary (phone) or title-row primary (desktop); Delete moves into the ⋯ menu; the label is the title.');
 
