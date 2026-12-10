@@ -107,3 +107,11 @@
   sheet tabs are Surah / Pages / Juz. The word popover leads with a full-width "Mark mistake". The
   empty state and delete dialog use the app's own copy. `ErrorState` no longer invents a default
   title.
+
+## Phase 4 integration decisions (lead)
+- Reader grid contract: B owns top band | main page frame | status row | bottom band. C supplies `ReaderStatusLine` and an in-flow `SessionBar`. The phone bottom row is `[PhoneTabBar][SessionBar]`; the tab bar hides at >=768 and during a live session.
+- Toasts: the sonner toaster stays mounted everywhere. On the reader with no modal open, toasts sit inside the top band's height, so they never cover the paper, the status line or the pill. With a modal sheet or alert open they go top-centre over the scrim. Off the reader they sit at the bottom, above the bottom row. Memorise messages on the reader go to the status line only, except while a modal is open, when they go to sonner only. A message never shows in both places.
+- TabHeader (A) handles `leading` (portalled to the band at >=768), `titleSlot` and `actions` at every width, so screens never build their own title rows.
+- Arrow keys turn pages while non-modal sheets (anchored marks card) are open. Modal sheets still block them, per F041. The inspector keeps the baseline behaviour (it blocks).
+- ConfirmDialog: buttons stack with the action on top below 640px (overrides LAYOUT_PLAN §3.15 "destructive last, inline from 768" at the implementers' request; DOM order stays Cancel then action). Dialogs opened from a menu return focus to the menu trigger.
+- Heatmaps on /progress and /mistakes use the system CalendarGrid and PageMapGrid: one tab stop, roving arrows, tips on hover and focus. Juz and Surah tiles keep Tab order, because their columns change with width.
