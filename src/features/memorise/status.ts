@@ -13,7 +13,8 @@ import { toast } from 'sonner';
  *  - `primary`: one message at a time. A newer message replaces the current one (a new mark replaces
  *    the previous "Undo", F105), except that a plain notice never pushes an error away.
  *  - `kept`: the Undo of a destructive action (Clear marks, F143). It lasts 8 s and routine messages
- *    never replace it: they take the primary slot and the kept capsule sits under it.
+ *    never replace it: they take the primary slot. The line still shows one capsule (the newest),
+ *    with a `+1` that brings the other forward (`ReaderStatusLine`).
  */
 
 export type StatusKind = 'undo' | 'info' | 'error';

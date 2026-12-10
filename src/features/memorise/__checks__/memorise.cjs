@@ -62,6 +62,15 @@ async function newPass(browser, { width, theme, touch }) {
     },
     [JSON.stringify(settings), theme],
   );
+  // One status capsule at a time (LAYOUT_PLAN §1.4, GATE4 C2): record the most ever on the line at once.
+  await context.addInitScript(() => {
+    window.__maxCapsules = 0;
+    const count = () => {
+      const n = document.querySelectorAll('[data-status-line] [data-status-capsule]').length;
+      if (n > window.__maxCapsules) window.__maxCapsules = n;
+    };
+    new MutationObserver(count).observe(document, { childList: true, subtree: true });
+  });
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
@@ -81,12 +90,24 @@ async function openReader(page, route = '/?p=50') {
 const events = (page) => page.evaluate(() => window.__hifz.db.mistakes.toArray());
 /**
  * Reader feedback lives in the status line under the page (LAYOUT_PLAN §1.4, §4.1), not in toasts.
- * `liveToast`: a capsule on the line (the newest message, or the kept Clear-marks Undo under it).
- * `liveUndo`: the Undo of the newest message (not the kept one).
+ * The line shows ONE capsule. When two messages are live (a routine one and the 8 s Clear-marks
+ * Undo, F143), the capsule shows the newest and a `+1` badge brings the other to the front.
+ * `liveToast`: the capsule, when it shows that text. `liveUndo`: the Undo of the message in front.
  */
 const CAPSULE = '[data-status-line] [data-status-capsule]';
 const liveToast = (page, text) => page.locator(CAPSULE, { hasText: text });
-const liveUndo = (page) => page.locator(`${CAPSULE}:not([data-status-kept] *)`).getByRole('button', { name: 'Undo' });
+const liveUndo = (page) => page.locator(CAPSULE).getByRole('button', { name: 'Undo', exact: true });
+const moreBadge = (page) => page.locator(`${CAPSULE} [data-status-more]`);
+async function oneCapsule(page, label) {
+  const n = await page.locator(CAPSULE).count();
+  assert(n === 1, `${label}: expected one status capsule, found ${n}`);
+}
+const idsOf = async (page, k) => (await events(page)).filter((e) => e.wordKey === k).map((e) => e.id).sort();
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+async function maxCapsules(page) {
+  const max = await page.evaluate(() => window.__maxCapsules);
+  assert(max <= 1, `the status line showed ${max} capsules at once`);
+}
 const sessions = (page) => page.evaluate(() => window.__hifz.db.sessions.toArray());
 
 async function waitCount(page, n, label) {
@@ -276,32 +297,75 @@ async function desktopPass(browser, theme) {
     await shot(page, `${tag}-09-clear-confirm`);
     await page.getByRole('alertdialog').getByRole('button', { name: 'Keep' }).click();
     await waitCount(page, 7, 'Keep clears nothing');
+    const firstB = await idsOf(page, B);
     await word(page, B).click();
     await page.getByRole('button', { name: 'Clear marks' }).click();
     await page.getByRole('alertdialog').getByRole('button', { name: 'Clear marks' }).click();
     await waitCount(page, 5, 'clear marks of B');
-    // Clear marks has Undo: the two rows come back exactly. Its Undo lasts 8 s and a routine toast
-    // (another mark) does not replace it.
+    // Clear marks has Undo (F143): 8 s, and a routine message (another mark) does not end it. The line
+    // still shows one capsule: the newest message in front, `+1` for the other; both Undos work.
+    const bIds = [...firstB];
     const cleared = liveToast(page, 'Cleared 2 marks');
     await cleared.waitFor({ timeout: 3000 });
+    await oneCapsule(page, 'clear-marks undo');
     const C = keys[31];
     await word(page, C).click();
     await page.getByRole('button', { name: 'Mark mistake' }).click();
     await waitCount(page, 6, 'routine mark while the Clear Undo is up');
+    const markedAt = Date.now();
+    const cId = await idsOf(page, C);
     await liveToast(page, /^Marked/).waitFor({ timeout: 3000 });
-    await page.waitForTimeout(3200);
+    await oneCapsule(page, 'routine mark over the clear-marks undo');
+    assert(!(await cleared.isVisible()), 'the newest message (Marked) takes the capsule');
+    assert((await moreBadge(page).textContent()) === '+1', 'the capsule offers +1 for the kept Clear-marks Undo');
+    await shot(page, `${tag}-09b-clear-undo-and-mark`);
+    // +1 brings the Clear-marks Undo forward, and back again
+    await moreBadge(page).click();
+    await cleared.waitFor({ timeout: 2000 });
+    await oneCapsule(page, '+1 shows the kept undo');
+    await shot(page, `${tag}-09c-clear-undo-front`);
+    await moreBadge(page).click();
+    await liveToast(page, /^Marked/).waitFor({ timeout: 2000 });
+    // the mark's Undo removes exactly its batch (C's one mark), nothing of B comes back
+    await liveUndo(page).click();
+    await waitCount(page, 5, 'undo the routine mark');
+    assert((await idsOf(page, C)).length === 0 && cId.length === 1, 'mark Undo removed its own mark');
+    assert((await idsOf(page, B)).length === 0, 'mark Undo did not touch the cleared marks');
+    // the Clear-marks Undo stays on the line for its 8 s, alone
+    await cleared.waitFor({ timeout: 2000 });
+    await page.waitForTimeout(Math.max(0, 3200 - (Date.now() - markedAt)));
     assert(await cleared.isVisible(), 'Clear marks Undo still on screen after a routine toast and 3 s');
-    await shot(page, `${tag}-09b-clear-undo-kept`);
-    await cleared.getByRole('button', { name: 'Undo' }).click();
-    await waitCount(page, 8, 'undo clear marks');
-    const cIds = (await events(page)).filter((e) => e.wordKey === C).map((e) => e.id);
-    await page.evaluate((ids) => window.__hifz.actions.deleteMistakes(ids), cIds);
-    await waitCount(page, 7, 'harness removes the routine mark');
+    await oneCapsule(page, 'kept undo alone');
+    await cleared.getByRole('button', { name: 'Undo', exact: true }).click();
+    await waitCount(page, 7, 'undo clear marks');
+    assert(same(await idsOf(page, B), bIds), 'Clear-marks Undo restored exactly the cleared rows');
+
+    // The other order: a mark, then Clear marks within its 2.5 s. The newer Clear-marks Undo takes the
+    // capsule (newest wins); one capsule throughout.
+    await page.waitForTimeout(300);
+    await word(page, B).click();
+    await page.getByRole('button', { name: 'Mark mistake' }).click();
+    await waitCount(page, 8, 'third mark on B');
+    const b3 = (await idsOf(page, B)).filter((id) => !bIds.includes(id));
+    await page.waitForTimeout(300);
+    await word(page, B).click();
+    await page.getByRole('button', { name: 'Clear marks' }).click();
+    await page.getByRole('alertdialog').getByRole('button', { name: 'Clear marks' }).click();
+    await waitCount(page, 5, 'clear 3 marks of B');
+    const cleared3 = liveToast(page, 'Cleared 3 marks');
+    await cleared3.waitFor({ timeout: 3000 });
+    await oneCapsule(page, 'clear right after a mark');
+    await cleared3.getByRole('button', { name: 'Undo', exact: true }).click();
+    await waitCount(page, 8, 'undo clear of 3');
+    assert(same(await idsOf(page, B), [...bIds, ...b3].sort()), 'Clear-marks Undo restored exactly its 3 rows');
+    await page.evaluate((ids) => window.__hifz.actions.deleteMistakes(ids), b3);
+    await waitCount(page, 7, 'harness removes the third mark');
     await page.waitForTimeout(300);
     await word(page, B).click();
     await page.getByRole('button', { name: 'Clear marks' }).click();
     await page.getByRole('alertdialog').getByRole('button', { name: 'Clear marks' }).click();
     await waitCount(page, 5, 'clear marks of B again');
+    await maxCapsules(page);
 
     // scoped start from the dialog: pages 50–52 with a label
     await page.getByRole('button', { name: /Start a recitation of a surah/ }).click();
@@ -473,6 +537,7 @@ async function mobilePass(browser, theme) {
 
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth);
     assert(overflow <= 390, `horizontal overflow ${overflow}px`);
+    await maxCapsules(page);
   } finally {
     await context.close();
   }

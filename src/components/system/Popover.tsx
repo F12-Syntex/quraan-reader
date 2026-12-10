@@ -21,6 +21,7 @@ export function GlassPopoverContent({
   children,
   sideOffset = 10,
   collisionPadding = 16,
+  arrowPadding = 14,
   ...props
 }: React.ComponentProps<typeof P.Content>): React.JSX.Element {
   return (
@@ -28,19 +29,27 @@ export function GlassPopoverContent({
       <P.Content
         sideOffset={sideOffset}
         collisionPadding={collisionPadding}
+        arrowPadding={arrowPadding}
         data-glass-popover
         className={cn(
           'glass-thick corner-continuous z-50 w-[min(300px,calc(100vw-32px))] rounded-[var(--radius-2xl)] p-4 text-label outline-none',
           'data-[state=open]:animate-[hifz-pop_var(--dur-fast)_var(--ease-out-soft)]',
+          // Radix hides the pointer when it cannot sit exactly over the trigger's centre (a word at the
+          // end of a line, under a full-width phone card). It still points at the word from the
+          // nearest spot off the rounded corner (`arrowPadding`), so keep it shown.
+          '[&>span:last-child]:visible!',
           className,
         )}
         {...props}
       >
         {children}
-        {/* the pointer: a rotated square in the same material, its outer edges hairlined */}
-        <P.Arrow asChild width={18} height={9}>
-          <svg viewBox="0 0 18 9" aria-hidden className="fill-[var(--glass-thick-solid)] drop-shadow-[0_0.5px_0_var(--separator)]">
-            <path d="M0 0 C5 0 6.5 7.5 9 7.5 S13 0 18 0 Z" />
+        {/* The pointer: a soft notch in the card's solid material. The card's own edge is a 0.5 px
+            hairline plus a diffuse shadow, which a small notch does not carry, so its two outer edges
+            get a hairline of their own; it tucks 1 px under the card so no seam shows at its base. */}
+        <P.Arrow asChild width={22} height={11}>
+          <svg viewBox="0 0 22 11" aria-hidden data-popover-arrow className="-mt-px overflow-visible fill-[var(--glass-thick-solid)]">
+            <path d="M0 0 C6.5 0 8.8 10 11 10 S15.5 0 22 0 Z" />
+            <path d="M0 0.5 C6.5 0.5 8.8 10 11 10 S15.5 0.5 22 0.5" fill="none" className="stroke-[var(--separator)]" strokeWidth={1} />
           </svg>
         </P.Arrow>
       </P.Content>

@@ -36,7 +36,9 @@ function ArabicWord({ wordKey, page }: { wordKey: WordKey; page: number }): Reac
   const { data } = usePage(page);
   const word = data?.words.find((w) => w.k === wordKey);
   return word ? (
-    <span dir="rtl" lang="ar" translate="no" className="truncate font-uthmani text-[1.4rem] leading-[2.2rem] text-label">
+    // Quran text is never cut with an ellipsis (GATE4 D1). A row holds one whole word, which takes
+    // the rest of the row; the longest words fit the 340 px card and the phone sheet.
+    <span dir="rtl" lang="ar" translate="no" className="min-w-0 text-right font-uthmani text-[1.4rem] leading-[2.2rem] text-label">
       {stripTajweed(word.tj)}
     </span>
   ) : (
