@@ -115,3 +115,13 @@
 - Arrow keys turn pages while non-modal sheets (anchored marks card) are open. Modal sheets still block them, per F041. The inspector keeps the baseline behaviour (it blocks).
 - ConfirmDialog: buttons stack with the action on top below 640px (overrides LAYOUT_PLAN §3.15 "destructive last, inline from 768" at the implementers' request; DOM order stays Cancel then action). Dialogs opened from a menu return focus to the menu trigger.
 - Heatmaps on /progress and /mistakes use the system CalendarGrid and PageMapGrid: one tab stop, roving arrows, tips on hover and focus. Juz and Surah tiles keep Tab order, because their columns change with width.
+
+## Gate 4 round 1 fixes (lead)
+- Quran text is never CSS-truncated anywhere: it wraps between whole words. insights.cjs asserts this on /mistakes and session detail.
+- Session Pages: the tile shows a count; the full page list sits on a visible line of reader links below the tiles. This changes §3.14, and the summary dialog follows the same pattern. Session titles in lists wrap instead of truncating.
+- PageMapGrid's marker column sizes to its widest label ("Juz 29·30"); `marker` is now a minimum, not the fixed 34/52 in §3.12.
+- Inspector at >=1024: the page column, its margin arrows and the status line slide left into the space beside it. The inspector's max height is 100dvh − 168, so it ends above the pill (§3.4 said −96). When both arrows can't fit beside an open inspector (verses at 1100–1280, mushaf at 1024), they hide and the status-line chevrons turn the page.
+- Flowing pages (verses, word by word, IndoPak, CSS tajweed) sit in a static rounded paper card, and the content scrolls inside it. No fade or mask over ayat. The scrollbar is hidden in framed pages. QPC glyph pages are unchanged.
+- Phone palette: the results card is full width; only the field row narrows for the close circle.
+- Word popover: two equal capsules in a 300 px card, plus a visible arrow pointing at the word at every width.
+- Status line: one capsule. The newest message is in front. When the 8 s Clear-marks Undo and another message are both live, a +1 badge brings the other forward (keyboard focus follows), so both undos stay reachable for their full time (F143).
