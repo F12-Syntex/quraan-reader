@@ -49,22 +49,34 @@ export function ReaderStatusLine({ page, onNext, onPrev }: { page: number; onNex
   const [pick, setPick] = useState<{ key: string; sig: string } | null>(null);
   const picked = pick && pick.sig === sig ? items.find((it) => keyOf(it) === pick.key) : undefined;
   const front = picked ?? items[0];
-  const others = items.filter((it) => it !== front);
+  // `+1` walks the live items in turn (range, then newest to oldest), so a third one is reachable too.
+  const next = front && items.length > 1 ? items[(items.indexOf(front) + 1) % items.length] : undefined;
+  // The badge's capsule is replaced on a swap; a keyboard user keeps focus on the new badge.
+  const refocus = useRef(false);
   const more =
-    front && others.length > 0
+    next !== undefined
       ? {
-          count: others.length,
-          next: labelOf(others[0]),
-          onShow: () => setPick({ key: keyOf(others[0]), sig }),
+          count: items.length - 1,
+          next: labelOf(next),
+          onShow: () => {
+            refocus.current = document.activeElement?.hasAttribute('data-status-more') ?? false;
+            setPick({ key: keyOf(next), sig });
+          },
         }
       : undefined;
+  const frontKey = front ? keyOf(front) : null;
+  useLayoutEffect(() => {
+    if (!refocus.current) return;
+    refocus.current = false;
+    document.querySelector<HTMLElement>('[data-status-line] [data-status-more]')?.focus();
+  }, [frontKey]);
 
   // A short message that would be cut between the chevrons is shown long instead (measured once per
   // message and badge, since the badge takes room too).
   const measure = useRef<HTMLDivElement>(null);
   const [overflowKey, setOverflowKey] = useState<string | null>(null);
   const shown = front?.kind === 'msg' ? front.m : null;
-  const fitKey = shown ? `${shown.id}:${more ? more.count : 0}` : null;
+  const fitKey = shown ? `${shown.id}:${items.length}` : null;
   const long = !!shown && (shown.long === true || overflowKey === fitKey);
 
   useLayoutEffect(() => {

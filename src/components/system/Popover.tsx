@@ -47,9 +47,14 @@ export function GlassPopoverContent({
             hairline plus a diffuse shadow, which a small notch does not carry, so its two outer edges
             get a hairline of their own; it tucks 1 px under the card so no seam shows at its base. */}
         <P.Arrow asChild width={22} height={11}>
-          <svg viewBox="0 0 22 11" aria-hidden data-popover-arrow className="-mt-px overflow-visible fill-[var(--glass-thick-solid)]">
+          <svg viewBox="0 0 22 11" aria-hidden data-popover-arrow className="-mt-px overflow-visible fill-[var(--glass-thick-solid)] drop-shadow-[0_1px_1px_rgb(0_0_0/0.1)]">
             <path d="M0 0 C6.5 0 8.8 10 11 10 S15.5 0 22 0 Z" />
-            <path d="M0 0.5 C6.5 0.5 8.8 10 11 10 S15.5 0.5 22 0.5" fill="none" className="stroke-[var(--separator)]" strokeWidth={1} />
+            <path
+              d="M0 0.5 C6.5 0.5 8.8 10 11 10 S15.5 0.5 22 0.5"
+              fill="none"
+              className="stroke-[color-mix(in_oklab,var(--label)_24%,transparent)]"
+              strokeWidth={1}
+            />
           </svg>
         </P.Arrow>
       </P.Content>

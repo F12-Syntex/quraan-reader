@@ -324,8 +324,11 @@ async function desktopPass(browser, theme) {
     await cleared.waitFor({ timeout: 2000 });
     await oneCapsule(page, '+1 shows the kept undo');
     await shot(page, `${tag}-09c-clear-undo-front`);
-    await moreBadge(page).click();
+    // ...and back, from the keyboard: focus stays on the badge of the new front capsule
+    await moreBadge(page).focus();
+    await page.keyboard.press('Enter');
     await liveToast(page, /^Marked/).waitFor({ timeout: 2000 });
+    assert(await page.evaluate(() => document.activeElement?.hasAttribute('data-status-more')), '+1 keeps keyboard focus after the swap');
     // the mark's Undo removes exactly its batch (C's one mark), nothing of B comes back
     await liveUndo(page).click();
     await waitCount(page, 5, 'undo the routine mark');
