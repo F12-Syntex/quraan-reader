@@ -37,7 +37,7 @@ export function useSessionKeepAlive(session: Session | null | undefined): void {
       if (!closing) {
         closing = true;
         reconcileActiveSession()
-          .then(() => infoToast('Your session ended after 30 idle minutes.', { duration: 6000 }))
+          .then(() => infoToast('Your session ended after 30 idle minutes.'))
           .catch((e: unknown) => console.warn('memorise: closing an idle session failed', e))
           .finally(() => {
             closing = false;

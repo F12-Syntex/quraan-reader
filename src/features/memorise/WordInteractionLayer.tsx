@@ -17,11 +17,10 @@ import { verseKeyOf } from '@/lib/quran/meta';
 import type { WordKey } from '@/lib/quran/types';
 import { useUi } from '@/lib/store/ui';
 import { ClearMarksDialog } from './ClearMarksDialog';
-import { RangeHint } from './RangeHint';
 import { destructiveUndoToast, infoToast, isStale, plural, replaceStaleSession, saveFailed, undoToast } from './session-utils';
+import { WordPopover, type PopoverTarget } from './WordPopover';
 
 const NEW_SESSION_NOTE = 'new session (the earlier one ended after 30 idle min)';
-import { WordPopover, type PopoverTarget } from './WordPopover';
 
 const LONG_PRESS_MS = 450;
 const MOVE_TOLERANCE_PX = 8;
@@ -65,8 +64,8 @@ function vibrate(ms: number): void {
  * The one delegated interaction layer around a reader view. Renderers only emit WordToken spans
  * (data-word-key, data-page, data-end); every tap, long-press and shift-click is handled here.
  *
- * In a session: every tap = one more mark on that word (×2, ×3 …), with an Undo toast; single
- * marks are removed from the session bar's list. Long-press / shift-click =
+ * In a session: every tap = one more mark on that word (×2, ×3 …), with an Undo in the status
+ * line; single marks are removed from the live marks sheet. The range hint lives in the status line. Long-press / shift-click =
  * range start; the next tap marks every word in between. Ayah markers open the ayah sheet.
  * Outside a session: tap opens a small popover (gloss, count, Mark mistake, Clear marks).
  * A pointer that moved more than 8 px (scroll, swipe) never marks anything.
@@ -111,9 +110,13 @@ export function WordInteractionLayer({ children }: { children: React.ReactNode }
         vibrate(8);
         const { event, count } = await addSessionMistake(w.wordKey, w.page, session.id);
         const marked = count > 1 ? `Marked ×${count}` : 'Marked';
-        undoToast(replaced ? `${marked} · ${NEW_SESSION_NOTE}` : marked, () => {
-          undoMistake(event.id).catch(saveFailed);
-        });
+        undoToast(
+          replaced ? `${marked} · ${NEW_SESSION_NOTE}` : marked,
+          () => {
+            undoMistake(event.id).catch(saveFailed);
+          },
+          { long: replaced },
+        );
       } catch (e) {
         if (e instanceof SessionClosedError) infoToast('That session has ended. Start a new one to keep marking.');
         else saveFailed(e);
@@ -147,9 +150,13 @@ export function WordInteractionLayer({ children }: { children: React.ReactNode }
         if (added.length === 0) return;
         const ids = added.map((e) => e.id);
         const msg = `Marked ${plural(added.length, 'word')}`;
-        undoToast(replaced ? `${msg} · ${NEW_SESSION_NOTE}` : msg, () => {
-          deleteMistakes(ids).catch(saveFailed);
-        });
+        undoToast(
+          replaced ? `${msg} · ${NEW_SESSION_NOTE}` : msg,
+          () => {
+            deleteMistakes(ids).catch(saveFailed);
+          },
+          { long: replaced },
+        );
       } catch (e) {
         if (e instanceof SessionClosedError) infoToast('That session has ended. Start a new one to keep marking.');
         else saveFailed(e);
@@ -378,7 +385,6 @@ export function WordInteractionLayer({ children }: { children: React.ReactNode }
         }}
       />
       <ClearMarksDialog target={clearTarget} onCancel={() => setClearTarget(null)} onConfirm={confirmClear} />
-      {anchor && <RangeHint onCancel={() => setRangeAnchor(null)} />}
     </div>
   );
 }

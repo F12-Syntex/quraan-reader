@@ -1,27 +1,38 @@
 'use client';
 
 import { format } from 'date-fns';
+import { Check } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-import { Button } from '@/components/ui/button';
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { GlassButton, Sheet, StatTile } from '@/components/system';
 import { deleteSession } from '@/lib/db/actions';
 import { isTrivialSession } from '@/lib/db/derive';
 import { useSession } from '@/lib/db/hooks';
 import { formatDuration, formatPages, saveFailed, sessionTitle } from './session-utils';
 
-/** Compact summary shown right after "Finish". Reads the finished session live from the DB. */
+/**
+ * The summary right after Finish (LAYOUT_PLAN §3.7, F119/F120): a sheet rising from the pill on
+ * phones, a centred card (420) from 768 px. Mistakes is the hero; Done is the one filled action and
+ * "View session" a quiet text button. An accidental Start → Finish asks Keep or Discard instead.
+ */
 export function SessionSummaryDialog({ sessionId, onClose }: { sessionId: string | null; onClose(): void }): React.JSX.Element {
+  const s = useSession(sessionId ?? '');
+  const ready = sessionId !== null && s !== undefined && s !== null && s.id === sessionId;
+  const trivial = ready && isTrivialSession(s, s.mistakes.length);
   return (
-    <Dialog
+    <Sheet
       open={sessionId !== null}
       onOpenChange={(open) => {
         if (!open) onClose();
       }}
+      title={trivial ? 'Nothing was recorded' : 'Session finished'}
+      description={trivial ? 'Discard this empty session or keep it in your history.' : 'Summary of the recitation you just ended.'}
+      subtitle={ready && !trivial ? `${sessionTitle(s)} · ${format(s.startedAt, 'd MMM, HH:mm')}` : undefined}
+      desktop="centre"
+      width={420}
+      data={{ 'data-session-summary': sessionId ?? '' }}
     >
-      <DialogContent className="gap-5 p-5 sm:max-w-sm" data-session-summary={sessionId ?? undefined}>
-        {sessionId && <SummaryBody id={sessionId} onClose={onClose} />}
-      </DialogContent>
-    </Dialog>
+      {sessionId && <SummaryBody id={sessionId} onClose={onClose} />}
+    </Sheet>
   );
 }
 
@@ -39,64 +50,57 @@ function SummaryBody({ id, onClose }: { id: string; onClose(): void }): React.JS
       deleteSession(id, { deleteMistakes: false }).catch(saveFailed);
     };
     return (
-      <>
-        <DialogHeader>
-          <DialogTitle>Nothing was recorded</DialogTitle>
-          <DialogDescription>
-            This session lasted {formatDuration(end - s.startedAt)} with no marks. Discard it, or keep it in your history?
-          </DialogDescription>
-        </DialogHeader>
-        <DialogFooter className="gap-2 sm:justify-between">
-          <Button variant="outline" className="h-10" onClick={onClose} data-keep-session>
+      <div className="flex flex-col gap-4 pt-1">
+        <p className="px-2 text-center text-subhead text-label-secondary">
+          This session lasted {formatDuration(end - s.startedAt)} with no marks. Discard it, or keep it in your history?
+        </p>
+        <div className="grid grid-cols-1 gap-2 min-[400px]:grid-cols-2">
+          <GlassButton variant="gray" size="lg" onClick={onClose} data-keep-session>
             Keep
-          </Button>
-          <Button className="h-10 px-6" onClick={discard} autoFocus data-discard-session>
+          </GlassButton>
+          <GlassButton variant="destructive" size="lg" onClick={discard} autoFocus data-discard-session>
             Discard
-          </Button>
-        </DialogFooter>
-      </>
+          </GlassButton>
+        </div>
+      </div>
     );
   }
 
+  const mistakes = s ? s.mistakes.length : null;
   return (
-    <>
-      <DialogHeader>
-        <DialogTitle>Session finished</DialogTitle>
-        <DialogDescription>
-          {s ? `${sessionTitle(s)} · ${format(s.startedAt, 'd MMM, HH:mm')}` : ' '}
-        </DialogDescription>
-      </DialogHeader>
-      <dl className="grid grid-cols-3 gap-2 border-y border-border py-4 text-center">
-        <Stat label="Duration" value={s ? formatDuration(end - s.startedAt) : '–'} />
-        <Stat label="Mistakes" value={s ? String(s.mistakes.length) : '–'} accent={!!s && s.mistakes.length > 0} />
-        <Stat label={s && s.pages.length === 1 ? 'Page' : 'Pages'} value={s ? pages || '–' : '–'} />
-      </dl>
-      <DialogFooter className="gap-2 sm:justify-between">
-        <Button
-          variant="outline"
-          className="h-10"
+    <div className="flex flex-col items-stretch gap-4">
+      <div className="flex flex-col items-center gap-1 pt-1 text-center">
+        <span className="grid size-10 place-items-center rounded-full bg-tint-fill text-tint" aria-hidden>
+          <Check className="size-5" strokeWidth={2.6} />
+        </span>
+        <p className="mt-2 text-subhead font-semibold text-label-secondary">Mistakes</p>
+        <p
+          className={`text-[3.5rem] leading-none font-bold tracking-[-0.03em] tabular-nums ${mistakes ? 'text-mistake-text' : 'text-label'}`}
+          data-summary-mistakes
+        >
+          {mistakes ?? '–'}
+        </p>
+      </div>
+      <div className="grid grid-cols-2 gap-2">
+        <StatTile label="Duration" value={s ? formatDuration(end - s.startedAt) : '–'} />
+        <StatTile label={s && s.pages.length === 1 ? 'Page' : 'Pages'} value={<span className="block truncate" title={pages}>{s ? pages || '–' : '–'}</span>} />
+      </div>
+      <div className="flex flex-col gap-1">
+        <GlassButton variant="filled" size="lg" className="w-full" onClick={onClose} autoFocus>
+          Done
+        </GlassButton>
+        <GlassButton
+          variant="plain"
+          size="md"
+          className="w-full"
           onClick={() => {
             onClose();
             router.push(`/sessions?id=${encodeURIComponent(id)}`);
           }}
         >
           View session
-        </Button>
-        <Button className="h-10 px-6" onClick={onClose} autoFocus>
-          Done
-        </Button>
-      </DialogFooter>
-    </>
-  );
-}
-
-function Stat({ label, value, accent }: { label: string; value: string; accent?: boolean }): React.JSX.Element {
-  return (
-    <div className="flex min-w-0 flex-col gap-1">
-      <dt className="text-[0.7rem] tracking-wide text-muted-foreground uppercase">{label}</dt>
-      <dd className={`truncate text-lg font-medium tabular-nums ${accent ? 'text-mistake' : 'text-foreground'}`} title={value}>
-        {value}
-      </dd>
+        </GlassButton>
+      </div>
     </div>
   );
 }

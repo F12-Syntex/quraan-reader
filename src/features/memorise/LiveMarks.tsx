@@ -1,15 +1,17 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Minus } from 'lucide-react';
+import { GlassButton, ListGroup, Sheet, StatusCapsule, formatClock } from '@/components/system';
 import { removeLatestSessionMistake, restoreMistakes } from '@/lib/db/actions';
 import type { MistakeEvent } from '@/lib/db/schema';
 import { readerHref } from '@/lib/nav';
 import { usePage } from '@/lib/quran/data';
 import { stripTajweed } from '@/lib/quran/tajweed';
 import type { WordKey } from '@/lib/quran/types';
-import { saveFailed, undoToast } from './session-utils';
+import { plural, saveFailed } from './session-utils';
+import { UNDO_MS } from './status';
 
 interface LiveWord {
   wordKey: WordKey;
@@ -34,69 +36,144 @@ function ArabicWord({ wordKey, page }: { wordKey: WordKey; page: number }): Reac
   const { data } = usePage(page);
   const word = data?.words.find((w) => w.k === wordKey);
   return word ? (
-    <span dir="rtl" lang="ar" translate="no" className="truncate font-uthmani text-[1.45rem] leading-[2.2rem] text-foreground">
+    <span dir="rtl" lang="ar" translate="no" className="truncate font-uthmani text-[1.4rem] leading-[2.2rem] text-label">
       {stripTajweed(word.tj)}
     </span>
   ) : (
-    <span className="block h-4 w-16 animate-pulse rounded bg-muted" aria-hidden />
+    <span className="skeleton block h-4 w-16 rounded-full" aria-hidden />
   );
 }
 
+interface Removal {
+  id: number;
+  text: string;
+  undo(): void;
+}
+
 /**
- * The live session's marks, one row per word with its count in this session. "−" removes that
- * word's latest mark (with Undo) without leaving the session; a tap on the row jumps to the word.
+ * The expanded mini player (LAYOUT_PLAN §3.5, F117): the live session's marks, one row per word with
+ * its count in this session. "−" removes that word's latest mark without leaving the session, with
+ * its own Undo line in the sheet; a tap on the row jumps to the word and closes the sheet. Finish is
+ * mirrored in the header, because on phones the sheet covers the pill. Phone: a bottom sheet.
+ * Laptop and tablet: a non-modal card above the pill; words stay tappable and Esc closes it.
  */
-export function LiveMarks({ sessionId, events, onJump }: { sessionId: string; events: MistakeEvent[]; onJump(): void }): React.JSX.Element {
+export function LiveMarksSheet({
+  open,
+  onOpenChange,
+  sessionId,
+  scope,
+  elapsed,
+  events,
+  onFinish,
+}: {
+  open: boolean;
+  onOpenChange(open: boolean): void;
+  sessionId: string;
+  scope: string;
+  elapsed: number;
+  events: MistakeEvent[];
+  onFinish(): void;
+}): React.JSX.Element {
   const router = useRouter();
   const words = useMemo(() => group(events), [events]);
+  const [removal, setRemoval] = useState<Removal | null>(null);
+  const seq = useRef(0);
+
+  useEffect(() => {
+    if (!removal) return;
+    const t = window.setTimeout(() => setRemoval((r) => (r?.id === removal.id ? null : r)), UNDO_MS);
+    return () => window.clearTimeout(t);
+  }, [removal]);
 
   const removeOne = async (w: LiveWord) => {
     try {
       const removed = await removeLatestSessionMistake(w.wordKey, sessionId);
       if (!removed) return;
-      undoToast(w.count > 1 ? `Removed one mark (×${w.count - 1} left)` : 'Mark removed', () => {
-        restoreMistakes([removed]).catch(saveFailed);
-      }, { top: true });
+      setRemoval({
+        id: ++seq.current,
+        text: w.count > 1 ? `Removed one mark (×${w.count - 1} left)` : 'Mark removed',
+        undo: () => {
+          restoreMistakes([removed]).catch(saveFailed);
+        },
+      });
     } catch (e) {
       saveFailed(e);
     }
   };
 
-  if (words.length === 0) {
-    return <p className="px-4 py-6 text-center text-sm text-muted-foreground">No marks yet. Tap a word you got wrong.</p>;
-  }
   return (
-    <ul className="divide-y divide-border/60" data-live-marks>
-      {words.map((w) => (
-        <li key={w.wordKey} className="flex items-center gap-2 pr-1.5 pl-2" data-live-mark={w.wordKey} data-count={w.count}>
-          <button
-            type="button"
-            className="flex min-h-12 min-w-0 flex-1 items-center gap-3 rounded-md px-2 text-left outline-none hover:bg-muted/60 focus-visible:ring-2 focus-visible:ring-ring"
-            onClick={() => {
-              onJump();
-              router.push(readerHref({ verse: w.verseKey as `${number}:${number}`, word: w.word }), { scroll: false });
+    <Sheet
+      open={open}
+      onOpenChange={onOpenChange}
+      title="Marked in this session"
+      subtitle={`${plural(events.length, 'mark')} · ${plural(words.length, 'word')} · ${formatClock(elapsed)}`}
+      description={`${scope}. Tap a row to go to the word. − removes one mark.`}
+      desktop="anchored"
+      data={{ 'data-live-panel': true }}
+      className="max-md:max-h-[62dvh]"
+      action={
+        <GlassButton variant="gray" size="sm" onClick={onFinish}>
+          Finish
+        </GlassButton>
+      }
+    >
+      <p className="mb-2 px-1 text-footnote text-label-secondary" data-live-scope>
+        {scope}
+      </p>
+      {removal && (
+        <div className="mb-2 flex justify-center" role="status" aria-live="polite">
+          <StatusCapsule
+            key={removal.id}
+            message={removal.text}
+            className="animate-rise motion-reduce:animate-none"
+            action={{
+              label: 'Undo',
+              countdownMs: UNDO_MS,
+              onClick: () => {
+                setRemoval(null);
+                removal.undo();
+              },
             }}
-            aria-label={`Go to ${w.wordKey}`}
-          >
-            <span className="w-14 shrink-0 text-xs tabular-nums text-muted-foreground">{w.verseKey}</span>
-            <span className="flex min-w-0 flex-1 justify-end">
-              <ArabicWord wordKey={w.wordKey} page={w.page} />
-            </span>
-          </button>
-          <span className="w-8 shrink-0 text-center text-sm font-medium tabular-nums text-mistake" aria-label={`${w.count} in this session`}>
-            ×{w.count}
-          </span>
-          <button
-            type="button"
-            className="flex size-10 shrink-0 items-center justify-center rounded-full text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
-            onClick={() => void removeOne(w)}
-            aria-label={`Remove one mark from ${w.wordKey}`}
-            data-remove-mark={w.wordKey}
-          >
-            <Minus className="size-4" aria-hidden />
-          </button>
-        </li>
-      ))}
-    </ul>
+          />
+        </div>
+      )}
+      {words.length === 0 ? (
+        <p className="px-4 py-8 text-center text-subhead text-label-secondary">No marks yet. Tap a word you got wrong.</p>
+      ) : (
+        <ListGroup className="[--row-inset:1rem]">
+          {words.map((w) => (
+            <div key={w.wordKey} className="flex min-h-12 items-center gap-1 pr-2" data-live-mark={w.wordKey} data-count={w.count}>
+              <button
+                type="button"
+                className="focus-ring-inset flex min-h-12 min-w-0 flex-1 items-center gap-3 rounded-[var(--radius-lg)] pl-4 text-left outline-none transition-colors duration-[var(--dur-fast)] hover:bg-fill-quaternary active:bg-fill-tertiary"
+                onClick={() => {
+                  onOpenChange(false);
+                  router.push(readerHref({ verse: w.verseKey as `${number}:${number}`, word: w.word }), { scroll: false });
+                }}
+                aria-label={`Go to ${w.wordKey}, ${w.count} in this session`}
+              >
+                <span className="w-11 shrink-0 text-subhead text-label-secondary tabular-nums">{w.verseKey}</span>
+                <span className="w-8 shrink-0 text-footnote font-semibold text-mistake-text tabular-nums" aria-hidden>
+                  ×{w.count}
+                </span>
+                <span className="flex min-w-0 flex-1 justify-end pr-1">
+                  <ArabicWord wordKey={w.wordKey} page={w.page} />
+                </span>
+              </button>
+              <button
+                type="button"
+                className="press focus-ring grid size-9 shrink-0 place-items-center rounded-full bg-fill-tertiary text-label outline-none hover:bg-fill-secondary"
+                onClick={() => void removeOne(w)}
+                aria-label={`Remove one mark from ${w.wordKey}`}
+                data-remove-mark={w.wordKey}
+              >
+                <Minus className="size-4" aria-hidden />
+              </button>
+            </div>
+          ))}
+        </ListGroup>
+      )}
+      <p className="mt-2 px-1 text-footnote text-label-secondary">Tap a row to go to the word. − removes one mark.</p>
+    </Sheet>
   );
 }

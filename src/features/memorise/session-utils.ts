@@ -1,94 +1,38 @@
 'use client';
 
-import { toast } from 'sonner';
 import { SESSION_IDLE_MS, startSession } from '@/lib/db/actions';
 import type { Session, SessionRange } from '@/lib/db/schema';
 import { JUZS, pagesOfJuz, SURAHS } from '@/lib/quran/meta';
+import { destructiveUndoStatus, dismissStatus, errorStatus, infoStatus, undoStatus } from './status';
 
-/**
- * Routine toasts from this feature share one slot (a new mark replaces the previous "Undo"), each
- * with a fresh id: sonner drops a toast created with the id of one still animating out, which lost
- * the Undo of a range started right after a mark.
+/*
+ * The feature's messages. On the reader they go to the status line (status.ts, ReaderStatusLine);
+ * the names are kept from the toast era so every call site reads the same.
  */
-let toastSeq = 0;
-let currentToastId: string | null = null;
-function nextToastId(): string {
-  if (currentToastId) toast.dismiss(currentToastId);
-  currentToastId = `memorise-${++toastSeq}`;
-  return currentToastId;
-}
-const UNDO_TOAST_MS = 2500;
-/** Undo of a destructive action (Clear marks): long enough to notice, and never replaced. */
-const DESTRUCTIVE_UNDO_MS = 8000;
-/** The destructive Undo on screen, if any. It sits top-centre, apart from routine toasts. */
-let protectedToastId: string | null = null;
 
-/**
- * The Toaster sits bottom-centre, where the session bar lives; lift our toasts above the bar.
- * (Absolute `bottom: 0` + margin-bottom moves the toast up without touching sonner's transforms.)
- */
-const LIFT = { marginBottom: 'calc(3.75rem + env(safe-area-inset-bottom))', pointerEvents: 'none' } as const;
-/** Only the toast's button takes taps, so a toast never swallows a tap meant for a word under it. */
-const CLASSES = { actionButton: 'pointer-events-auto', cancelButton: 'pointer-events-auto' } as const;
-
-/**
- * `top`: for toasts raised from the open live-marks panel, which fills the space above the bar
- * (unless a destructive Undo holds the top; then it goes to the bottom like the rest).
- */
-export function undoToast(message: string, onUndo: () => void, opts?: { top?: boolean }): void {
-  const top = opts?.top && protectedToastId === null;
-  toast(message, {
-    id: nextToastId(),
-    duration: UNDO_TOAST_MS,
-    position: top ? 'top-center' : undefined,
-    style: top ? { pointerEvents: 'none' } : LIFT,
-    classNames: CLASSES,
-    action: { label: 'Undo', onClick: onUndo },
-  });
+/** "Marked ×2 · Undo" and friends: one slot, a new message replaces the previous Undo (F105). */
+export function undoToast(message: string, onUndo: () => void, opts?: { long?: boolean }): void {
+  undoStatus(message, onUndo, opts);
 }
 
-/**
- * Undo for an action that deletes history: shown for 8 s at the top, where routine toasts (marks,
- * notices) never go, so the next mark cannot push it away.
- */
+/** Undo of an action that deletes history (Clear marks): 8 s, and the next mark cannot push it away. */
 export function destructiveUndoToast(message: string, onUndo: () => void): void {
-  if (protectedToastId) toast.dismiss(protectedToastId);
-  const id = `memorise-keep-${++toastSeq}`;
-  protectedToastId = id;
-  const release = () => {
-    if (protectedToastId === id) protectedToastId = null;
-  };
-  toast(message, {
-    id,
-    duration: DESTRUCTIVE_UNDO_MS,
-    position: 'top-center',
-    style: { pointerEvents: 'none' },
-    classNames: CLASSES,
-    action: {
-      label: 'Undo',
-      onClick: () => {
-        release();
-        onUndo();
-      },
-    },
-    onDismiss: release,
-    onAutoClose: release,
-  });
+  destructiveUndoStatus(message, onUndo);
 }
 
-export function infoToast(message: string, opts?: { action?: { label: string; onClick(): void }; duration?: number }): void {
-  toast(message, { id: nextToastId(), duration: opts?.duration ?? 4000, style: LIFT, classNames: CLASSES, action: opts?.action });
+export function infoToast(message: string, opts?: { duration?: number }): void {
+  infoStatus(message, { durationMs: opts?.duration });
 }
 
-/** Clears this feature's toast (e.g. so the range chip never sits under a stale "Marked · Undo"). */
+/** Clears the routine message (e.g. when the marks sheet opens over it). */
 export function dismissMemoriseToast(): void {
-  if (currentToastId) toast.dismiss(currentToastId);
+  dismissStatus();
 }
 
 /** Never fail silently when a write did not reach IndexedDB. */
 export function saveFailed(e: unknown): void {
   console.warn('memorise: write failed', e);
-  toast.error('Could not save that change. Please try again.', { id: nextToastId(), style: LIFT, duration: 5000 });
+  errorStatus('Could not save that change. Please try again.');
 }
 
 export function rangeLabel(range: SessionRange | null | undefined): string | null {
