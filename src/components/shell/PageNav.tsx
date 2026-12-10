@@ -36,7 +36,9 @@ function usePageTurnInput(onNext: () => void, onPrev: () => void): void {
     let start: { x: number; y: number; t: number } | null = null;
     const onTouchStart = (e: TouchEvent) => {
       const t = e.target instanceof Element ? e.target : null;
-      if (e.touches.length !== 1 || !t?.closest('main[data-layout]') || t.closest('[role="dialog"]')) {
+      // the page column, not only `main`: on phones `main` is clipped to the paper card, and a swipe
+      // that starts in the gutter beside it still turns the page
+      if (e.touches.length !== 1 || !t?.closest('main[data-layout], [data-page-column]') || t.closest('[role="dialog"]')) {
         start = null;
         return;
       }

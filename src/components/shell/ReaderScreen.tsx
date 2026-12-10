@@ -228,8 +228,9 @@ function useInspectorShift(
  *
  * Scrolling pages (verses, IndoPak and CSS tajweed) sit in a closed paper card (Gate 4, B2): the
  * card is a static frame behind `main`, and `main` (still the scroll container) is clipped to the
- * card (its rounded rectangle on phones, its top and bottom edges from 768) with a soft fade above
- * its bottom edge, so text leaves through the page's rounded edge instead of a square cut. The exact QPC / COLR glyph pages keep their own paper.
+ * card (its rounded rectangle on phones, its top and bottom edges from 768), so text leaves through
+ * the card's clean edge instead of a square cut. No fade: nothing is drawn over ayat (LAYOUT_PLAN
+ * §0, rule 1). The exact QPC / COLR glyph pages keep their own paper.
  */
 export function ReaderScreen(): React.JSX.Element {
   const location = useReaderLocation();
@@ -297,6 +298,7 @@ export function ReaderScreen(): React.JSX.Element {
       {/* desktop: centre the page and its status line in the space between the bands */}
       {mushaf && <div aria-hidden className="hidden min-h-0 shrink lg:block lg:flex-1" />}
       <div
+        data-page-column
         data-inspector-shift={shift || undefined}
         className={cn('relative flex min-h-0 flex-col [container-type:inline-size]', mushaf ? 'shrink' : 'flex-1', slide)}
         style={{ ...shifted, '--frame-b': mushaf ? '0px' : '12px' } as React.CSSProperties}
@@ -323,10 +325,10 @@ export function ReaderScreen(): React.JSX.Element {
               '[scrollbar-width:none]',
               // phones: the card's rounded rectangle; from 768 the column is paper-width already
               // (inner padding >= the 20 px radius), so only top and bottom are cut and the
-              // margins stay part of `main` for wheel, drag and swipe (F042)
+              // margins stay part of `main` for wheel and drag (PageNav takes swipes from the
+              // whole column, so the phone gutters still turn the page, F042)
               '[clip-path:inset(var(--page-top)_calc((100%-var(--paper-w))/2)_var(--frame-b)_round_var(--radius-2xl))]',
               'md:[clip-path:inset(var(--page-top)_0_var(--frame-b))]',
-              '[mask-image:linear-gradient(to_bottom,#000_calc(100%-var(--frame-b)-24px),transparent_calc(100%-var(--frame-b)))]',
             ],
           )}
         >

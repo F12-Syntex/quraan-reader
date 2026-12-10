@@ -64,7 +64,7 @@ export function MushafView({ page }: { page: number }): React.JSX.Element {
         className={cn(
           'relative shrink-0 px-[var(--page-pad-x)] py-[var(--page-pad-y)]',
           // glyph pages are exact and carry their own paper; flowing scripts scroll inside
-          // ReaderScreen's static paper card (Gate 4, B2) and clear its 24 px bottom fade
+          // ReaderScreen's static paper card (Gate 4, B2), closing with bottom padding
           glyph ? 'paper corner-continuous rounded-[var(--radius-2xl)]' : 'isolate pb-10',
         )}
         style={{ width: paperWidth('var(--mushaf-col)') }}

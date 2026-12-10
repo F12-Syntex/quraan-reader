@@ -22,8 +22,8 @@ const PAPER_WIDTH = 'min(100cqw - 2 * var(--page-gutter, 12px), var(--verse-max,
  * data and every font it needs are ready. A page turn starts at the top (ReaderScreen resets `main`).
  *
  * The paper itself (background, edge, corners) is ReaderScreen's static card behind `main`, which
- * clips this column to it (Gate 4, B2); the article only sets the measure and the inner padding. Its
- * bottom padding clears the card's 24 px fade, so the last line is crisp once scrolled to the end.
+ * clips this column to it (Gate 4, B2); the article only sets the measure and the inner padding,
+ * with room under the last line so the card closes with padding once scrolled to the end.
  */
 export function VerseView({ page }: { page: number }): React.JSX.Element {
   const mode = useRenderMode();
