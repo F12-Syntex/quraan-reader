@@ -45,3 +45,28 @@ this product does not have. Each fix below is a single pass.
    - Give `GlassButton` and `ListButtonRow` a `loading` state: a small spinner, `aria-busy`, the same width, and taps ignored.
    - It is needed for Export backup, Import → Merge (one transaction, F203) and Keep my data safe (F205).
    - Draw it in the matrix. Also draw the Start sheet's invalid page range (`aria-invalid`, Start disabled, F103) at 390.
+
+---
+
+# Round 2
+
+## APPROVED
+
+I checked all six points against the code in 5d2426e and 650241a and against the re-shot screens. The
+library now tells the truth, and it is complete for the screens in LAYOUT_PLAN.md. Points 5 and 6
+below are small and go straight into Phase 4. They don't need another round.
+
+1. **Missing parts: landed.**
+   - `SegmentedControl semantics="tabs"` (tablist, tab, `aria-selected`, `segmentPanelProps`) carries Surah / Pages / Juz on the start sheet (`overlay-start-390-light.jpg`), so `memorise.cjs`'s `getByRole('tab', { name: 'Pages' })` holds.
+   - `GlassCheckbox` sits inside `ConfirmDialog`'s new body slot ("Also delete its 5 mistakes", `overlay-delete-*.jpg`).
+   - `IconToggleGroup` uses `aria-pressed` from `sm` and becomes one cycling circle on phone (F023).
+   - `TitleCapsule` and `EditableTitle` are real exports.
+2. **One `Sheet`: landed.** It has four forms (phone, inspector, centre, anchored), with `SheetSurface` as the shared skin. The anchored live-marks card sits non-modal above the pill, with Finish mirrored (`overlay-marks-1440-light.jpg`).
+3. **The ring is gone and the specimens are honest.** `ActivityRing` is cut and logged. The streak is the hero (`showcase-*-stats.jpg`). The reminder, "Delete all data", goal and per-page stats are all gone. The popover reads **Mark mistake / Meaning of verse / Clear marks** with real counts (`overlay-word-390-light.jpg`). The start-sheet Juz summary "Pages 42–61" is real data.
+4. **Busy: landed.** The button matrix has a busy column at a held width (`showcase-1440-light-buttons.jpg`). `ListButtonRow` and `ConfirmDialog` have `loading` and `pending` with `aria-busy`, and the dialog keeps itself open while the work runs.
+5. **Fix in Phase 4 (phone geometry, LAYOUT_PLAN §3.3 and §3.15).**
+   - **Word popover:** at 390 it is about 300 wide, so "Clear marks" runs into the card edge (`overlay-word-390-light.jpg`). The plan says 100% minus 32 on phone.
+   - **Alerts:** on phone the buttons stack full width. Side by side, "Delete session" wraps to two lines (`overlay-delete-390-light.jpg`).
+6. **Fix in Phase 4 (lost affordances).**
+   - **Empty state** (`showcase-*-states.jpg`): the specimen has no action. The real F241 text carries a link to the reader, and the plan replaces it with a **Start recitation** button (§3.11, F221/F241/F262). Every empty state keeps its one way forward.
+   - **Mistakes stat tile:** it must stay a link with its "›" to the Mistakes tab (§3.10). The specimen dropped it.
