@@ -1,14 +1,17 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import { ThemeProvider, useTheme } from 'next-themes';
 import { toast } from 'sonner';
-import { Toaster } from '@/components/ui/sonner';
-import { TooltipProvider } from '@/components/ui/tooltip';
+import { useMediaQuery } from '@/components/system/Sheet';
+import { GlassToaster } from '@/components/system/Toaster';
+import { TipProvider } from '@/components/system/Tooltip';
 import { reconcileActiveSession } from '@/lib/db/actions';
 import '@/lib/db/devtools';
 import { MistakeStatsProvider } from '@/lib/db/hooks';
+import { useUi } from '@/lib/store/ui';
 import { ClientOnly } from './ClientOnly';
+import { useRoute } from './ShellTabBar';
 
 let startup: Promise<void> | null = null;
 
@@ -56,6 +59,41 @@ function ThemeColorSync(): null {
   return null;
 }
 
+const OPEN_OVERLAY = '[role="dialog"][data-state="open"], [role="alertdialog"][data-state="open"]';
+
+/** True while any sheet, palette or alert is open (Radix marks its content `data-state="open"`). */
+function useOverlayOpen(): boolean {
+  const ui = useUi((s) => s.settingsOpen || s.jumpOpen || s.startSessionOpen || s.ayahSheet !== null);
+  const dom = useSyncExternalStore(
+    (cb) => {
+      const mo = new MutationObserver(cb);
+      mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-state'] });
+      return () => mo.disconnect();
+    },
+    () => document.querySelector(OPEN_OVERLAY) !== null,
+    () => false,
+  );
+  return ui || dom;
+}
+
+/**
+ * Toast homes (LAYOUT_PLAN §1.4). Off the reader: the glass capsule above the bottom row (phone) or
+ * bottom-centre (desktop). While a sheet or dialog is open: top-centre over the dimmed backdrop. On
+ * the reader, memorise feedback lives in the status line and never goes through sonner; the other
+ * toasts there (F127 storage, backup results) sit top-centre just under the top band, clear of the
+ * status line and the session pill.
+ */
+function ShellToaster(): React.JSX.Element {
+  const route = useRoute();
+  const overlay = useOverlayOpen();
+  const wide = useMediaQuery('(min-width: 768px)');
+  if (route === '/' && !overlay) {
+    const below = `calc(${wide ? 72 : 68}px + env(safe-area-inset-top))`;
+    return <GlassToaster placement="top" offset={below} mobileOffset={below} />;
+  }
+  return <GlassToaster placement={overlay ? 'top' : 'bottom'} />;
+}
+
 /** App-wide providers. Everything that touches IndexedDB or localStorage mounts client-side only. */
 export function Providers({ children }: { children: React.ReactNode }): React.JSX.Element {
   return (
@@ -63,10 +101,10 @@ export function Providers({ children }: { children: React.ReactNode }): React.JS
       <ClientOnly>
         <ThemeColorSync />
         <MistakeStatsProvider>
-          <TooltipProvider delayDuration={400}>
+          <TipProvider delayDuration={400}>
             <AfterStartup>{children}</AfterStartup>
-            <Toaster position="bottom-center" visibleToasts={1} />
-          </TooltipProvider>
+            <ShellToaster />
+          </TipProvider>
         </MistakeStatsProvider>
       </ClientOnly>
     </ThemeProvider>

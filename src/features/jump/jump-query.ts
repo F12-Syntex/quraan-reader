@@ -81,8 +81,8 @@ function scoreSurah(e: SurahIndex, q: string): number {
 }
 
 const SCREENS: JumpResult[] = [
-  { id: 'screen-progress', group: 'Pages', label: 'Progress', hint: 'Heatmaps and streaks', run: { href: '/progress' } },
-  { id: 'screen-mistakes', group: 'Pages', label: 'Mistakes', hint: 'Every word you missed', run: { href: '/mistakes' } },
+  { id: 'screen-progress', group: 'Pages', label: 'Progress', hint: 'Streak, calendar and recent sessions', run: { href: '/progress' } },
+  { id: 'screen-mistakes', group: 'Pages', label: 'Mistakes', hint: 'Every word you missed, and the map', run: { href: '/mistakes' } },
   { id: 'screen-sessions', group: 'Pages', label: 'Sessions', hint: 'Recitation history', run: { href: '/sessions' } },
 ];
 

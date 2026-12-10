@@ -1,47 +1,51 @@
 'use client';
 
-import { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle } from '@/components/ui/drawer';
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet';
-import { useUi } from '@/lib/store/ui';
-import { SettingsPanel } from './SettingsPanel';
-import { useIsDesktop } from './useIsDesktop';
+/*
+ * One settings sheet (LAYOUT_PLAN §1.8, §3.8), opened by Aa on the reader and by the gear on the
+ * other tabs. Phone: the inset bottom sheet (88dvh cap, F180). From 768 px: the 360 px right
+ * inspector under the top band, non-modal, beside the page and never over it.
+ *
+ * The title is "Settings"; "Changes apply as you make them." is the dialog's accessible
+ * description only. The gear opens it scrolled to Data (`openSettings('data')`).
+ */
 
-const TITLE = 'Reading settings';
+import { useEffect } from 'react';
+import { Sheet } from '@/components/system/Sheet';
+import { useUi } from '@/lib/store/ui';
+import { takeSettingsSection } from './open-settings';
+import { SettingsPanel } from './SettingsPanel';
+
+const TITLE = 'Settings';
 const DESCRIPTION = 'Changes apply as you make them.';
 
-/** The "Aa" sheet: bottom Drawer on phones, right Sheet from 768 px. Driven by useUi().settingsOpen. */
+/** Scrolls the sheet body so the Data group sits at its top (after the sheet has laid out). */
+function scrollToData(): () => void {
+  let tries = 0;
+  let frame = requestAnimationFrame(function step() {
+    const target = document.querySelector<HTMLElement>('[data-settings-sheet] [data-section="backup"]');
+    const scroller = target?.closest<HTMLElement>('.overflow-y-auto');
+    if (!target || !scroller) {
+      if (++tries < 30) frame = requestAnimationFrame(step);
+      return;
+    }
+    const top = target.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - 4;
+    scroller.scrollTop = Math.max(0, top);
+  });
+  return () => cancelAnimationFrame(frame);
+}
+
 export function SettingsSheet(): React.JSX.Element {
   const open = useUi((s) => s.settingsOpen);
   const setOpen = useUi((s) => s.setSettingsOpen);
-  const desktop = useIsDesktop();
 
-  if (desktop) {
-    return (
-      <Sheet open={open} onOpenChange={setOpen}>
-        <SheetContent side="right" className="w-full gap-0 bg-card sm:max-w-sm" data-settings-sheet>
-          <SheetHeader className="px-6 pt-6 pb-2">
-            <SheetTitle className="text-base">{TITLE}</SheetTitle>
-            <SheetDescription className="text-[0.8rem]">{DESCRIPTION}</SheetDescription>
-          </SheetHeader>
-          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pt-4 pb-10">
-            <SettingsPanel />
-          </div>
-        </SheetContent>
-      </Sheet>
-    );
-  }
+  useEffect(() => {
+    if (!open) return;
+    if (takeSettingsSection() === 'data') return scrollToData();
+  }, [open]);
 
   return (
-    <Drawer open={open} onOpenChange={setOpen}>
-      <DrawerContent className="bg-card data-[vaul-drawer-direction=bottom]:max-h-[88dvh]" data-settings-sheet>
-        <DrawerHeader className="px-5 pt-3 pb-1 text-left!">
-          <DrawerTitle className="text-base">{TITLE}</DrawerTitle>
-          <DrawerDescription className="text-[0.8rem]">{DESCRIPTION}</DrawerDescription>
-        </DrawerHeader>
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-4 pb-[calc(2rem+env(safe-area-inset-bottom))]">
-          <SettingsPanel />
-        </div>
-      </DrawerContent>
-    </Drawer>
+    <Sheet open={open} onOpenChange={setOpen} title={TITLE} description={DESCRIPTION} desktop="inspector" data={{ 'data-settings-sheet': true }}>
+      <SettingsPanel />
+    </Sheet>
   );
 }

@@ -1,179 +1,122 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { BookOpen, Menu, Rows3, Search } from 'lucide-react';
-import { SurahName } from '@/components/quran/SurahName';
-import { Button } from '@/components/ui/button';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
-import { useActiveSession } from '@/lib/db/hooks';
+/*
+ * The shell's chrome on every route (LAYOUT_PLAN §1). One component, mounted by the root layout
+ * before the page, so the tab nav and the top band come first in DOM and keyboard order.
+ *
+ *  Reader (`/`), the top band (§1.2). Static and sticky, padded by the top safe area, in flow (the
+ *  reader grid sizes the page frame under it). Phone: 60 px, [title capsule][layout circle][Aa].
+ *  From 768 px: 64 px, [title capsule][tab pill][layout pair][Aa]. The title capsule is the reader's
+ *  one search door (⌘K kbd from `lg`). The phone tab bar lives in the reader's bottom row
+ *  (`PhoneTabBar`, composed there), not here.
+ *
+ *  Other routes. From 768 px: a 64 px top band, [back capsule slot][tab pill][mini pill · Search ⌘K ·
+ *  gear]. Phone: the floating bottom row [tab bar][mini pill]; the screens' TabHeader carries the
+ *  title, search and gear.
+ *
+ *  Every band exposes `data-scroll-edge="on|off"` (F020): it takes the glass bar material and its
+ *  hairline once whatever scrolls under it has scrolled more than 4 px.
+ */
+
+import { BookOpen, Rows3 } from 'lucide-react';
+import { MiniPill } from '@/components/system/SessionPill';
+import { useMediaQuery } from '@/components/system/Sheet';
+import { IconToggleGroup, TitleCapsule } from '@/components/system/ReaderChrome';
+import type { Layout } from '@/lib/quran/types';
 import { useReaderLocation } from '@/lib/nav';
 import { juzOfPage, surahsOfPage } from '@/lib/quran/meta';
 import { useSettings } from '@/lib/store/settings';
 import { useUi } from '@/lib/store/ui';
 import { cn } from '@/lib/utils';
+import { setBandLeadingSlot } from './band-slot';
+import { AaButton, GearButton, SearchCapsule } from './ChromeButtons';
+import { DesktopTabBar, PhoneTabBar, useLiveSession, useRoute } from './ShellTabBar';
+import { useShellScrollEdge } from './useShellScrollEdge';
 
-const NAV = [
-  { href: '/', label: 'Reader' },
-  { href: '/progress', label: 'Progress' },
-  { href: '/mistakes', label: 'Mistakes' },
-  { href: '/sessions', label: 'Sessions' },
+const LAYOUTS = [
+  { value: 'mushaf', label: 'Mushaf layout', switchLabel: 'Switch to mushaf', icon: BookOpen },
+  { value: 'verses', label: 'Verse by verse layout', switchLabel: 'Switch to verse by verse', icon: Rows3 },
 ] as const;
 
-function ReaderTitle(): React.JSX.Element {
+const BAND = 'sticky top-0 z-40 pt-[env(safe-area-inset-top)] transition-[background-color,box-shadow] duration-[var(--dur-base)] ease-[var(--ease-standard)]';
+
+/** The reader's top band (F022, F023, F024). */
+export function ReaderTopBand(): React.JSX.Element {
   const { page } = useReaderLocation();
-  const setJumpOpen = useUi((s) => s.setJumpOpen);
-  // The mushaf prints its folio under the page, so the header names the page only in verse view.
-  const showPage = useSettings((s) => s.layout) !== 'mushaf';
-  const surah = surahsOfPage(page)[0];
-  return (
-    <button
-      type="button"
-      onClick={() => setJumpOpen(true)}
-      className="flex min-h-10 min-w-0 items-center gap-2.5 rounded-lg px-2.5 text-foreground/90 transition-colors hover:bg-muted"
-      aria-label={`Juz ${juzOfPage(page)}, page ${page}. Jump to…`}
-      data-header-title
-    >
-      {surah !== undefined && <SurahName id={surah} className="text-[1.45rem] translate-y-[0.06em]" />}
-      <span className="text-xs tabular-nums text-muted-foreground whitespace-nowrap">
-        Juz {juzOfPage(page)}
-        {showPage && ` · Page ${page}`}
-      </span>
-    </button>
-  );
-}
-
-/** Off the reader, while a session runs: the way back to it (the reader reopens the last page). */
-function LiveSessionLink(): React.JSX.Element | null {
-  const active = useActiveSession();
-  if (!active) return null;
-  return (
-    <Link
-      href="/"
-      className="flex h-10 items-center gap-2 rounded-full border border-border bg-card px-3.5 text-sm text-foreground transition-colors hover:bg-muted"
-      data-live-session-link
-    >
-      <span className="size-2 rounded-full bg-foreground/70" aria-hidden />
-      Continue recitation
-    </Link>
-  );
-}
-
-/** 48px top bar on every route: nav menu, reader title (reader only), layout/settings/search. */
-export function AppHeader(): React.JSX.Element | null {
-  const pathname = usePathname();
-  const isReader = pathname === '/';
   const layout = useSettings((s) => s.layout);
   const setSetting = useSettings((s) => s.set);
-  const setSettingsOpen = useUi((s) => s.setSettingsOpen);
   const setJumpOpen = useUi((s) => s.setJumpOpen);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 4);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  // The design-system showcase (/showcase, unlinked) draws its own chrome.
-  if (pathname?.replace(/\/$/, '') === '/showcase') return null;
-
-  const current = NAV.find((n) => n.href === pathname)?.label ?? 'Reader';
+  const wide = useMediaQuery('(min-width: 768px)');
+  const edge = useShellScrollEdge(true);
 
   return (
-    <header
-      className={cn(
-        'sticky top-0 z-40 border-b bg-background/85 pt-[env(safe-area-inset-top)] backdrop-blur-sm transition-colors duration-200',
-        scrolled ? 'border-border' : 'border-transparent',
-      )}
-    >
-      <div className="mx-auto grid h-12 max-w-5xl grid-cols-[1fr_auto_1fr] items-center gap-2 px-2 sm:px-4">
-        <div className="flex items-center">
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="ghost" className="h-10 gap-2 px-2.5 text-muted-foreground" aria-label="Navigate">
-                <Menu className="size-4" />
-                <span className="hidden text-sm sm:inline">{current}</span>
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="start" className="min-w-40">
-              {NAV.map((n) => (
-                <DropdownMenuItem key={n.href} asChild>
-                  <Link href={n.href} aria-current={n.href === pathname ? 'page' : undefined}>
-                    {n.label}
-                  </Link>
-                </DropdownMenuItem>
-              ))}
-            </DropdownMenuContent>
-          </DropdownMenu>
+    <header data-top-band="reader" data-scroll-edge={edge ? 'on' : 'off'} className={cn(BAND, edge && 'glass-bar')}>
+      <div
+        className={cn(
+          'grid items-center gap-2',
+          wide ? 'h-16 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] px-6' : 'h-[60px] grid-cols-[minmax(0,1fr)_auto] px-3',
+        )}
+      >
+        {/* The tab nav comes first in DOM order (§3.1 content order); the grid places it centre. */}
+        {wide && <DesktopTabBar className="col-start-2 row-start-1" />}
+        <div className="col-start-1 row-start-1 flex min-w-0 justify-start">
+          <TitleCapsule
+            surah={surahsOfPage(page)[0]}
+            juz={juzOfPage(page)}
+            page={page}
+            showPage={layout !== 'mushaf'}
+            onOpen={() => setJumpOpen(true)}
+            className="max-w-full"
+          />
         </div>
-
-        <div className="flex min-w-0 justify-center">{isReader ? <ReaderTitle /> : <LiveSessionLink />}</div>
-
-        <div className="flex items-center justify-end gap-0.5">
-          {isReader && (
-            <div className="mr-1 hidden items-center rounded-lg sm:flex" role="group" aria-label="Layout">
-              <Button
-                variant="ghost"
-                size="icon"
-                className={cn('size-10', layout === 'mushaf' ? 'text-foreground' : 'text-muted-foreground')}
-                aria-pressed={layout === 'mushaf'}
-                aria-label="Mushaf layout"
-                onClick={() => setSetting('layout', 'mushaf')}
-              >
-                <BookOpen className="size-4" />
-              </Button>
-              <Button
-                variant="ghost"
-                size="icon"
-                className={cn('size-10', layout === 'verses' ? 'text-foreground' : 'text-muted-foreground')}
-                aria-pressed={layout === 'verses'}
-                aria-label="Verse by verse layout"
-                onClick={() => setSetting('layout', 'verses')}
-              >
-                <Rows3 className="size-4" />
-              </Button>
-            </div>
-          )}
-          {isReader && (
-            <Button
-              variant="ghost"
-              size="icon"
-              className="size-10 text-muted-foreground sm:hidden"
-              aria-label={layout === 'mushaf' ? 'Switch to verse by verse' : 'Switch to mushaf'}
-              onClick={() => setSetting('layout', layout === 'mushaf' ? 'verses' : 'mushaf')}
-            >
-              {layout === 'mushaf' ? <Rows3 className="size-4" /> : <BookOpen className="size-4" />}
-            </Button>
-          )}
-          <Button
-            variant="ghost"
-            className="h-10 min-w-10 px-2.5 text-[0.95rem] font-medium text-muted-foreground"
-            aria-label="Reading settings"
-            onClick={() => setSettingsOpen(true)}
-          >
-            Aa
-          </Button>
-          <Button
-            variant="ghost"
-            className="h-10 min-w-10 gap-1.5 px-2.5 text-muted-foreground"
-            aria-label="Jump to surah, verse or page"
-            onClick={() => setJumpOpen(true)}
-          >
-            <Search className="size-4" />
-            <kbd className="hidden rounded border border-border px-1 font-sans text-[0.65rem] leading-4 text-muted-foreground lg:inline">
-              ⌘K
-            </kbd>
-          </Button>
+        <div className={cn('row-start-1 flex items-center justify-end gap-2', wide ? 'col-start-3' : 'col-start-2')}>
+          <IconToggleGroup<Layout> aria-label="Layout" options={LAYOUTS} value={layout} onValueChange={(v) => setSetting('layout', v)} />
+          <AaButton />
         </div>
       </div>
     </header>
   );
+}
+
+/** Tablet and desktop band on the tabs and pushed views. */
+function TabTopBand(): React.JSX.Element {
+  const edge = useShellScrollEdge(false);
+  const live = useLiveSession();
+  return (
+    <header data-top-band="tabs" data-scroll-edge={edge ? 'on' : 'off'} className={cn(BAND, edge && 'glass-bar')}>
+      <div className="grid h-16 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 px-6">
+        <DesktopTabBar className="col-start-2 row-start-1" />
+        {/* TabHeader portals a pushed view's back capsule here. */}
+        <div ref={setBandLeadingSlot} data-band-leading className="col-start-1 row-start-1 flex min-w-0 items-center justify-start" />
+        <div className="col-start-3 row-start-1 flex min-w-0 items-center justify-end gap-2">
+          {live && <MiniPill elapsed={live.elapsed} count={live.count} wide />}
+          <SearchCapsule />
+          <GearButton />
+        </div>
+      </div>
+    </header>
+  );
+}
+
+/** Phone bottom row off the reader: [tab bar][mini pill], floating over the scrolling content. */
+function PhoneBottomRow(): React.JSX.Element {
+  const live = useLiveSession();
+  return (
+    <div
+      data-bottom-row="tabs"
+      className="pointer-events-none fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 flex items-center gap-2 [&>*]:pointer-events-auto"
+    >
+      <PhoneTabBar />
+      {live && <MiniPill elapsed={live.elapsed} count={live.count} />}
+    </div>
+  );
+}
+
+export function AppHeader(): React.JSX.Element | null {
+  const route = useRoute();
+  const wide = useMediaQuery('(min-width: 768px)');
+  // The design-system showcase (/showcase, unlinked) draws its own chrome.
+  if (route === '/showcase') return null;
+  if (route === '/') return <ReaderTopBand />;
+  return wide ? <TabTopBand /> : <PhoneBottomRow />;
 }

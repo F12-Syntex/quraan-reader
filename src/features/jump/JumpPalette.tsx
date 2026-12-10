@@ -1,9 +1,21 @@
 'use client';
 
+/*
+ * The jump palette (LAYOUT_PLAN §1.6, §3.9) on the system GlassPalette. Phone: bottom-anchored,
+ * the field last next to the thumb and keyboard, a detached close circle. Tablet and desktop:
+ * centred 560 at 18vh with key hints. Grammar, groups and keys are unchanged (F160-F168); new on
+ * an empty query is one row of grammar chips that fill the field (F163 +).
+ *
+ * Opened by ⌘K / Ctrl+K (toggle), "/", the reader's title capsule and the tabs' search controls.
+ */
+
 import { useEffect, useMemo, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { useTheme } from 'next-themes';
-import { Command, CommandDialog, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
+import { Activity, BookOpen, CornerDownRight, MessageSquareWarning, Moon, Play, Rows3, ScrollText } from 'lucide-react';
+import { Chip } from '@/components/system/FilterRow';
+import { GlassPalette, PaletteGroup, PaletteItem } from '@/components/system/Palette';
+import { useMediaQuery } from '@/components/system/Sheet';
 import { readerHref } from '@/lib/nav';
 import { useSettings } from '@/lib/store/settings';
 import { useUi } from '@/lib/store/ui';
@@ -11,6 +23,7 @@ import { searchJump, type JumpGroup, type JumpResult } from './jump-query';
 
 const GROUP_ORDER: JumpGroup[] = ['Go to', 'Actions', 'Pages', 'Surahs'];
 const TEXT_ORDER: JumpGroup[] = ['Go to', 'Surahs', 'Pages', 'Actions'];
+const CHIPS = ['2:255', 'p 50', 'j 30', 'yaseen', 'amma'] as const;
 
 function isEditable(t: EventTarget | null): boolean {
   if (!(t instanceof HTMLElement)) return false;
@@ -19,67 +32,22 @@ function isEditable(t: EventTarget | null): boolean {
   return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
 }
 
-/** Palette contents. Mounted only while the dialog is open, so the query resets on every close. */
-function PaletteBody({ onRun }: { onRun(r: JumpResult): void }): React.JSX.Element {
-  const [query, setQuery] = useState('');
-  const results = useMemo(() => searchJump(query), [query]);
-  const [selected, setSelected] = useState(() => results[0]?.id ?? '');
-
-  const onQuery = (v: string) => {
-    setQuery(v);
-    setSelected(searchJump(v)[0]?.id ?? '');
-  };
-
-  const order = query.trim() ? TEXT_ORDER : GROUP_ORDER;
-  const groups = order
-    .map((g) => ({ group: g, items: results.filter((r) => r.group === g) }))
-    .filter((g) => g.items.length > 0);
-  // keep Enter's target equal to what is drawn first
-  const firstDrawn = groups[0]?.items[0]?.id ?? '';
-  const value = results.some((r) => r.id === selected) ? selected : firstDrawn;
-
-  return (
-    // vimBindings off: cmdk would otherwise eat Ctrl+K (and Ctrl+J/N/P) as list navigation
-    <Command shouldFilter={false} vimBindings={false} value={value} onValueChange={setSelected} loop className="bg-card" data-jump-palette>
-      <CommandInput
-        value={query}
-        onValueChange={onQuery}
-        placeholder="Surah, 2:255, p 50, j 30…"
-        aria-label="Jump to"
-        className="h-10 text-[0.95rem]"
-      />
-      <CommandList className="max-h-[min(24rem,60dvh)] px-1 pb-1">
-        {groups.length === 0 && (
-          <p className="py-8 text-center text-sm text-muted-foreground" data-jump-empty>
-            Nothing matches “{query.trim()}”.
-          </p>
-        )}
-        {groups.map(({ group, items }) => (
-          <CommandGroup key={group} heading={group}>
-            {items.map((r) => (
-              <CommandItem
-                key={r.id}
-                value={r.id}
-                onSelect={() => onRun(r)}
-                className="min-h-10 gap-3 rounded-md px-2.5 [&>svg:last-child]:hidden"
-                data-jump-item={r.id}
-              >
-                <span className="flex min-w-0 flex-1 flex-col">
-                  <span className="truncate text-sm">{r.label}</span>
-                  {r.hint && <span className="truncate text-[0.75rem] text-muted-foreground">{r.hint}</span>}
-                </span>
-                {r.arabic && (
-                  <span dir="rtl" lang="ar" translate="no" className="shrink-0 font-uthmani text-lg leading-none text-muted-foreground">
-                    {r.arabic}
-                  </span>
-                )}
-              </CommandItem>
-            ))}
-          </CommandGroup>
-        ))}
-      </CommandList>
-    </Command>
-  );
+function iconFor(r: JumpResult): React.ReactNode {
+  switch (r.id) {
+    case 'action-start':
+      return <Play />;
+    case 'action-theme':
+      return <Moon />;
+    case 'action-layout':
+      return <Rows3 />;
+    case 'screen-progress':
+      return <Activity />;
+    case 'screen-mistakes':
+      return <MessageSquareWarning />;
+    case 'screen-sessions':
+      return <ScrollText />;
+  }
+  return r.group === 'Surahs' ? <BookOpen /> : <CornerDownRight />;
 }
 
 /** ⌘K / Ctrl+K / "/" jump palette (surah, verse key, page, juz, screens, actions). */
@@ -90,6 +58,31 @@ export function JumpPalette(): React.JSX.Element {
   const router = useRouter();
   const pathname = usePathname();
   const { resolvedTheme, setTheme } = useTheme();
+  const wide = useMediaQuery('(min-width: 768px)');
+
+  const [query, setQuery] = useState('');
+  const [selected, setSelected] = useState('');
+  // The query resets every time the palette opens (F166).
+  const [wasOpen, setWasOpen] = useState(open);
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open) {
+      setQuery('');
+      setSelected('');
+    }
+  }
+
+  const results = useMemo(() => searchJump(query), [query]);
+  const order = query.trim() ? TEXT_ORDER : GROUP_ORDER;
+  const groups = order.map((g) => ({ group: g, items: results.filter((r) => r.group === g) })).filter((g) => g.items.length > 0);
+  // keep Enter's target equal to what is drawn first
+  const firstDrawn = groups[0]?.items[0]?.id ?? '';
+  const value = results.some((r) => r.id === selected) ? selected : firstDrawn;
+
+  const onQuery = (v: string) => {
+    setQuery(v);
+    setSelected('');
+  };
 
   // Global shortcuts. Ctrl/⌘+K toggles; "/" opens unless typing somewhere or another dialog is up.
   useEffect(() => {
@@ -133,15 +126,54 @@ export function JumpPalette(): React.JSX.Element {
     }
   };
 
+  // One row of grammar chips; on a narrow phone the row scrolls sideways instead of wrapping.
+  const chips = query.trim() ? undefined : (
+    <div className="-mx-4 flex w-[calc(100%+2rem)] gap-1.5 overflow-x-auto overscroll-x-contain px-4 py-0.5 [scrollbar-width:none]" role="group" aria-label="Examples">
+      {CHIPS.map((c) => (
+        <Chip key={c} data-jump-chip={c} onClick={() => onQuery(c)} aria-label={`Fill the search with ${c}`}>
+          {c}
+        </Chip>
+      ))}
+    </div>
+  );
+
   return (
-    <CommandDialog
+    <GlassPalette
       open={open}
       onOpenChange={setOpen}
       title="Jump to"
-      description="Search a surah, a verse like 2:255, a page like p 50, or a juz like j 30."
-      className="top-[12vh] max-w-[calc(100%-1.5rem)] bg-card sm:top-[18vh] sm:max-w-lg"
+      placeholder="Surah, 2:255, p 50, j 30…"
+      query={query}
+      onQueryChange={onQuery}
+      value={value}
+      onValueChange={setSelected}
+      chips={chips}
+      empty={<span data-jump-empty>Nothing matches “{query.trim()}”.</span>}
     >
-      <PaletteBody onRun={run} />
-    </CommandDialog>
+      <div data-jump-palette className={groups.length ? undefined : 'h-px'}>
+        {groups.map(({ group, items }) => (
+          <PaletteGroup key={group} heading={group}>
+            {items.map((r) => (
+              <PaletteItem
+                key={r.id}
+                value={r.id}
+                onSelect={() => run(r)}
+                icon={iconFor(r)}
+                title={r.label}
+                // phones keep rows to one clean line: the hint only where it is the answer (Go to)
+                detail={wide || r.group === 'Go to' ? r.hint : undefined}
+                hint={
+                  r.arabic ? (
+                    <span dir="rtl" lang="ar" translate="no" className="font-uthmani text-title-3 leading-none">
+                      {r.arabic}
+                    </span>
+                  ) : undefined
+                }
+              />
+            ))}
+          </PaletteGroup>
+        ))}
+      </div>
+    </GlassPalette>
   );
 }

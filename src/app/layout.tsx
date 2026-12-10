@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from 'next';
 import { Suspense } from 'react';
+import { AmbientField } from '@/components/system/AmbientField';
 import { AppHeader } from '@/components/shell/AppHeader';
 import { Providers } from '@/components/shell/Providers';
+import { RouteTransition } from '@/components/shell/RouteTransition';
 import { StartSessionDialog } from '@/features/memorise/StartSessionDialog';
 import { JumpPalette } from '@/features/jump/JumpPalette';
 import { PwaRegister } from '@/features/pwa/PwaRegister';
@@ -30,9 +32,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning>
       <body className="min-h-dvh">
+        {/* The signature ambient layer (DESIGN_SYSTEM.md §8): fixed at z -1 behind all chrome, under
+            the opaque paper, so it shows only in the margins and through glass, never behind ayat. */}
+        <AmbientField />
         <Providers>
           <Suspense>
             <AppHeader />
+            <RouteTransition />
           </Suspense>
           {children}
           <Suspense>

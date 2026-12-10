@@ -2,19 +2,11 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Download, ShieldCheck, Upload } from 'lucide-react';
+import { ArrowDownToLine, ArrowUpFromLine, ShieldAlert, ShieldCheck } from 'lucide-react';
 import { toast } from 'sonner';
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from '@/components/ui/alert-dialog';
-import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/system/ConfirmDialog';
+import { GlassButton } from '@/components/system/GlassButton';
+import { ListButtonRow, ListSection, RowIcon } from '@/components/system/GroupedList';
 import { requestPersistence } from '@/lib/db/actions';
 import { BackupError, downloadBackup, importBackup, parseBackupReport, previewImport, type BackupFile } from '@/lib/db/backup';
 import { db } from '@/lib/db/schema';
@@ -69,10 +61,13 @@ function usePersisted(): [boolean | null, (v: boolean) => void] {
 }
 
 /**
- * Export / import (merge-only) and storage persistence, rendered inside the settings sheet.
- * Import never runs without an explicit confirmation of the parsed counts; the parsed object
- * that was confirmed is exactly what gets merged. importBackup is one transaction, so any
- * failure leaves the database untouched.
+ * The settings sheet's Data group (LAYOUT_PLAN §3.8, F200-F205): Export backup and Import backup
+ * rows, the persistence row with Keep my data safe, and the counts footnote. Each action shows its
+ * busy state in place (a spinner at the same size, aria-busy, taps ignored).
+ *
+ * Import never runs without an explicit confirmation of the parsed counts (the alert, §3.15); the
+ * parsed object that was confirmed is exactly what gets merged. importBackup is one transaction,
+ * so any failure leaves the database untouched; the alert stays open, busy, until it settles.
  */
 export function BackupSection(): React.JSX.Element {
   const inputRef = useRef<HTMLInputElement>(null);
@@ -165,122 +160,134 @@ export function BackupSection(): React.JSX.Element {
   const nAdjusted = pending?.adjusted ?? 0;
   const nRejected = pending?.rejected ?? 0;
 
+  const persistTitle =
+    persisted === true
+      ? 'Storage is persistent'
+      : persisted === false
+        ? 'Storage is not persistent yet'
+        : 'Persistence not reported';
+  const persistText =
+    persisted === true
+      ? 'The browser will not clear your data on its own.'
+      : persisted === false
+        ? 'The browser may clear it when space runs low.'
+        : 'This browser does not report whether storage is persistent.';
+
   return (
-    <div className="flex flex-col gap-3" data-backup-section>
-      <p className="text-[0.8rem] leading-5 text-muted-foreground">
-        Your sessions and mistakes live only on this device.
-        {counts && (
-          <span data-backup-counts>
-            {' '}
-            {plural(counts.sessions, 'session')} · {plural(counts.mistakes, 'mistake')} stored.
-          </span>
-        )}
-      </p>
-
-      <div className="grid grid-cols-2 gap-2">
-        <Button variant="outline" className="h-10 justify-center gap-2 bg-transparent" onClick={onExport} disabled={exporting}>
-          <Download className="size-4" />
-          {exporting ? 'Exporting…' : 'Export backup'}
-        </Button>
-        <Button
-          variant="outline"
-          className="h-10 justify-center gap-2 bg-transparent"
-          onClick={() => inputRef.current?.click()}
-          disabled={reading || importing}
-        >
-          <Upload className="size-4" />
-          {reading ? 'Reading…' : 'Import backup'}
-        </Button>
-        <input
-          ref={inputRef}
-          type="file"
-          accept="application/json,.json"
-          className="sr-only"
-          tabIndex={-1}
-          aria-label="Choose a backup file to import"
-          data-backup-input
-          onChange={onPick}
-        />
-      </div>
-
-      {error && (
-        <p role="alert" data-backup-error className="text-[0.8rem] leading-5 text-destructive">
-          {error}
-        </p>
-      )}
-      {result && !error && (
-        <p role="status" data-backup-result className="text-[0.8rem] leading-5 text-muted-foreground">
-          Merged: {describeResult(result)}.
-        </p>
-      )}
-
-      <div className="mt-1 flex items-start gap-3 rounded-lg border border-border px-3 py-2.5" data-persist={String(persisted)}>
-        <ShieldCheck className={persisted ? 'mt-0.5 size-4 shrink-0 text-foreground' : 'mt-0.5 size-4 shrink-0 text-muted-foreground'} />
-        <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-          <p className="text-[0.8rem] leading-5">
-            {persisted === true
-              ? 'Storage is persistent. The browser will not clear your data on its own.'
-              : persisted === false
-                ? 'Storage is not persistent yet. The browser may clear it when space runs low.'
-                : 'This browser does not report whether storage is persistent.'}
-          </p>
+    <>
+    <ListSection
+      header="Data"
+      aria-label="Data"
+      data-section="backup"
+      data-backup-section
+      footer={
+        <>
+          {counts ? (
+            <span data-backup-counts>
+              {plural(counts.sessions, 'session')} · {plural(counts.mistakes, 'mistake')} stored on this device.
+            </span>
+          ) : (
+            'Your sessions and mistakes live only on this device.'
+          )}{' '}
+          Imports merge; nothing is overwritten.
+        </>
+      }
+    >
+      <ListButtonRow
+        leading={
+          <RowIcon tone="tint">
+            <ArrowUpFromLine />
+          </RowIcon>
+        }
+        title="Export backup"
+        chevron
+        loading={exporting}
+        onClick={onExport}
+      />
+      <ListButtonRow
+        leading={
+          <RowIcon tone="tint">
+            <ArrowDownToLine />
+          </RowIcon>
+        }
+        title="Import backup"
+        chevron
+        loading={reading || importing}
+        onClick={() => inputRef.current?.click()}
+      />
+      <div className="flex min-h-11 items-start gap-3 px-4 py-2.5 [--row-inset:3.75rem]" data-persist={String(persisted)}>
+        <span className="pt-0.5">
+          <RowIcon tone={persisted ? 'tint' : 'gray'}>{persisted ? <ShieldCheck /> : <ShieldAlert />}</RowIcon>
+        </span>
+        <div className="flex min-w-0 flex-1 flex-col items-start">
+          <span className="text-body text-label">{persistTitle}</span>
+          <span className="text-footnote text-label-secondary">{persistText}</span>
           {declined && (
-            <p className="text-[0.75rem] leading-5 text-muted-foreground">
+            <span className="mt-1 text-footnote text-label-secondary">
               The browser declined for now. It usually agrees once the app is installed or used often. Export a backup now and then.
-            </p>
+            </span>
           )}
           {persisted !== true && (
-            <Button
-              variant="ghost"
-              size="sm"
-              className="-ml-2 h-8 w-fit px-2 text-[0.8rem]"
-              onClick={onPersist}
-              disabled={asking}
-            >
-              {asking ? 'Asking…' : 'Keep my data safe'}
-            </Button>
+            <GlassButton variant="tinted" size="sm" loading={asking} onClick={onPersist} className="mt-2">
+              Keep my data safe
+            </GlassButton>
           )}
         </div>
       </div>
+      {(error || (result && !error)) && (
+        <div className="px-4 py-2.5">
+          {error ? (
+            <p role="alert" data-backup-error className="text-footnote text-mistake-text">
+              {error}
+            </p>
+          ) : (
+            result && (
+              <p role="status" data-backup-result className="text-footnote text-label-secondary">
+                Merged: {describeResult(result)}.
+              </p>
+            )
+          )}
+        </div>
+      )}
 
-      <AlertDialog
+    </ListSection>
+    <input
+      ref={inputRef}
+      type="file"
+      accept="application/json,.json"
+      className="sr-only"
+      tabIndex={-1}
+      aria-label="Choose a backup file to import"
+      data-backup-input
+      onChange={onPick}
+    />
+
+      <ConfirmDialog
         open={pending !== null}
         onOpenChange={(open) => {
           if (!open && !importing) setPending(null);
         }}
-      >
-        <AlertDialogContent data-import-confirm>
-          <AlertDialogHeader>
-            <AlertDialogTitle>
-              {nSessions + nMistakes > 0
-                ? `Merge ${plural(nSessions, 'session')} and ${plural(nMistakes, 'mistake')}?`
-                : 'Nothing new in this backup'}
-            </AlertDialogTitle>
-            <AlertDialogDescription>
-              Nothing will be deleted. Entries already on this device are kept exactly as they are; only new ones are
-              added{pending ? ` from ${pending.name}` : ''}.
-              {nSkipped > 0 && ` ${plural(nSkipped, 'entry', 'entries')} already here will be skipped.`}
-              {nAdjusted > 0 &&
-                ` ${plural(nAdjusted, 'entry', 'entries')} had an impossible date (a wrong device clock) and will be kept with the date corrected.`}
-              {nRejected > 0 && ` ${plural(nRejected, 'damaged entry', 'damaged entries')} cannot be read and will be left out.`}
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel disabled={importing}>Cancel</AlertDialogCancel>
-            <AlertDialogAction
-              disabled={importing}
-              data-import-merge
-              onClick={(e) => {
-                // keep the dialog open until the transaction settles
-                e.preventDefault();
-                void onConfirm();
-              }}
-            >
-              {importing ? 'Merging…' : 'Merge'}
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
-    </div>
+        title={nSessions + nMistakes > 0 ? `Merge ${plural(nSessions, 'session')} and ${plural(nMistakes, 'mistake')}?` : 'Nothing new in this backup'}
+        message={
+          <>
+            Nothing will be deleted. Entries already on this device are kept exactly as they are; only new ones are added
+            {pending ? ` from ${pending.name}` : ''}.
+            {nSkipped > 0 && ` ${plural(nSkipped, 'entry', 'entries')} already here will be skipped.`}
+            {nAdjusted > 0 &&
+              ` ${plural(nAdjusted, 'entry', 'entries')} had an impossible date (a wrong device clock) and will be kept with the date corrected.`}
+            {nRejected > 0 && ` ${plural(nRejected, 'damaged entry', 'damaged entries')} cannot be read and will be left out.`}
+          </>
+        }
+        confirmLabel="Merge"
+        pending={importing}
+        onConfirm={(e) => {
+          // keep the alert open (busy) until the transaction settles
+          e.preventDefault();
+          void onConfirm();
+        }}
+        data={{ 'data-import-confirm': true }}
+        confirmData={{ 'data-import-merge': true }}
+      />
+    </>
   );
 }
