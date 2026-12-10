@@ -9,10 +9,9 @@ Shared context for every agent in the design overhaul swarm. Read this first.
   system typography, generous whitespace, continuous-corner (squircle) radii, spring motion,
   vibrancy. Look at Apple apps on Mobbin (Books, Notes, Journal, Fitness, Photos, Music,
   Settings) for each screen type. Base on it; do not copy it.
-- **CEO persona:** the owner picked "something else" without naming anyone. Lead's call:
-  **Alan Dye** (led Apple Human Interface design and Liquid Glass): materials and light,
-  content first, chrome that recedes, motion that feels physical, nothing decorative
-  without purpose, "does it feel inevitable".
+- **CEO persona:** **Steve Jobs** (owner's choice): ruthless simplicity and focus, cut anything
+  that isn't essential, obsessive about polish and details nobody sees, "insanely great",
+  content first, the product should feel inevitable and delightful.
 
 ## Product
 Hifz Reader: a minimal Quran memorisation reader (see README.md and

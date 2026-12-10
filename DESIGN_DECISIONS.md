@@ -2,8 +2,7 @@
 
 - **Reference:** owner asked for "Apple in general, glassmorphic" instead of one Mobbin app.
   We reference Apple's Liquid Glass-era language across several Apple apps on Mobbin.
-- **CEO persona:** owner chose "something else" with no name. Lead picked Alan Dye (Apple
-  Human Interface design, Liquid Glass) as the closest fit to that reference.
+- **CEO persona:** Steve Jobs (owner's choice).
 - **Branch:** the skill asks for `redesign/<slug>-overhaul`; this session may only push to
   `claude/serene-bardeen-s7pvrv`, so the overhaul is committed there. The pre-redesign state is
   tagged `pre-redesign`.
