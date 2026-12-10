@@ -20,6 +20,10 @@ const PAPER_WIDTH = 'min(100cqw - 2 * var(--page-gutter, 12px), var(--verse-max,
  * Arabic, its key capsule at the end of the Arabic's last line, optional word-by-word glosses, then
  * the translation. Glyph scripts draw every word in its own page font; nothing is shown until the
  * data and every font it needs are ready. A page turn starts at the top (ReaderScreen resets `main`).
+ *
+ * The paper itself (background, edge, corners) is ReaderScreen's static card behind `main`, which
+ * clips this column to it (Gate 4, B2); the article only sets the measure and the inner padding. Its
+ * bottom padding clears the card's 24 px fade, so the last line is crisp once scrolled to the end.
  */
 export function VerseView({ page }: { page: number }): React.JSX.Element {
   const mode = useRenderMode();
@@ -51,7 +55,7 @@ export function VerseView({ page }: { page: number }): React.JSX.Element {
     >
       <article
         data-paper="verses"
-        className="paper corner-continuous min-w-0 rounded-[var(--radius-2xl)] px-5 py-3 md:px-8 md:py-5 lg:px-10"
+        className="isolate min-w-0 px-5 pt-3 pb-10 md:px-8 md:pt-5 md:pb-12 lg:px-10"
         style={{ width: PAPER_WIDTH }}
       >
         {error ? (

@@ -16,7 +16,8 @@ import { useReaderLocation } from '@/lib/nav';
 import { useSettings } from '@/lib/store/settings';
 import { useUi } from '@/lib/store/ui';
 import { cn } from '@/lib/utils';
-import { MarginArrows, PageNav } from './PageNav';
+import { INSPECTOR_INSET } from '@/components/system/Sheet';
+import { ARROW_GAP, ARROW_STRIP, MarginArrows, PageNav } from './PageNav';
 
 const FOCUS_WAIT_MS = 4000;
 const FOCUS_PULSE_MS = 1600;
@@ -161,6 +162,61 @@ function useDock(probe: React.RefObject<HTMLDivElement | null>): 'margin' | 'ban
   return dock;
 }
 
+/** Room kept between the page (or its arrows) and the inspector's edge, and the viewport's edge. */
+const INSPECTOR_AIR = 16;
+
+/**
+ * Gate 4 (A1, B1): from 1024 px the settings and ayah inspectors (360 px at the right, under the top
+ * band) must never cover a page arrow or leave one clickable under their edge. While one is open the
+ * page column, its arrows and its status line slide left, re-centred in the space beside the
+ * inspector as far as both arrows stay on screen (or, when nothing overlaps, they stay put). Where
+ * the arrows cannot both fit (narrow desktops, the 640 px verse column), they are hidden, the page
+ * turn falls back to the status-line chevrons, and the page alone moves out from under the glass as
+ * far as it can. Measured from the paper frame, so it follows the script, layout and font scale.
+ */
+function useInspectorShift(
+  root: React.RefObject<HTMLDivElement | null>,
+  frame: React.RefObject<HTMLDivElement | null>,
+  open: boolean,
+): { shift: number; arrowsHidden: boolean } {
+  const [state, setState] = useState({ shift: 0, arrowsHidden: false });
+  useLayoutEffect(() => {
+    const r = root.current;
+    const f = frame.current;
+    if (!r || !f) return;
+    const decide = () => {
+      const vw = document.documentElement.clientWidth;
+      if (!open || vw < DESKTOP_MIN) {
+        setState((s) => (s.shift === 0 && !s.arrowsHidden ? s : { shift: 0, arrowsHidden: false }));
+        return;
+      }
+      const box = r.getBoundingClientRect();
+      const cx = box.left + box.width / 2;
+      const half = f.offsetWidth / 2;
+      const edge = vw - INSPECTOR_INSET; // the inspector's left edge
+      const centre = cx - edge / 2; // the shift that centres the page beside the inspector
+      const fit = (reach: number): { min: number; max: number } => ({
+        min: cx + half + reach + INSPECTOR_AIR - edge,
+        max: cx - half - reach - INSPECTOR_AIR,
+      });
+      const pick = ({ min, max }: { min: number; max: number }) => (min <= 0 ? 0 : Math.max(0, Math.round(Math.min(max, Math.max(min, centre)))));
+      const arrows = fit(ARROW_GAP + ARROW_STRIP);
+      const next = arrows.min <= arrows.max ? { shift: pick(arrows), arrowsHidden: false } : { shift: pick(fit(0)), arrowsHidden: true };
+      setState((s) => (s.shift === next.shift && s.arrowsHidden === next.arrowsHidden ? s : next));
+    };
+    decide();
+    const ro = new ResizeObserver(decide);
+    ro.observe(f);
+    ro.observe(r);
+    window.addEventListener('resize', decide);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', decide);
+    };
+  }, [root, frame, open]);
+  return state;
+}
+
 /**
  * The reader route (LAYOUT_PLAN §3.1, §3.2): reserved bands around the page, never chrome over it.
  *
@@ -169,6 +225,11 @@ function useDock(probe: React.RefObject<HTMLDivElement | null>): 'margin' | 'ban
  *   tablet and narrow desktop: the pill, centred; wide desktop: the pill docks in the right margin)
  *
  * On desktop the margins also hold the page arrows. The paper is opaque and nothing floats over it.
+ *
+ * Scrolling pages (verses, IndoPak and CSS tajweed) sit in a closed paper card (Gate 4, B2): the
+ * card is a static frame behind `main`, and `main` (still the scroll container) is clipped to the
+ * card (its rounded rectangle on phones, its top and bottom edges from 768) with a soft fade above
+ * its bottom edge, so text leaves through the page's rounded edge instead of a square cut. The exact QPC / COLR glyph pages keep their own paper.
  */
 export function ReaderScreen(): React.JSX.Element {
   const location = useReaderLocation();
@@ -183,8 +244,11 @@ export function ReaderScreen(): React.JSX.Element {
   const setRangeAnchor = useUi((s) => s.setRangeAnchor);
   const rootRef = useRef<HTMLDivElement>(null);
   const probeRef = useRef<HTMLDivElement>(null);
+  const frameRef = useRef<HTMLDivElement>(null);
   const top = useReaderTop(rootRef);
   const dock = useDock(probeRef);
+  const inspectorOpen = useUi((s) => s.settingsOpen || s.ayahSheet !== null);
+  const { shift, arrowsHidden } = useInspectorShift(rootRef, frameRef, inspectorOpen);
 
   useEffect(() => {
     if (activeId) touchSession(activeId, page).catch(() => {});
@@ -202,6 +266,10 @@ export function ReaderScreen(): React.JSX.Element {
   const glyph = mode === 'qpc' || mode === 'tajweed-colr';
   const paper = mushaf ? paperWidth(glyph ? glyphColumn() : FLOW_COLUMN) : VERSE_PAPER;
   const dockedPaper = mushaf ? paperWidth(glyph ? glyphColumn('var(--band-margin)') : FLOW_COLUMN) : VERSE_PAPER;
+  // the closed, scrolling paper card (B2); glyph pages are exact and keep their own paper
+  const framed = !(mushaf && glyph);
+  const shifted: React.CSSProperties | undefined = shift ? { translate: `${-shift}px 0` } : undefined;
+  const slide = 'transition-[translate] duration-[var(--dur-base)] ease-[var(--ease-out-soft)] motion-reduce:transition-none';
 
   return (
     <div
@@ -228,20 +296,54 @@ export function ReaderScreen(): React.JSX.Element {
     >
       {/* desktop: centre the page and its status line in the space between the bands */}
       {mushaf && <div aria-hidden className="hidden min-h-0 shrink lg:block lg:flex-1" />}
-      <div className={cn('relative flex min-h-0 flex-col', mushaf ? 'shrink' : 'flex-1')}>
+      <div
+        data-inspector-shift={shift || undefined}
+        className={cn('relative flex min-h-0 flex-col [container-type:inline-size]', mushaf ? 'shrink' : 'flex-1', slide)}
+        style={{ ...shifted, '--frame-b': mushaf ? '0px' : '12px' } as React.CSSProperties}
+      >
+        {/* the paper card behind a scrolling page; on glyph pages only a measure for the shift */}
+        <div
+          ref={frameRef}
+          aria-hidden
+          data-paper-frame={framed ? '' : undefined}
+          className={cn(
+            'pointer-events-none absolute top-[var(--page-top)] bottom-[var(--frame-b)] left-1/2 w-[var(--paper-w)] -translate-x-1/2',
+            framed ? 'paper corner-continuous rounded-[var(--radius-2xl)]' : 'invisible',
+          )}
+        />
         <main
           data-overlay={mistakeOverlay}
           data-layout={layout}
           data-script={script}
-          className={cn('min-h-0 w-full overflow-x-clip overflow-y-auto overscroll-contain [container-type:inline-size]', !mushaf && 'flex-1')}
+          data-framed={framed || undefined}
+          className={cn(
+            'relative min-h-0 w-full overflow-x-clip overflow-y-auto overscroll-contain [container-type:inline-size]',
+            !mushaf && 'flex-1',
+            framed && [
+              '[scrollbar-width:none]',
+              // phones: the card's rounded rectangle; from 768 the column is paper-width already
+              // (inner padding >= the 20 px radius), so only top and bottom are cut and the
+              // margins stay part of `main` for wheel, drag and swipe (F042)
+              '[clip-path:inset(var(--page-top)_calc((100%-var(--paper-w))/2)_var(--frame-b)_round_var(--radius-2xl))]',
+              'md:[clip-path:inset(var(--page-top)_0_var(--frame-b))]',
+              '[mask-image:linear-gradient(to_bottom,#000_calc(100%-var(--frame-b)-24px),transparent_calc(100%-var(--frame-b)))]',
+            ],
+          )}
         >
           <ActiveSessionWords>
             <WordInteractionLayer>{mushaf ? <MushafView page={page} /> : <VerseView page={page} />}</WordInteractionLayer>
           </ActiveSessionWords>
         </main>
-        <MarginArrows page={page} onPrev={prev} onNext={next} />
+        <MarginArrows page={page} onPrev={prev} onNext={next} hidden={arrowsHidden} />
       </div>
-      <PageNav page={page} onPrev={prev} onNext={next} className="px-[var(--page-gutter)] lg:w-[var(--paper-w)] lg:px-0" />
+      <PageNav
+        page={page}
+        onPrev={prev}
+        onNext={next}
+        chevrons={arrowsHidden}
+        className={cn('px-[var(--page-gutter)] lg:w-[var(--paper-w)] lg:px-0', slide)}
+        style={shifted}
+      />
       <div aria-hidden className={cn('min-h-0', mushaf ? 'flex-1' : 'h-0')} />
       <div
         data-reader-band

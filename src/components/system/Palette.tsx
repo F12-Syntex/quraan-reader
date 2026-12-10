@@ -6,9 +6,10 @@
  * search row, grouped results with leading icons and trailing hints, and a keyboard-hint footer.
  * Restyled onto the system (LAYOUT_PLAN §1.6): a thick-glass card. On desktop it is centred, 560
  * wide, 18vh from the top, with "↑↓ navigate · ↵ open · esc close". On phones it sits at the
- * bottom with the field last (next to the thumb and the keyboard) and a detached ✕ circle beside
- * it. Its Raycast chrome (sidebar, action bar, gradients) is dropped. Shell only: the screens own
- * the query and the results.
+ * bottom: a full-width results card, then the field (next to the thumb and the keyboard) in its own
+ * capsule with a detached ✕ circle beside it; only the field row is narrowed for ✕ (Gate 4, A2).
+ * Its Raycast chrome (sidebar, action bar, gradients) is dropped. Shell only: the screens own the
+ * query and the results.
  */
 
 import { Command } from 'cmdk';
@@ -78,7 +79,7 @@ export function GlassPalette({
             'fixed z-50 outline-none',
             desktop
               ? 'top-[18vh] left-1/2 w-[min(560px,calc(100vw-48px))] -translate-x-1/2 data-[state=open]:animate-[hifz-pop_var(--dur-base)_var(--ease-out-soft)]'
-              : 'inset-x-2 bottom-[max(8px,env(safe-area-inset-bottom))] flex items-end gap-2 data-[state=open]:animate-[hifz-sheet-up_var(--dur-base)_var(--ease-out-soft)]',
+              : 'inset-x-2 bottom-[max(8px,env(safe-area-inset-bottom))] flex data-[state=open]:animate-[hifz-sheet-up_var(--dur-base)_var(--ease-out-soft)]',
           )}
         >
           <D.Title className="sr-only">{title}</D.Title>
@@ -89,27 +90,51 @@ export function GlassPalette({
             value={value}
             onValueChange={onValueChange}
             className={cn(
-              'glass-thick corner-continuous flex min-w-0 flex-1 overflow-hidden rounded-[var(--radius-3xl)] [--glass-elevation:var(--elev-modal)]',
-              desktop ? 'flex-col' : 'flex-col-reverse',
+              'flex min-w-0 flex-1 flex-col',
+              desktop && 'glass-thick corner-continuous overflow-hidden rounded-[var(--radius-3xl)] [--glass-elevation:var(--elev-modal)]',
+              !desktop && 'flex-col-reverse gap-2',
             )}
           >
-            {field}
-            {chips && <div className={cn('flex flex-wrap gap-1.5 px-4', desktop ? 'pb-2' : 'pt-1')}>{chips}</div>}
-            <div className="h-px bg-separator" aria-hidden />
-            {list}
-            {desktop && (
-              <div className="flex items-center gap-3 border-t-[0.5px] border-separator px-4 py-2 text-caption-1 text-label-secondary" aria-hidden>
-                <span><Kbd>↑</Kbd><Kbd>↓</Kbd> navigate</span>
-                <span><Kbd>↵</Kbd> open</span>
-                <span><Kbd>esc</Kbd> close</span>
-              </div>
+            {desktop ? (
+              <>
+                {field}
+                {chips && <div className="flex flex-wrap gap-1.5 px-4 pb-2">{chips}</div>}
+                <div className="h-px bg-separator" aria-hidden />
+                {list}
+                <div className="flex items-center gap-3 border-t-[0.5px] border-separator px-4 py-2 text-caption-1 text-label-secondary" aria-hidden>
+                  <span><Kbd>↑</Kbd><Kbd>↓</Kbd> navigate</span>
+                  <span><Kbd>↵</Kbd> open</span>
+                  <span><Kbd>esc</Kbd> close</span>
+                </div>
+              </>
+            ) : (
+              <>
+                {/* phone: the results card keeps the full width; only the field row makes room for ✕.
+                    DOM order stays field, chips, results (focus lands in the field); drawn reversed. */}
+                <div className="flex items-center gap-2">
+                  <div className="glass-thick min-w-0 flex-1 rounded-full [--glass-elevation:var(--elev-modal)]">{field}</div>
+                  <D.Close
+                    aria-label="Close"
+                    // inside <Command>, whose Enter handler would otherwise run the selected result
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') e.stopPropagation();
+                    }}
+                    className="glass-thick press focus-ring grid size-12 shrink-0 place-items-center rounded-full text-label outline-none [--glass-elevation:var(--elev-float)]">
+                    <X className="size-5" aria-hidden />
+                  </D.Close>
+                </div>
+                <div className="glass-thick corner-continuous flex min-w-0 flex-col-reverse overflow-hidden rounded-[var(--radius-3xl)] pt-2 [--glass-elevation:var(--elev-modal)]">
+                  {chips && (
+                    <>
+                      <div className="flex gap-1.5 px-4 py-2">{chips}</div>
+                      <div className="h-px bg-separator" aria-hidden />
+                    </>
+                  )}
+                  {list}
+                </div>
+              </>
             )}
           </Command>
-          {!desktop && (
-            <D.Close aria-label="Close" className="glass-thick press focus-ring grid size-12 shrink-0 place-items-center rounded-full text-label outline-none [--glass-elevation:var(--elev-float)]">
-              <X className="size-5" aria-hidden />
-            </D.Close>
-          )}
         </D.Content>
       </D.Portal>
     </D.Root>

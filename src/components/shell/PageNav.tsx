@@ -73,7 +73,22 @@ function usePageTurnInput(onNext: () => void, onPrev: () => void): void {
  * The row is 40 px; long messages grow down from it into the gap above the bottom band, so it and
  * its ancestors never clip (no overflow hidden).
  */
-export function PageNav({ page, onPrev, onNext, className }: { page: number; onPrev(): void; onNext(): void; className?: string }): React.JSX.Element {
+export function PageNav({
+  page,
+  onPrev,
+  onNext,
+  chevrons = false,
+  className,
+  style,
+}: {
+  page: number;
+  onPrev(): void;
+  onNext(): void;
+  /** Keep the chevrons from 1024 px too: the margin arrows are hidden (an inspector leaves no room). */
+  chevrons?: boolean;
+  className?: string;
+  style?: React.CSSProperties;
+}): React.JSX.Element {
   usePageTurnInput(onNext, onPrev);
   return (
     <nav
@@ -83,9 +98,10 @@ export function PageNav({ page, onPrev, onNext, className }: { page: number; onP
       className={cn(
         'relative z-10 mx-auto h-10 w-full shrink-0',
         // desktop: the margin arrows turn the page, the line keeps the folio and messages
-        'lg:[&_[data-status-line]>button]:hidden',
+        !chevrons && 'lg:[&_[data-status-line]>button]:hidden',
         className,
       )}
+      style={style}
     >
       <ReaderStatusLine page={page} onNext={onNext} onPrev={onPrev} />
       <span className="sr-only" aria-live="polite">
@@ -95,15 +111,20 @@ export function PageNav({ page, onPrev, onNext, className }: { page: number; onP
   );
 }
 
+/** The arrow's button strip: it starts ARROW_GAP px from the paper and is ARROW_STRIP px wide. */
+export const ARROW_GAP = 32;
+export const ARROW_STRIP = 96;
+
 /**
  * Desktop page turn (from 1024 px, F040): a 48 px glass circle in each margin, 56 px from the page,
  * centred on the page. No captions; the names "Next page" (left, RTL) and "Previous page" stay. The
  * hover target is a quiet strip the height of the page frame, so the arrow brightens as the pointer
- * nears it, but only the circle's own column is a button.
+ * nears it, but only the circle's own column is a button. `hidden` takes them away (and out of the
+ * tab order) while an inspector leaves them no room; ReaderScreen then keeps the status chevrons.
  */
-export function MarginArrows({ page, onPrev, onNext }: { page: number; onPrev(): void; onNext(): void }): React.JSX.Element {
+export function MarginArrows({ page, onPrev, onNext, hidden = false }: { page: number; onPrev(): void; onNext(): void; hidden?: boolean }): React.JSX.Element {
   return (
-    <div className="pointer-events-none absolute inset-0 z-20 hidden lg:block" data-margin-arrows>
+    <div className={cn('pointer-events-none absolute inset-0 z-20 hidden', !hidden && 'lg:block')} data-margin-arrows>
       <MarginArrow side="left" label="Next page" disabled={page >= TOTAL_PAGES} onClick={onNext} />
       <MarginArrow side="right" label="Previous page" disabled={page <= 1} onClick={onPrev} />
     </div>
@@ -113,7 +134,7 @@ export function MarginArrows({ page, onPrev, onNext }: { page: number; onPrev():
 function MarginArrow({ side, label, disabled, onClick }: { side: 'left' | 'right'; label: string; disabled: boolean; onClick(): void }): React.JSX.Element {
   const Icon = side === 'left' ? ChevronLeft : ChevronRight;
   // The strip starts 32 px from the paper's edge; the 48 px circle in it sits 56 px from the page.
-  const offset = 'calc(50% + var(--paper-w) / 2 + 32px)';
+  const offset = `calc(50% + var(--paper-w) / 2 + ${ARROW_GAP}px)`;
   return (
     <button
       type="button"

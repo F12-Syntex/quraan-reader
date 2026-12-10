@@ -150,6 +150,14 @@ function PhoneSheet({ open, onOpenChange, title, subtitle, description, snapPoin
   );
 }
 
+/** The inspector's width plus its right inset: its left edge is this far from the viewport's right. */
+export const INSPECTOR_INSET = 360 + 24;
+
+/**
+ * The inspector starts under the top band (72) and ends 96 px above the bottom, 16 px clear of the
+ * session pill wherever it docks (bottom-right margin, or the centred bottom band), so the pill never
+ * peeks out under it (Gate 4, B1). Its body scrolls inside.
+ */
 function InspectorSheet({ open, onOpenChange, title, subtitle, description, action, footer, data, children, className }: SheetProps): React.JSX.Element {
   return (
     <Drawer.Root open={open} onOpenChange={onOpenChange} direction="right" modal={false} autoFocus>
@@ -157,7 +165,7 @@ function InspectorSheet({ open, onOpenChange, title, subtitle, description, acti
         <Drawer.Content
           {...data}
           data-sheet-form="inspector"
-          className="fixed top-[72px] right-6 z-40 flex max-h-[calc(100dvh-96px)] w-[360px] flex-col outline-none"
+          className="fixed top-[72px] right-6 z-40 flex max-h-[calc(100dvh-168px)] w-[360px] flex-col outline-none"
         >
           <Drawer.Description className="sr-only">{description ?? title}</Drawer.Description>
           <SheetSurface

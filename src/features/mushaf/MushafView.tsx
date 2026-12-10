@@ -5,6 +5,7 @@ import { pageFontFamily, retryPageFont, usePageFont, useRenderMode } from '@/lib
 import { TOTAL_PAGES } from '@/lib/quran/meta';
 import { prefetchPage, usePage } from '@/lib/quran/data';
 import type { PageData } from '@/lib/quran/types';
+import { cn } from '@/lib/utils';
 import { FlowPage } from './FlowPage';
 import { FLOW_COLUMN, glyphColumn, paperWidth } from './geometry';
 import { GlyphPage, PAGE_ROWS, REF_LINE_EM, ROW_EM } from './GlyphPage';
@@ -19,7 +20,8 @@ const GLYPH_COLUMN = glyphColumn();
  * draw the exact 15-line page; IndoPak and CSS tajweed flow the same words as justified text.
  * Nothing is shown in the page's glyphs until its font is ready: a skeleton of the page's own line
  * slots stands in, and font errors show a retry inside the same frame, never a fallback font.
- * The folio lives in the status line under the page (F033).
+ * The folio lives in the status line under the page (F033). Glyph pages draw their own paper;
+ * flowing pages sit in ReaderScreen's paper card, which clips them when they scroll (Gate 4, B2).
  */
 export function MushafView({ page }: { page: number }): React.JSX.Element {
   const mode = useRenderMode();
@@ -59,7 +61,12 @@ export function MushafView({ page }: { page: number }): React.JSX.Element {
     >
       <article
         data-paper="mushaf"
-        className="paper corner-continuous relative shrink-0 rounded-[var(--radius-2xl)] px-[var(--page-pad-x)] py-[var(--page-pad-y)]"
+        className={cn(
+          'relative shrink-0 px-[var(--page-pad-x)] py-[var(--page-pad-y)]',
+          // glyph pages are exact and carry their own paper; flowing scripts scroll inside
+          // ReaderScreen's static paper card (Gate 4, B2) and clear its 24 px bottom fade
+          glyph ? 'paper corner-continuous rounded-[var(--radius-2xl)]' : 'isolate pb-10',
+        )}
         style={{ width: paperWidth('var(--mushaf-col)') }}
       >
         <div style={{ width: 'var(--mushaf-col)' }}>
