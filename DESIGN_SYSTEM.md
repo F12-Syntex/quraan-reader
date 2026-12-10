@@ -1,0 +1,382 @@
+# Hifz Reader design system
+
+Phase 2 of the Apple glass overhaul. This file is the reference for every token. The code lives in
+`src/app/globals.css` (tokens and utilities) and `src/components/system/` (the shared parts). The
+live specimen is `/showcase`. It is not linked from the nav, carries `noindex`, and is screenshotted
+in `redesign-screens/phase2/`. Keep this file, the CSS and the showcase in step.
+
+The idea in one line: **calm paper, quiet glass.** The page is opaque paper, like a printed mushaf.
+Everything around it (tab bar, session pill, sheets, status capsules) is glass floating over a slow,
+grainy ambient field. The field never sits behind or over ayat.
+
+Layers, from the bottom up:
+
+| # | Layer | Token or utility | Notes |
+|---|---|---|---|
+| 0 | Canvas | `bg-canvas` | App background. The hex is pinned. |
+| 1 | Ambient field | `<AmbientField/>` | Signature layer (§8). Behind chrome only. |
+| 2 | Paper | `paper` / `bg-paper` | The page. Opaque, never blurred, never translucent. |
+| 3 | Glass chrome | `glass-thin` / `glass` / `glass-thick` | Tab bar, pill, capsules, sheets. |
+| 4 | Scrim + sheet | `glass-scrim`, `glass-thick` | Modal level. |
+
+---
+
+## 1. Colour
+
+Each name is a CSS custom property (`--canvas`) and a Tailwind colour (`bg-canvas`, `text-label`,
+`border-separator`, and so on). The shadcn names (`background`, `primary`, `muted-foreground`,
+`destructive`, `border`, `ring`, …) are kept as aliases, so every existing screen keeps working.
+
+There is **one accent for interaction** (tint, lapis blue) and **one for mistakes** (terracotta). They
+are never swapped and never mixed. Blue against orange-red stays apart for every common kind of colour
+blindness, where the old green-vs-red never would have.
+
+### Surfaces
+
+| Token | Light | Dark | Use |
+|---|---|---|---|
+| `canvas` | `#f7f3ea` (pinned) | `#0b0b0c` (pinned) | App background, under the ambient field |
+| `paper` | `#fcfaf5` | `#131315` | **The page.** Opaque, sacred-text-safe, never under glass or blur |
+| `paper-edge` | `rgb(64 52 32 / .10)` | `rgb(255 248 235 / .07)` | Hairline round the paper |
+| `surface` | `#fdfbf6` | `#1a1a1d` | Grouped cards and rows (shadcn `card`) |
+| `surface-elevated` | `#ffffff` | `#232327` | Solid popovers and menus (shadcn `popover`) |
+
+The canvas and ink hexes are pinned on purpose. `manifest.webmanifest`, the `theme-color` meta tags,
+the settings smoke check and the Tajweed V4 font palettes in `page-fonts.ts` all use them.
+
+### Labels (text hierarchy)
+
+| Token | Light | Dark | Use |
+|---|---|---|---|
+| `label` (= `ink`) | `#1f1b16` (pinned) | `#ece8df` (pinned) | Primary text and Arabic ink |
+| `label-secondary` | `#5f584d` | `#a9a498` | Secondary text. AA on every surface |
+| `label-tertiary` | `#857d6f` | `#7d786f` | Placeholders, large text, icons. 3:1 or better |
+| `label-quaternary` | `#b9b1a2` | `#4c4943` | Disabled and decorative only, never information |
+
+### Fills and separators
+
+| Token | Light | Dark | Use |
+|---|---|---|---|
+| `fill` | `rgb(118 104 80 / .20)` | `rgb(235 228 214 / .20)` | Strong control fill |
+| `fill-secondary` | `… / .16` | `… / .16` | Hover |
+| `fill-tertiary` | `… / .12` | `… / .12` | Control rest: segmented track, gray button, tab lens |
+| `fill-quaternary` | `… / .08` | `… / .08` | Subtle hover in lists |
+| `separator` | `rgb(64 52 32 / .16)` | `rgb(255 248 235 / .12)` | Hairline over any surface, glass included |
+| `separator-opaque` | `#e6dfd0` | `#262629` | Hairline on canvas (shadcn `border`) |
+
+### Tint (interaction)
+
+| Token | Light | Dark | Use |
+|---|---|---|---|
+| `tint` | `#2b5bc8` | `#82a8ff` | Selection, primary action, links, active tab (shadcn `primary`) |
+| `tint-pressed` | `#224aa6` | `#6b93ef` | Hover and press of filled buttons |
+| `tint-foreground` | `#ffffff` | `#0b0b0c` | Text on a filled tint. White on light tint is 6.12:1; dark tint needs dark text (8.43:1) |
+| `tint-fill` | `rgb(43 91 200 / .12)` | `rgb(130 168 255 / .18)` | Tinted button background |
+| `focus` | `= tint` | `= tint` | Focus ring (§7) |
+| `control-thumb` | `#ffffff` | `#3a3a3f` | Segmented-control thumb |
+
+### Mistakes (overlay levels 1–4)
+
+| Token | Light | Dark | Use |
+|---|---|---|---|
+| `mistake` | `#c8472d` | `#e8674c` | Overlay base. Unchanged from before the redesign |
+| `mistake-text` | `#b03c22` | `#ef7a61` | Mistake counts and destructive text (AA; plain `mistake` is 4.31:1 on light canvas) |
+| `mistake-1` | `mistake` 14 % | 14 % | One miss |
+| `mistake-2` | 24 % | 24 % | Two misses |
+| `mistake-3` | 32 % | 32 % | Three to four misses |
+| `mistake-4` | 40 % | 40 % | Five or more misses |
+
+Each level is `color-mix(in oklab, var(--mistake) N%, transparent)`. The overlay CSS
+(`.word-token[data-m]`) now reads `--m-fill: var(--mistake-N)`, with the same intensities as before,
+so the reader looks exactly the same. These are the measured values over paper:
+
+| Level | Light fill | Ink on it | Step from previous | Dark fill | Ink on it | Step |
+|---|---|---|---|---|---|---|
+| 1 | `#f5e1d9` | 13.58:1 | 1.21 vs paper | `#311f1d` | 12.78:1 | 1.19 |
+| 2 | `#f0cfc5` | 11.77:1 | 1.15 | `#462722` | 10.91:1 | 1.17 |
+| 3 | `#ebc1b5` | 10.46:1 | 1.13 | `#572e27` | 9.41:1 | 1.16 |
+| 4 | `#e7b2a5` | 9.22:1 | 1.13 | `#68352b` | 8.05:1 | 1.17 |
+
+Ink stays above 8:1 on the darkest level, and each level is a visible step (≥ 1.12) from the one
+below it. The level is never shown by colour alone, because the count also appears in the marks sheet.
+Mistake tints **never animate** (pitfall 1 in the brief).
+
+---
+
+## 2. Type
+
+### Families
+
+```
+--font-sans:    -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "SF Pro",
+                "Inter", "Inter Variable", ui-sans-serif, system-ui, "Segoe UI", Roboto, …
+--font-rounded: ui-rounded, "SF Pro Rounded", -apple-system, …   (numerals in rings, optional)
+--font-mono:    ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace
+```
+
+Apple devices get SF Pro. Inter is used where it is installed, then the platform UI font. No web font
+is downloaded for UI text, which keeps the app offline-first and adds no bytes.
+
+**Arabic is unchanged:** QPC per-page fonts (`p{N}-v2` / `p{N}-v4`, loaded by `usePageFont`),
+`UthmanicHafs`, `IndoPak` and `SurahNames`. Don't set Arabic in `--font-sans`. Arabic-Indic numerals
+in UI chrome (the folio) use `font-sans`, because UthmanicHafs draws digits as ayah-end ornaments.
+
+### Scale
+
+Sizes follow Apple's text styles at the default ("Large") Dynamic Type size. Each `text-*` utility
+sets size, line height, tracking and weight together.
+
+| Utility | Size / line | Weight | Tracking | Use |
+|---|---|---|---|---|
+| `text-large-title` | 34 / 41 | 700 | −0.012em | Screen titles (Progress, Mistakes) |
+| `text-title-1` | 28 / 34 | 700 | −0.01em | Section heroes |
+| `text-title-2` | 22 / 28 | 600 | −0.008em | Card titles |
+| `text-title-3` | 20 / 25 | 600 | −0.006em | Surah names in lists |
+| `text-headline` | 17 / 22 | 600 | −0.004em | Row titles, sheet titles |
+| `text-body` | 17 / 22 | 400 | −0.004em | Body copy |
+| `text-callout` | 16 / 21 | 400 | −0.002em | Buttons, pill labels |
+| `text-subhead` | 15 / 20 | 400 | 0 | Segmented labels, secondary rows |
+| `text-footnote` | 13 / 18 | 400 | 0 | Helper text, folio |
+| `text-caption-1` | 12 / 16 | 400 | +0.002em | Metadata |
+| `text-caption-2` | 11 / 13 | 400 | +0.006em | Tab labels on phones |
+
+Numbers that change in place (the clock, counts, page numbers) use `tabular-nums`. The `cn()` helper
+in `src/lib/utils.ts` knows these names, so `text-callout text-tint` keeps both classes. Before this
+change, tailwind-merge read the size as a colour and dropped one of them.
+
+### Spacing
+
+Tailwind's 4 px grid (`--spacing: 0.25rem`) is unchanged: **4, 8, 12, 16, 20, 24, 32, 40, 48, 64**.
+Margins are 16 on phones, 32 on tablets and 24 for desktop chrome. Touch targets are at least 44 × 44
+(`h-11`). Chrome sits 8 px from the screen edge on phones.
+
+---
+
+## 3. Radii
+
+These approximate continuous (squircle) corners:
+
+| Token | px | Use |
+|---|---|---|
+| `rounded-xs` | 6 | Keyboard hints, tiny chips |
+| `rounded-sm` | 8 | Word focus box, inline tags |
+| `rounded-md` | 10 | Inputs |
+| `rounded-lg` | 12 | Default (`--radius`), list groups |
+| `rounded-xl` | 16 | Paper page, small cards |
+| `rounded-2xl` | 20 | Cards |
+| `rounded-3xl` | 26 | Large cards, popovers |
+| `rounded-4xl` | 34 | Sheets (inset 8 px, so the corner follows the device's) |
+| `rounded-full` | capsule | Buttons, pill, tab bar, segmented, status capsules |
+
+`corner-continuous` adds `corner-shape: superellipse(1.5)` where the browser supports it. Never put
+it on capsules. For a nested radius, the inner radius equals the outer radius minus the padding: the
+tab lens is 48 tall inside a 56 bar with 4 px padding, so both are capsules.
+
+## 4. Elevation
+
+| Utility | Light | Dark | Use |
+|---|---|---|---|
+| `shadow-raised` | `0 1 2 /.06, 0 1 1 /.04` | `0 1 2 /.40` | Cards, inline capsules, segmented thumb |
+| `shadow-float` | `0 1 2 /.06, 0 8 24 /.10, 0 24 48 /.06` | `…/.30, /.36, /.30` | Tab bar, pill, circle buttons (default for `glass`) |
+| `shadow-overlay` | `0 2 6 /.08, 0 18 40 /.14, 0 40 80 /.08` | `…/.35, /.45, /.35` | Popovers, palette (default for `glass-thick`) |
+| `shadow-modal` | `0 4 12 /.10, 0 30 70 /.22` | `…/.40, /.60` | Modal sheets and dialogs |
+
+Light shadows are warm umber (`rgb(48 36 16)`), not grey, so they sit on the cream canvas without
+looking dirty. A glass element takes its elevation from `--glass-elevation`, which can be overridden
+per instance: `[--glass-elevation:var(--elev-raised)]`, or `glass-flat` for none.
+
+---
+
+## 5. Glass materials
+
+There are three materials. Each one combines a translucent tone, a backdrop blur plus saturation, a
+top sheen gradient, an SVG grain, and an edge made of an inset 1 px specular top line, an inset 0.5 px
+rim and an outer 0.5 px hairline.
+
+| Utility | Light tone | Dark tone | Backdrop | Default elevation | Use |
+|---|---|---|---|---|---|
+| `glass-thin` | `rgb(251 249 244 / .44)` | `rgb(28 28 31 / .56)` | `blur(12px) saturate(170%)` | raised | Icon-only chips over calm backdrops. **Not for text** (fails worst case) |
+| `glass` (regular) | `/ .66` | `/ .72` | `blur(20px) saturate(180%)` | float | Tab bar, session pill, circle buttons, status capsules |
+| `glass-thick` | `/ .86` | `/ .90` | `blur(36px) saturate(160%)` | overlay | Sheets, popovers, palette, anything with paragraphs |
+
+Recipe (regular):
+
+```css
+background-color: var(--glass-regular);
+background-image: var(--glass-sheen), var(--grain);      /* specular wash + 160px noise tile */
+backdrop-filter: blur(20px) saturate(180%);
+box-shadow: var(--glass-edge), var(--glass-elevation, var(--elev-float));
+```
+
+- **Specular highlight.** `--glass-sheen` is a top-down white wash (.38 light, .07 dark) over the
+  first 46 % of the element. `--glass-edge` adds an inset 1 px top line (.78 / .13 white) and an inset
+  0.5 px rim, which together give the lit, bevelled edge.
+- **Edge refraction (`glass-refract`).** Where it is supported, an SVG `feDisplacementMap` in
+  `<GlassFilters/>` bends the backdrop in the outer 14 % of the element:
+  `backdrop-filter: blur(3px) url(#hifz-glass-refraction) blur(9px) saturate(180%)`. It is turned on
+  (`<html data-glass-refraction="on">`) only when the engine is Chromium,
+  `CSS.supports('backdrop-filter','url(#a) blur(1px)')` passes, the screen is ≥ 768 px with a fine pointer, and
+  transparency is not reduced. Everywhere else the utility does nothing and the plain recipe applies.
+  It is a subtle edge lens, not a fishbowl. Only the tab bar and the pill use it.
+- **No glass on glass.** Glass nested inside glass keeps its tone and edge but drops its own backdrop
+  pass. Apple's rule, and it keeps GPU cost down.
+- **Cap: at most 3 backdrop-filtered layers on screen on phones.** The reading screen's budget is the
+  tab bar, the session pill, and one of a status capsule or a sheet. A sheet's scrim (`glass-scrim`)
+  is a plain dim colour with no blur. A fourth glass surface on a phone has to be `glass-solid` or opaque.
+- **Paper is never glass.** Never put backdrop blur over the page or under ayat. Chrome over the page
+  sits in the page's margins (status line below, tab bar and pill in the bottom bar), never over ayat.
+
+### Solid fallback
+
+The fallback applies when any of these hold: `prefers-reduced-transparency: reduce`, no
+`backdrop-filter` support (`@supports not`), the `[data-transparency="reduce"]` preview switch, or the
+`.glass-solid` class. Glass then becomes opaque, with no blur and no sheen or grain, while the edge and
+elevation stay:
+
+| Material | Light solid | Dark solid |
+|---|---|---|
+| thin | `#efeae0` | `#18181b` |
+| regular | `#faf8f2` | `#1c1c1f` |
+| thick | `#fdfbf7` | `#212124` |
+
+---
+
+## 6. Motion
+
+Things that move use springs. Things that appear use short fades. Nothing loops except the ambient
+drift and the live dot.
+
+### Tokens
+
+| Token | Value | Use |
+|---|---|---|
+| `--dur-micro` | 100 ms | Press scale |
+| `--dur-fast` | 160 ms | Colour, hover, pill content pop, capsule exit |
+| `--dur-base` | 240 ms | Status capsule rise, scrim fade |
+| `--dur-slow` | 360 ms | Large cross-fades |
+| `--dur-page` | 280 ms | Page turn |
+| `--ease-standard` | `cubic-bezier(.2,0,0,1)` | Colour, press, hover |
+| `--ease-out-soft` | `cubic-bezier(.16,1,.3,1)` | Entrances: capsules, popovers, page turn |
+| `--ease-in-soft` | `cubic-bezier(.4,0,1,1)` | Exits |
+| `--ease-spring-smooth` | `linear(…)`, 680 ms | Bounce 0. Segmented thumb, layout changes |
+| `--ease-spring-snappy` | `linear(…)`, 650 ms | Bounce 0.15. Tab lens, sheet-up, pill expand |
+| `--ease-spring-bouncy` | `linear(…)`, 730 ms | Bounce 0.3. Success pulse only |
+
+The springs are SwiftUI-style springs (response 0.5 s) sampled into CSS `linear()`. Each sample window
+is the spring's settle time, so always pair a spring with its own `--dur-spring-*` duration.
+
+### Per component
+
+| Element | Motion |
+|---|---|
+| Sheet | vaul drag physics. Open and close use vaul's `cubic-bezier(.32,.72,0,1)` over 500 ms, the iOS sheet curve. vaul fades the scrim alongside. `animate-sheet-up` (snappy spring) is for non-vaul surfaces |
+| Tab bar | The lens slides to the active tab on `spring-snappy`. Labels change colour over `dur-fast`. No bounce on the icons |
+| Segmented control | The thumb slides on `spring-smooth`. It animates only after the first frame, so it never slides in on load |
+| Session pill | Idle ↔ live content uses `animate-pop` (160 ms, scale .94 → 1 and fade). The live dot pings (`motion-safe` only). Finish never moves |
+| Status capsule | `animate-rise`: 8 px up and fade over 240 ms. A newer message replaces it with no queue. The Undo countdown ring drains linearly over its timeout (2.5 s default) |
+| Page turn | `animate-page-next` / `animate-page-prev`: 24 px slide and fade over 280 ms, `ease-out-soft`. In the RTL mushaf, *next* arrives from the left. Glyphs stay hidden until their font is ready. Tints never animate |
+| Press | Scale .96 over 100 ms (`press` utility). The web has no haptics, so this stands in for them |
+
+### Reduced motion
+
+Under `prefers-reduced-motion: reduce` (or the `[data-motion="reduce"]` preview switch):
+
+- Every duration token drops to **120 ms**, and every spring becomes `linear`.
+- `--motion-distance` becomes 0, so rise, pop, sheet-up and page turn keep only their fade, with no travel.
+- `--press-scale` becomes 1.
+- vaul sheets fade in and out over 120 ms instead of sliding. This needs `!important`, because vaul
+  injects its rules at runtime. The sheet is portalled to `<body>`, so only the media query reaches it.
+- The ambient blooms stop (static gradient), the countdown ring holds still, and the live dot does not ping.
+
+The tokens are the only thing components read, so reducing the tokens reduces everything.
+
+---
+
+## 7. Focus and contrast
+
+### Focus ring
+
+`focus-ring` gives `:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px }`. Use
+`focus-ring-inset` inside clipped containers (segments, tab items). A word on the page gets a
+box-shadow ring instead, so the session outline stays visible. The ring is the tint colour:
+
+| Ring against | Light | Dark |
+|---|---|---|
+| canvas | 5.52:1 | 8.43:1 |
+| paper | 5.86:1 | 7.95:1 |
+| regular glass over ambient | ≥ 5.34:1 | ≥ 7.05:1 |
+
+All of these clear the 3:1 non-text minimum (WCAG 1.4.11).
+
+### Text on solid surfaces
+
+| Pair | Light | Dark |
+|---|---|---|
+| label on canvas / paper | 15.46 / 16.41 | 16.09 / 15.18 |
+| label-secondary on canvas / paper | 6.34 / 6.73 | 7.92 / 7.47 |
+| label-secondary on surface-elevated | 7.02 | 6.30 |
+| label-tertiary on canvas (large text and icons only) | 3.67 | 4.49 |
+| tint on canvas | 5.52 | 8.43 |
+| mistake-text on canvas | 5.39 | 7.14 |
+| tint-foreground on tint | 6.12 | 8.43 |
+
+### Text on glass
+
+The glass is composited over the real backdrop. *Ambient* is the brightest or darkest bloom. *Worst
+case* is pure black under light glass, or pure white under dark glass, which the app never actually puts there.
+
+| Material | Backdrop | Light: label / secondary / tint | Dark: label / secondary / tint |
+|---|---|---|---|
+| regular | canvas | 16.01 / 6.57 / 5.72 | 14.63 / 7.20 / 7.66 |
+| regular | ambient (min of 3) | 14.95 / 6.13 / 5.34 | 13.46 / 6.62 / 7.05 |
+| regular | worst case | 6.89 / 2.83 / 2.46 | 5.46 / 2.68 / 2.86 |
+| thick | canvas | 16.13 / 6.62 / 5.76 | 14.20 / 6.99 / 7.44 |
+| thick | worst case | 11.80 / **4.84** / 4.21 | 10.31 / **5.07** / 5.40 |
+| thin | worst case | 3.35 / 1.37 / 1.20 | 3.22 / 1.59 / 1.69 |
+
+The rules that follow from these numbers:
+
+- **Regular glass:** primary labels pass AA in every case. Secondary text and tint pass AA over
+  everything the app actually puts behind chrome (canvas, ambient, paper, page margins).
+- **Thick glass:** label-secondary passes AA even in the worst case, which is why sheets and paragraph
+  text use thick.
+- **Thin glass:** icons only, never text.
+
+The Reduce Transparency fallback makes every pair at least the "canvas" row.
+
+---
+
+## 8. Signature layer: the ambient field
+
+`<AmbientField/>` (`src/components/system/AmbientField.tsx`) is a slow grain gradient adapted from the
+Paper Shaders *Grain Gradient* (21st.dev 17835, Apache-2.0), rebuilt in CSS with no WebGL:
+
+- Three soft radial **blooms** (`--ambient-a/b/c`). Light: sand, sage, sky. Dark: lapis, umber, deep
+  teal. They sit on the canvas and drift by `transform` only, over 74 s, 92 s and 110 s, alternating.
+  The motion is compositor-only, with no blur filter, no canvas and no layout work.
+- One static **grain** tile (an SVG `feTurbulence` data URI, 160 px) over the blooms. Its alpha is
+  tuned so it reads as paper tooth, not noise.
+- `position: fixed; z-index: -1; contain: strict; pointer-events: none`. `contained` makes it
+  `absolute` for previews.
+- **Paused when hidden:** `visibilitychange` sets `data-paused`, which pauses the animations.
+- **Static under reduced motion:** the blooms stop where they are.
+- **Never behind or over the Arabic page.** The paper is opaque and covers it, and the field is never
+  placed above paper. On the reader it shows only in the margins and through chrome.
+- This phase mounts it only in `/showcase`. Screens adopt it in Phase 3, under their chrome.
+
+---
+
+## 9. Components (`src/components/system/`)
+
+| Component | What it is |
+|---|---|
+| `GlassButton` | cva button. Variants: `filled`, `tinted`, `gray`, `glass`, `plain`, `destructive`. Sizes: `sm` 32, `md` 44, `lg` 50. Shapes: capsule, `circle`. `asChild` |
+| `SegmentedControl` | Generic radiogroup with a sliding thumb. Arrow, Home and End keys. Sizes `md` 36 and `sm` 32 |
+| `ToggleCircle` | 44 px glass circle with `aria-pressed`. When pressed it is tint-filled |
+| `TabBar` | `form="phone"` (56 px, icon over label) and `form="desktop"` (44 px, inline). Spring lens, `aria-current` |
+| `SessionPill` | Idle: Start plus a scoped chevron. Live: dot, clock, count and scope, with Finish fixed. A scope that does not fit is dropped whole, never cut |
+| `StatusLine` / `StatusCapsule` | Chevrons around the folio. A short message replaces the folio, long ones get two lines at column width. Undo has a countdown ring |
+| `GlassSheet` / `SheetSurface` | vaul sheet: inset 8 px, 34 px continuous corner, grabber, centred title, close circle, scrim |
+| `AmbientField`, `GlassFilters` | The signature layer, and the refraction filter plus its support detection |
+
+`src/components/ui/` (shadcn) is unchanged and picks up the new palette through the aliases.

@@ -66,7 +66,7 @@ function LiveSessionLink(): React.JSX.Element | null {
 }
 
 /** 48px top bar on every route: nav menu, reader title (reader only), layout/settings/search. */
-export function AppHeader(): React.JSX.Element {
+export function AppHeader(): React.JSX.Element | null {
   const pathname = usePathname();
   const isReader = pathname === '/';
   const layout = useSettings((s) => s.layout);
@@ -81,6 +81,9 @@ export function AppHeader(): React.JSX.Element {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  // The design-system showcase (/showcase, unlinked) draws its own chrome.
+  if (pathname === '/showcase') return null;
 
   const current = NAV.find((n) => n.href === pathname)?.label ?? 'Reader';
 

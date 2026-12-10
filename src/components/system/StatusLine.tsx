@@ -1,0 +1,135 @@
+'use client';
+
+/*
+ * The Undo countdown ring is adapted from the 21st.dev "Undo Pill" (Spectrum UI,
+ * https://21st.dev/@arihantcodes_1f7b8c4d/components/undo-pill): an SVG ring that drains over the
+ * toast's lifetime next to the Undo action. Rebuilt with a CSS animation (no framer-motion) that
+ * stops under reduced motion.
+ */
+
+import { AlertCircle, ChevronLeft, ChevronRight } from 'lucide-react';
+import { cn } from '@/lib/utils';
+
+const RING_R = 7;
+const RING_LEN = 2 * Math.PI * RING_R;
+
+export interface StatusAction {
+  label: string;
+  onClick?(): void;
+  /** Lifetime of the message; draws the draining ring. */
+  countdownMs?: number;
+}
+
+/**
+ * One status message (LAYOUT_PLAN §1.4). Short messages are a one-line capsule that fits between
+ * the page-turn chevrons; long ones (F123, F127) span the column, wrap to two lines at most and
+ * grow downward. The error tone uses the mistake text colour and an icon, never colour alone.
+ */
+export function StatusCapsule({
+  message,
+  action,
+  tone = 'info',
+  long = false,
+  className,
+}: {
+  message: string;
+  action?: StatusAction;
+  tone?: 'info' | 'error';
+  long?: boolean;
+  className?: string;
+}): React.JSX.Element {
+  return (
+    <div
+      data-status-capsule={tone}
+      className={cn(
+        'glass flex items-center gap-2 text-label [--glass-elevation:var(--elev-raised)]',
+        long ? 'w-full items-start rounded-[1.125rem] px-3.5 py-2 text-footnote' : 'h-9 max-w-full rounded-full pr-1.5 pl-3.5 text-subhead',
+        !action && !long && 'pr-3.5',
+        className,
+      )}
+    >
+      {tone === 'error' && <AlertCircle className={cn('size-4 shrink-0 text-mistake-text', long && 'mt-px')} aria-hidden />}
+      <span className={cn('min-w-0', long ? 'line-clamp-2 flex-1' : 'truncate', tone === 'error' && 'text-mistake-text')}>{message}</span>
+      {action && (
+        <button
+          type="button"
+          onClick={action.onClick}
+          className={cn(
+            'press focus-ring flex shrink-0 items-center gap-1.5 rounded-full px-2.5 font-semibold text-tint outline-none hover:bg-fill-quaternary',
+            long ? '-my-0.5 h-7 self-center' : 'h-7',
+          )}
+        >
+          {action.countdownMs !== undefined && (
+            <svg viewBox="0 0 18 18" className="size-[1.125rem] -rotate-90" aria-hidden>
+              <circle cx="9" cy="9" r={RING_R} fill="none" strokeWidth="2" className="stroke-fill" />
+              <circle
+                cx="9"
+                cy="9"
+                r={RING_R}
+                fill="none"
+                strokeWidth="2"
+                strokeLinecap="round"
+                className="countdown-ring stroke-tint"
+                style={{ '--ring-length': RING_LEN, '--countdown': `${action.countdownMs}ms` } as React.CSSProperties}
+              />
+            </svg>
+          )}
+          {action.label}
+        </button>
+      )}
+    </div>
+  );
+}
+
+const ARABIC_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+export function arabicNumeral(n: number): string {
+  return String(n).replace(/\d/g, (d) => ARABIC_DIGITS[Number(d)]);
+}
+
+/**
+ * The 40px row under the page: `‹ next · folio · prev ›`. A short message replaces only the folio;
+ * a long one replaces the whole row and grows down into the band gap.
+ */
+export function StatusLine({
+  page,
+  children,
+  long = false,
+  onNext,
+  onPrev,
+  className,
+}: {
+  page: number;
+  children?: React.ReactNode;
+  long?: boolean;
+  onNext?(): void;
+  onPrev?(): void;
+  className?: string;
+}): React.JSX.Element {
+  const chevron =
+    'press focus-ring flex size-10 shrink-0 items-center justify-center rounded-full text-label-secondary outline-none hover:bg-fill-quaternary hover:text-label disabled:opacity-40';
+  return (
+    <div data-status-line className={cn('flex min-h-10 items-start justify-between gap-1', className)}>
+      {long ? (
+        <div className="w-full" role="status" aria-live="polite">
+          {children}
+        </div>
+      ) : (
+        <>
+          <button type="button" aria-label="Next page" onClick={onNext} className={chevron} disabled={page >= 604}>
+            <ChevronLeft className="size-5" aria-hidden />
+          </button>
+          <div className="flex h-10 min-w-0 flex-1 items-center justify-center" role="status" aria-live="polite">
+            {children ?? (
+              <span className="text-footnote tabular-nums text-label-secondary" aria-label={`Page ${page}`} data-folio>
+                <span aria-hidden>{arabicNumeral(page)}</span>
+              </span>
+            )}
+          </div>
+          <button type="button" aria-label="Previous page" onClick={onPrev} className={chevron} disabled={page <= 1}>
+            <ChevronRight className="size-5" aria-hidden />
+          </button>
+        </>
+      )}
+    </div>
+  );
+}
