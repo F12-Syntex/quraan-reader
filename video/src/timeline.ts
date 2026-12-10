@@ -5,21 +5,21 @@ export const FPS = 30;
 
 export const SHOTS = {
   open: { from: 0, duration: 81 }, //       0:00.0 brand open
-  mushaf: { from: 81, duration: 156 }, //   0:02.7 the Madani page (crane pull-back)
-  recite: { from: 237, duration: 186 }, //  0:07.9 start a session, tap ×1 ×2 ×3 (punch-in)
-  range: { from: 423, duration: 128 }, //   0:14.1 stray tap + undo, long-press range
-  remember: { from: 551, duration: 141 }, // 0:18.4 past mistakes, slider
-  scripts: { from: 692, duration: 204 }, // 0:23.1 Uthmani → Tajweed → dark → IndoPak
-  verses: { from: 896, duration: 142 }, //  0:29.9 verse by verse with the meaning
-  progress: { from: 1038, duration: 156 }, // 0:34.6 heatmaps and streaks
-  review: { from: 1194, duration: 141 }, // 0:39.8 mistakes list → the word
-  private: { from: 1335, duration: 84 }, // 0:44.5 offline, private, backup
-  close: { from: 1419, duration: 81 }, //   0:47.3 lockup, silence
+  mushaf: { from: 81, duration: 164 }, //   0:02.7 the Madani page (crane pull-back)
+  recite: { from: 245, duration: 244 }, //  0:08.2 start a session, tap ×1 ×2 ×3 (punch-in), the toast
+  range: { from: 489, duration: 172 }, //   0:16.3 stray tap + undo, long-press range
+  remember: { from: 661, duration: 126 }, // 0:22.0 past mistakes Off → Full (cross-fade)
+  scripts: { from: 787, duration: 242 }, // 0:26.2 Uthmani → Tajweed → dark → IndoPak
+  verses: { from: 1029, duration: 165 }, // 0:34.3 verse by verse with the meaning
+  progress: { from: 1194, duration: 162 }, // 0:39.8 heatmaps and streaks
+  review: { from: 1356, duration: 141 }, // 0:45.2 mistakes list → the word
+  private: { from: 1497, duration: 84 }, // 0:49.9 offline, private, backup
+  close: { from: 1581, duration: 81 }, //   0:52.7 lockup, silence
 } as const;
 
 export type ShotId = keyof typeof SHOTS;
 export const SHOT_ORDER = Object.keys(SHOTS) as ShotId[];
-export const TOTAL = SHOT_ORDER.reduce((n, k) => n + SHOTS[k].duration, 0); // 1500
+export const TOTAL = SHOT_ORDER.reduce((n, k) => n + SHOTS[k].duration, 0); // 1662
 export const end = (k: ShotId) => SHOTS[k].from + SHOTS[k].duration;
 
 // ---------------------------------------------------------------------------------------------
@@ -48,7 +48,7 @@ export const CAPTIONS = SHOT_ORDER.filter((k) => CAPTION_COPY[k]).map((k) => ({
 
 export const TITLE_CARD = {
   lines: ['No account.', 'No server.', 'Works offline.'],
-  sub: 'Your marks stay in this browser. Export a backup any time.',
+  sub: '',
 };
 export const LOCKUP = {
   open: { wordmark: 'Hifz Reader', tagline: 'A quiet Quran reader for memorisation' },
@@ -62,10 +62,9 @@ export const LOCKUP = {
 export const DIPS = [
   { at: SHOTS.remember.from, out: 10, in: 10 },
   { at: SHOTS.scripts.from, out: 10, in: 10 },
-  { at: SHOTS.verses.from, out: 10, in: 10 }, // dark → light paper
+  { at: SHOTS.verses.from, out: 8, in: 10 }, // dark → light paper (Scripts has already faded its content to the dark ground)
   { at: SHOTS.progress.from, out: 10, in: 10 },
   { at: SHOTS.review.from, out: 10, in: 10 },
-  { at: SHOTS.review.from + 52, out: 6, in: 6 }, // click-through: list → the word
   { at: SHOTS.private.from, out: 10, in: 8 },
   { at: SHOTS.close.from, out: 8, in: 0 }, // the lockup fades in by itself
 ];
@@ -83,7 +82,6 @@ export const OUTPUT_AUDIO_OFFSET_F = 1.28;
 
 /** Measured per file (48 kHz decode): peak in dBFS, peak lag in frames from file start. */
 export const SOURCE = {
-  'paper-slide.mp3': { peakDb: -0.7, lagF: 10.7 },
   'paper-move-quick.mp3': { peakDb: -1.5, lagF: 12.7 },
   'paper-page-turn.mp3': { peakDb: -3.4, lagF: 4.3 },
   'pencil-write-short-gain.mp3': { peakDb: -3.8, lagF: 0.2 }, // +19.6 dB copy (source peaks at about -20 dB); sustained scratch: align its onset
@@ -101,12 +99,11 @@ const CUES: Cue[] = [
   { at: SHOTS.recite.from + 80, src: 'switch-tap.mp3', level: 0.3, dur: 18, note: 'tap ×1' },
   { at: SHOTS.recite.from + 100, src: 'switch-tap.mp3', level: 0.24, dur: 18, note: 'tap ×2' },
   { at: SHOTS.recite.from + 120, src: 'switch-tap.mp3', level: 0.2, dur: 18, note: 'tap ×3' },
-  { at: SHOTS.range.from + 24, src: 'switch-tap.mp3', level: 0.24, dur: 18, note: 'stray tap' },
-  { at: SHOTS.range.from + 48, src: 'switch-light.mp3', level: 0.22, dur: 8, note: 'Undo' },
-  { at: SHOTS.range.from + 98, src: 'switch-tap.mp3', level: 0.26, dur: 18, note: 'range end, five words' },
-  { at: SHOTS.remember.from + 22, src: 'paper-slide.mp3', level: 0.2, dur: 26, trim: 8, note: 'fast sweep (head trimmed 8 f)' },
+  { at: SHOTS.range.from + 28, src: 'switch-tap.mp3', level: 0.24, dur: 18, note: 'stray tap' },
+  { at: SHOTS.range.from + 52, src: 'switch-light.mp3', level: 0.22, dur: 8, note: 'Undo' },
+  { at: SHOTS.range.from + 102, src: 'switch-tap.mp3', level: 0.26, dur: 18, note: 'range end, five words' },
   { at: SHOTS.scripts.from + 32, src: 'switch-click-quick.mp3', level: 0.24, dur: 20, note: 'click Tajweed' },
-  { at: SHOTS.scripts.from + 144, src: 'switch-click-quick.mp3', level: 0.24, dur: 20, note: 'click IndoPak' },
+  { at: SHOTS.scripts.from + 164, src: 'switch-click-quick.mp3', level: 0.24, dur: 20, note: 'click IndoPak' },
   { at: SHOTS.verses.from + 50, src: 'paper-move-quick.mp3', level: 0.22, dur: 20, trim: 8, note: 'verse 3:1 lands' },
   { at: SHOTS.verses.from + 84, src: 'paper-move-quick.mp3', level: 0.16, dur: 20, trim: 8, note: 'verse 3:2 lands' },
   { at: SHOTS.review.from + 36, src: 'switch-tap.mp3', level: 0.26, dur: 18, note: 'row click' },

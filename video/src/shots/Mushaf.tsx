@@ -28,7 +28,7 @@ export const Mushaf: React.FC<Partial<typeof MUSHAF_DEFAULTS> & { duration?: num
   kicker = MUSHAF_DEFAULTS.kicker,
   text = MUSHAF_DEFAULTS.text,
   sub = MUSHAF_DEFAULTS.sub,
-  duration = 156,
+  duration = 164,
 }) => {
   const f = useCurrentFrame();
   const cam = mushafCam(f);

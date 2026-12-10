@@ -25,7 +25,7 @@ const META: Record<ShotId, { label: string; props: Record<string, unknown>; sche
   mushaf: { label: 'S2 Mushaf page', props: MUSHAF_DEFAULTS, schema: captionSchema, cardId: 'crane-rise-reveal', cardName: 'crane-rise-reveal' },
   recite: { label: 'S3a Recite · tap ×1 ×2 ×3', props: RECITE_DEFAULTS, schema: captionSchema, cardId: 'cursor-performance', cardName: 'input-trigger-moves · cursor-performance' },
   range: { label: 'S3b Range · undo', props: RANGE_DEFAULTS, schema: captionSchema, cardId: 'cursor-performance-range', cardName: 'input-trigger-moves (continued)' },
-  remember: { label: 'S4 The page remembers', props: REMEMBER_DEFAULTS, schema: captionSchema, cardId: 'before-after-slider-scrub', cardName: 'before-after-slider-scrub' },
+  remember: { label: 'S4 The page remembers', props: REMEMBER_DEFAULTS, schema: captionSchema, cardId: 'none', cardName: 'overlay cross-fade (replaces before-after-slider-scrub, review)' },
   scripts: { label: 'S5 Scripts', props: SCRIPTS_DEFAULTS, schema: [captionSchema[0], captionSchema[1], { type: 'text', key: 'options', label: 'Segments (comma separated)', default: '' }], cardId: 'segmented-thumb-hero', cardName: 'segmented-thumb-hero' },
   verses: { label: 'S6 Verse by verse', props: VERSES_DEFAULTS, schema: captionSchema, cardId: 'doc-park-left-pill-deal', cardName: 'doc-park-left-pill-deal' },
   progress: { label: 'S7 Progress', props: PROGRESS_DEFAULTS, schema: captionSchema, cardId: 'avatar-grid-radial-build-colorize', cardName: 'avatar-grid-radial-build-colorize' },

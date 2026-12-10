@@ -17,15 +17,18 @@ import { CAPTION_COPY } from '../timeline';
 import { EASE, mixPalette, Palette, SANS } from '../theme';
 
 const CL = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
-export const SCRIPTS_T = { click1: 32, lightsFrom: 92, lightsTo: 118, click2: 144 };
+export const SCRIPTS_T = { click1: 32, lightsFrom: 92, lightsTo: 118, click2: 164 };
+/** Content fades to the ground over these frames before the end; the dip then runs on an empty frame. */
+const EXIT_F = 18;
+const EXIT_GAP = 10;
 export const SCRIPTS_DEFAULTS = {
   kicker: CAPTION_COPY.scripts!.kicker,
   text: CAPTION_COPY.scripts!.text,
   options: 'Uthmani,Tajweed,IndoPak',
 };
 
-// Segmented control geometry (product Segmented ×1.7).
-export const SEG = { top: 742, w: CAPTION_W, h: 68, pad: 3, rTrack: 17, rThumb: 14 };
+// Segmented control geometry (product Segmented at the caption-column width; labels 32 px, review P1-3).
+export const SEG = { top: 742, w: CAPTION_W, h: 80, pad: 4, rTrack: 19, rThumb: 16 };
 const segW = (SEG.w - SEG.pad * 2) / 3;
 export const segCenter = (i: number) => ({ x: CAPTION_X + SEG.pad + segW * (i + 0.5), y: SEG.top + SEG.h / 2 });
 
@@ -80,7 +83,7 @@ const Segmented: React.FC<{ frame: number; palette: Palette; options: string[]; 
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            fontSize: 22,
+            fontSize: 32,
             fontWeight: 500,
             color: on > 0.5 ? palette.ink : palette.mutedFg,
             WebkitFontSmoothing: 'antialiased',
@@ -118,7 +121,7 @@ export const Scripts: React.FC<Partial<typeof SCRIPTS_DEFAULTS> & { duration?: n
   kicker = SCRIPTS_DEFAULTS.kicker,
   text = SCRIPTS_DEFAULTS.text,
   options = SCRIPTS_DEFAULTS.options,
-  duration = 204,
+  duration = 242,
 }) => {
   const f = useCurrentFrame();
   const T = SCRIPTS_T;
@@ -130,14 +133,17 @@ export const Scripts: React.FC<Partial<typeof SCRIPTS_DEFAULTS> & { duration?: n
 
   // Page: Uthmani light → (dip) Tajweed light → (lights down) Tajweed dark → (dip) IndoPak dark.
   const uthmani = 1 - fadeIn(f, 36, 46);
-  const tajweed = fadeIn(f, 46, 60) * (1 - fadeIn(f, 148, 158));
-  const indopak = fadeIn(f, 158, 172);
+  const tajweed = fadeIn(f, 46, 60) * (1 - fadeIn(f, T.click2 + 4, T.click2 + 14));
+  const indopak = fadeIn(f, T.click2 + 14, T.click2 + 28);
+  // Before the dip the page, caption and control fade to the (dark) ground, so the dip to paper
+  // runs over an empty frame instead of greying the page (review P2-5).
+  const exitFade = 1 - fadeIn(f, duration - EXIT_F, duration - EXIT_GAP);
   // One glyph group; its opacity is the dip. Inside it, only the current phase's captures.
-  const pageOpacity = f < 46 ? uthmani : f < 158 ? tajweed : indopak;
+  const pageOpacity = (f < 46 ? uthmani : f < T.click2 + 14 ? tajweed : indopak) * exitFade;
   const layers =
     f < 46
       ? [{ tex: 'seeded-full', opacity: 1 }]
-      : f < 158
+      : f < T.click2 + 14
         ? [
             { tex: 'tajweed-light', opacity: 1 },
             { tex: 'tajweed-dark', opacity: dark },
@@ -146,19 +152,26 @@ export const Scripts: React.FC<Partial<typeof SCRIPTS_DEFAULTS> & { duration?: n
 
   const c1 = segCenter(1);
   const c2 = segCenter(2);
+  // After each click the hand drops below the control, so no label is covered during the holds...
+  const rest = (c: { x: number; y: number }) => ({ x: c.x, y: SEG.top + SEG.h + 74 });
   const ptr = pathAt(
     [
       { f: 10, x: 40, y: 1120 },
       { f: 30, ...c1 },
-      { f: 130, ...c1 },
-      { f: 142, ...c2 },
+      { f: T.click1 + 6, ...c1 },
+      { f: T.click1 + 20, ...rest(c1) },
+      { f: T.click2 - 14, ...rest(c1) },
+      { f: T.click2 - 2, ...c2 },
+      { f: T.click2 + 6, ...c2 },
+      { f: T.click2 + 20, ...rest(c2) },
     ],
     f,
   );
-  const ptrO = keysAt([[10, 0], [18, 1], [158, 1], [170, 0]], f);
+  // ...and fades while it drops: the holds show the control and the page alone.
+  const ptrO = keysAt([[10, 0], [18, 1], [T.click1 + 8, 1], [T.click1 + 20, 0], [T.click2 - 16, 0], [T.click2 - 8, 1], [T.click2 + 8, 1], [T.click2 + 20, 0]], f);
   const press = Math.min(pressAt(f, T.click1), pressAt(f, T.click2));
   const ctrlIn = interpolate(f, [20, 32], [0, 1], { ...CL, easing: Easing.out(Easing.quad) });
-  const exit = interpolate(f, [duration - 8, duration], [1, 0], CL);
+  const exit = exitFade;
 
   return (
     <AbsoluteFill style={{ background: pal.paper, overflow: 'hidden' }}>
@@ -170,7 +183,7 @@ export const Scripts: React.FC<Partial<typeof SCRIPTS_DEFAULTS> & { duration?: n
         </PageCam>
       </div>
       <Feather paper={pal.paper} top={0} bottom={featherAt(SCRIPT.s)} />
-      <Caption frame={f} from={CAPTION_COPY.scripts!.from} duration={duration} kicker={kicker} text={text} palette={pal} top={250} />
+      <Caption frame={f} from={CAPTION_COPY.scripts!.from} duration={duration - EXIT_GAP} kicker={kicker} text={text} palette={pal} top={250} />
       <Segmented
         frame={f}
         palette={pal}

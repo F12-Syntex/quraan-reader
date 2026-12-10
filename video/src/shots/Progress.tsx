@@ -54,7 +54,7 @@ export const Progress: React.FC<Partial<typeof PROGRESS_DEFAULTS> & { duration?:
   kicker = PROGRESS_DEFAULTS.kicker,
   text = PROGRESS_DEFAULTS.text,
   sub = PROGRESS_DEFAULTS.sub,
-  duration = 156,
+  duration = 162,
 }) => {
   const f = useCurrentFrame();
   const plate = interpolate(f, [6, 26], [0, 1], { ...CL, easing: Easing.out(Easing.quad) });

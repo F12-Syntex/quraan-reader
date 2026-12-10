@@ -5,8 +5,8 @@
   "scripts": {
     "dev": "remotion studio src/index.ts",
     "capture": "node capture/capture.mjs",
-    "render": "remotion render src/index.ts HifzPromo out/hifz-reader-promo.mp4",
-    "render:silent": "remotion render src/index.ts HifzPromo out/hifz-reader-promo-silent.mp4 --props=props-silent.json",
+    "render": "remotion render src/index.ts HifzPromo out/tmp-promo.mp4 --concurrency=3 && sh scripts/tag-bt709.sh out/tmp-promo.mp4 out/hifz-reader-promo.mp4",
+    "render:silent": "remotion render src/index.ts HifzPromo out/tmp-promo-silent.mp4 --concurrency=3 --props=props-silent.json && sh scripts/tag-bt709.sh out/tmp-promo-silent.mp4 out/hifz-reader-promo-silent.mp4",
     "still": "remotion still src/index.ts HifzPromo",
     "typecheck": "tsc --noEmit",
     "check:captions": "esbuild scripts/check-captions.ts --bundle --platform=node --format=cjs --loader:.png=empty --log-level=warning --outfile=out/check-captions.cjs && node out/check-captions.cjs"

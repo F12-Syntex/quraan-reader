@@ -4,6 +4,7 @@
 // scale 1.28→1, blur 7→0), a rule drawn under the statement, a long static hold.
 // No accent word here (nothing in this shot is a mistake). The Backup block is the real Settings
 // section (4x capture, clipped above the headless-only storage notice), on the product's card colour.
+// The film sub-line is empty by default: the Backup card already says it (review P2-11).
 import React from 'react';
 import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } from 'remotion';
 import { BACKUP } from '../layout';
@@ -52,7 +53,7 @@ export const Private: React.FC<Partial<typeof PRIVATE_DEFAULTS> & { duration?: n
           </div>
         ))}
         <div style={{ width: 64, height: 1, background: LIGHT.ring, margin: '40px 0 30px', transform: `scaleX(${rule})`, transformOrigin: '0 50%' }} />
-        <div style={{ fontSize: 34, lineHeight: 1.32, color: LIGHT.mutedFg, width: 640, opacity: subT, transform: `translateY(${(1 - subT) * 14}px)` }}>{sub}</div>
+        {sub ? <div style={{ fontSize: 34, lineHeight: 1.32, color: LIGHT.mutedFg, width: 640, opacity: subT, transform: `translateY(${(1 - subT) * 14}px)` }}>{sub}</div> : null}
       </div>
       <div
         style={{

@@ -7,7 +7,7 @@
 // Every tint, outline, toast and timer comes from a real capture of one page load (session/*).
 import React from 'react';
 import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from 'remotion';
-import { F, P, R, TAP } from '../cams';
+import { F, P, R, TAP, TOAST } from '../cams';
 import { center, START_BTN, UNDO_BTN, WORD } from '../layout';
 import { Caption } from '../lib/Caption';
 import { fadeIn, Layers } from '../lib/Layers';
@@ -68,7 +68,9 @@ const Chips: React.FC<{ frame: number; taps: number[] }> = ({ frame, taps }) => 
 /** 3a and 3b share one caption top so the kept kicker does not move at the seam. */
 const RECITE_CAPTION_TOP = 334;
 
-export const RECITE_T = { start: 38, taps: [80, 100, 120] };
+// After tap ×3 the tinted word holds 30 f still (ripple gone at 146), then the camera glides to the
+// toast "Marked ×3 · Undo" and holds it at ≥ 32 px (review P1-4); 3b leaves from there.
+export const RECITE_T = { start: 38, taps: [80, 100, 120], toastFrom: 176, toastAt: 204 };
 export const reciteCam = (f: number) => {
   const [t1] = RECITE_T.taps;
   return camAt(
@@ -77,20 +79,22 @@ export const reciteCam = (f: number) => {
       { ...F, frame: 24, ease: EASE },
       { ...F, frame: t1 },
       { ...TAP, frame: t1 + 12, ease: EASE_OUT }, // push starts on the click frame
-      { ...TAP, frame: 138 },
-      { ...F, frame: 156, ease: EASE },
+      { ...TAP, frame: RECITE_T.toastFrom },
+      { ...TOAST, frame: RECITE_T.toastAt, ease: EASE },
     ],
     f,
   );
 };
-export const rangeCam = (f: number) => camAt([{ ...F, frame: 0 }, { ...R, frame: 18, ease: EASE }], f);
+export const rangeCam = (f: number) => camAt([{ ...TOAST, frame: 0 }, { ...R, frame: 24, ease: EASE }], f);
+/** Top feather for the toast composition: solid over the last row (cut by the frame top). */
+const toastFeather = (s: number) => interpolate(s, [1.9, 2.4], [0, 1], CL);
 export const RECITE_DEFAULTS = { kicker: CAPTION_COPY.recite!.kicker, text: CAPTION_COPY.recite!.text, sub: CAPTION_COPY.recite!.sub! };
 
 export const Recite: React.FC<Partial<typeof RECITE_DEFAULTS> & { duration?: number }> = ({
   kicker = RECITE_DEFAULTS.kicker,
   text = RECITE_DEFAULTS.text,
   sub = RECITE_DEFAULTS.sub,
-  duration = 186,
+  duration = 244,
 }) => {
   const f = useCurrentFrame();
   const [t1, t2, t3] = RECITE_T.taps;
@@ -114,7 +118,7 @@ export const Recite: React.FC<Partial<typeof RECITE_DEFAULTS> & { duration?: num
     { tex: 's2', opacity: fadeIn(f, t1, t1 + 5) }, // tint level 1 (5 f, as the product)
     { tex: 's3', opacity: fadeIn(f, t2, t2 + 5) },
     { tex: 's4', opacity: fadeIn(f, t3, t3 + 5) },
-    { tex: 's4b', opacity: f >= 158 ? 1 : 0 }, // the session timer ticks 0:03 → 0:04
+    { tex: 's4b', opacity: f >= 158 ? 1 : 0 }, // the session timer ticks 0:03 → 0:04 (bar off frame here)
   ];
   const at = (p: { x: number; y: number }) => toScreen(cam, p.x, p.y);
   const sStart = at(start);
@@ -124,7 +128,7 @@ export const Recite: React.FC<Partial<typeof RECITE_DEFAULTS> & { duration?: num
       <PageCam cam={cam}>
         <Layers layers={layers} s={cam.s} />
       </PageCam>
-      <Feather paper={LIGHT.paper} top={0} bottom={featherAt(cam.s)} />
+      <Feather paper={LIGHT.paper} top={toastFeather(cam.s)} topSize={300} topSolid={0.45} bottom={featherAt(cam.s)} />
       <Ripple frame={f} at={RECITE_T.start} x={sStart.x} y={sStart.y} strength={0.6} />
       {RECITE_T.taps.map((t) => (
         <Ripple key={t} frame={f} at={t} x={sWord.x} y={sWord.y} strength={0.35} />
@@ -140,14 +144,14 @@ export const Recite: React.FC<Partial<typeof RECITE_DEFAULTS> & { duration?: num
 // ---------------------------------------------------------------------------------------------
 // 3b · range and undo
 // ---------------------------------------------------------------------------------------------
-export const RANGE_T = { stray: 24, undo: 48, pressFrom: 68, anchor: 82, end: 98 };
+export const RANGE_T = { stray: 28, undo: 52, pressFrom: 72, anchor: 86, end: 102 };
 export const RANGE_DEFAULTS = { kicker: CAPTION_COPY.range!.kicker, text: CAPTION_COPY.range!.text, sub: CAPTION_COPY.range!.sub! };
 
 export const Range: React.FC<Partial<typeof RANGE_DEFAULTS> & { duration?: number }> = ({
   kicker = RANGE_DEFAULTS.kicker,
   text = RANGE_DEFAULTS.text,
   sub = RANGE_DEFAULTS.sub,
-  duration = 128,
+  duration = 172,
 }) => {
   const f = useCurrentFrame();
   const T = RANGE_T;
@@ -158,18 +162,19 @@ export const Range: React.FC<Partial<typeof RANGE_DEFAULTS> & { duration?: numbe
   const last = center(WORD['3:7:18']);
   const ptr = pathAt(
     [
-      { f: 4, x: 1270, y: 820 },
-      { f: 22, ...stray },
-      { f: 26, ...stray },
-      { f: 46, ...undo },
-      { f: 52, ...undo },
+      { f: 10, x: 1270, y: 820 },
+      { f: T.stray - 2, ...stray },
+      { f: T.stray + 2, ...stray },
+      { f: T.undo - 2, ...undo },
+      { f: T.undo + 4, ...undo },
       { f: T.pressFrom, ...first },
       { f: T.anchor + 2, ...first },
-      { f: 96, ...last },
+      { f: T.end - 2, ...last },
     ],
     f,
   );
-  const ptrOpacity = keysAt([[4, 0], [10, 1], [108, 1], [118, 0]], f);
+  // the hand leaves before the ripple ends (T.end + 26): from there 3b is still until the dip
+  const ptrOpacity = keysAt([[10, 0], [16, 1], [T.end + 8, 1], [T.end + 18, 0]], f);
   const longPress =
     f < T.pressFrom || f > T.anchor + 4
       ? 1
@@ -193,7 +198,7 @@ export const Range: React.FC<Partial<typeof RANGE_DEFAULTS> & { duration?: numbe
       <PageCam cam={cam}>
         <Layers layers={layers} s={cam.s} />
       </PageCam>
-      <Feather paper={LIGHT.paper} top={featherAt(cam.s)} bottom={0} />
+      <Feather paper={LIGHT.paper} top={Math.max(featherAt(cam.s), toastFeather(cam.s))} topSize={cam.s > 1.9 ? 300 : 150} topSolid={0.45} bottom={0} />
       <Ripple frame={f} at={T.stray} {...at(stray)} strength={0.35} />
       <Ripple frame={f} at={T.undo} {...at(undo)} strength={0.6} />
       <Ripple frame={f} at={T.end} {...at(last)} strength={0.35} />

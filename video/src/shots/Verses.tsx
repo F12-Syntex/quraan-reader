@@ -5,6 +5,8 @@
 // item's line darkens word by word (stagger st = 0.78 / n, window = st × 1.5).
 // Changed (DESIGN §2): the page parks fully visible (0.56) and does not scroll; the items are the
 // app's own verse blocks (real 4x captures), landing with ease-out and no overshoot.
+// Review P1-1: the blocks are captured from the reader at phone width (400 px, layout.json
+// elements.verses.viewport) and shown at ×2.15, so the English (15.2 px in the app) reads at ≈ 33 px.
 import React from 'react';
 import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } from 'remotion';
 import { P, PARK } from '../cams';
@@ -29,11 +31,14 @@ export const versesCam = (f: number) => {
 };
 export const VERSES_DEFAULTS = { kicker: CAPTION_COPY.verses!.kicker, text: CAPTION_COPY.verses!.text, sub: CAPTION_COPY.verses!.sub! };
 
-const BLOCK_X = 1060;
-const BLOCK_S = 800 / 608; // 1.316
+const BLOCK_X = 1050;
+const BLOCK_S = 2.15;
+const GAP = 46;
+const H1 = VERSES['3:1'].block.h * BLOCK_S;
+const TOP = Math.round((1080 - H1 - GAP - VERSES['3:2'].block.h * BLOCK_S) / 2);
 const DEAL = [
-  { key: '3:1' as const, img: 'verse-3-1', y: 195, at: 44, dark: [58, 74] as const },
-  { key: '3:2' as const, img: 'verse-3-2', y: 553, at: 78, dark: [92, 110] as const },
+  { key: '3:1' as const, img: 'verse-3-1', y: TOP, at: 44, dark: [58, 74] as const },
+  { key: '3:2' as const, img: 'verse-3-2', y: Math.round(TOP + H1 + GAP), at: 78, dark: [92, 114] as const },
 ];
 /** Page clip: the page and its folio only (header, arrows and bar stay out at 0.56). */
 const PAGE_CLIP = { x: 676, y: 64, w: 568, h: 1026 };
@@ -76,7 +81,7 @@ export const Verses: React.FC<Partial<typeof VERSES_DEFAULTS> & { duration?: num
   kicker = VERSES_DEFAULTS.kicker,
   text = VERSES_DEFAULTS.text,
   sub = VERSES_DEFAULTS.sub,
-  duration = 142,
+  duration = 165,
 }) => {
   const f = useCurrentFrame();
   const cam = versesCam(f);

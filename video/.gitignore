@@ -9,3 +9,4 @@ capture/masters/
 .cache/
 .remotion/
 node_modules/.cache/
+out/tmp-*.mp4

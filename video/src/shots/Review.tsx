@@ -2,7 +2,8 @@
 // usage template/src/aifl/Main.tsx); click-confirm rings from demos/interaction/type-and-filter.
 // Kept: click → push through → cut under a short field over the seam; two confirm rings 3 f apart
 // (10 f each, r 14→54 / 14→78, 2 px). Changed (DESIGN §2): the field is a paper dip, 6 f each side
-// (Main.tsx DIPS), not a white flash. The landing uses the product's own focus pulse
+// drawn here under the caption (the caption does not change, so it must not blink; review P2-4),
+// not a white flash. The landing uses the product's own focus pulse
 // (`hifz-focus-pulse`, 1.6 s ease-out: box-shadow spread 0 → 0.45 em, ink 35 % → 0 by 70 %),
 // drawn outside the word box so it never covers the word.
 import React from 'react';
@@ -11,7 +12,7 @@ import { J, LIST, LIST_PUSH } from '../cams';
 import { center, FOCUS_WORD, MISTAKE_ROW } from '../layout';
 import { Caption } from '../lib/Caption';
 import { Layers } from '../lib/Layers';
-import { ConfirmRings, Feather, featherAt, pressAt, TouchRing } from '../lib/Overlays';
+import { ConfirmRings, Dip, dipOpacity, Feather, featherAt, pressAt, TouchRing } from '../lib/Overlays';
 import { camAt, PageCam, toScreen } from '../lib/PageCam';
 import { keysAt, pathAt } from '../lib/path';
 import { CAPTION_COPY } from '../timeline';
@@ -78,6 +79,7 @@ export const Review: React.FC<Partial<typeof REVIEW_DEFAULTS> & { duration?: num
           <TouchRing {...toScreen(cam, ptr.x, ptr.y)} opacity={ptrO} press={pressAt(f, T.click)} />
         </>
       ) : null}
+      <Dip opacity={dipOpacity(f, T.cut, 6, 6)} paper={LIGHT.paper} />
       <Caption frame={f} from={CAPTION_COPY.review!.from} duration={duration} kicker={kicker} text={text} sub={sub} />
     </AbsoluteFill>
   );

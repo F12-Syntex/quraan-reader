@@ -107,13 +107,23 @@ export const ConfirmRings: React.FC<{ frame: number; at: number; x: number; y: n
 );
 
 /** Top and bottom 84 px of the page zone (x ≥ 660) fade to paper, so partial lines dissolve. */
-export const Feather: React.FC<{ paper: string; top?: number; bottom?: number }> = ({ paper, top = 1, bottom = 1 }) => (
+/** Paper feather at the top/bottom of the page zone. The outer `solid` part is fully opaque, so a
+ *  text row cut by the frame edge disappears instead of reading as a sliced line (review P2-3). */
+export const Feather: React.FC<{ paper: string; top?: number; bottom?: number; size?: number; solid?: number; topSize?: number; topSolid?: number }> = ({
+  paper,
+  top = 1,
+  bottom = 1,
+  size = 150,
+  solid = 0.42,
+  topSize = size,
+  topSolid = solid,
+}) => (
   <>
     {top > 0 ? (
-      <div style={{ position: 'absolute', left: 660, right: 0, top: 0, height: 84, opacity: top, background: `linear-gradient(${paper}, ${alpha(paper, 0)})` }} />
+      <div style={{ position: 'absolute', left: 660, right: 0, top: 0, height: topSize, opacity: top, background: `linear-gradient(${paper} 0%, ${paper} ${topSolid * 100}%, ${alpha(paper, 0)} 100%)` }} />
     ) : null}
     {bottom > 0 ? (
-      <div style={{ position: 'absolute', left: 660, right: 0, bottom: 0, height: 84, opacity: bottom, background: `linear-gradient(${alpha(paper, 0)}, ${paper})` }} />
+      <div style={{ position: 'absolute', left: 660, right: 0, bottom: 0, height: size, opacity: bottom, background: `linear-gradient(${alpha(paper, 0)} 0%, ${paper} ${(1 - solid) * 100}%, ${paper} 100%)` }} />
     ) : null}
   </>
 );

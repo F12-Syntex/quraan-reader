@@ -1,9 +1,9 @@
 // Shot 1 · brand open. Card: brand-ink-open (demos/typography/brand-ink-open/BrandInkOpen.tsx).
 // Kept: letterpress per letter (scale 1.6→1, blur 6→0, origin centre-bottom, 12 f, bezier
 // 0.2,0.7,0.25,1), tagline typed at 0.7 f/char with a block cursor, the complete lockup static for
-// ≥ 30 f, exit 7 f (rise 40, scale 0.88, fade). Changed: the crosshair becomes the surah-header
-// hairline drawn from the centre; no amber glint (the film's only accent is mistake red); the
-// Arabic glyph only fades.
+// ≥ 30 f, exit 7 f (rise 40, fade). Changed: the crosshair becomes the surah-header hairline drawn
+// from the centre; no amber glint (the film's only accent is mistake red); the Arabic glyph only
+// fades, and the exit has no scale (the card's 0.88 would scale the ح glyph; storyboard: rise + fade).
 import React from 'react';
 import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from 'remotion';
 import { Lockup } from '../lib/Lockup';
@@ -23,7 +23,7 @@ export const Open: React.FC<Partial<typeof OPEN_DEFAULTS> & { duration?: number 
   const cursor = f >= TAG_START && (f < tagDone || (f < exitAt - 6 && Math.floor((f - tagDone) / 6) % 2 === 0));
   return (
     <AbsoluteFill style={{ background: LIGHT.paper }}>
-      <div style={{ position: 'absolute', inset: 0, opacity: 1 - out, transform: `translateY(${-40 * out}px) scale(${1 - 0.12 * out})` }}>
+      <div style={{ position: 'absolute', inset: 0, opacity: 1 - out, transform: `translateY(${-40 * out}px)` }}>
         <Lockup
           wordmark={wordmark}
           tagline={tagline}
