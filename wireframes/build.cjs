@@ -30,6 +30,7 @@ const I = {
   pencil: svg('<path d="M4 20h4L19 9l-4-4L4 16z"/>', 16),
   copy: svg('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/>', 16),
   check: svg('<path d="m5 12 5 5 9-10"/>', 22),
+  map: svg('<rect x="4" y="4" width="5" height="5" rx="1"/><rect x="10" y="4" width="5" height="5" rx="1"/><rect x="16" y="4" width="4" height="5" rx="1"/><rect x="4" y="10" width="5" height="5" rx="1"/><rect x="10" y="10" width="5" height="5" rx="1"/><rect x="4" y="16" width="5" height="4" rx="1"/>'),
   shield: svg('<path d="M12 3 5 6v6c0 4 3 7 7 9 4-2 7-5 7-9V6z"/>', 16),
 };
 
@@ -93,7 +94,6 @@ img{display:block}
 .tabpill{display:flex;gap:2px;padding:4px;background:var(--paper);border:1px solid var(--l3);border-radius:999px;box-shadow:0 6px 20px rgb(0 0 0/.08)}
 .tabpill .t{display:flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:999px;font-size:14px;color:var(--mute)}
 .tabpill .t.on{background:var(--l1);color:var(--ink);font-weight:600}
-.tabcircle{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--paper);border:1px solid var(--l3);box-shadow:0 6px 20px rgb(0 0 0/.08);flex:none}
 
 /* ---------- session pill ---------- */
 .pill{display:flex;align-items:center;gap:4px;height:56px;padding:6px;background:var(--paper);border:1px solid var(--l3);border-radius:999px;box-shadow:0 6px 20px rgb(0 0 0/.08);min-width:0}
@@ -120,6 +120,11 @@ body.reader{overflow:hidden}
 .msg .act{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;background:var(--l1);border:1px solid var(--l2);font-weight:600}
 .msg.err{border-width:2px;border-color:var(--l4)}
 .msg .t{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.status{position:relative}
+.status .mid{flex:1;min-width:0;display:flex;justify-content:center}
+.msg.long{position:absolute;top:2px;left:0;right:0;height:auto;min-height:38px;max-width:none;white-space:normal;border-radius:18px;padding:6px 6px 6px 14px;font-size:13px;line-height:17px;z-index:2}
+.msg.long .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+@media (min-width:1024px){.msg.long{left:50%;right:auto;transform:translateX(-50%);width:420px}}
 .bottomrow{position:fixed;left:12px;right:12px;bottom:12px;display:flex;align-items:center;gap:8px;z-index:6}
 .dock{position:fixed;right:24px;bottom:24px;width:340px;z-index:6}
 .dock-tab{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;width:380px;z-index:6}
@@ -190,6 +195,23 @@ body.tabs{padding-bottom:110px}
 .qmap i.a{background:var(--l3)} .qmap i.b{background:var(--l4)} .qmap i.c{background:var(--dark)}
 .mrow img{height:40px;margin-left:auto}
 .sticky-h{position:sticky;top:0;background:var(--bg);z-index:2}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.edge{border-bottom:1px solid var(--l3);background:rgb(241 241 241/.94)}
+.page.edge-top{box-shadow:inset 0 1px 0 var(--l3)}
+.compact{position:fixed;left:0;right:0;top:0;height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;z-index:5}
+.compact .ct{position:absolute;left:50%;transform:translateX(-50%);font-weight:600;font-size:17px}
+.calg{display:grid;gap:3px;grid-template-rows:14px repeat(7,var(--c))}
+.calg i{width:var(--c);height:var(--c);border-radius:3px;background:var(--l1)}
+.calg i.a{background:var(--l3)} .calg i.b{background:var(--l4)} .calg i.c{background:var(--dark)}
+.calg .ml{font-size:10px;color:var(--mute);white-space:nowrap;align-self:end}
+.calg .wd{font-size:10px;color:var(--mute);line-height:var(--c)}
+.qmapg{display:grid;gap:3px;align-items:center}
+.qmapg i{aspect-ratio:1;border-radius:3px;background:var(--l1)}
+.qmapg i.a{background:var(--l3)} .qmapg i.b{background:var(--l4)} .qmapg i.c{background:var(--dark)}
+.qmapg .jl{font-size:10px;color:var(--mute);white-space:nowrap;text-align:right;padding-right:4px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--l2)}
+.circle.pressed{background:var(--dark);border-color:var(--dark);color:#fff}
+.seg.icons>span{width:40px;flex:none;padding:0}
 @media (min-width:768px){
   body.tabs{padding-bottom:40px}
   .tbar{display:none}
@@ -214,15 +236,14 @@ const tabbar = (on) =>
   `<nav class="tabbar" aria-label="Main">${tabsList.map(([n, ic]) => `<span class="t${n === on ? ' on' : ''}">${ic}<span>${n}</span></span>`).join('')}</nav>`;
 const tabpill = (on) =>
   `<nav class="tabpill" aria-label="Main">${tabsList.map(([n, ic]) => `<span class="t${n === on ? ' on' : ''}">${ic}${n}</span>`).join('')}</nav>`;
-const tabcircle = `<span class="tabcircle" aria-label="Show tabs">${I.book}</span>`;
 
 const titleCap = (verses) =>
-  `<span class="title-cap" aria-label="Jump to"><img src="assets/surah-glyph.png" alt="Ali 'Imran"><span class="sm mute">Juz 3${verses ? ' · Page 50' : ''}</span><span class="mute">⌄</span></span>`;
+  `<span class="title-cap" role="button" aria-label="Jump to surah, verse or page"><img src="assets/surah-glyph.png" alt="Ali 'Imran"><span class="sm mute">Juz 3${verses ? ' · Page 50' : ''}</span><span class="kbd only-desktop">⌘K</span><span class="mute">⌄</span></span>`;
 
 const pillIdle = (wide) =>
   `<div class="pill" data-session-bar="idle"><span class="main" aria-label="Start recitation">${I.play} <span class="only-phone">Start</span><span class="only-wide">Start recitation</span></span><span class="opt" title="Surah, pages or juz…">⌄</span></div>`;
 const pillLive = (scope = 'Free recitation', count = 5, clock = '12:34') =>
-  `<div class="pill" data-session-bar="active"><span class="tog" data-session-toggle><span class="dot"></span><span class="num b">${clock}</span><span class="mute">·</span><span class="cnt num">${count}</span><span class="mute">·</span><span class="trunc mute grow">${scope}</span><span class="mute">⌃</span></span><span class="fin">Finish</span></div>`;
+  `<div class="pill" data-session-bar="active"><span class="tog" data-session-toggle><span class="dot"></span><span class="num b">${clock}</span><span class="mute">·</span><span class="cnt num">${count}</span><span class="mute">·</span><span class="mute">${scope}</span><span class="grow"></span><span class="mute">⌃</span></span><span class="fin">Finish</span></div>`;
 const pillMini = () =>
   `<div class="pill" data-live-session-link style="flex:1"><span class="tog"><span class="dot"></span><span class="num b">12:34</span><span class="mute">·</span><span class="cnt">5</span><span class="grow"></span><span class="chev">›</span></span></div>`;
 
@@ -233,44 +254,50 @@ function readerTop({ verses = false } = {}) {
     <span class="mid only-wide">${tabpill('Read')}</span>
     <span class="row">
       <span class="circle only-phone" aria-label="${verses ? 'Switch to mushaf' : 'Switch to verse by verse'}">${verses ? I.book : I.rows}</span>
-      <span class="seg only-wide" role="group" aria-label="Layout"><span class="${verses ? '' : 'on'}">${I.book}Mushaf</span><span class="${verses ? 'on' : ''}">${I.rows}Verses</span></span>
+      <span class="seg icons only-wide" role="group" aria-label="Layout"><span class="${verses ? '' : 'on'}" aria-label="Mushaf layout" aria-pressed="${!verses}">${I.book}</span><span class="${verses ? 'on' : ''}" aria-label="Verse by verse layout" aria-pressed="${verses}">${I.rows}</span></span>
       <span class="circle" aria-label="Reading settings" style="font-weight:600">Aa</span>
-      <span class="cap only-wide" aria-label="Jump to surah, verse or page">${I.search}<span class="sm">Search</span><span class="kbd">⌘K</span></span>
     </span>
   </header>`;
 }
 
 function statusLine({ msg = null, folio = '٥٠' } = {}) {
-  const inner = msg
-    ? `<div class="msg${msg.err ? ' err' : ''}" role="status" aria-live="polite">${msg.dot ? '<span class="dot"></span>' : ''}<span class="t">${msg.text}</span>${msg.act ? `<span class="act">${msg.ring ? '<span class="ring"></span>' : ''}${msg.act}</span>` : ''}</div>`
-    : `<span class="pchev no-desktop" aria-label="Next page">‹</span><span class="folio" aria-label="Page 50">${folio}</span><span class="pchev no-desktop" aria-label="Previous page">›</span>`;
-  return `<div class="status" data-chrome data-status-line>${inner}</div>`;
+  // Short messages sit between the page chevrons; only the folio yields. Long ones wrap to at most
+  // two lines and grow downward into the band gap, never up into the page.
+  const m = msg
+    ? `<div class="msg${msg.err ? ' err' : ''}${msg.long ? ' long' : ''}" role="status" aria-live="polite">${msg.dot ? '<span class="dot"></span>' : ''}<span class="t">${msg.text}</span>${msg.act ? `<span class="act">${msg.ring ? '<span class="ring"></span>' : ''}${msg.act}</span>` : ''}</div>`
+    : '';
+  // The two rare long strings (F123, F127) take the full column width for their few seconds.
+  if (msg && msg.long) return `<div class="status" data-chrome data-status-line>${m}</div>`;
+  const mid = msg ? `<span class="mid">${m}</span>` : `<span class="folio" aria-label="Page 50">${folio}</span>`;
+  return `<div class="status" data-chrome data-status-line><span class="pchev no-desktop" aria-label="Next page">‹</span>${mid}<span class="pchev no-desktop" aria-label="Previous page">›</span></div>`;
 }
 
-function readerPage({ img = 'mushaf', verses = false, content = null, extra = '' } = {}) {
+function readerPage({ img = 'mushaf', verses = false, content = null, extra = '', edge = false } = {}) {
   const v = img === 'mushaf' ? '' : '-' + img.replace('mushaf-', '');
   const ph = verses ? 'verses-phone' : `mushaf-phone${v}`;
   const dt = verses ? 'verses-desktop' : `mushaf-desktop${v}`;
   const body =
     content ??
     `<img class="only-phone" src="assets/${ph}.png" alt="Quran page 50"><img class="only-wide" src="assets/${dt}.png" alt="Quran page 50">`;
-  return `<div class="page${verses ? ' scroll' : ''}" data-ayat>${body}${extra}</div>`;
+  return `<div class="page${verses ? ' scroll' : ''}${edge ? ' edge-top' : ''}"${edge ? ' data-scroll-edge="on"' : ''} data-ayat>${body}${extra}</div>`;
 }
 
-function reader({ title, session = 'idle', img = 'mushaf', verses = false, msg = null, overlay = '', pageContent = null, pageExtra = '', scope }) {
+function reader({ title, session = 'idle', img = 'mushaf', verses = false, msg = null, overlay = '', pageContent = null, pageExtra = '', scope, edge = false }) {
   const pill = session === 'idle' ? pillIdle() : pillLive(scope);
+  // Live: the pill takes the whole row. Progress and Mistakes stay reachable through the title
+  // capsule's palette (Pages group); the tab bar returns on Finish.
   const phoneRow =
     session === 'idle'
       ? `<div class="bottomrow only-phone" data-chrome>${tabbar('Read')}<div style="flex:1;min-width:0">${pill}</div></div>`
-      : `<div class="bottomrow only-phone" data-chrome>${tabcircle}<div style="flex:1;min-width:0">${pill}</div></div>`;
+      : `<div class="bottomrow only-phone" data-chrome><div style="flex:1;min-width:0">${pill}</div></div>`;
   return page(title, 'reader', `
   ${readerTop({ verses })}
   <main class="stage" data-layout="${verses ? 'verses' : 'mushaf'}">
     <div class="col">
-      <span class="marg only-desktop" style="right:calc(100% + 56px)" data-chrome><span class="arrow" aria-label="Next page">‹</span>Next page</span>
-      ${readerPage({ img, verses, content: pageContent, extra: pageExtra })}
+      <span class="marg only-desktop" style="right:calc(100% + 56px)" data-chrome><span class="arrow" aria-label="Next page">‹</span></span>
+      ${readerPage({ img, verses, content: pageContent, extra: pageExtra, edge })}
       ${statusLine({ msg })}
-      <span class="marg only-desktop" style="left:calc(100% + 56px)" data-chrome><span class="arrow" aria-label="Previous page">›</span>Previous page</span>
+      <span class="marg only-desktop" style="left:calc(100% + 56px)" data-chrome><span class="arrow" aria-label="Previous page">›</span></span>
     </div>
   </main>
   ${phoneRow}
@@ -280,14 +307,14 @@ function reader({ title, session = 'idle', img = 'mushaf', verses = false, msg =
 }
 
 // ---------- tab-screen composition ----------
-function tabScreen({ title, tab, live = false, back = null, body, pinned = '' }) {
+function tabScreen({ title, tab, live = false, back = null, body, pinned = '', scrolled = false }) {
   const phoneRow = live
     ? `<div class="bottomrow only-phone" data-chrome>${tabbar(tab)}${pillMini()}</div>`
     : `<div class="bottomrow only-phone" data-chrome>${tabbar(tab)}</div>`;
   const leading = back ? `<span class="cap">‹ ${back}</span>` : '<span></span>';
   const liveCap = live ? `<span class="cap" data-live-session-link><span class="dot"></span>Continue recitation <span class="num mute">12:34</span></span>` : '';
   return page(title, 'tabs', `
-  <header class="toprail only-wide" data-chrome>
+  <header class="toprail only-wide${scrolled ? ' edge' : ''}" data-chrome data-scroll-edge="${scrolled ? 'on' : 'off'}">
     ${leading}
     <span style="position:absolute;left:50%;transform:translateX(-50%)">${tabpill(tab)}</span>
     <span class="row">${liveCap}<span class="cap">${I.search}<span class="sm">Search</span><span class="kbd">⌘K</span></span><span class="circle" aria-label="Settings">${I.gear}</span></span>
@@ -298,7 +325,7 @@ function tabScreen({ title, tab, live = false, back = null, body, pinned = '' })
 }
 
 const phoneBar = (back) =>
-  `<div class="tbar only-phone">${back ? `<span class="cap">‹ ${back}</span>` : '<span></span>'}<span class="row"><span class="circle" aria-label="Search">${I.search}</span><span class="circle" aria-label="Settings">${I.gear}</span></span></div>`;
+  `<div class="tbar only-phone" data-scroll-edge="off">${back ? `<span class="cap">‹ ${back}</span>` : '<span></span>'}<span class="row"><span class="circle" aria-label="Search">${I.search}</span><span class="circle" aria-label="Settings">${I.gear}</span></span></div>`;
 
 function page(title, cls, inner) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WF · ${title}</title><link rel="stylesheet" href="wf.css"></head><body class="${cls}">${inner}</body></html>`;
@@ -313,14 +340,52 @@ const mistakeRows = (n, offset = 0, { session = false } = {}) => {
   return data.slice(offset, offset + n).map(([c, k, t], i) =>
     `<div class="li mrow" data-mistake-row><span class="badge">${session ? ['×2', '×1', '×1', '×1'][i % 4] : c}</span><span><div class="num">${k}</div><div class="xs mute">${session ? `this session · ${c} all time` : t}</div></span><img src="assets/mrow${(offset + i) % 8}.png" alt="Arabic word in context"><span class="chev">›</span></div>`).join('');
 };
-const calCells = (weeks) => {
-  let s = '';
+// Activity calendar (F223): weeks start Monday, last column holds today (Thu 10 Dec 2026).
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const TODAY = new Date(Date.UTC(2026, 11, 10));
+const LASTMON = new Date(Date.UTC(2026, 11, 7));
+const addD = (d, n) => new Date(d.getTime() + n * 864e5);
+const calStart = (weeks) => addD(LASTMON, -7 * (weeks - 1));
+const calRange = (weeks) => {
+  const a = calStart(weeks);
+  const y = a.getUTCFullYear() !== 2026 ? ` ${a.getUTCFullYear()}` : '';
+  return `Last ${weeks} weeks · ${a.getUTCDate()} ${MON[a.getUTCMonth()]}${y} – 10 Dec 2026`;
+};
+const calendar = (weeks, c) => {
+  const start = calStart(weeks);
+  let h = `<div class="calg" style="--c:${c}px;grid-template-columns:26px repeat(${weeks},${c}px)" data-calendar aria-label="${calRange(weeks)}">`;
+  let prevM = -1, lastLabel = -9;
+  for (let w = 0; w < weeks; w++) {
+    const m = addD(start, 7 * w).getUTCMonth();
+    if (m !== prevM) { if (w - lastLabel >= 3 && !(w === 0 && addD(start, 14).getUTCMonth() !== m)) { h += `<span class="ml" style="grid-column:${w + 2};grid-row:1">${MON[m]}</span>`; lastLabel = w; } prevM = m; }
+  }
+  ['Mon', '', 'Wed', '', 'Fri', '', ''].forEach((t, d) => { if (t) h += `<span class="wd" style="grid-column:1;grid-row:${d + 2}">${t}</span>`; });
   for (let w = 0; w < weeks; w++) for (let d = 0; d < 7; d++) {
+    const day = addD(start, 7 * w + d);
+    if (day > TODAY) continue;
     const recent = w > weeks - 11;
     const r = (w * 7 + d * 3) % 9;
-    s += `<i class="${recent ? (r < 2 ? '' : r < 5 ? 'a' : r < 8 ? 'b' : 'c') : ''}"></i>`;
+    const lv = recent ? (r < 2 ? 0 : r < 5 ? 1 : r < 8 ? 2 : 3) : 0;
+    h += `<i data-day data-level="${lv}" class="${['', 'a', 'b', 'c'][lv]}" style="grid-column:${w + 2};grid-row:${d + 2}"></i>`;
   }
-  return s;
+  return h + '</div>';
+};
+// Quran map with juz markers on each row (F226): 20 cols = one juz per row, 40 cols = two.
+const JUZ = [1, 22, 42, 62, 82, 102, 121, 142, 162, 182, 201, 222, 242, 262, 282, 302, 322, 342, 362, 382, 402, 422, 442, 462, 482, 502, 522, 542, 562, 582];
+const qmapGrid = (cols) => {
+  let h = `<div class="qmapg" style="grid-template-columns:${cols > 20 ? 52 : 34}px repeat(${cols},1fr)">`;
+  for (let r = 0; r * cols < 604; r++) {
+    const lo = r * cols + 1, hi = Math.min(604, lo + cols - 1);
+    const js = JUZ.map((p, i) => [p, i + 1]).filter(([p]) => p >= lo && p <= hi).map(([, j]) => j);
+    h += `<span class="jl" data-juz-marker>${js.length ? 'Juz ' + js.join('·') : ''}</span>`;
+    for (let i = lo; i <= lo + cols - 1; i++) {
+      if (i > 604) { h += '<span></span>'; continue; }
+      const hot = i <= 60 || i >= 582;
+      const q = (i * 7) % 11;
+      h += `<i data-page-cell="${i}" class="${hot ? (q < 4 ? '' : q < 7 ? 'a' : q < 9 ? 'b' : 'c') : ''}"></i>`;
+    }
+  }
+  return h + '</div>';
 };
 const qmapCells = (n) => {
   let s = '';
@@ -346,16 +411,19 @@ const files = {};
 const S = (name, title, html, note) => { files[name] = { title, html, note }; };
 
 // Reader idle
-S('reader', 'Reader · mushaf, idle', reader({ title: 'Reader idle' }), 'Idle reader. Phone: one bottom row = tab bar + Start pill; folio row carries page chevrons. Desktop: tab pill top-centre, arrows in margins, pill in the right margin.');
+S('reader', 'Reader · mushaf, idle', reader({ title: 'Reader idle' }), 'Idle reader. Phone: one bottom row = tab bar + Start pill; folio row carries page chevrons. Desktop: title capsule (search, ⌘K) left, tab pill centre, [layout icons][Aa] right; caption-free arrows in the margins; pill in the right margin.');
 
 // Reader states (status line)
 S('reader-idle-undo', 'Reader · idle + popover mark undo', reader({ title: 'Idle + undo', msg: { text: 'Marked', act: 'Undo', ring: 1 } }), 'F141 undo shows in the status line under the page, never over text.');
 S('reader-idle-range', 'Reader · idle + range armed', reader({ title: 'Idle + range', msg: { text: 'Tap the last word', act: '✕ Cancel', dot: 1 } }), 'F114 range outside a session.');
 S('reader-clear-undo', 'Reader · idle + clear-marks undo (8 s)', reader({ title: 'Clear undo', msg: { text: 'Cleared 3 marks', act: 'Undo', ring: 1 } }), 'F143 destructive undo, same place, 8 s ring.');
-S('reader-session', 'Reader · live session', reader({ title: 'Live', session: 'live', img: 'mushaf-session' }), 'Live. Phone: tab bar collapses to a circle; the pill takes the row. Timer, count and Finish never move.');
-S('reader-session-undo', 'Reader · live + mark undo', reader({ title: 'Live + undo', session: 'live', img: 'mushaf-session', msg: { text: 'Marked ×2', act: 'Undo', ring: 1 } }), 'F104/F105: status line, 2.5 s ring; newest replaces.');
-S('reader-session-range', 'Reader · live + range armed', reader({ title: 'Live + range', session: 'live', img: 'mushaf-range', msg: { text: 'Tap the last word', act: '✕ Cancel', dot: 1 } }), 'F110–F113: the hint sits right under the page, outranks routine undo.');
+S('reader-session', 'Reader · live session', reader({ title: 'Live', session: 'live', img: 'mushaf-session' }), 'Live. Phone: the pill takes the whole row and shows the full scope; Progress and Mistakes are in the title capsule palette (Pages); the tab bar returns on Finish. Timer, count and Finish never move.');
+S('reader-session-undo', 'Reader · live + mark undo', reader({ title: 'Live + undo', session: 'live', img: 'mushaf-session', msg: { text: 'Marked ×2', act: 'Undo', ring: 1 } }), 'F104/F105: status line, 2.5 s ring; newest replaces. The capsule sits between the chevrons; only the folio yields.');
+S('reader-session-range', 'Reader · live + range armed', reader({ title: 'Live + range', session: 'live', img: 'mushaf-range', msg: { text: 'Tap the last word', act: '✕ Cancel', dot: 1 } }), 'F110–F113: the hint sits right under the page between the chevrons, outranks routine undo.');
 S('reader-session-error', 'Reader · live + save failed', reader({ title: 'Live + error', session: 'live', img: 'mushaf-session', msg: { text: 'Could not save that change. Please try again.', err: 1 } }), 'F126 error tone in the status line.');
+
+S('reader-session-newsession', 'Reader · live + new session after idle (long, with Undo)', reader({ title: 'New session', session: 'live', img: 'mushaf-session', msg: { text: 'Marked · new session (the earlier one ended after 30 idle min)', act: 'Undo', ring: 1, long: 1 } }), 'F123: a long string with Undo takes the column width, wraps to at most two lines and grows downward into the band gap. Rare (once after a 30 min idle), so the chevrons yield for its 4 s.');
+S('reader-storage-blocked', 'Reader · storage blocked (long, 12 s)', reader({ title: 'Storage blocked', msg: { text: 'This browser is not letting Hifz Reader save. Mistakes cannot be recorded here.', err: 1, long: 1 } }), 'F127: 80 characters, error tone, column width, two lines at most, grows downward, never over the page. Once per load; the chevrons yield for its 12 s.');
 
 // Live marks sheet
 const liveMarksBody = `
@@ -382,7 +450,7 @@ const verseBlocks = P50.verses.slice(0, 6).map((v) => {
 const versesContent = `<div style="padding:16px 22px;height:100%;overflow:hidden">
   <div style="text-align:center;padding:4px 0 14px;border-bottom:1px solid var(--l2);margin-bottom:14px" data-surah-heading><img src="assets/surah-glyph.png" alt="Ali 'Imran" style="height:34px;margin:0 auto"><div class="caps" style="font-size:11px;margin-top:4px">Ali 'Imran · Family of Imran · 200 verses</div><div class="ar" style="font-size:26px;margin-top:8px">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</div></div>
   ${verseBlocks}</div>`;
-S('reader-verses', 'Reader · verse by verse', reader({ title: 'Verses', verses: true, pageContent: versesContent }), 'Verse key moves inline to the end of the Arabic line (RTL); 32 px between verses; the column scrolls between bands.');
+S('reader-verses', 'Reader · verse by verse (scrolled)', reader({ title: 'Verses', verses: true, pageContent: versesContent, edge: true }), 'Verse key moves inline to the end of the Arabic line (RTL); 32 px between verses; the column scrolls between bands. Drawn scrolled: F020 scroll edge (hairline) on the column once it scrolls more than 4 px.');
 
 // Loading / error
 const skel = `<div style="padding:24px 18px;display:flex;flex-direction:column;gap:22px;height:100%" role="status" aria-label="Loading page">${Array.from({ length: 15 }, (_, i) => `<div class="sk" style="height:18px;width:${i === 0 ? 60 : i === 1 ? 45 : 100}%;margin:0 auto"></div>`).join('')}</div>`;
@@ -468,12 +536,12 @@ const settingsGroups = (dataOnly) => `
     <div class="li"><span class="grow">Import backup</span><span class="chev">›</span></div>
     <div class="li">${I.shield}<span class="grow">Storage is not persistent yet<div class="xs mute">The browser may clear it when space runs low.</div></span><span class="btn sm">Keep my data safe</span></div>
   </div><div class="foot" data-backup-counts>46 sessions · 404 mistakes stored on this device. Imports merge; nothing is overwritten.</div></div>`;
-const settingsSheet = (dataOnly) => `<div class="hd"><span class="grow"><div class="b" style="font-size:20px">Settings</div><div class="sm mute">Changes apply as you make them.</div></span><span class="circle" style="width:34px;height:34px">✕</span></div><div class="bd" style="gap:18px;overflow:hidden">${settingsGroups(dataOnly)}</div>`;
+const settingsSheet = (dataOnly) => `<div class="hd" role="dialog" aria-labelledby="st" aria-describedby="sd"><span class="grow"><div class="b" style="font-size:20px" id="st">Settings</div><div class="sr-only" id="sd">Changes apply as you make them.</div></span><span class="circle" style="width:34px;height:34px">✕</span></div><div class="bd" style="gap:18px;overflow:hidden">${settingsGroups(dataOnly)}</div>`;
 S('settings', 'Settings sheet', reader({
   title: 'Settings',
   overlay: `<div class="dim only-phone"></div><div class="sheet bottom only-phone" data-overlay data-settings-sheet style="height:88vh"><div class="grab"></div>${settingsSheet(false)}</div>
   <div class="dim only-wide" style="background:rgb(80 80 80/.12)"></div><div class="sheet right only-wide" data-overlay data-settings-sheet>${settingsSheet(false)}</div>`,
-}), 'F180–F189: live preview first (size, script, tint), inset groups; at 1440 the sheet sits right of the page and does not cover it.');
+}), 'F180–F189: live preview first (size, script, tint), inset groups; "Changes apply as you make them." is the sheet accessible description, not a visible line. At 1440 the sheet sits right of the page.');
 S('settings-data', 'Settings sheet · Data group', tabScreen({
   title: 'Settings data', tab: 'Progress',
   body: `${phoneBar()}<div class="lt"><h1>Progress</h1></div>
@@ -515,15 +583,19 @@ const progressBody = ({ live = false } = {}) => `
       <div class="card hero"><span><div class="sm mute">Current streak</div><span class="big num">6</span> <span class="b">days</span></span><span style="margin-left:auto;text-align:right"><div class="sm mute">Longest streak</div><div class="b">8 days</div></span></div>
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">${[['Sessions', 46], ['Active days', 53], ['Mistakes', '404 ›']].map(([k, v]) => `<div class="card stat" data-stat><div class="xs mute">${k}</div><div class="v num">${v}</div></div>`).join('')}</div>
     </div>
-    <div class="card" style="padding:16px 18px"><div class="row" style="margin-bottom:12px"><span class="b grow">Recitation</span><span class="xs mute">Dec 2025 – Dec 2026</span></div>
-      <div class="cal only-phone">${calCells(20)}</div><div class="cal only-tablet">${calCells(34)}</div><div class="cal only-desktop" style="grid-template-rows:repeat(7,13px)">${calCells(53).replace(/<i/g, '<i style="width:13px;height:13px"')}</div>
+    <div class="card" style="padding:16px 18px"><div class="row" style="margin-bottom:10px"><span class="b grow">Recitation</span><span class="xs mute only-phone">${calRange(20)}</span><span class="xs mute only-tablet">${calRange(30)}</span><span class="xs mute only-desktop">${calRange(53)}</span></div>
+      <div class="only-phone">${calendar(20, 11)}</div><div class="only-tablet">${calendar(30, 12)}</div><div class="only-desktop">${calendar(53, 13)}</div>
       <div class="row xs mute" style="margin-top:10px"><span class="grow"></span>Less <i style="width:10px;height:10px;background:var(--l1);border-radius:2px"></i><i style="width:10px;height:10px;background:var(--l3);border-radius:2px"></i><i style="width:10px;height:10px;background:var(--l4);border-radius:2px"></i><i style="width:10px;height:10px;background:var(--dark);border-radius:2px"></i> More</div></div>
     <div><div class="grp-h"><span class="b">Recent sessions</span><span class="sm">See all ›</span></div>
-      <div class="inset">${live ? `<div class="li" data-live><span class="dot"></span><span class="grow"><div class="b">In progress</div><div class="xs mute">Ali 'Imran · started 12 min ago</div></span><span class="sm"><b>5</b> mistakes</span><span class="chev">›</span></div>` : ''}${sessionRows(DEC.slice(0, 5))}</div>
-      <div style="text-align:center;padding:14px"><span class="btn">See all sessions ›</span></div></div>
+      <div class="inset">${live ? `<div class="li" data-live><span class="dot"></span><span class="grow"><div class="b">In progress</div><div class="xs mute">Ali 'Imran · started 12 min ago</div></span><span class="sm"><b>5</b> mistakes</span><span class="chev">›</span></div>` : ''}${sessionRows(DEC.slice(0, 5))}</div></div>
   </div></div>`;
-S('progress', 'Progress', tabScreen({ title: 'Progress', tab: 'Progress', body: progressBody() }), 'Large title; one hero (streak) + 3 stats; calendar; recent sessions with See all → /sessions. Heatmap moved to Mistakes → Map.');
-S('progress-live', 'Progress · session live', tabScreen({ title: 'Progress live', tab: 'Progress', live: true, body: progressBody({ live: true }) }), 'F025: the mini pill (phone bottom row) or the top-band leading capsule (desktop) returns to the reader.');
+S('progress', 'Progress', tabScreen({ title: 'Progress', tab: 'Progress', body: progressBody() }), 'Large title; one hero (streak) + 3 stats; calendar with month and weekday labels and the true range; recent sessions with one See all → /sessions. Heatmap moved to Mistakes → Map.');
+S('progress-live', 'Progress · session live', tabScreen({ title: 'Progress live', tab: 'Progress', live: true, body: progressBody({ live: true }) }), 'F025: the mini pill (phone bottom row) or the Continue recitation capsule at the start of the top band trailing group (tablet and desktop) returns to the reader. One See all link only.');
+S('progress-scrolled', 'Progress · scrolled (scroll edge)', tabScreen({
+  title: 'Progress scrolled', tab: 'Progress', scrolled: true,
+  body: `<div class="compact only-phone edge" data-chrome data-scroll-edge="on"><span></span><span class="ct">Progress</span><span class="row"><span class="circle" aria-label="Search">${I.search}</span><span class="circle" aria-label="Settings">${I.gear}</span></span></div>
+  <div style="margin-top:-300px">${progressBody()}</div>`,
+}), 'F020 kept on the scroll container: after more than 4 px of scroll the bar gains a hairline and a material background. Phone: the large title collapses into a compact 44 px bar. Desktop: the top band gets the same edge over the content.');
 const empty = (title, sentence, tab) => tabScreen({
   title, tab, body: `${phoneBar()}<div class="content w720 wrap"><div class="lt"><h1>${title}</h1></div>
   <div class="card" style="margin-top:24px;padding:40px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px" data-empty><div style="width:64px;height:64px;border-radius:50%;background:var(--l1)"></div><div>${sentence}</div><span class="btn primary">${I.play} Start recitation</span></div></div>`,
@@ -531,26 +603,29 @@ const empty = (title, sentence, tab) => tabScreen({
 S('progress-empty', 'Progress · empty', empty('Progress', 'No sessions yet. Start a recitation from the reader.', 'Progress'), 'F221: one sentence + one button.');
 
 // Mistakes
-const filterStrip = (desktop) => `<div class="row sticky-h" style="padding:8px 0"><span class="seg" style="flex:1;max-width:340px;min-width:0;margin-right:auto"><span class="on">All</span><span>Recurring</span><span>7 days</span></span><span class="circle" aria-label="Sort and filter">${I.filter}</span></div>`;
+// One control row. Words: [All · Recurring · 7 days] [filter] [map]. Map: [Pages · Juz · Surahs] [map, pressed].
+const mapToggle = (on) => `<a class="circle${on ? ' pressed' : ''}" role="button" aria-label="Map" aria-pressed="${on}" href="${on ? 'mistakes.html' : 'mistakes-map.html'}" data-view-toggle>${I.map}</a>`;
+const filterStrip = (view = 'words') => view === 'map'
+  ? `<div class="row sticky-h" style="padding:6px 0"><span class="seg" style="flex:1;max-width:340px;min-width:0;margin-right:auto" aria-label="Heatmap unit"><span class="on">Pages</span><span>Juz</span><span>Surahs</span></span>${mapToggle(true)}</div>`
+  : `<div class="row sticky-h" style="padding:6px 0"><span class="seg" style="flex:1;max-width:340px;min-width:0;margin-right:auto"><span class="on">All</span><span>Recurring</span><span>7 days</span></span><span class="circle" aria-label="Sort and filter">${I.filter}</span>${mapToggle(false)}</div>`;
 const wordsList = `
-  <div class="grp-h sticky-h" data-surah-group="3"><span class="row"><span class="xs mute">3</span><b>Ali 'Imran</b><img src="assets/sname1.png" alt="" style="height:24px"></span><span class="sm mute">101 mistakes</span></div>
+  <div class="grp-h sticky-h" style="padding-top:10px" data-surah-group="3"><span class="row"><span class="xs mute">3</span><b>Ali 'Imran</b><img src="assets/sname1.png" alt="" style="height:24px"></span><span class="sm mute">101 mistakes</span></div>
   <div class="inset">${mistakeRows(8)}</div>`;
-const mistakesHead = (view) => `<div class="lt"><h1>Mistakes</h1><div class="sub" data-summary>248 words · 404 mistakes</div></div>
-  <div style="padding:10px 0 2px"><span class="seg" style="max-width:360px"><span class="${view === 'words' ? 'on' : ''}">Words</span><span class="${view === 'map' ? 'on' : ''}">Map</span></span></div>`;
+const mistakesHead = () => `<div class="lt"><h1>Mistakes</h1><div class="sub" data-summary>248 words · 404 mistakes</div></div>`;
 const surahPane = `<div class="pane only-desktop"><div class="lt"><h1 style="font-size:22px;line-height:28px">Surahs</h1></div><div class="inset" style="margin-top:8px"><div class="li" style="background:var(--l1)"><span class="grow b">All surahs</span><span class="num">404</span></div>${surahRows(8).replace(/<div style="height:4px[^]*?<\/div><\/div>/g, '').replace(/ <span class="xs mute">[^<]*<\/span>/g, '')}</div><div class="foot">Show all 114 surahs</div></div>`;
 S('mistakes', 'Mistakes · words', tabScreen({
   title: 'Mistakes', tab: 'Mistakes', body: `${phoneBar()}
-  <div class="no-desktop"><div class="content wrap">${mistakesHead('words')}${filterStrip()}${wordsList}</div></div>
-  <div class="only-desktop split" style="padding:0 24px">${surahPane}<div class="content w720" style="width:100%">${mistakesHead('words')}${filterStrip(true)}${wordsList}</div></div>`,
-}), 'List starts in the first screen; one filter strip + a Sort & filter menu. Desktop: surah pane (By surah) filters the list in place.');
-const mapCard = (cols) => `<div class="card" style="padding:16px"><div class="row" style="margin-bottom:12px"><span class="b grow">Across the Quran</span><span class="seg" aria-label="Heatmap unit"><span class="on">Pages</span><span>Juz</span><span>Surahs</span></span></div>
-  <div class="row xs mute" style="margin-bottom:10px;gap:10px"><span>0</span><span>1–2</span><span>3–5</span><span>6–10</span><span>&gt;10</span></div>
-  <div class="qmap" style="grid-template-columns:repeat(${cols},1fr)">${qmapCells(604)}</div></div>`;
+  <div class="no-desktop"><div class="content wrap">${mistakesHead()}${filterStrip('words')}${wordsList}</div></div>
+  <div class="only-desktop split" style="padding:0 24px">${surahPane}<div class="content w720" style="width:100%">${mistakesHead()}${filterStrip('words')}${wordsList}</div></div>`,
+}), 'One control row [All · Recurring · 7 days][filter][map]; the first group header lands by y 200 at 390. Desktop: surah pane (By surah) filters the list in place.');
+const legend = `<span class="row xs mute" style="gap:4px">Fewer <i class="sw" style="background:var(--l1)"></i><i class="sw" style="background:var(--l3)"></i><i class="sw" style="background:var(--l4)"></i><i class="sw" style="background:var(--dark)"></i> More</span>`;
+const mapCard = (cols) => `<div class="card" style="padding:14px 16px"><div class="row" style="margin-bottom:10px"><span class="b grow">Across the Quran <span class="xs mute">604 pages</span></span>${legend}</div>
+  ${qmapGrid(cols)}</div>`;
 S('mistakes-map', 'Mistakes · map', tabScreen({
   title: 'Mistakes map', tab: 'Mistakes', body: `${phoneBar()}
-  <div class="no-desktop"><div class="content wrap">${mistakesHead('map')}<div class="stack" style="margin-top:12px">${mapCard(20)}<div><div class="grp-h"><b>By surah</b><span class="sm mute">12 with mistakes</span></div><div class="inset" data-surah-list>${surahRows(6)}</div><div class="foot">Show all 114 surahs (102 without mistakes)</div></div></div></div></div>
-  <div class="only-desktop split" style="padding:0 24px">${surahPane}<div class="content w720" style="width:100%">${mistakesHead('map')}<div style="margin-top:12px">${mapCard(40)}</div></div></div>`,
-}), '/mistakes?view=map. F226/F227 moved here from Progress. Cells still link to the reader; By surah rows to Words filtered.');
+  <div class="no-desktop"><div class="content wrap">${mistakesHead()}${filterStrip('map')}<div class="stack" style="margin-top:6px">${mapCard(20)}<div><div class="grp-h"><b>By surah</b><span class="sm mute">12 with mistakes</span></div><div class="inset" data-surah-list>${surahRows(6)}</div><div class="foot">Show all 114 surahs (102 without mistakes)</div></div></div></div></div>
+  <div class="only-desktop split" style="padding:0 24px">${surahPane}<div class="content w720" style="width:100%">${mistakesHead()}${filterStrip('map')}<div style="margin-top:6px">${mapCard(40)}</div></div></div>`,
+}), '/mistakes?view=map, reached by the pressed map toggle. The control row carries the unit [Pages · Juz · Surahs]. Juz markers on every row, Fewer/More swatch legend. Cells link to the reader; By surah rows to Words filtered.');
 S('mistakes-empty', 'Mistakes · empty', empty('Mistakes', 'No mistakes yet. Start a recitation from the reader.', 'Mistakes'), 'F241.');
 
 // Sessions
@@ -560,10 +635,8 @@ const sessionsList = (live) => `
   <div class="grp-h"><b>November 2026</b><span class="sm mute">15 sessions</span></div><div class="inset">${sessionRows(NOV)}</div>`;
 S('sessions', 'Sessions (pushed under Progress)', tabScreen({
   title: 'Sessions', tab: 'Progress', back: 'Progress', live: true, body: `${phoneBar('Progress')}
-  <div class="no-desktop"><div class="content wrap"><div class="lt"><h1>Sessions</h1></div>${sessionsList(true)}</div></div>
-  <div class="only-desktop split s380" style="padding:0 24px"><div class="pane"><div class="lt"><h1>Sessions</h1></div>${sessionsList(true)}</div>
-  <div class="card" style="margin-top:60px;min-height:420px;display:flex;align-items:center;justify-content:center" ><span class="mute">Select a session</span></div></div>`,
-}), 'F260/F261: rows get a chevron; "Free recitation" demoted, labels and ranges emphasised. Desktop: list + detail split.');
+  <div class="content w720 wrap"><div class="lt"><h1>Sessions</h1></div>${sessionsList(true)}</div>`,
+}), 'F260/F261: rows get a chevron; "Free recitation" demoted, labels and ranges emphasised. Without ?id the list stands alone, centred at every width; the desktop split opens only when a session is selected (session-detail). Drawn live to show the trailing Continue recitation capsule.');
 S('sessions-empty', 'Sessions · empty', empty('Sessions', 'No sessions yet. Start a recitation from the reader.', 'Progress'), 'F262.');
 const detail = (desktop) => `
   <div class="lt" ${desktop ? '' : ''}><div class="row"><h1 class="grow" data-session-label>Free recitation <span class="mute" style="font-size:18px">${I.pencil}</span></h1>${desktop ? '<span class="btn primary" data-recite-again>↺ Recite again</span><span class="circle" aria-label="More">' + I.more + '</span>' : ''}</div><div class="sub">Thu 10 Dec 2026 · 19:19 – 19:19</div></div>
@@ -597,5 +670,18 @@ const idx = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta na
 ${Object.entries(files).map(([n, { title, note }]) => `<tr><td><a href="${n}.html">${title}</a><div class="xs mute">${n}.html</div></td><td><img class="t" src="../redesign-screens/wireframes/${n}-390.png" alt=""></td><td><img class="t" src="../redesign-screens/wireframes/${n}-1440.png" alt=""></td><td>${note}</td></tr>`).join('\n')}
 </table></body></html>`;
 fs.writeFileSync(path.join(OUT, 'index.html'), idx);
+
+const md = `# Phase 1 wireframe screenshots
+
+Grey-box layout wireframes for the Hifz Reader overhaul. Sources: \`wireframes/*.html\` (generated by
+\`wireframes/build.cjs\`), shot by \`wireframes/shoot.cjs\` at 390x844 (\`-390.png\`) and 1440x900
+(\`-1440.png\`). The shooter also checks 768x1024 and fails if any always-on chrome overlaps the ayat
+or a page overflows horizontally. Rules and rationale: \`LAYOUT_PLAN.md\` (see its Gate 1 response).
+
+| Screen / state | HTML | Phone | Desktop | Notes |
+|---|---|---|---|---|
+${Object.entries(files).map(([n, { title, note }]) => `| ${title} | \`wireframes/${n}.html\` | [${n}-390.png](${n}-390.png) | [${n}-1440.png](${n}-1440.png) | ${note.replace(/\|/g, '/')} |`).join('\n')}
+`;
+fs.writeFileSync(path.join(OUT, '..', 'redesign-screens', 'wireframes', 'INDEX.md'), md);
 console.log(`wrote ${Object.keys(files).length} screens + index.html + wf.css`);
 module.exports = { names: Object.keys(files) };

@@ -74,7 +74,9 @@ Decisions (detailed in LAYOUT_PLAN.md):
   loud.
 - **Verdict:** the bar is the right object in the wrong grammar. It should behave like the Music
   mini player, with fixed anatomy that never reflows while you mark. Today the toast, the range chip
-  and the marks panel stack around it in three different shapes.
+  and the marks panel stack around it in three different shapes. On the phone, while live, it must
+  own the whole bottom row so the scope is never truncated; a folded tab control beside it would
+  only bring the "Free reci…" fault back.
 
 ### 2.2 Marking and Undo (F104, F105, F111, F141, F143)
 - At 1440 the "Marked / Undo" toast (sonner, bottom-centre) sits over lines 14-15 of the mushaf
@@ -87,7 +89,9 @@ Decisions (detailed in LAYOUT_PLAN.md):
   previous "Marked / Undo" toast. The range chip is not visible in the capture. Two feedback
   channels compete, and the one that matters loses.
 - **Verdict:** one fixed place for all transient feedback, outside the text and stable across
-  breakpoints, with Undo always in the same spot.
+  breakpoints, with Undo always in the same spot. That place must not cost page turn: a short
+  message replaces only the folio and sits between the chevrons. The two long strings (F123, F127)
+  may wrap to two lines, but only downward, away from the page.
 
 ### 2.3 Range marking (F110-F114)
 - At 1440 the range chip "Tap the last word · Cancel" floats at x 1165-1400, about 500 px from the
@@ -116,8 +120,9 @@ Decisions (detailed in LAYOUT_PLAN.md):
   sides are unused.
 - **Phone:** swipe (F042) is invisible. The chevron row costs a full row of height and sits at the
   page's outer edges (x 40 and x 350), so it reads as decoration.
-- **Verdict:** desktop arrows go in the side margins at mid-height (next on the *left*, RTL). On
-  phone the chevrons flank the folio, so there is zero extra height.
+- **Verdict:** desktop arrows go in the side margins at mid-height (next on the *left*, RTL), as
+  bare circles without captions, so the margins stay quiet. On phone the chevrons flank the folio,
+  so there is zero extra height, and they stay visible while a short message shows.
 
 ---
 
@@ -230,6 +235,8 @@ should hit, and the faults.
     is empty cells.
   - *Long scroll:* the By surah list runs to 12+ rows at the bottom.
   - *Empty state:* one line of text and a blank screen.
+- **Keep:** the calendar's month and weekday labels (F223). Without a time axis it is decoration.
+  The range label must state the weeks actually shown at each width.
 
 ### 3.10 Mistakes (`/mistakes`)
 - **Job:** review weak words. **Primary:** tap a row to go to the word.
@@ -242,6 +249,8 @@ should hit, and the faults.
   - *Wasted space:* at 1440 the list is 704 px wide in a 1440 window.
   - Group headers are tinted bands but not sticky.
   - The summary "248 words · 404 mistakes" is grey small text where a large-title subtitle belongs.
+- **Target:** one control row, and the first group header by y 200 at 390. A view switch must not
+  cost its own row. The page map needs its juz markers and a swatch legend to be readable.
 
 ### 3.11 Sessions list (`/sessions`)
 - **Job:** find a past session. **Primary:** open one.
@@ -287,3 +296,22 @@ should hit, and the faults.
 | Mistakes | 3 lines of filters | List starts ~300 px down |
 | Sessions | OK list | No affordance, orphan route |
 | Dialogs | Centred | Primary buttons mid-screen, not sheets |
+
+---
+
+## 5. Gate 1 addendum
+
+The CEO's Gate 1 review found faults that the first wireframes reproduced or introduced. They are
+recorded here so the audit stays the reference, and fixed in LAYOUT_PLAN.md §7:
+- F020's border-on-scroll was dropped on the false premise that nothing scrolls under chrome. Tab
+  screens, the verse column and short-phone mushaf all scroll.
+- The calendar lost its month and weekday labels (F223), and the 390 range label described 53
+  weeks over a 20-week grid.
+- Mistakes still started at y ~300 at 390, because a Words / Map segmented row cost a whole row.
+- The phone live pill still truncated the scope beside a folded tab circle that looked dead.
+- Each mark hid the phone page chevrons for 2.5 s, and an armed range hid them indefinitely.
+- The desktop reader carried five chrome clusters (captions under the arrows, worded layout
+  segments, a second search button).
+- `/sessions` at 1440 showed an empty 670 x 720 "Select a session" pane, and Progress had two "See
+  all" controls.
+

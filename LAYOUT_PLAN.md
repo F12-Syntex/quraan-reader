@@ -59,8 +59,8 @@ sheet behind Aa (reader) or gear (other tabs).
 
 - **Phone:** a floating capsule at the bottom-left, inset 12 px, 56 px tall, with icon plus 10 px
   label per tab. Its trailing slot is contextual (see 1.3). Off the reader, content scrolls under it
-  with a bottom inset equal to the band. On scroll-down of a list it minimises to the selected tab's
-  icon (iOS 26 behaviour) and re-expands on scroll-up.
+  with a bottom inset equal to the band. It does not minimise on scroll. It is hidden only while a
+  session is live on the reader (the pill takes the row, 1.3) and returns on Finish.
 - **Tablet and desktop:** a floating capsule at top centre, 44 px, icon plus label inline. It never
   minimises (there is room).
 - `aria-current="page"` stays on the active tab (F021). The tab bar is a `nav` landmark labelled
@@ -82,25 +82,38 @@ sheet behind Aa (reader) or gear (other tabs).
 
 | Region | Phone 390 | Tablet 768 / Desktop 1440 |
 |---|---|---|
-| Leading | **Title capsule**: surah glyph, "Juz 3", "· Page 50" in verses layout (F022, copy unchanged), and a small ⌄. A tap opens the palette (F162). | Same title capsule, top-left, inset 24 |
+| Leading | **Title capsule**: surah glyph, "Juz 3", "· Page 50" in verses layout (F022, copy unchanged), and a small ⌄. A tap opens the palette (F162). It is the reader's only search door. | Same title capsule, top-left, inset 24. From `lg` it carries the `⌘K` kbd inside (F024), so it is also the search button. |
 | Centre | none | Tab pill |
-| Trailing | Circles: **layout toggle** (one tap; the icon shows the *current* layout and `aria-label` names the target, F023), **Aa** (settings) | **Layout segmented** [book \| rows] with `aria-pressed` (F023), **Aa**, **Search ⌘K** (`kbd` from `lg`, F024) |
+| Trailing | Circles: **layout toggle** (one cycling button; `aria-label` names the target, F023 phone behaviour), **Aa** (settings) | Exactly `[layout][Aa]`: **two icon-only layout buttons** [book \| rows] with `aria-pressed` and the names "Mushaf layout" / "Verse by verse layout" (F023), then **Aa**. No words in the layout control and no separate Search button. |
 
-On phones the search circle is not repeated in the reader, because the title capsule *is* search
-and `/` and ⌘K still work. On the tabs the search circle is in the large-title header.
+The reader has one search door at every width: the title capsule (plus `/` and ⌘K). On the tabs
+the search circle (phone) or Search ⌘K capsule (desktop) is in the header, because there is no
+title capsule there.
 
 **The top band is static.** It does not auto-hide. Its space is reserved, so hiding would gain no
 pixels. On phones the page fills the width, so there is no margin to tap to bring it back, and a tap
-on text during a session records a mistake. Because nothing scrolls under the band any more (the
-page scrolls in its own container), F020's border-on-scroll has nothing to react to. The band is
-always borderless, sticky, and padded by the top safe area.
+on text during a session records a mistake. The band is sticky and padded by the top safe area.
+
+**Scroll edge (F020, kept, moved to the scroll container).** Whatever container scrolls under or
+against chrome gets a scroll-edge appearance (a hairline plus the band's material) once its
+`scrollTop` passes 4 px, and loses it at the top. It is exposed as `data-scroll-edge="on|off"` on
+the band, so the F020 check reads the attribute instead of a colour.
+- Progress, Mistakes, Sessions, Session detail: the window scrolls under the top band (desktop) or
+  the compact title bar (phone), and under the floating tab pill. The band gets the edge. Drawn in
+  `progress-scrolled.html`.
+- Verse by verse: the verse column scrolls inside its frame; the frame's top edge gets the hairline.
+  Drawn in `reader-verses.html` (scrolled state).
+- Mushaf on phones shorter than 740 px (the page cannot fit, so `main` scrolls): the top band gets
+  the edge.
+- Mushaf when the page fits: nothing scrolls, so the edge never appears. That is the only place it
+  is absent.
 
 ### 1.3 The session pill (mini player)
 
 One component, `[data-session-bar]`, with fixed anatomy. Nothing inside it reflows while you mark.
 
 **Idle** (`data-session-bar="idle"`): `[ ▶ Start recitation | ⌄ ]`. On phones the visible label
-is "▶ Start", because the pill shares a row with the tab bar (about 170 px). The accessible name
+is "▶ Start", because the idle pill shares a row with the tab bar (about 170 px). The accessible name
 stays "Start recitation". The main segment starts a
 free session in one tap (F101). The ⌄ segment opens the scoped Start sheet (F103) and has a visible
 tooltip/label on desktop: "Surah, pages or juz…".
@@ -108,7 +121,10 @@ tooltip/label on desktop: "Surah, pages or juz…".
 **Live** (`data-session-bar="active"`): `[ ● 12:34 · 5 · Ali 'Imran ⌃ | Finish ]`.
 - The left segment is `data-session-toggle`. A tap opens the marks sheet (F117). It holds the live
   dot, the clock (F102), the count (`data-session-count`, mistake accent when above 0) and the
-  scope title (truncated first).
+  scope title. The scope is **never truncated**: it shows in full or not at all. On the phone the
+  live pill has the whole row (about 340 px of toggle), which fits "Free recitation" and short
+  scopes such as "Ali 'Imran" or "Pages 50–52". A scope that would not fit is dropped from the
+  pill (the marks sheet header carries it) rather than cut to "Free rec…".
 - Finish is the trailing segment and never moves (F118).
 
 **Placement:**
@@ -116,7 +132,7 @@ tooltip/label on desktop: "Surah, pages or juz…".
 | Context | Phone | Tablet | Desktop |
 |---|---|---|---|
 | Reader, idle | Bottom row: `[tab bar][Start pill]` share one row (tabs 188 px, pill fills the rest) | Bottom band, centred, 360 px | Right margin, bottom-right, inset 24, 340 px. It never crosses the page column (page ends at x 928, pill starts at x 1076). |
-| Reader, live | Bottom row: the tab bar collapses to one 48 px circle (Read icon; tap expands it), and the pill fills the rest of the row (about 310 px) | Same, centred | Same place as idle |
+| Reader, live | Bottom row: **the pill alone, full width** (366 px). The tab bar is not shown while you recite. Progress and Mistakes stay one tap away through the title capsule's palette (Pages group, F163), and the tab bar returns on Finish. | Bottom band, centred (tabs stay in the top pill) | Same place as idle |
 | Other tabs and pushed views (`/sessions`, `/sessions?id=`), live | Bottom row: `[tab bar][mini pill ● 12:34 · 5 ›]`. A tap goes to `/` (F025). | Top band, **trailing group, first item** (before Search and the gear): `● Continue recitation 12:34`. The leading slot stays free for back capsules, so the two never collide. | Same as tablet |
 | Other tabs, idle | Tab bar alone | none | none |
 
@@ -130,8 +146,19 @@ The folio row directly under the page (40 px, reserved) is the reader's **status
   - Phone and tablet: `[‹ next] ٥٠ [prev ›]`. These are the page-turn chevrons (F040) and the
     folio (F033).
   - Desktop: the folio only, because the arrows are in the margins (1.5).
-- **Transient content:** a capsule replaces the row's content. It is centred, at most 420 px, and
-  announced with `aria-live="polite"`.
+- **Transient content, short (every message except F123 and F127):** the capsule replaces **only
+  the folio**: `‹ [Marked ×2 · Undo] ›`. The chevrons stay, so page turn never disappears while you
+  mark. At 390 the capsule has 274 px between the chevrons; every short string fits on one line
+  (the longest, "The first word of the range is no longer on this page.", uses the two-line rule
+  below if the font is enlarged). Desktop: centred under the page, at most 420 px. Announced with
+  `aria-live="polite"`.
+- **Transient content, long (F123 with Undo, F127 at 80 characters):** the capsule spans the page
+  column width, wraps to **at most two lines** (13/17, line-clamp 2), and is anchored to the top of
+  the status row, so it **grows downward into the gap above the bottom band and never up into the
+  page**. At 390 it occupies y 692-744; the page ends at 690 and the bottom row starts at 776.
+  These two messages are rare (once after a 30-minute idle, once per load when storage is
+  blocked), so the chevrons yield for their 4 s / 12 s; swipe and the arrow keys still work.
+  Wireframed in `reader-session-newsession.html` and `reader-storage-blocked.html`.
 
 | Message | Capsule | Duration | Source |
 |---|---|---|---|
@@ -154,8 +181,8 @@ current one):
 3. undo-bearing messages, newest wins (F105 "new marks replace the previous toast")
 4. info
 
-While a message is visible on phone, the chevrons are hidden. Swipe and the arrow keys still turn
-pages, and turning a page clears range (F112).
+Turning a page clears range (F112). **Opening the marks sheet dismisses the "Marked" capsule**
+(F117, unchanged behaviour).
 
 **Compound states** (each one is wireframed):
 
@@ -163,12 +190,14 @@ pages, and turning a page clears range (F112).
 |---|---|---|---|
 | idle | `▶ Start recitation ⌄` | folio (+ chevrons) | `reader.html` |
 | idle + popover mark undo (F141) | idle | `Marked · Undo` | `reader-idle-undo.html` |
-| idle + range armed (F114) | idle | `Tap the last word · Cancel` | `reader-idle-range.html` |
+| idle + range armed (F114) | idle | `‹ [Tap the last word · Cancel] ›` | `reader-idle-range.html` |
+| idle + storage blocked (F127) | idle | long capsule, two lines, error tone | `reader-storage-blocked.html` |
 | idle + clear-marks undo 8 s (F143) | idle | `Cleared 3 marks · Undo` | `reader-clear-undo.html` |
 | live | live | folio | `reader-session.html` |
-| live + mark undo | live (count +1) | `Marked ×2 · Undo` | `reader-session-undo.html` |
+| live + mark undo | live (count +1) | `‹ [Marked ×2 · Undo] ›` | `reader-session-undo.html` |
+| live + new session after idle (F123) | live | long capsule with Undo, two lines | `reader-session-newsession.html` |
 | live + range armed (+ pending undo) | live | `Tap the last word · Cancel`. Range outranks undo, as today (F113 "hides routine toast"). When the range completes, its own Undo shows. | `reader-session-range.html` |
-| live + marks sheet open + remove undo (F117) | covered by the sheet on phone; visible on desktop | The sheet has its own status line in its header: `Removed 1 · Undo` | `reader-live-marks.html` |
+| live + marks sheet open + remove undo (F117) | covered by the sheet on phone; visible on desktop | Opening the sheet dismisses the "Marked" capsule. The sheet has its own status line in its header: `Removed one mark (×1 left) · Undo` | `reader-live-marks.html` |
 | live + error | live | error capsule | `reader-session-error.html` |
 
 **Toast homes outside the status line:**
@@ -187,7 +216,7 @@ find the same strings.
 
 | | Phone | Tablet | Desktop |
 |---|---|---|---|
-| Visible control | Chevrons flank the folio in the status line: `‹` (Next, left) and `›` (Prev, right) | Same | Arrow buttons 48 px, centred vertically in each margin, 56 px from the page edge. Left = **Next** (chevron-left), right = **Previous** (F040). The hover target is the full margin height. |
+| Visible control | Chevrons flank the folio in the status line: `‹` (Next, left) and `›` (Prev, right). They stay through short messages. | Same | Arrow buttons 48 px, centred vertically in each margin, 56 px from the page edge. Left = **Next** (chevron-left), right = **Previous** (F040). **No visible captions**; the accessible names "Next page" / "Previous page" stay. The hover target is the full margin height. |
 | Gestures | Swipe (F042) | Swipe | none |
 | Keys | n/a | ArrowLeft/Right (F041, F043) | ArrowLeft/Right |
 | Disabled | at 1 / 604 (F040) | same | same |
@@ -220,8 +249,9 @@ Opened by **Aa** in the reader and **gear** on the tabs. Both open `[data-settin
 at *Reading* (the top). The gear opens it **scrolled to Data** (backup and persistence), because off the
 reader that is what you came for. This fixes the audit fault "backup only at the bottom of reading
 settings". The sheet title changes from "Reading settings" to "Settings", because it now holds more
-than reading. The subtitle "Changes apply as you make them." stays, and the Aa trigger keeps
-`aria-label="Reading settings"`.
+than reading. The sentence "Changes apply as you make them." is **demoted to the sheet's accessible
+description** (`aria-describedby` on the dialog, visually hidden): it stays in the DOM but is no
+longer a visible header line. The Aa trigger keeps `aria-label="Reading settings"`.
 
 **Justification for keeping one sheet:** outside reading options, the app has only two settings
 groups, Appearance (theme) and Data (backup, persistence). A separate Settings screen or tab would
@@ -254,7 +284,7 @@ the palette (F163). New query parameters are additive and optional.
 | `/sessions?id=<uuid>` | Session detail (phone: pushed; desktop: right pane next to the list) | Progress | F009 unchanged |
 | `/sessions?id=nope` | Not-found in the detail region + back link | Progress | F265 |
 | Header "Navigate" menu (F021) | Tab bar | n/a | removed and replaced |
-| Header "Continue recitation" (F025) | Session mini pill (phone: bottom row; tablet and desktop: top band leading) | n/a | `data-live-session-link` moves |
+| Header "Continue recitation" (F025) | Session mini pill (phone: bottom row; tablet and desktop: first item of the top band's **trailing** group) | n/a | `data-live-session-link` moves |
 | Heatmap cell → `/?p=` (F010) | unchanged (now from Mistakes → Map) | | |
 | Mistake row → `/?v=&w=` (F010, F246) | unchanged | | |
 | By surah row → `/mistakes?surah=N` or `/?p=` (F011) | unchanged target. On desktop the left pane selects the surah in place (same URL). | | |
@@ -270,8 +300,9 @@ The Mobbin links are from REFERENCE_BOARD.md. Grids are content grids. Chrome pl
 ### 3.1 Reader, mushaf (`reader.html`, plus states)
 
 **Regions (top to bottom):** top band → page frame → status line → bottom band (phone/tablet).
-Side margins hold the page arrows and, on desktop, the session pill (bottom-right) and the live
-marks sheet (above the pill).
+Side margins hold the page arrows (no captions) and, on desktop, the session pill (bottom-right)
+and the live marks sheet (above the pill). Desktop chrome is four quiet clusters: title capsule,
+tab pill, `[layout][Aa]`, and the pill; the two arrows sit in the margins.
 
 | | 390 | 768 | 1440 |
 |---|---|---|---|
@@ -285,7 +316,7 @@ written as a container query on the free margin, not a fixed width.
 
 **Content order (DOM):**
 1. Tab nav
-2. Top band (title, layout, Aa, search)
+2. Top band (title capsule with search, layout, Aa)
 3. `main[data-layout]`
 4. Page
 5. Status line
@@ -299,8 +330,10 @@ After it, the primary action is the text itself, because marking is a tap on a w
 **Mobile behaviour:**
 - Swipe turns the page.
 - On small phones (height under 740) the page scrolls between the bands. The page region is its
-  own scroll container (`main` scrolls, the bands do not), so nothing scrolls under chrome.
-  `window.scrollY` stays 0, so F006's scroll-to-top check becomes `main.scrollTop === 0`.
+  own scroll container (`main` scrolls, the bands do not). The top band shows the F020 scroll edge
+  once `main` has scrolled more than 4 px (§1.2). `window.scrollY` stays 0, so F006's
+  scroll-to-top check becomes `main.scrollTop === 0`.
+- While a session is live the bottom row is the pill alone (§1.3).
 - At `fontScale` above 1 on phone the page is still width-limited (F047), so the budget holds. In
   the installed PWA it is height-fit (see §0.1).
 
@@ -338,7 +371,9 @@ The gap between verses is 32 px, which replaces the 120 px gap plus rule. A hair
 between surahs. The surah heading (F061) is a compact frame plus a one-line meta row.
 
 **Primary:** read, then tap a word. **Mobile:** the column scrolls between the fixed bands (the top
-band is static, §1.2). The last verse's padding clears the bottom band.
+band is static, §1.2). Once it has scrolled more than 4 px, the column's top edge shows the F020
+scroll edge (hairline); the wireframe is drawn in that state. The last verse's padding clears the
+bottom band.
 
 **References:** Books reader (above). Photos Markup inset glass sheet for the ayah sheet:
 https://mobbin.com/screens/efb9e714-f2a1-4e4f-8129-18f942729576
@@ -478,6 +513,9 @@ Fitness Stack sheet with one pinned primary: https://mobbin.com/screens/1c8828ad
 - **Desktop:** a right inspector, 360 wide, under the top band (same geometry as the ayah sheet).
   At 1440 it sits beside the page without covering it.
 
+**Header:** the title "Settings" and a ✕ circle, nothing else. "Changes apply as you make them." is
+the dialog's `aria-describedby` text, visually hidden.
+
 **Order:**
 1. **Preview card**: an Arabic sample at the current size, script and tint level, showing three
    words tinted at levels 1, 2 and 4.
@@ -535,26 +573,36 @@ placement (thumb reach on phone), the footer hints and the grammar chips change.
    (F222).
 3. **Stat trio**: Sessions, Active days, Mistakes (F222, `data-stat` kept; the Mistakes tile links
    to the Mistakes tab).
-4. **Recitation** card: the calendar (F223-F225), legend, and range label.
-5. **Recent sessions** card:
+4. **Recitation** card: the calendar (F223-F225) with **month labels** above the week columns and
+   **weekday labels** (Mon, Wed, Fri) at the left, the Less/More legend, and a range label that
+   states the weeks actually shown: "Last 20 weeks · 27 Jul – 10 Dec 2026" at 390, "Last 30 weeks ·
+   18 May – 10 Dec 2026" at 768, "Last 53 weeks · 8 Dec 2025 – 10 Dec 2026" at 1440. The calendar
+   carries the same text as its accessible name.
+5. **Recent sessions**: a group header "Recent sessions" with **one** trailing **See all ›** link
+   (→ `/sessions`), then the inset card:
    - An "In progress" row if a session is live.
    - The 5 latest rows.
-   - **See all sessions ›** → `/sessions`.
+   There is no second "See all sessions" button.
 
 | | 390 | 768 | 1440 |
 |---|---|---|---|
 | Columns | 1 | 6-col grid, gutter 24 | 12-col grid, gutter 24, max width 960 |
 | Hero / stats | Hero full width, then 3 stats in a row (3 x 1) | Hero 3 cols + stats 3 cols (stacked) | Hero cols 1-4, stats cols 5-12 (3 tiles) |
-| Calendar | 20 weeks (F223) | 30 weeks | 53 weeks, full 12 cols |
+| Calendar | 20 weeks, 11 px cells, 26 px weekday column (F223) | 30 weeks, 12 px cells | 53 weeks, 13 px cells, full 12 cols |
 | Recent sessions | full | full (6 cols) | one list across all 12 cols (no side widgets) |
 
 **Primary action:** none forced. This is a glance screen. The strongest tap targets are the recent
 session rows and See all.
 
+**Scroll edge (F020):** once the page scrolls more than 4 px, the large title collapses into the
+compact bar on phone and the bar (phone) or top band (desktop) gains the hairline and material.
+Wireframe: `progress-scrolled.html`.
+
 **Empty** (F221): the existing sentence "No sessions yet. Start a recitation from the reader." with a
 **Start recitation** button (→ `/`) in place of the inline link.
 
-**Live:** the mini pill shows in the bottom row (phone) or top band (desktop).
+**Live:** the mini pill shows in the bottom row (phone) or as the first item of the top band's
+trailing group (tablet and desktop).
 
 **References:**
 - https://mobbin.com/screens/efde5767-3eb5-492d-b6a1-427e93f0dfc9
@@ -570,15 +618,17 @@ session rows and See all.
 **Order:**
 1. Large title "Mistakes", subtitle `248 words · 404 mistakes` (F245 summary, `data-summary`
    kept), with search and gear.
-2. Segmented **Words | Map**.
-3. **Filter strip** (sticky under the compact bar):
+2. **One control row** (sticky under the compact bar): `[All · Recurring · 7 days] [filter] [map]`.
    - The segmented chips All, Recurring, 7 days (F243).
-   - A trailing **Sort & filter** circle with a badge for active filters. It opens a menu: Sort
+   - A **Sort & filter** circle with a badge for active filters. It opens a menu: Sort
      (Most repeated / Most recent), Surah, Juz (F244).
+   - A trailing **Map** toggle circle (`aria-pressed="false"` here). It links to `?view=map`.
    - The active filters appear as removable tokens on the next line, plus **Clear filters**
      (F245).
-4. **Groups** by surah (F242): a sticky header with the number, name, glyph and count.
-5. **Rows**, in an inset card:
+   There is no separate Words | Map segmented row, so the first group header lands at y 181 at
+   390 (measured in `mistakes-390.png`; the baseline's first row was at about y 300).
+3. **Groups** by surah (F242): a sticky header with the number, name, glyph and count.
+4. **Rows**, in an inset card:
    - Leading `×8` badge (tint level `data-m`).
    - `3:3` and "last today".
    - Trailing Arabic in context, right-aligned and large.
@@ -590,7 +640,7 @@ session rows and See all.
   - Then the By surah list: surahs with mistakes, with a count and a bar, plus a "Show all 114"
     toggle (F227).
   - Selecting a row filters the list in place (`?surah=N`, F008/F011).
-- **Right pane**, max 720: the filter strip and the list.
+- **Right pane**, max 720: the control row and the list.
 - On desktop the Surah filter lives in the left pane, so the menu holds only Sort and Juz.
 
 | | 390 | 768 | 1440 |
@@ -611,18 +661,25 @@ a **Start recitation** button in place of the inline link. **Filtered empty**:
 
 **Order:**
 1. Title block (as in Words).
-2. Segmented **Words | Map** (Map selected, `?view=map`).
+2. **The same control row, in its map state:** `[Pages · Juz · Surahs] [map]`. The unit segmented
+   (`aria-label="Heatmap unit"`, F226) takes the place of the All/Recurring/7 days chips, because
+   those filters never applied to the heatmap. The Map toggle is **pressed** (`aria-pressed="true"`,
+   `?view=map`); pressing it again returns to Words. The filter circle is hidden in this state.
 3. **"Across the Quran"** card:
-   - Unit segmented Pages, Juz, Surahs (`aria-label="Heatmap unit"`, F226).
-   - Legend.
-   - Cell grid. Cells link to the reader.
+   - Header: the title, "604 pages", and the legend **with swatches**: `Fewer ▢ ▢ ▢ ▢ More`
+     (F226's Fewer/More, not bare numbers).
+   - Cell grid with a **juz marker column** at the left of every row. At 20 columns one row is one
+     juz, so each row is labelled "Juz N" (the juz whose first page falls in that row, from the
+     Madani page table: 1, 22, 42 … 582). At 40 columns each row holds two juz and is labelled
+     "Juz 1·2" and so on. In the Juz and Surahs units the cells are already labelled by unit.
+   - Cells link to the reader.
 4. **"By surah"** card (phone/tablet only; on desktop the left pane is the By surah list): rows link
    to Words filtered (`/mistakes?surah=N`) or to the reader page (F011). Show-all toggle and empty
    line (F227).
 
 | | 390 | 768 | 1440 |
 |---|---|---|---|
-| Grid | Pages: 20 cols, so one row is about one juz | 40 cols (two juz per row) | Right pane, 40 cols at max 720 (16 rows, fits without a long scroll) |
+| Grid | Pages: 34 px marker column + 20 cols, one juz per row (31 rows) | 52 px marker column + 40 cols, two juz per row | Right pane, 52 px marker column + 40 cols at max 720 (16 rows, fits without a long scroll) |
 
 **References:**
 - https://mobbin.com/screens/f6471b67-8921-4d71-826b-476849a1ec61
@@ -644,18 +701,20 @@ This is a pushed list under Progress.
   shown in secondary weight. A label or range is shown in primary weight.
 - Trailing: `5 mistakes` and `8 min`, then a chevron.
 
-**Desktop (>= 1024): split view.** List pane 380 plus the detail pane (max 720).
-- `?id=` selects a row. On phone it is a pushed full screen.
-- With no `?id` the detail pane shows a quiet placeholder, "Select a session". It does not
-  auto-select a row, so `/sessions` keeps meaning "the list" and F009 is unchanged.
+**Without `?id` the list stands alone at every width**, centred like Progress (max 720 on desktop).
+There is no empty detail pane and no "Select a session" placeholder.
+
+**With `?id` on desktop (>= 1024): split view.** List pane 380 plus the detail pane (max 720); see
+§3.14. On phone `?id` is a pushed full screen. `/sessions` keeps meaning "the list", so F009 is
+unchanged.
 
 **Empty** (F262): the existing sentence "No sessions yet. Start a recitation from the reader." with a
 **Start recitation** button in place of the inline link.
 
 | | 390 | 768 | 1440 |
 |---|---|---|---|
-| Columns | 1, full width minus 16 + 16 | 1, max 640 | 2 panes: list 380 + gutter 24 + detail (max 720) |
-| Rows | inset cards per month | same | same, in the list pane (sticky) |
+| Columns | 1, full width minus 16 + 16 | 1, max 640 | 1, centred, max 720 (no `?id`); 2 panes 380 + 24 + detail max 720 (with `?id`) |
+| Rows | inset cards per month | same | same |
 
 **References:**
 - https://mobbin.com/screens/d6bcfb19-d452-4cba-a684-af0d92de9387
@@ -728,25 +787,25 @@ behaviour). **✎** check-script selector or text expectation needs updating.
 | F009 | `/sessions?id=` → pushed detail (phone) / right pane (desktop) | → |
 | F010 | Heatmap cells (now Mistakes → Map) and mistake rows deep-link to reader | → |
 | F011 | By surah rows (now Mistakes Map card / desktop left pane) link targets unchanged | → |
-| F020 | Top band: sticky, safe-area padded, static. Border-on-scroll dropped, because nothing scrolls under the band (page scrolls in its own container). | → |
+| F020 | Top band: sticky, safe-area padded, static. Border-on-scroll **moved to the scroll container**: after more than 4 px of scroll the band (tabs, pushed views, phone mushaf under 740 px) or the verse column's top edge gains the hairline and material; `data-scroll-edge="on"`. Absent only where nothing can scroll (mushaf that fits). | → ✎ |
 | F021 | Navigate menu → tab bar (`aria-current` kept) | → ✎ |
 | F022 | Reader title capsule, top-left; opens palette; "· Page N" in verses (copy unchanged) | = |
-| F023 | Layout control: segmented on tablet/desktop, one-tap circle on phone | = |
-| F024 | Aa circle in reader; gear on tabs; Search ⌘K top-right on desktop, search circle on tab headers, title capsule on phone reader | → ✎ |
+| F023 | Layout control: two icon-only buttons with `aria-pressed` ("Mushaf layout", "Verse by verse layout") from `sm`; one cycling button on phone; reader only | = |
+| F024 | Aa circle in reader; gear on tabs. Search: in the reader the title capsule is the search button at every width and carries the `⌘K` kbd from `lg`; on tab screens the search circle (phone) or Search ⌘K capsule (desktop) | → ✎ |
 | F025 | Live session: mini pill (phone bottom row) or capsule in the top band's trailing group (tablet/desktop), on every non-reader route including pushed views, `data-live-session-link` | → |
 | F026 | Providers unchanged; Toaster bottom-centre off-reader + status-line renderer on reader | → |
 | F027 | Metadata | = |
 | F030 | Mushaf page frame | = |
 | F031 | Line justification | = |
 | F032 | Column height = viewport − top band − status line − 16 | = |
-| F033 | Folio in status line centre | = |
+| F033 | Folio in status line centre; only the folio yields to a short message | = |
 | F034 | Skeleton inside page frame | = |
 | F035 | Neighbour prefetch | = |
 | F036 | Script Uthmani (settings Reading) | = |
 | F037 | Tajweed + note (settings Reading) | = |
 | F038 | IndoPak | = |
 | F039 | RTL containers, LTR chrome | = |
-| F040 | Prev/next: status-line chevrons (phone/tablet), margin arrows (desktop); disabled ends; sr-only live | → ✎ |
+| F040 | Prev/next: status-line chevrons (phone/tablet) that stay through short messages; caption-free margin arrows (desktop) named "Next page" / "Previous page"; disabled ends; sr-only live | → ✎ |
 | F041 | Arrow keys | = |
 | F042 | Swipe | = |
 | F043 | Rapid steps | = |
@@ -781,17 +840,17 @@ behaviour). **✎** check-script selector or text expectation needs updating.
 | F114 | Range outside session (idle + range state) | = |
 | F115 | Context menu suppressed | = |
 | F116 | Keyboard marking | = |
-| F117 | Live marks sheet (expanded pill), remove with `− 1`, its own undo line, Finish mirrored | → ✎ |
+| F117 | Live marks sheet (expanded pill), remove with `−`, its own undo line, Finish mirrored; Esc closes; row tap jumps; **opening it dismisses the "Marked" capsule** | → ✎ |
 | F118 | Finish in pill (and marks sheet header) | = |
 | F119 | Summary sheet/card; Mistakes hero; Done primary; View session text button | → |
 | F120 | Trivial: Keep / Discard | = |
 | F121 | Page tracking | = |
 | F122 | Idle-timeout message in status line (reader) / toast (elsewhere) | → |
-| F123 | New-session message in status line | → |
+| F123 | New-session message in status line: long capsule with Undo, column width, two lines max, grows downward | → |
 | F124 | Startup reconcile | = |
 | F125 | Closed-session message in status line | → |
 | F126 | Save failure in status line (error tone) / toast elsewhere | → |
-| F127 | Storage blocked 12 s in status line (reader) / toast elsewhere, id kept | → |
+| F127 | Storage blocked 12 s in status line (reader): long capsule, two lines max, grows downward; toast elsewhere; id kept | → |
 | F128 | In-session outline | = |
 | F140 | Word popover with pointer, compact header | = |
 | F141 | Mark mistake (primary capsule), undo in status line | → |
@@ -808,7 +867,7 @@ behaviour). **✎** check-script selector or text expectation needs updating.
 | F095 | Close behaviour | = |
 | F160 | Ctrl/Cmd+K | = |
 | F161 | "/" | = |
-| F162 | Openers: title capsule, search circle on tabs, Search ⌘K on desktop | → |
+| F162 | Openers: title capsule (reader, all widths), search circle (tabs, phone), Search ⌘K capsule (tabs, desktop), `/` and ⌘K | → |
 | F163 | Groups unchanged, grammar chips added on empty | + |
 | F164 | Grammar | = |
 | F165 | No match | = |
@@ -816,7 +875,7 @@ behaviour). **✎** check-script selector or text expectation needs updating.
 | F167 | Actions | = |
 | F168 | Surah → `/?v=N:1` | = |
 | F169 | Placement: phone bottom-anchored; desktop 18vh, 560 | → ✎ |
-| F180 | Settings sheet (drawer < 768, right inspector ≥ 768), opened by Aa or gear | → |
+| F180 | Settings sheet (drawer < 768, right inspector ≥ 768), opened by Aa or gear; title "Settings", "Changes apply as you make them." as the accessible description (visually hidden) | → |
 | F181 | Script segmented in Reading group | = |
 | F182 | Layout segmented in Reading group | = |
 | F183 | Text size + preview card (now shows script and tint too) | = |
@@ -841,21 +900,21 @@ behaviour). **✎** check-script selector or text expectation needs updating.
 | F220 | Progress skeleton | = |
 | F221 | Progress empty: sentence + Start recitation button | → |
 | F222 | Hero (Current streak, Longest streak) + stat trio (Sessions, Active days, Mistakes); all 5 values, labels and `data-stat` keys kept | → |
-| F223 | Calendar card | = |
+| F223 | Calendar card: 53 weeks (20 phone, 30 tablet), month labels above columns, Mon/Wed/Fri weekday labels, Less/More legend, range label stating the weeks shown | = |
 | F224 | Calendar keyboard | = |
 | F225 | Calendar tooltip | = |
-| F226 | Quran heatmap → Mistakes → Map (`?view=map`) | → ✎ |
+| F226 | Quran heatmap → Mistakes → Map (`?view=map`, pressed Map toggle); unit segmented in the control row; juz marker per row; Fewer/More swatch legend | → ✎ |
 | F227 | By surah → Mistakes Map card / desktop left pane | → ✎ |
 | F228 | Progress order now: Hero+stats, Recitation, Recent sessions. The former sections 3-4 live in Mistakes → Map | → ✎ |
 | F240 | Mistakes skeleton | = |
 | F241 | Mistakes empty: sentence + button | → |
 | F242 | Groups with sticky headers; rows | = |
-| F243 | Chips | = |
+| F243 | Chips, in the single control row `[chips][filter][map]` | = |
 | F244 | Sort/Surah/Juz in a menu (desktop Surah = left pane) | → ✎ |
 | F245 | Summary as large-title subtitle; filter tokens + Clear filters | → |
 | F246 | Row → word | = |
 | F247 | Surah text retry | = |
-| F260 | Sessions list (pushed), In progress card | → |
+| F260 | Sessions list (pushed), In progress card; without `?id` the list stands alone, centred | → |
 | F261 | Rows with chevron | = |
 | F262 | Sessions skeleton/empty | = |
 | F263 | Detail stats tiles, mistakes list | = |
@@ -912,7 +971,10 @@ its selector, text and accessible name.
 - **`mushaf.cjs`**: unchanged (`Try again`).
 - **`scripts/smoke.cjs`**: unchanged. It waits for `[data-reader-ready]` / `[data-screen-ready]` on
   each route, and every old route still resolves.
-- **Inventory verify steps only (no script checks these):** F006 "page turn scrolls to top" should
+- **Inventory verify steps only (no script checks these):** F020 reads `data-scroll-edge` on the
+  band after scrolling Progress (or verses) by 200 px, not the reader's header colour; F024's `⌘K`
+  kbd is inside the title capsule at 1440; F023's "Verse by verse layout" button keeps its name.
+  Also: F006 "page turn scrolls to top" should
   read the reader's scroll container (`main.scrollTop`) rather than `window.scrollY`; F021's
   `[aria-label="Navigate"]` header menu is replaced by `nav[aria-label="Main"]`. "Next page" and
   "Previous page" stay the arrows' names.
@@ -929,26 +991,27 @@ its selector, text and accessible name.
 3. **The status line replaces toasts on the reader.** All reader feedback sits under the page
    (Undo, range, errors). This removes the toast over ayat at 1440, but it is a custom toast home:
    sonner on its own cannot do it.
-4. **The phone tab bar collapses to a circle during a live session**, so Progress and Mistakes are
-   one extra tap away mid-recitation. In return the pill gets the full row, which mid-session is the
-   right trade.
-5. **Desktop split views** on Mistakes (surah pane) and Sessions (list and detail). These use the
-   1440 width, but they are new layouts to build and test.
+4. **No tab bar on the phone while you recite.** The live pill takes the whole row and shows its
+   scope in full; Progress and Mistakes are reachable through the title capsule's palette, and the
+   tab bar returns on Finish. (Gate 1 item 4.)
+5. **Desktop split views** on Mistakes (surah pane) and Session detail (list and detail, only when
+   `?id` is set). These are new layouts to build and test.
 6. **Copy changes, the complete list.** Visible labels that change: the phone pill shows "Start"
    (accessible name stays "Start recitation"); the settings sheet title "Reading settings" becomes
-   "Settings" (subtitle and the Aa button's name kept); "Delete session…" moves into a ⋯ menu; an
-   unlabelled session's title placeholder shows its scope with a pencil instead of "Add a label";
-   "See all sessions"; "Select a session" (desktop placeholder); the palette grammar chips; empty
-   states gain a **Start recitation** button. Everything else, including every toast text and every
+   "Settings" and the subtitle becomes a visually hidden description (the Aa button's name kept);
+   "Delete session…" moves into a ⋯ menu; an unlabelled session's title placeholder shows its scope
+   with a pencil instead of "Add a label"; the palette grammar chips; empty states gain a **Start
+   recitation** button; the calendar range reads "Last N weeks · …"; the layout control loses its
+   words (icons with the same accessible names). Everything else, including every toast text and every
    id and data attribute, is unchanged.
-7. **Phone chevrons yield to messages.** While a status message (Undo, range hint, error) is shown,
-   the phone's `‹ ٥٠ ›` chevrons are replaced by it, so page turn is swipe-only for those seconds.
-8. **No search button in the phone reader.** The title capsule ("Juz 3 · Page 50") is the search
-   and jump entry; the desktop keeps a separate search circle.
+7. **Long status messages take the column.** Short messages sit between the chevrons; only F123
+   and F127, which are rare, span the column for their 4 s / 12 s and wrap to two lines downward.
+8. **One search door in the reader.** The title capsule is search at every width (with ⌘K on
+   desktop); there is no separate reader Search button.
 9. **Installed-PWA phone page is height-fit**, about 4% smaller than the width fit, so all bands fit
    without overlapping the ayat.
-10. **The top band is static.** Hide-on-read was considered and cut; F020's border-on-scroll is
-   dropped because the page scrolls in its own container under a fixed band.
+10. **The top band is static.** Hide-on-read was considered and cut. F020's border-on-scroll is
+   kept on whichever container scrolls under chrome (Gate 1 item 1).
 
 ---
 
@@ -962,10 +1025,10 @@ Each file is responsive: open it at 390 and 1440. Files:
 | Screen | File |
 |---|---|
 | Reader idle | `reader.html` |
-| Reader idle + popover undo / + range / + clear undo | `reader-idle-undo.html`, `reader-idle-range.html`, `reader-clear-undo.html` |
-| Reader live / + undo / + range / + error | `reader-session.html`, `reader-session-undo.html`, `reader-session-range.html`, `reader-session-error.html` |
+| Reader idle + popover undo / + range / + clear undo / + storage blocked (long) | `reader-idle-undo.html`, `reader-idle-range.html`, `reader-clear-undo.html`, `reader-storage-blocked.html` |
+| Reader live / + undo / + range / + error / + new session (long) | `reader-session.html`, `reader-session-undo.html`, `reader-session-range.html`, `reader-session-error.html`, `reader-session-newsession.html` |
 | Live marks sheet | `reader-live-marks.html` |
-| Verse by verse | `reader-verses.html` |
+| Verse by verse (scrolled, scroll edge) | `reader-verses.html` |
 | Reader loading / error | `reader-loading.html`, `reader-error.html` |
 | Word popover | `word-popover.html` |
 | Ayah sheet | `ayah-sheet.html` |
@@ -973,13 +1036,39 @@ Each file is responsive: open it at 390 and 1440. Files:
 | Session summary / trivial | `session-summary.html`, `session-summary-trivial.html` |
 | Settings top / data | `settings.html`, `settings-data.html` |
 | Jump palette empty / query | `jump-palette.html`, `jump-palette-query.html` |
-| Progress / live / empty | `progress.html`, `progress-live.html`, `progress-empty.html` |
+| Progress / live / empty / scrolled (scroll edge) | `progress.html`, `progress-live.html`, `progress-empty.html`, `progress-scrolled.html` |
 | Mistakes words / map / empty | `mistakes.html`, `mistakes-map.html`, `mistakes-empty.html` |
 | Sessions / empty / detail | `sessions.html`, `sessions-empty.html`, `session-detail.html` |
 | Confirm dialogs | `confirm-clear-marks.html`, `confirm-delete-session.html`, `confirm-import.html` |
+
+Every screenshot is listed with its notes in `redesign-screens/wireframes/INDEX.md` (generated by
+`build.cjs`).
 
 Notes:
 - `sessions.html` is drawn in the live state (to show the trailing "Continue recitation" capsule);
   `sessions-empty.html` and `session-detail.html` are idle.
 - The `1024-1279` rule (pill drops into a bottom band, §3.1) is written but not wireframed: the
   checks run at 390, 768 and 1440 only.
+
+---
+
+## 7. Gate 1 response
+
+The CEO vetoed Gate 1 with eight required changes (`redesign-screens/GATE1.md`). The approved parts
+are untouched: three tabs, Sessions under Progress, the heatmap on `/mistakes?view=map`, the status
+line, and the visible "Settings" title. Each item and what changed:
+
+| # | Required change | What changed | Where |
+|---|---|---|---|
+| 1 | Restore F020 border-on-scroll | Kept and moved to the scroll container: tab screens, pushed views, the verse column and the phone mushaf under 740 px show a hairline plus material after 4 px of scroll (`data-scroll-edge`). Absent only where nothing scrolls. The F020 row now reads "moved to the scroll container". | §1.2, §3.1, §3.2, §3.10, §4 F020, §4.1; `progress-scrolled.html`, `reader-verses.html` |
+| 2 | Calendar month and weekday labels (F223), true range | Month labels above the week columns, Mon/Wed/Fri at the left, and a range label for the weeks shown ("Last 20 weeks · 27 Jul – 10 Dec 2026" at 390; 30 and 53 weeks at 768 and 1440). | §3.10, §4 F223; `progress*.html` |
+| 3 | Mistakes: one control row, Map as a toggle, juz markers, swatches | The Words / Map segmented row is gone. One row `[All · Recurring · 7 days][filter][map]`; Map is a trailing toggle that keeps `?view=map` and is pressed in the map view, where the row carries the unit `[Pages · Juz · Surahs]`. The first group header lands at y 181 at 390. The map has a juz marker on every row and a Fewer/More swatch legend. | §3.11, §3.12, §4 F226/F243; `mistakes.html`, `mistakes-map.html` |
+| 4 | Phone live pill: no folded tab circle, no truncation | The circle is cut. While live the pill takes the whole row; Progress and Mistakes are in the title capsule's palette (Pages) and the tab bar returns on Finish. The scope shows in full ("Free recitation"), or is dropped, never cut. | §1.3, §3.1, §5 item 4; `reader-session*.html` |
+| 5 | Status line: page turn must not vanish | Short capsules sit between the chevrons (`‹ [Marked ×2 · Undo] ›`); only the folio yields. F123 and F127 take the column width, wrap to two lines at most and grow downward into the band gap (y 692-744 at 390; the page ends at 690, the bottom row starts at 776). | §1.4, §1.5, §4 F033/F040/F123/F127; `reader-session-undo.html`, `reader-session-range.html`, `reader-session-newsession.html`, `reader-storage-blocked.html` |
+| 6 | Calmer desktop reader | Arrow captions removed (accessible names kept). The layout control is two icon-only buttons with `aria-pressed`. Search is folded into the title capsule with the `⌘K` kbd inside; the trailing group is `[layout][Aa]`. | §1.2, §1.5, §3.1, §4 F023/F024/F040/F162; `reader*.html` |
+| 7 | No void and no duplicate at 1440 | `/sessions` without `?id` shows the list alone, centred (max 720); the split opens only with `?id`. Progress keeps only the "See all ›" header link; the "See all sessions" button is cut. | §3.10, §3.13, §4 F260; `sessions.html`, `progress*.html` |
+| 8 | Housekeeping | F025 is the trailing group everywhere (§2 fixed). F117's "opening the marks sheet dismisses the Marked capsule" restored in §1.4 and §4. F020 and F223 rows updated. `redesign-screens/wireframes/INDEX.md` added (generated). The settings subtitle is the sheet's visually hidden accessible description. | §1.4, §1.8, §2, §3.8, §4; `settings.html`, `settings-data.html`, `INDEX.md` |
+
+All 36 wireframes were rebuilt and reshot at 390 and 1440 (and checked at 768): no chrome over
+ayat, no horizontal overflow.
+
