@@ -76,16 +76,17 @@ export const DIPS = [
 // volume = level / source peak (levels are "start values against measured peaks", DESIGN §3)
 // ---------------------------------------------------------------------------------------------
 /** Output audio offset of this render pipeline (Remotion 4.0.484, AAC 48 kHz mp4), in frames.
- *  Measured on out/hifz-reader-promo.mp4: the 11 impulsive cues (switch-tap, click, light,
- *  page-turn) peak 1.24–1.33 f after `from + lag` (median 1.26), so 1.28 is kept. */
+ *  Measured on out/hifz-reader-promo.mp4: 10 of the 11 impulsive cues (switch-tap, click, light,
+ *  page-turn) peak 1.24–1.33 f after `from + lag` (median 1.26), so 1.28 is kept. The outlier,
+ *  'Start recitation' at 1.77 f, is excluded (half a frame, inaudible). */
 export const OUTPUT_AUDIO_OFFSET_F = 1.28;
 
 /** Measured per file (48 kHz decode): peak in dBFS, peak lag in frames from file start. */
 export const SOURCE = {
   'paper-slide.mp3': { peakDb: -0.7, lagF: 10.7 },
-  'paper-move-quick.mp3': { peakDb: -7.5, lagF: 12.7 },
-  'paper-page-turn.mp3': { peakDb: -3.9, lagF: 4.3 },
-  'pencil-write-short-gain.mp3': { peakDb: -0.8, lagF: 0.2 }, // +19.6 dB copy (source peaks at about -20 dB); sustained scratch: align its onset
+  'paper-move-quick.mp3': { peakDb: -1.5, lagF: 12.7 },
+  'paper-page-turn.mp3': { peakDb: -3.4, lagF: 4.3 },
+  'pencil-write-short-gain.mp3': { peakDb: -3.8, lagF: 0.2 }, // +19.6 dB copy (source peaks at about -20 dB); sustained scratch: align its onset
   'switch-tap.mp3': { peakDb: -0.6, lagF: 0.1 },
   'switch-light.mp3': { peakDb: -10.8, lagF: 1.9 },
   'switch-click-quick.mp3': { peakDb: -0.1, lagF: 0.4 },

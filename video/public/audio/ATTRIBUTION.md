@@ -14,14 +14,14 @@ Six files are copied unchanged from the video-shotcraft skill library
 | `switch-light.mp3` | `sfx/ui/` | Light switch sound | https://assets.mixkit.co/active_storage/sfx/2579/2579-preview.mp3 |
 | `switch-click-quick.mp3` | `sfx/ui/` | Quick switch click | https://assets.mixkit.co/active_storage/sfx/2582/2582-preview.mp3 |
 
-Measured (48 kHz mono decode): peak level and peak lag after the file start, used by `src/timeline.ts`.
+Measured (48 kHz stereo decode, highest sample of either channel): peak level and peak lag after the file start, used by `src/timeline.ts`.
 
 | File | Length | Peak | Peak lag |
 |---|---|---|---|
 | paper-slide | 1.09 s | -0.7 dB | 10.7 f |
-| paper-move-quick | 0.90 s | -7.5 dB | 12.7 f |
-| paper-page-turn | 0.45 s | -3.9 dB | 4.3 f |
-| pencil-write-short-gain | 0.97 s | -0.8 dB | onset 0.2 f (sustained scratch; peak at 13.2 f) |
+| paper-move-quick | 0.90 s | -1.5 dB | 12.7 f |
+| paper-page-turn | 0.45 s | -3.4 dB | 4.3 f |
+| pencil-write-short-gain | 0.97 s | -3.8 dB | onset 0.2 f (sustained scratch; peak at 13.2 f) |
 | switch-tap | 1.11 s | -0.6 dB | 0.1 f |
 | switch-light | 0.17 s | -10.8 dB | 1.9 f |
 | switch-click-quick | 1.04 s | -0.1 dB | 0.4 f |

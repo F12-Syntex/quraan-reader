@@ -481,12 +481,14 @@ reason is given so the final review can check it.
 | Pins `mushaf + 0`, `remember + 20`, `verses + 44 / + 78`, `review + 46` | `mushaf + 4`, `remember + 22`, `verses + 50 / + 84`, `review + 52` | Peaks aligned to the moment that reads as the event: page fully in, fastest point of the sweep, verse block at full opacity, the cut itself. `paper-slide` and `paper-move-quick` have their quiet first 8 f trimmed (`trimBefore`). |
 | Explicit `durationInFrames` | Kept; samples longer than their slot fade over its last 4 f | Avoids clicks from hard cuts. |
 | Output names `promo.mp4`, `promo-silent.mp4` | `out/hifz-reader-promo.mp4`, `out/hifz-reader-promo-silent.mp4` (`--props=props-silent.json`, `{"sfx": false}`) | Names the product. |
+| Peaks "measured" | Peaks re-measured on a stereo decode (highest sample of either channel); the first table mixed mono and stereo readings, which left `paper-move-quick` 6 dB hot and the pencil 3 dB quiet. Every cue now lands within 0.5 dB of `20·log10(level)` on the render. | Levels are what DESIGN §3 specifies. |
 | Every file auditioned | Levels and peak alignment were measured on the render; the foley could not be listened to in this environment | Listen before publishing; the silent version is always valid. |
 
 ### Render
 
 - `remotion.config.ts` sets `setColorSpace('bt709')`: the default render was tagged BT.601
-  (`bt470bg`) and the paper decoded as (247, 241, 234) instead of `#f7f3ea`.
+  (`bt470bg`); HD video should carry BT.709. Decoded paper reads (248, 241, 234) against
+  `#f7f3ea` (247, 243, 234), within 2 levels.
 - Concurrency 3 and a 120 s delay-render timeout: with the 2x/4x textures, concurrency 4 timed
   out loading the bundled font in one tab.
 - QA: `npm run check:captions` sweeps every camera frame (Arabic column left edge ≥ 700 px,
