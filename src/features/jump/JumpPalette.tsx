@@ -159,9 +159,18 @@ export function JumpPalette(): React.JSX.Element {
                 value={r.id}
                 onSelect={() => run(r)}
                 icon={iconFor(r)}
-                title={r.label}
-                // phones keep rows to one clean line: the hint only where it is the answer (Go to)
-                detail={wide || r.group === 'Go to' ? r.hint : undefined}
+                // wide: the hint trails the title on one line; phones put it on a second line
+                title={
+                  wide || !r.hint ? (
+                    r.label
+                  ) : (
+                    <>
+                      <span className="block truncate">{r.label}</span>
+                      <span className="block truncate text-footnote text-label-secondary">{r.hint}</span>
+                    </>
+                  )
+                }
+                detail={wide ? r.hint : undefined}
                 hint={
                   r.arabic ? (
                     <span dir="rtl" lang="ar" translate="no" className="font-uthmani text-title-3 leading-none">
