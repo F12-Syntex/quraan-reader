@@ -82,16 +82,18 @@ function useModalOpen(): boolean {
  * Toast homes (LAYOUT_PLAN §1.4). Off the reader: the glass capsule above the bottom row (phone) or
  * bottom-centre (desktop). While a modal sheet or dialog is open: top-centre over the dimmed backdrop. On
  * the reader, memorise feedback lives in the status line and never goes through sonner; the other
- * toasts there (F127 storage, backup results) sit top-centre just under the top band, clear of the
- * status line and the session pill.
+ * toasts there (F127 storage, backup results) sit top-centre within the top band, clear of the
+ * paper, the status line and the session pill.
  */
 function ShellToaster(): React.JSX.Element {
   const route = useRoute();
   const overlay = useModalOpen();
   const wide = useMediaQuery('(min-width: 768px)');
   if (route === '/' && !overlay) {
-    const below = `calc(${wide ? 72 : 68}px + env(safe-area-inset-top))`;
-    return <GlassToaster placement="top" offset={below} mobileOffset={below} />;
+    // Inside the top band's own height, over chrome (the tab pill or the title row) for its few
+    // seconds: anywhere lower would sit on the paper, and no toast is ever drawn over ayat (§0.1).
+    const inBand = `calc(${wide ? 10 : 8}px + env(safe-area-inset-top))`;
+    return <GlassToaster placement="top" offset={inBand} mobileOffset={inBand} />;
   }
   return <GlassToaster placement={overlay ? 'top' : 'bottom'} />;
 }

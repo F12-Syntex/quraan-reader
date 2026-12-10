@@ -4,12 +4,12 @@ import { useEffect, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { ArrowDownToLine, ArrowUpFromLine, ShieldAlert, ShieldCheck } from 'lucide-react';
 import { toast } from 'sonner';
-import { ConfirmDialog } from '@/components/system/ConfirmDialog';
 import { GlassButton } from '@/components/system/GlassButton';
 import { ListButtonRow, ListSection, RowIcon } from '@/components/system/GroupedList';
 import { requestPersistence } from '@/lib/db/actions';
 import { BackupError, downloadBackup, importBackup, parseBackupReport, previewImport, type BackupFile } from '@/lib/db/backup';
 import { db } from '@/lib/db/schema';
+import { ImportConfirm } from './ImportConfirm';
 
 const MAX_BYTES = 50 * 1024 * 1024;
 
@@ -261,7 +261,7 @@ export function BackupSection(): React.JSX.Element {
         onChange={onPick}
       />
 
-      <ConfirmDialog
+      <ImportConfirm
         open={pending !== null}
         onOpenChange={(open) => {
           if (!open && !importing) setPending(null);
@@ -277,15 +277,8 @@ export function BackupSection(): React.JSX.Element {
             {nRejected > 0 && ` ${plural(nRejected, 'damaged entry', 'damaged entries')} cannot be read and will be left out.`}
           </>
         }
-        confirmLabel="Merge"
         pending={importing}
-        onConfirm={(e) => {
-          // keep the alert open (busy) until the transaction settles
-          e.preventDefault();
-          void onConfirm();
-        }}
-        data={{ 'data-import-confirm': true }}
-        confirmData={{ 'data-import-merge': true }}
+        onConfirm={() => void onConfirm()}
       />
     </>
   );

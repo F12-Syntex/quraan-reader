@@ -11,7 +11,7 @@
  *  (`PhoneTabBar`, composed there), not here.
  *
  *  Other routes. From 768 px: a 64 px top band, [back capsule slot][tab pill][mini pill · Search ⌘K ·
- *  gear]. Phone: the floating bottom row [tab bar][mini pill]; the screens' TabHeader carries the
+ *  gear] (compact forms below 1440 / 1280 px, see TabTopBand). Phone: the floating bottom row [tab bar][mini pill]; the screens' TabHeader carries the
  *  title, search and gear.
  *
  *  Every band exposes `data-scroll-edge="on|off"` (F020): it takes the glass bar material and its
@@ -29,7 +29,7 @@ import { useSettings } from '@/lib/store/settings';
 import { useUi } from '@/lib/store/ui';
 import { cn } from '@/lib/utils';
 import { setBandLeadingSlot } from './band-slot';
-import { AaButton, GearButton, SearchCapsule } from './ChromeButtons';
+import { AaButton, GearButton, SearchCapsule, SearchCircle } from './ChromeButtons';
 import { DesktopTabBar, PhoneTabBar, useLiveSession, useRoute } from './ShellTabBar';
 import { useShellScrollEdge } from './useShellScrollEdge';
 
@@ -78,19 +78,32 @@ export function ReaderTopBand(): React.JSX.Element {
   );
 }
 
-/** Tablet and desktop band on the tabs and pushed views. */
+/**
+ * Tablet and desktop band on the tabs and pushed views. The trailing group gives way before it can
+ * reach the tab pill: "Continue recitation" in words only from 1440 px, the Search ⌘K capsule from
+ * 1280 px (a search circle below), and under 1024 px the side columns size to their content and the
+ * pill centres in what is left, so a back capsule, the mini pill, search and gear all fit at 768.
+ */
 function TabTopBand(): React.JSX.Element {
   const edge = useShellScrollEdge(false);
   const live = useLiveSession();
+  const desktop = useMediaQuery('(min-width: 1024px)');
+  const roomy = useMediaQuery('(min-width: 1280px)');
+  const wideLive = useMediaQuery('(min-width: 1440px)');
   return (
     <header data-top-band="tabs" data-scroll-edge={edge ? 'on' : 'off'} className={cn(BAND, edge && 'glass-bar')}>
-      <div className="grid h-16 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 px-6">
-        <DesktopTabBar className="col-start-2 row-start-1" />
+      <div
+        className={cn(
+          'grid h-16 items-center gap-3 px-6',
+          desktop ? 'grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]' : 'grid-cols-[auto_minmax(0,1fr)_auto]',
+        )}
+      >
+        <DesktopTabBar className="col-start-2 row-start-1 justify-self-center" />
         {/* TabHeader portals a pushed view's back capsule here. */}
         <div ref={setBandLeadingSlot} data-band-leading className="col-start-1 row-start-1 flex min-w-0 items-center justify-start" />
         <div className="col-start-3 row-start-1 flex min-w-0 items-center justify-end gap-2">
-          {live && <MiniPill elapsed={live.elapsed} count={live.count} wide />}
-          <SearchCapsule />
+          {live && <MiniPill elapsed={live.elapsed} count={live.count} wide={wideLive} />}
+          {roomy ? <SearchCapsule /> : <SearchCircle />}
           <GearButton />
         </div>
       </div>
