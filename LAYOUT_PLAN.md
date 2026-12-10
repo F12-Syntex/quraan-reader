@@ -321,7 +321,10 @@ After it, the primary action is the text itself, because marking is a tap on a w
 
 **Regions:** same bands. The page frame becomes a scrolling column of verse blocks.
 
-**Grid:** one column, max width 640 (1440), 600 (768), full width minus 16 + 16 (390).
+| | 390 | 768 | 1440 |
+|---|---|---|---|
+| Columns | 1, full width minus 16 + 16 | 1, max 600, centred | 1, max 640, centred; arrows in the margins as in mushaf |
+| Verse gap | 32 | 32 | 32 |
 
 **Verse block, restructured:**
 1. Arabic, right-aligned, full width.
@@ -334,9 +337,8 @@ After it, the primary action is the text itself, because marking is a tap on a w
 The gap between verses is 32 px, which replaces the 120 px gap plus rule. A hairline appears only
 between surahs. The surah heading (F061) is a compact frame plus a one-line meta row.
 
-**Primary:** read, then tap a word. **Mobile:** the scroll sits between the bands. On scroll-down the
-top band hides and the phone tab bar minimises (the live pill stays). The last verse's padding
-clears the bottom band.
+**Primary:** read, then tap a word. **Mobile:** the column scrolls between the fixed bands (the top
+band is static, §1.2). The last verse's padding clears the bottom band.
 
 **References:** Books reader (above). Photos Markup inset glass sheet for the ayah sheet:
 https://mobbin.com/screens/efb9e714-f2a1-4e4f-8129-18f942729576
@@ -360,8 +362,14 @@ https://mobbin.com/screens/efb9e714-f2a1-4e4f-8129-18f942729576
 already uses one. Only its interior changes: the word leads, there is a pointer, and the actions are
 regrouped.
 
-**References:** a popover anchored to a word, as in the Liquid Glass Hover Card (21st) and Photos
-Markup (above).
+| | 390 | 768 | 1440 |
+|---|---|---|---|
+| Container | 100% minus 32, pointer to the word | 300, pointer | 300, pointer |
+| Actions | Mark mistake full width; two capsules in one row | same | same |
+
+**References:**
+- Photos Markup inset glass card over content: https://mobbin.com/screens/efb9e714-f2a1-4e4f-8129-18f942729576 and https://mobbin.com/screens/e751c09d-a294-42c2-a76f-e51e4267d491
+- Liquid Glass Hover Card (21st): https://21st.dev/@obaidqatan/components/liquid-glass-hover-card
 
 ### 3.4 Ayah sheet (`ayah-sheet.html`)
 
@@ -487,6 +495,11 @@ Fitness Stack sheet with one pinned primary: https://mobbin.com/screens/1c8828ad
    - Footnote: "Imports merge; nothing is overwritten."
 
 Each group is an inset rounded card with a caps header and an optional footnote.
+
+| | 390 | 768 | 1440 |
+|---|---|---|---|
+| Container | bottom sheet, full width, medium and large detents, 88dvh cap | right inspector 360, top 72, right 24 | same; beside the page, never over it |
+| Rows | segmented controls stack under their label (`.stk`) | label and control on one row | same |
 
 **References:**
 - https://mobbin.com/screens/c6b8a397-bf04-48e4-b3f3-63cd327f950b
@@ -681,9 +694,13 @@ These are Apple alert structure: a centred compact card, 300-340 wide, on every 
 - Title and one sentence.
 - Optional control: "Also delete its mistakes" checkbox (F207) or import counts (F202).
 - Buttons stacked on phone and side by side on desktop. The destructive action is last and is the
-  emphasised button (bold in the grey box; its colour is the visual designer's call).
+  emphasised button (its colour and weight are the visual designer's call).
 
 They are unchanged in behaviour.
+
+| | 390 | 768 | 1440 |
+|---|---|---|---|
+| Container | centred card 300, buttons stacked full width | centred card 340, buttons side by side | same |
 
 **Kept because:** a two-choice destructive confirmation is exactly what an alert is for. Only the
 geometry and button order change.
@@ -885,7 +902,7 @@ its selector, text and accessible name.
   - Delete: the script clicks `[data-delete-session]` directly. It must first open the ⋯ menu;
     `data-delete-session` stays on the **Delete session…** menu item. `data-delete-mistakes-box`
     and `data-confirm-delete` are unchanged.
-  - F228 order assertion (if any) follows the new Progress order.
+  - No script asserts the F228 section order; only the inventory's verify step changes.
 - **`settings.cjs`**: `Reading settings` stays the accessible name of the Aa button (the sheet's
   visible title becomes "Settings"). `Export backup`, `Keep my data safe`, `Cancel`,
   `[data-settings-sheet]` and `[data-jump-palette]` are unchanged. The palette is bottom-anchored
@@ -937,8 +954,9 @@ its selector, text and accessible name.
 
 ## 6. Wireframe index
 
-The grey boxes and the real Arabic page are crops of the baseline screenshots in
-`wireframes/assets/`. They are light only: they show structure, not theme, so there is no dark set.
+The mushaf page and the Arabic in rows are crops of the baseline screenshots in
+`wireframes/assets/`; the verse-by-verse screen is rendered from `public/data/page/50.json` in the
+Uthmanic Hafs font. Everything else is grey boxes. They are light only: they show structure, not theme, so there is no dark set.
 Each file is responsive: open it at 390 and 1440. Files:
 
 | Screen | File |
