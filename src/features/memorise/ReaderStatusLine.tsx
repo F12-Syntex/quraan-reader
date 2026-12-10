@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 import { StatusCapsule, StatusLine, arabicNumeral } from '@/components/system';
 import { useUi } from '@/lib/store/ui';
+import { cn } from '@/lib/utils';
 import { dismissStatus, registerStatusHost, runStatusAction, useStatus, type StatusMessage } from './status';
 
 /**
@@ -43,10 +44,13 @@ export function ReaderStatusLine({ page, onNext, onPrev }: { page: number; onNex
   }, [shown, long]);
 
   const slot = (m: StatusMessage) => (m === kept ? 'kept' : 'primary');
-  const capsule = (m: StatusMessage, isLong: boolean) => <TimedCapsule key={m.id} m={m} long={isLong} onAction={() => runStatusAction(slot(m), m)} />;
+  const capsule = (m: StatusMessage, isLong: boolean, className?: string) => (
+    <TimedCapsule key={m.id} m={m} long={isLong} className={className} onAction={() => runStatusAction(slot(m), m)} />
+  );
+  // Under the row it is a touch shorter (32 px), so the pair fits the gap above the phone's bottom row.
   const keptNode = keptBelow && (
     <div data-status-kept className="flex justify-center">
-      {capsule(keptBelow, false)}
+      {capsule(keptBelow, false, 'max-lg:h-8')}
     </div>
   );
 
@@ -77,7 +81,7 @@ export function ReaderStatusLine({ page, onNext, onPrev }: { page: number; onNex
         {/* phones and tablets: under the row, in the gap above the bottom band; laptops (no
             chevrons, a wide line, little room below): beside the newest message */}
         {keptNode && (
-          <div className="pointer-events-none absolute inset-x-0 top-full z-10 mt-1.5 flex justify-center lg:pointer-events-auto lg:static lg:mt-0 lg:ml-2">
+          <div className="pointer-events-none absolute inset-x-0 top-full z-10 flex justify-center lg:pointer-events-auto lg:static lg:ml-2">
             {keptNode}
           </div>
         )}
@@ -97,7 +101,7 @@ export function ReaderStatusLine({ page, onNext, onPrev }: { page: number; onNex
  * (a routine message arrived), it is a new element, so its ring resumes where it was (negative
  * animation delay) and it does not rise again.
  */
-function TimedCapsule({ m, long, onAction }: { m: StatusMessage; long: boolean; onAction(): void }): React.JSX.Element {
+function TimedCapsule({ m, long, className, onAction }: { m: StatusMessage; long: boolean; className?: string; onAction(): void }): React.JSX.Element {
   const ref = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const el = ref.current;
@@ -112,7 +116,7 @@ function TimedCapsule({ m, long, onAction }: { m: StatusMessage; long: boolean; 
         message={m.text}
         tone={m.kind === 'error' ? 'error' : 'info'}
         long={long}
-        className="animate-rise motion-reduce:animate-none"
+        className={cn('animate-rise motion-reduce:animate-none', className)}
         action={m.action ? { label: m.action.label, onClick: onAction, countdownMs: m.kind === 'undo' ? m.durationMs : undefined } : undefined}
       />
     </div>
