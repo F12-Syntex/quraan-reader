@@ -62,8 +62,10 @@ export function StatTile({
   const inner = (
     <>
       <span className="text-footnote font-semibold text-label-secondary">{label}</span>
-      <span className="mt-0.5 flex items-baseline gap-1">
-        <span className="text-title-1 text-label tabular-nums">{value}</span>
+      {/* min-w-0 down the chain so a long value (session pages "2, 9, 25–26, …") truncates inside
+          the tile instead of pushing past it */}
+      <span className="mt-0.5 flex min-w-0 items-baseline gap-1">
+        <span className="min-w-0 text-title-1 text-label tabular-nums">{value}</span>
         {unit && <span className="text-footnote text-label-secondary">{unit}</span>}
       </span>
     </>

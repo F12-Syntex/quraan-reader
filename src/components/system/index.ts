@@ -6,7 +6,7 @@ export { Chip, FilterCircle, FilterRow, FilterToken } from './FilterRow';
 export { GlassButton, Spinner, glassButtonVariants } from './GlassButton';
 export type { GlassButtonProps } from './GlassButton';
 export { ListButtonRow, ListGroup, ListLinkRow, ListRow, ListSection, MeterBar, RowIcon } from './GroupedList';
-export { CalendarGrid, Legend, PageMapGrid } from './HeatmapShells';
+export { CalendarGrid, Legend, PageMapGrid, useGridTip } from './HeatmapShells';
 export type { Level, MapCell } from './HeatmapShells';
 export { BackCapsule, EditableTitle, LargeTitleHeader, useScrollEdge } from './LargeTitle';
 export { Menu, MenuContent, MenuItem, MenuLabel, MenuRadioGroup, MenuRadioItem, MenuSeparator, MenuTrigger } from './Menu';

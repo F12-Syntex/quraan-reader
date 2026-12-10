@@ -2,12 +2,11 @@
 
 import { useMemo } from 'react';
 import Link from 'next/link';
-import { Legend } from '@/components/system/HeatmapShells';
+import { Legend, PageMapGrid, useGridTip, type MapCell } from '@/components/system/HeatmapShells';
 import { readerHref } from '@/lib/nav';
 import { JUZS, SURAHS, surahsOfPage, TOTAL_PAGES } from '@/lib/quran/meta';
 import { cn } from '@/lib/utils';
 import { CELL_INK, juzStartingOn, MISTAKE_FILL, pageLevel, pageRows, plural, relativeLevel } from './heat';
-import { useCellTip } from './useCellTip';
 
 export type MapUnit = 'pages' | 'juz' | 'surahs';
 
@@ -22,47 +21,34 @@ const CELL =
 
 /**
  * Pages: rows of 20 (one juz each) or 40 (two) cells behind a juz marker column. The marker names
- * the juz whose first page falls in that row (LAYOUT_PLAN §3.12). Built locally on the look of the
- * system `PageMapGrid`, because the checks need `data-page-cell` / `data-count` and the cells need
- * the shared tooltip (`data-tip`).
+ * the juz whose first page falls in that row (LAYOUT_PLAN §3.12). Drawn by the system `PageMapGrid`:
+ * one tab stop with arrow-key roving focus, a tip on hover and keyboard focus, and the check hooks
+ * (`data-page-cell`, `data-count`) on each cell.
  */
 function PageGrid({ pages, columns }: { pages: number[]; columns: 20 | 40 }): React.JSX.Element {
-  const rows = useMemo(() => pageRows(columns), [columns]);
+  const rows = useMemo(
+    () =>
+      pageRows(columns).map((r) => ({
+        marker: r.marker,
+        cells: r.pages.map((p): MapCell => {
+          const n = pages[p - 1] ?? 0;
+          const surah = SURAHS[surahsOfPage(p)[0] - 1];
+          const juz = juzStartingOn(p);
+          const label = `Page ${p} · ${surah?.name ?? ''} · ${plural(n, 'mistake')}${juz !== undefined ? ` · Juz ${juz} begins` : ''}`;
+          return { level: pageLevel(n), href: readerHref({ page: p }), label, data: { 'data-page-cell': String(p), 'data-count': String(n) } };
+        }),
+      })),
+    [pages, columns],
+  );
   // 40 / 62 px rather than the plan's 34 / 52: "Juz 30" and "Juz 29·30" at the 11 px caption size.
-  const marker = columns === 20 ? 40 : 62;
   return (
-    <div data-page-map data-page-grid className="flex flex-col gap-[3px]">
-      {rows.map((r) => (
-        <div
-          key={r.pages[0]}
-          className="grid items-center gap-[3px]"
-          style={{ gridTemplateColumns: `${marker}px repeat(${columns}, minmax(0, 1fr))` }}
-        >
-          <span aria-hidden className="pr-1 text-caption-2 whitespace-nowrap text-label-secondary tabular-nums">
-            {r.marker}
-          </span>
-          {r.pages.map((p) => {
-            const n = pages[p - 1] ?? 0;
-            const level = pageLevel(n);
-            const surah = SURAHS[surahsOfPage(p)[0] - 1];
-            const juz = juzStartingOn(p);
-            const tip = `Page ${p} · ${surah?.name ?? ''} · ${plural(n, 'mistake')}`;
-            return (
-              <Link
-                key={p}
-                href={readerHref({ page: p })}
-                prefetch={false}
-                data-page-cell={p}
-                data-count={n}
-                data-tip={juz !== undefined ? `${tip} · Juz ${juz} begins` : tip}
-                aria-label={tip}
-                className={cn('aspect-square rounded-[3px]', MISTAKE_FILL[level], CELL)}
-              />
-            );
-          })}
-        </div>
-      ))}
-    </div>
+    <PageMapGrid
+      rows={rows}
+      columns={columns}
+      marker={columns === 20 ? 40 : 62}
+      label="Mistakes on each page. Use the arrow keys to move between pages."
+      data={{ 'data-page-grid': true }}
+    />
   );
 }
 
@@ -81,7 +67,7 @@ function JuzGrid({ juzs }: { juzs: number[] }): React.JSX.Element {
             prefetch={false}
             data-juz-cell={j.id}
             data-count={n}
-            data-tip={tip}
+            data-cell-tip={tip}
             aria-label={tip}
             className={cn('flex aspect-[4/3] items-center justify-center rounded-[var(--radius-sm)] tabular-nums', MISTAKE_FILL[level], CELL)}
           >
@@ -108,7 +94,7 @@ function SurahGrid({ surahs }: { surahs: number[] }): React.JSX.Element {
             prefetch={false}
             data-surah-cell={s.id}
             data-count={n}
-            data-tip={tip}
+            data-cell-tip={tip}
             aria-label={tip}
             className={cn('flex aspect-square items-center justify-center rounded-[4px] tabular-nums', MISTAKE_FILL[level], CELL)}
           >
@@ -127,7 +113,7 @@ const COUNT: Record<MapUnit, string> = { pages: `${TOTAL_PAGES} pages`, juz: '30
  * (F226). Every cell opens the reader. The unit control lives in the screen's control row.
  */
 export function QuranMap({ density, unit, columns }: { density: Density; unit: MapUnit; columns: 20 | 40 }): React.JSX.Element {
-  const { handlers, bubble } = useCellTip();
+  const { handlers, bubble } = useGridTip();
   return (
     <section
       aria-labelledby="map-title"
@@ -143,11 +129,15 @@ export function QuranMap({ density, unit, columns }: { density: Density; unit: M
         </h2>
         <Legend scale="mistake" low="Fewer" high="More" />
       </header>
-      <div {...handlers}>
-        {unit === 'pages' && <PageGrid pages={density.pages} columns={columns} />}
-        {unit === 'juz' && <JuzGrid juzs={density.juzs} />}
-        {unit === 'surahs' && <SurahGrid surahs={density.surahs} />}
-      </div>
+      {unit === 'pages' ? (
+        <PageGrid pages={density.pages} columns={columns} />
+      ) : (
+        // the page grid brings its own tip; juz and surah tiles share this one
+        <div {...handlers}>
+          {unit === 'juz' && <JuzGrid juzs={density.juzs} />}
+          {unit === 'surahs' && <SurahGrid surahs={density.surahs} />}
+        </div>
+      )}
       {bubble}
     </section>
   );

@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { format } from 'date-fns';
@@ -149,6 +149,8 @@ export function SessionDetail({ id, inSplit = false, onReady }: { id: string; in
   const [now] = useState(() => Date.now());
   const [deleting, setDeleting] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
+  // The delete dialog opens from the ⋯ menu, which has closed by then: focus returns to its trigger.
+  const menuTrigger = useRef<HTMLButtonElement>(null);
   const groups = useMemo(() => (session ? [...wordsOf(session.mistakes, stats)] : []), [session, stats]);
   const [settled, setSettled] = useState<ReadonlySet<number>>(() => new Set());
   const onSettled = useCallback((s: number) => setSettled((prev) => (prev.has(s) ? prev : new Set(prev).add(s))), []);
@@ -222,7 +224,7 @@ export function SessionDetail({ id, inSplit = false, onReady }: { id: string; in
   const menu = (
     <Menu modal={false}>
       <MenuTrigger asChild>
-        <GlassButton variant="glass" shape="circle" className="glass-thick" aria-label="More actions" data-session-menu>
+        <GlassButton ref={menuTrigger} variant="glass" shape="circle" className="glass-thick" aria-label="More actions" data-session-menu>
           <Ellipsis className="size-5" aria-hidden />
         </GlassButton>
       </MenuTrigger>
@@ -249,10 +251,6 @@ export function SessionDetail({ id, inSplit = false, onReady }: { id: string; in
               renameSession(session.id, next).catch(() => toast.error('Could not rename the session'));
             }}
             aria-label="Session label"
-            // Size the field to its text so the pencil sits beside the title, not at the far edge
-            // (field-sizing where supported, the size attribute elsewhere).
-            size={Math.max(6, (label || scope).length + 1)}
-            className="w-fit max-w-full [&_input]:flex-initial [&_input]:[field-sizing:content]"
             data-session-label
           />
         }
@@ -324,7 +322,7 @@ export function SessionDetail({ id, inSplit = false, onReady }: { id: string; in
         </div>
       )}
 
-      <DeleteSessionDialog open={confirmOpen} onOpenChange={setConfirmOpen} mistakeCount={session.mistakes.length} onConfirm={onDelete} />
+      <DeleteSessionDialog open={confirmOpen} onOpenChange={setConfirmOpen} mistakeCount={session.mistakes.length} onConfirm={onDelete} returnFocus={menuTrigger} />
     </div>
   );
 }

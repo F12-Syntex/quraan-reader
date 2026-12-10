@@ -14,11 +14,14 @@ export function DeleteSessionDialog({
   onOpenChange,
   mistakeCount,
   onConfirm,
+  returnFocus,
 }: {
   open: boolean;
   onOpenChange(open: boolean): void;
   mistakeCount: number;
   onConfirm(deleteMistakes: boolean): Promise<void>;
+  /** The ⋯ trigger the dialog was opened from: focus goes back there on close. */
+  returnFocus?: React.RefObject<HTMLElement | null>;
 }): React.JSX.Element {
   const [alsoMistakes, setAlsoMistakes] = useState(false);
   const [pending, setPending] = useState(false);
@@ -71,6 +74,7 @@ export function DeleteSessionDialog({
       pending={pending}
       confirmData={{ 'data-confirm-delete': true }}
       data={{ 'data-delete-dialog': true }}
+      returnFocus={returnFocus}
     />
   );
 }

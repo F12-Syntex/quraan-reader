@@ -13,16 +13,6 @@ export function dayLevel(d: DayActivity | undefined): Level {
   return m < 10 ? 1 : m < 25 ? 2 : m < 45 ? 3 : 4;
 }
 
-/** The calendar's ink ramp as classes (DESIGN_SYSTEM §1): a quiet fill for an empty day, then
- * --chart-2..5. The same swatches as the system `Legend scale="ink"`. */
-export const INK_FILL: Record<Level, string> = {
-  0: 'bg-fill-tertiary',
-  1: 'bg-chart-2',
-  2: 'bg-chart-3',
-  3: 'bg-chart-4',
-  4: 'bg-chart-5',
-};
-
 export interface CalendarDay {
   key: string; // yyyy-MM-dd (local)
   date: Date;

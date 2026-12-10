@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Grid3x3 } from 'lucide-react';
@@ -68,7 +68,6 @@ export function MistakesScreen(): React.JSX.Element {
   const [sort, setSort] = useState<SortKey>('repeated');
   const [juz, setJuz] = useState<number | null>(null);
   const [unit, setUnit] = useState<MapUnit>('pages');
-  const openedByPointer = useRef(false);
 
   const filters = useMemo(() => ({ sort, chip, surah, juz }), [sort, chip, surah, juz]);
   const groups = useMemo(() => (stats && view === 'words' ? buildGroups(stats, filters, now) : []), [stats, filters, now, view]);
@@ -180,20 +179,11 @@ export function MistakesScreen(): React.JSX.Element {
                 <span className="flex-1 max-md:hidden" />
                 <Menu>
                   <MenuTrigger asChild>
-                    <FilterCircle
-                      active={activeFilters}
-                      onPointerDown={() => (openedByPointer.current = true)}
-                      onKeyDown={() => (openedByPointer.current = false)}
-                    />
+                    <FilterCircle active={activeFilters} />
                   </MenuTrigger>
-                  <MenuContent
-                    className="max-h-[min(32rem,var(--radix-dropdown-menu-content-available-height))] overflow-y-auto"
-                    // Focus goes back to the circle only after a keyboard close. After a tap it would
-                    // open the circle's "Sort & filter" tooltip over the filter tokens.
-                    onCloseAutoFocus={(e) => {
-                      if (openedByPointer.current) e.preventDefault();
-                    }}
-                  >
+                  {/* The system MenuContent refocuses the circle only after a keyboard close, so a tap
+                      never reopens its "Sort & filter" tooltip over the filter tokens. */}
+                  <MenuContent className="max-h-[min(32rem,var(--radix-dropdown-menu-content-available-height))] overflow-y-auto">
                     <MenuLabel>Sort</MenuLabel>
                     <MenuRadioGroup value={sort} onValueChange={(v) => setSort(v as SortKey)}>
                       <MenuRadioItem value="repeated">Most repeated</MenuRadioItem>

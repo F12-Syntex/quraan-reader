@@ -31,6 +31,7 @@ export function ConfirmDialog({
   body,
   confirmData,
   data,
+  returnFocus,
   children,
 }: {
   open?: boolean;
@@ -50,6 +51,12 @@ export function ConfirmDialog({
   confirmData?: DataAttrs;
   /** Data hooks on the dialog. */
   data?: DataAttrs;
+  /**
+   * Where focus goes when the dialog closes, for a dialog opened from a menu item (the menu has
+   * already closed, so Radix would otherwise return focus to whatever held it then). Ignored if the
+   * element has left the page.
+   */
+  returnFocus?: React.RefObject<HTMLElement | null>;
   /** Optional trigger element. */
   children?: React.ReactElement;
 }): React.JSX.Element {
@@ -62,6 +69,13 @@ export function ConfirmDialog({
           {...data}
           data-confirm-dialog
           aria-busy={pending || undefined}
+          onCloseAutoFocus={(e) => {
+            const el = returnFocus?.current;
+            if (el?.isConnected) {
+              e.preventDefault();
+              el.focus();
+            }
+          }}
           className={cn(
             'glass-thick corner-continuous fixed top-1/2 left-1/2 z-50 flex w-[min(300px,calc(100vw-48px))] -translate-x-1/2 sm:w-[340px] -translate-y-1/2 flex-col gap-1 rounded-[var(--radius-3xl)] p-5 text-center outline-none [--glass-elevation:var(--elev-modal)]',
             'data-[state=open]:animate-[hifz-pop_var(--dur-base)_var(--ease-out-soft)]',

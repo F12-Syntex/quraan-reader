@@ -48,9 +48,26 @@ async function open(page, route) {
 }
 
 async function noOverflow(page, label) {
-  const w = await page.evaluate(() => document.documentElement.scrollWidth);
-  check(w <= 390, `${label}: no horizontal overflow at 390px (scrollWidth ${w})`);
+  const [w, vw] = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+  check(w <= vw, `${label}: no horizontal overflow at ${vw}px (scrollWidth ${w})`);
 }
+
+/** Every box in `sel` (and the pinned session action) lies inside the viewport horizontally. */
+async function noBoxOverflow(page, sel, label) {
+  const out = await page.evaluate((sel) => {
+    const vw = document.documentElement.clientWidth;
+    const els = [...document.querySelectorAll(`${sel}, ${sel} *, [data-recite-again], [data-continue-session]`)];
+    return els
+      .map((e) => ({ e, r: e.getBoundingClientRect() }))
+      .filter(({ r }) => r.width > 0 && (r.right > vw + 0.5 || r.left < -0.5))
+      .slice(0, 3)
+      .map(({ e, r }) => `${e.tagName.toLowerCase()}${e.getAttribute('data-stat') ? `[data-stat=${e.getAttribute('data-stat')}]` : ''} ${Math.round(r.left)}..${Math.round(r.right)}`);
+  }, sel);
+  check(out.length === 0, `${label}: nothing runs past the viewport edge${out.length ? ` (${out.join(', ')})` : ''}`);
+}
+
+const activeAttr = (page, attr) => page.evaluate((a) => document.activeElement?.getAttribute(a), attr);
+const tipText = (page) => page.locator('[data-cell-tip-bubble]').textContent().catch(() => null);
 
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
@@ -86,6 +103,17 @@ async function noOverflow(page, label) {
         (await page.locator('[data-calendar]').getAttribute('aria-label') || '').startsWith(range),
         'calendar carries the range as its accessible name',
       );
+      check((await page.locator('[data-calendar] [tabindex="0"]').count()) === 1, 'calendar is one tab stop');
+      await page.locator('[data-calendar] [tabindex="0"]').focus();
+      const todayKey = await activeAttr(page, 'data-day');
+      await page.keyboard.press('ArrowLeft');
+      const weekBack = await activeAttr(page, 'data-day');
+      const dayGap = (new Date(todayKey) - new Date(weekBack)) / 864e5;
+      check(dayGap === 7, `calendar: ← moves focus one week back (${todayKey} -> ${weekBack})`);
+      const dayTip = await tipText(page);
+      check(!!dayTip && dayTip === (await page.evaluate(() => document.activeElement?.getAttribute('aria-label'))), `calendar: keyboard focus shows the day's tip (${dayTip})`);
+      await page.keyboard.press('ArrowUp');
+      check((await page.locator('[data-calendar] [tabindex="0"]').count()) === 1, 'calendar: still one tab stop after moving');
       check((await page.locator('[data-page-cell]').count()) === 0, 'Progress no longer holds the Quran heatmap (moved to Mistakes → Map)');
       const seeAll = page.locator('a[href="/sessions"]');
       check((await seeAll.count()) === 1, `Recent sessions has exactly one "See all" (${await seeAll.count()})`);
@@ -116,8 +144,40 @@ async function noOverflow(page, label) {
       check((await toggle.getAttribute('aria-pressed')) === 'true', 'Map toggle is pressed on ?view=map');
       check((await page.locator('[data-chip]').count()) === 0, 'map state: the word chips give way to the unit control');
       check((await page.locator('[data-surah-list] [data-surah-row]').count()) > 0, 'By surah list (left pane) has rows');
+      // the page grid is one tab stop with roving focus; 604 = 15 rows of 40 and a short row of 4
+      check((await page.locator('[data-page-grid] [tabindex="0"]').count()) === 1, 'page map is one tab stop');
+      await page.locator('[data-page-grid] [tabindex="0"]').focus();
+      await page.keyboard.press('ArrowRight');
+      check((await activeAttr(page, 'data-page-cell')) === '2', 'page map: → moves to page 2');
+      await page.keyboard.press('ArrowDown');
+      check((await activeAttr(page, 'data-page-cell')) === '42', 'page map: ↓ moves one row (page 42)');
+      await page.keyboard.press('Control+End');
+      check((await activeAttr(page, 'data-page-cell')) === '604', 'page map: Ctrl+End reaches page 604 in the short last row');
+      check(/^Page 604 · /.test((await tipText(page)) || ''), `page map: keyboard focus shows the tip (${await tipText(page)})`);
+      await page.keyboard.press('ArrowDown');
+      await page.keyboard.press('ArrowRight');
+      check((await activeAttr(page, 'data-page-cell')) === '604', 'page map: ↓ and → at page 604 stay put');
+      await page.keyboard.press('Home');
+      check((await activeAttr(page, 'data-page-cell')) === '601', 'page map: Home goes to the start of the short row (601)');
+      await page.keyboard.press('End');
+      check((await activeAttr(page, 'data-page-cell')) === '604', 'page map: End stops at the short row\'s last cell (604)');
+      await page.keyboard.press('ArrowUp');
+      check((await activeAttr(page, 'data-page-cell')) === '564', 'page map: ↑ from 604 lands on 564');
+      await page.locator('[data-page-cell="300"]').hover();
+      check(/^Page 300 · /.test((await tipText(page)) || ''), `page map: hover shows the tip (${await tipText(page)})`);
+      await page.mouse.move(0, 0);
+
       await page.locator('[aria-label="Heatmap unit"] [data-option="juz"]').click();
       check((await page.locator('[data-juz-cell]').count()) === 30, 'Heatmap unit Juz shows 30 juz cells');
+      await page.locator('[data-juz-cell="5"]').hover();
+      check(/^Juz 5 · /.test((await tipText(page)) || ''), `juz view: hover shows the tip (${await tipText(page)})`);
+      await page.mouse.move(0, 0);
+      await page.locator('[aria-label="Heatmap unit"] [data-option="surahs"]').click();
+      check((await page.locator('[data-surah-cell]').count()) === 114, 'Heatmap unit Surahs shows 114 surah cells');
+      await page.locator('[data-surah-cell="1"]').focus();
+      await page.keyboard.press('Tab');
+      check((await activeAttr(page, 'data-surah-cell')) === '2', 'surah view: Tab walks the surah tiles');
+      check(/^2 · /.test((await tipText(page)) || ''), `surah view: keyboard focus shows the tip (${await tipText(page)})`);
       await page.locator('[aria-label="Heatmap unit"] [data-option="pages"]').click();
       await toggle.hover();
       const tip = await page
@@ -253,6 +313,20 @@ async function noOverflow(page, label) {
       await ctx.close();
     }
 
+    // ---------------------------------------------------------------- session detail fits 390 and 340
+    // demo-session-01 has the longest Pages value ("2, 9, 25–26, 35, …"), which used to push its tile
+    // and the page past the right edge.
+    for (const width of [390, 340]) {
+      const { ctx, page } = await newPage(browser, width);
+      await seed(page);
+      for (const id of ['demo-session-01', 'demo-session-45']) {
+        await open(page, `/sessions?id=${id}`);
+        await noOverflow(page, `${width}: ${id}`);
+        await noBoxOverflow(page, '[data-session-detail]', `${width}: session detail ${id}`);
+      }
+      await ctx.close();
+    }
+
     // ---------------------------------------------------------------- 390px overflow + screenshots
     {
       const { ctx, page } = await newPage(browser, 390);
@@ -274,6 +348,7 @@ async function noOverflow(page, label) {
           check(y <= 230, `390: first group header lands near the top (y ${Math.round(y)})`);
         }
         if (route.startsWith('/sessions?id')) {
+          await noBoxOverflow(page, '[data-session-detail]', '390: session detail');
           check((await page.locator('[data-session-list]').count()) === 0, '390: ?id is a pushed full screen');
           check((await page.locator('[data-session-label]').count()) === 1, '390: the session label is the editable title');
         }

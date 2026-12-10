@@ -44,12 +44,14 @@ export function Legend({ scale, low = 'Less', high = 'More', className }: { scal
 }
 
 /**
- * One delegated tip for a whole grid: cells carry `data-cell-tip`; mouse hover or keyboard focus
+ * One delegated tip for a whole grid (exported for tile grids that are not one of the shells below,
+ * e.g. the Mistakes map's Juz and Surah views): spread `handlers` on the grid, render `bubble`, and
+ * give each cell `data-cell-tip`; mouse hover or keyboard focus
  * (`:focus-visible`, so a tap never opens it) shows a single fixed capsule above the cell, the same
  * thick-glass capsule as the system `Tip`. It repeats the cell's aria-label for sighted users, so it
  * is hidden from assistive technology.
  */
-function useCellTip(): {
+export function useGridTip(): {
   handlers: {
     onPointerOver(e: React.PointerEvent): void;
     onPointerLeave(): void;
@@ -171,7 +173,7 @@ export function CalendarGrid({
   const [focus, setFocus] = useState<number | null>(null);
   const roving = focus != null && levels[focus] != null ? focus : initialFocus != null && levels[initialFocus] != null ? initialFocus : last;
   const gridRef = useRef<HTMLDivElement | null>(null);
-  const { handlers, bubble } = useCellTip();
+  const { handlers, bubble } = useGridTip();
   const interactive = cellLabel !== undefined;
 
   const onKeyDown = (e: React.KeyboardEvent) => {
@@ -287,7 +289,7 @@ export function PageMapGrid({
   const [focus, setFocus] = useState(0);
   const roving = Math.min(focus, Math.max(0, n - 1));
   const gridRef = useRef<HTMLDivElement | null>(null);
-  const { handlers, bubble } = useCellTip();
+  const { handlers, bubble } = useGridTip();
 
   const onKeyDown = (e: React.KeyboardEvent) => {
     const col = roving % columns;
@@ -317,8 +319,8 @@ export function PageMapGrid({
       {...handlers}
       className={cn('flex flex-col gap-[3px]', className)}
     >
-      {rows.map((r) => (
-        <div key={r.marker} className="grid items-center gap-[3px]" style={{ gridTemplateColumns: `${marker}px repeat(${columns}, minmax(0, 1fr))` }}>
+      {rows.map((r, ri) => (
+        <div key={ri} className="grid items-center gap-[3px]" style={{ gridTemplateColumns: `${marker}px repeat(${columns}, minmax(0, 1fr))` }}>
           <span aria-hidden className="truncate pr-1 text-caption-2 text-label-secondary tabular-nums">
             {r.marker}
           </span>
