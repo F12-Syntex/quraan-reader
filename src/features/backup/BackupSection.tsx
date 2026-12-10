@@ -175,92 +175,91 @@ export function BackupSection(): React.JSX.Element {
 
   return (
     <>
-    <ListSection
-      header="Data"
-      aria-label="Data"
-      data-section="backup"
-      data-backup-section
-      footer={
-        <>
-          {counts ? (
-            <span data-backup-counts>
-              {plural(counts.sessions, 'session')} · {plural(counts.mistakes, 'mistake')} stored on this device.
-            </span>
-          ) : (
-            'Your sessions and mistakes live only on this device.'
-          )}{' '}
-          Imports merge; nothing is overwritten.
-        </>
-      }
-    >
-      <ListButtonRow
-        leading={
-          <RowIcon tone="tint">
-            <ArrowUpFromLine />
-          </RowIcon>
+      <ListSection
+        header="Data"
+        aria-label="Data"
+        data-section="backup"
+        data-backup-section
+        footer={
+          <>
+            {counts ? (
+              <span data-backup-counts>
+                {plural(counts.sessions, 'session')} · {plural(counts.mistakes, 'mistake')} stored on this device.
+              </span>
+            ) : (
+              'Your sessions and mistakes live only on this device.'
+            )}{' '}
+            Imports merge; nothing is overwritten.
+          </>
         }
-        title="Export backup"
-        chevron
-        loading={exporting}
-        onClick={onExport}
-      />
-      <ListButtonRow
-        leading={
-          <RowIcon tone="tint">
-            <ArrowDownToLine />
-          </RowIcon>
-        }
-        title="Import backup"
-        chevron
-        loading={reading || importing}
-        onClick={() => inputRef.current?.click()}
-      />
-      <div className="flex min-h-11 items-start gap-3 px-4 py-2.5 [--row-inset:3.75rem]" data-persist={String(persisted)}>
-        <span className="pt-0.5">
-          <RowIcon tone={persisted ? 'tint' : 'gray'}>{persisted ? <ShieldCheck /> : <ShieldAlert />}</RowIcon>
-        </span>
-        <div className="flex min-w-0 flex-1 flex-col items-start">
-          <span className="text-body text-label">{persistTitle}</span>
-          <span className="text-footnote text-label-secondary">{persistText}</span>
-          {declined && (
-            <span className="mt-1 text-footnote text-label-secondary">
-              The browser declined for now. It usually agrees once the app is installed or used often. Export a backup now and then.
-            </span>
-          )}
-          {persisted !== true && (
-            <GlassButton variant="tinted" size="sm" loading={asking} onClick={onPersist} className="mt-2">
-              Keep my data safe
-            </GlassButton>
-          )}
+      >
+        <ListButtonRow
+          leading={
+            <RowIcon tone="tint">
+              <ArrowUpFromLine />
+            </RowIcon>
+          }
+          title="Export backup"
+          chevron
+          loading={exporting}
+          onClick={onExport}
+        />
+        <ListButtonRow
+          leading={
+            <RowIcon tone="tint">
+              <ArrowDownToLine />
+            </RowIcon>
+          }
+          title="Import backup"
+          chevron
+          loading={reading || importing}
+          onClick={() => inputRef.current?.click()}
+        />
+        <div className="flex min-h-11 items-start gap-3 px-4 py-2.5 [--row-inset:3.75rem]" data-persist={String(persisted)}>
+          <span className="pt-0.5">
+            <RowIcon tone={persisted ? 'tint' : 'gray'}>{persisted ? <ShieldCheck /> : <ShieldAlert />}</RowIcon>
+          </span>
+          <div className="flex min-w-0 flex-1 flex-col items-start">
+            <span className="text-body text-label">{persistTitle}</span>
+            <span className="text-footnote text-label-secondary">{persistText}</span>
+            {declined && (
+              <span className="mt-1 text-footnote text-label-secondary">
+                The browser declined for now. It usually agrees once the app is installed or used often. Export a backup now and then.
+              </span>
+            )}
+            {persisted !== true && (
+              <GlassButton variant="tinted" size="sm" loading={asking} onClick={onPersist} className="mt-2">
+                Keep my data safe
+              </GlassButton>
+            )}
+          </div>
         </div>
-      </div>
-      {(error || (result && !error)) && (
-        <div className="px-4 py-2.5">
-          {error ? (
-            <p role="alert" data-backup-error className="text-footnote text-mistake-text">
-              {error}
-            </p>
-          ) : (
-            result && (
-              <p role="status" data-backup-result className="text-footnote text-label-secondary">
-                Merged: {describeResult(result)}.
+        {(error || (result && !error)) && (
+          <div className="px-4 py-2.5">
+            {error ? (
+              <p role="alert" data-backup-error className="text-footnote text-mistake-text">
+                {error}
               </p>
-            )
-          )}
-        </div>
-      )}
-
-    </ListSection>
-    <input
-      ref={inputRef}
-      type="file"
-      accept="application/json,.json"
-      className="sr-only"
-      tabIndex={-1}
-      aria-label="Choose a backup file to import"
-      data-backup-input
-      onChange={onPick}
-    />
+            ) : (
+              result && (
+                <p role="status" data-backup-result className="text-footnote text-label-secondary">
+                  Merged: {describeResult(result)}.
+                </p>
+              )
+            )}
+          </div>
+        )}
+      </ListSection>
+      <input
+        ref={inputRef}
+        type="file"
+        accept="application/json,.json"
+        className="sr-only"
+        tabIndex={-1}
+        aria-label="Choose a backup file to import"
+        data-backup-input
+        onChange={onPick}
+      />
 
       <ConfirmDialog
         open={pending !== null}

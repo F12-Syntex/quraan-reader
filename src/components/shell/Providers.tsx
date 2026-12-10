@@ -9,7 +9,6 @@ import { TipProvider } from '@/components/system/Tooltip';
 import { reconcileActiveSession } from '@/lib/db/actions';
 import '@/lib/db/devtools';
 import { MistakeStatsProvider } from '@/lib/db/hooks';
-import { useUi } from '@/lib/store/ui';
 import { ClientOnly } from './ClientOnly';
 import { useRoute } from './ShellTabBar';
 
@@ -59,33 +58,36 @@ function ThemeColorSync(): null {
   return null;
 }
 
-const OPEN_OVERLAY = '[role="dialog"][data-state="open"], [role="alertdialog"][data-state="open"]';
+// Modal surfaces only: the desktop settings / ayah inspector and the live marks card are
+// non-modal (the page stays live), so a toast keeps its normal home while they are open.
+const OPEN_MODAL = [
+  '[role="dialog"][data-state="open"]:not([data-sheet-form="inspector"]):not([data-sheet-form="anchored"]):not([data-radix-popper-content-wrapper] *)',
+  '[role="alertdialog"][data-state="open"]',
+].join(', ');
 
-/** True while any sheet, palette or alert is open (Radix marks its content `data-state="open"`). */
-function useOverlayOpen(): boolean {
-  const ui = useUi((s) => s.settingsOpen || s.jumpOpen || s.startSessionOpen || s.ayahSheet !== null);
-  const dom = useSyncExternalStore(
+/** True while a modal sheet, the palette or an alert is open (Radix marks its content). */
+function useModalOpen(): boolean {
+  return useSyncExternalStore(
     (cb) => {
       const mo = new MutationObserver(cb);
       mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-state'] });
       return () => mo.disconnect();
     },
-    () => document.querySelector(OPEN_OVERLAY) !== null,
+    () => document.querySelector(OPEN_MODAL) !== null,
     () => false,
   );
-  return ui || dom;
 }
 
 /**
  * Toast homes (LAYOUT_PLAN §1.4). Off the reader: the glass capsule above the bottom row (phone) or
- * bottom-centre (desktop). While a sheet or dialog is open: top-centre over the dimmed backdrop. On
+ * bottom-centre (desktop). While a modal sheet or dialog is open: top-centre over the dimmed backdrop. On
  * the reader, memorise feedback lives in the status line and never goes through sonner; the other
  * toasts there (F127 storage, backup results) sit top-centre just under the top band, clear of the
  * status line and the session pill.
  */
 function ShellToaster(): React.JSX.Element {
   const route = useRoute();
-  const overlay = useOverlayOpen();
+  const overlay = useModalOpen();
   const wide = useMediaQuery('(min-width: 768px)');
   if (route === '/' && !overlay) {
     const below = `calc(${wide ? 72 : 68}px + env(safe-area-inset-top))`;
