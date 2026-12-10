@@ -14,7 +14,8 @@ import { dismissStatus, registerStatusHost, runStatusAction, useStatus, type Sta
  * the page. The row itself stays 40 px: what grows is drawn over the gap below it.
  *
  * Priority: an armed range outranks everything (F113); then the newest message. The Clear marks
- * Undo (F143) is kept for its 8 s and sits under the routine message when both are up.
+ * Undo (F143) is kept for its 8 s and sits under the routine message when both are up (beside it
+ * from 1024 px, where the line is wide and the viewport edge is close below).
  */
 export function ReaderStatusLine({ page, onNext, onPrev }: { page: number; onNext(): void; onPrev(): void }): React.JSX.Element {
   const { primary, kept } = useStatus();
@@ -73,7 +74,13 @@ export function ReaderStatusLine({ page, onNext, onPrev }: { page: number; onNex
             <span aria-hidden>{arabicNumeral(page)}</span>
           </span>
         )}
-        {keptNode && <div className="pointer-events-none absolute inset-x-0 top-full z-10 mt-1.5 flex justify-center">{keptNode}</div>}
+        {/* phones and tablets: under the row, in the gap above the bottom band; laptops (no
+            chevrons, a wide line, little room below): beside the newest message */}
+        {keptNode && (
+          <div className="pointer-events-none absolute inset-x-0 top-full z-10 mt-1.5 flex justify-center lg:pointer-events-auto lg:static lg:mt-0 lg:ml-2">
+            {keptNode}
+          </div>
+        )}
       </>
     );
   }
