@@ -366,3 +366,56 @@ No reverence breach was found. Specifically:
 - **Comparison with the Gallery reference motion samples:** the mp4s are absent locally (only posters are present).
 - **Foley timbre audition (A7/S1):** not listened to by the implementer or by this review. DESIGN §3 requires it before publishing.
 - **Deterministic re-render:** not re-rendered in this review.
+
+## Round 2 (re-render 75713d2: 1662 f, 55.4 s)
+
+**Verdict: FAIL, narrowly.** One P1 is still partly open: the shot 3b toast (P1-4, frames about 505–651). It is a cheap fix. Everything else from round 1 is resolved or accepted, and the re-timing broke nothing. Counts: 0 P0, 1 P1 (partial), 5 P2 (2 carried over, 3 new and minor).
+
+### Checks a timeline shift could break
+
+| Check | Result | Evidence |
+|---|---|---|
+| Container | ✓ | Both files: 1920×1080, 30 fps, 1662 f, 55.400 s. bt709 primaries, transfer and matrix. |
+| Silent picture = foley picture | ✓ | framemd5: 0 of 1662 frames differ. |
+| Silent audio | ✓ | Decoded peak 0.0. |
+| Loudness | ✓ | −30.7 LUFS integrated. Nothing sounds outside the cue windows; last active audio is frame 1414. |
+| SFX sync | ✓ | All 15 cues peak within −0.40…+0.36 f of their `timeline.ts` targets, levels within about 0.3 dB. Examples: page-turn 84.60 (target 85); start 282.73 (283); taps 325/345/365 at +0.34 f with a −10.5/−12.2/−13.9 dBFS ladder; Tajweed 819 +0.16; IndoPak 951 −0.29; verse 1079/1113 −0.04; row click 1392 +0.36; cut page-turn 1407.60 (1408). |
+| Cut points | ✓ | Frames ±3 viewed at 81, 245, 489, 661, 787, 1194, 1356, 1497, 1581. Dips are clean, with no stray frame or flash. |
+| Holds of 30 f or more | ✓ | Still runs (≤ 40 changed px at 960×540): 206–237 (32), 385–421 (37), 453–481 (29 strict; 450 is identical and 451–452 differ by 80 px, so about 30), 613–651 (39), 703–777 (75), 848–881 (34), 903–935 (33), 980–1011 (32), 1140–1184 (45), 1315–1346 (32), 1432–1487 (56), 1534–1573 (40), 1606–1661 (56). Open wordmark 45–74 (exactly 30 f; only the cursor blinks). |
+| Ripples vs holds (lead decision) | ✓ | Every hold above is still, so no tap ripple persists into one. f400 (×3 hold) and f640 (3b rest) show no ring. Ripples that cross the ayat are brief and inside the action: about 330–392 and 521–532. |
+| Reverence | ✓ | No Arabic is scaled on its own, distorted, shaken or glitched. The open exit is rise and fade only, with no scale on ح (f77, f78). No caption enters the page zone. New verse captures use the product's Uthmani glyphs and are correct: 3:1 الٓمٓ (f1090), 3:2 ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ (f1170). |
+
+### Round-1 items re-verified
+
+| Item | Status | Evidence |
+|---|---|---|
+| P1-1 verse English | ✓ resolved | Cap of "A" is 24 px (f1090: y 408–431), so about 33 px type. The 3:2 sentence sits on two full, unclipped, darkened lines (f1170: y 810–841, 870–901). |
+| P1-2 3b never rests | ✓ resolved | Still 613–651 (39 f) before the dip at 652. |
+| P1-3 segment labels and ring | ✓ resolved | Cap of "T" in Tajweed is 23 px (f862: y 771–793), so 32 px type. The ring sits below the control, and no label is covered at f862, f925 or f1000 (IndoPak on dark is readable). |
+| P1-4 toast and bar at 11 px | ◐ **3a resolved, 3b open** | 3a: "Marked ×3 · Undo" at about 33 px, held 453–481, session bar off frame (f465). 3b: the toasts "Marked" and "Marked 5 words · Undo" stay at R with a cap of **13 px** ("M" in f640: y 924–936), which is about 18 px type, at full contrast through the 39 f rest (f543, f640). DESIGN §12 calls them "the button being pressed", but Q11 allows text in only two states: dimmed or blurred texture, or ≥ 32 px. Undimmed 13 px text is the in-between state Q11 forbids. |
+| P2-1 holds < 30 f | ✓ resolved | See the still-run table above. |
+| P2-2 drawing over ayat | ✓ closed | The slider line is gone (shot 4 is a cross-fade, f701 and f750). Tap ripples are accepted by the lead decision and do not persist through holds. |
+| P2-3 sliced edge rows | ◐ mostly resolved | Rows fade out at the frame edge in every hold (f99, f230, f862 bottom; f1300 top). For residual slices in motion, see N1–N3. |
+| P2-4 caption blink at click-through | ✓ resolved | The caption is steady at f1400, f1405, f1408 and f1411, and the dip sits under it. |
+| P2-5 muddy dark-to-paper dip | ✓ resolved | The page fades to the dark ground (1012–1019), the frame is empty (1020–1021), then the dip to paper runs 1022–1029. There is no grey-brown frame. |
+| P2-6 Start click crammed | ◐ mostly resolved | The button is clear of the edge (f283), but the click ripple is still clipped by the bottom edge for 285–292. Accept it as is. |
+| P2-7 ح scaled on exit | ✓ resolved | f77: rise and fade, glyph unscaled. |
+| P2-8 frame 0 blank | ✗ open | Frame 0 is still empty paper. Set a poster frame (for example f60 or f1606) when publishing. |
+| P2-9 pencil level | **Withdrawn: this was my measurement error in round 1.** | My round-1 window (t−8…t+12 f) missed the sustained peak. Over frames 0–20, both the old and the new render peak at −14.98 dBFS at frame 14.95, which matches the −14.9 target. |
+| P2-10 stats about 26 px | ✗ open (accepted) | Left as texture at f1335, but not dimmed. That is the same Q11 in-between state as the 3b toast at a milder size. Dim it in the same pass, or accept it. |
+| P2-11 shot 9 text load | ✓ resolved | Sub-line dropped (f1527, f1560). |
+| P2-12 colour tags | ✓ resolved | All three tags are bt709. |
+| P2-13 DESIGN typo | ✓ resolved | DESIGN now reads تَأْوِيلَهُۥٓ. |
+
+### Remaining fix list
+
+- **[P1] Shot 3b toast at 13 px cap, full contrast (frames about 505–651; f543, f640).** Make it texture by dimming the toast text and the Undo label to about 40–50 % and/or blurring them 1–1.5 px, and let the five-word tint and the caption carry the message. The other option is a composition where the toast reaches ≥ 32 px. Either way, re-check that the 613–651 rest stays at 30 f or more.
+- **[P2] N1. Ayah row sliced at the top edge during the TAP→TOAST glide (frames 425–442, f430).** The feather does not cover the top edge while the camera moves, so the lower half of a row is cut hard at y 0 for about 17 frames. Extend the feather to the top edge for the glide.
+- **[P2] N2. The surah-name band touches the top edge during the mushaf pull-back (frames 130–155, f140).** It is the header, not an ayah, and it is in motion. Low priority.
+- **[P2] N3. Review list's last row (3:2 لَآ إِلَٰهَ) is cut by the bottom edge (frames 1393–1398, f1396).** It is brief and sits inside the click-through. Feather or crop the list at a row boundary.
+- **[P2] P2-8. Frame 0 is blank.** Set a poster frame at publish.
+- **[P2] P2-10. Stats at about 26 px, undimmed (f1335).** Dim them or accept them.
+
+### Still not verified (publish gates, unchanged)
+- **Foley audition.** DESIGN §3 requires a listening pass before publishing. This review measured timing and levels only.
+- **Gallery motion comparison.** The gallery mp4s are absent.
