@@ -7,6 +7,7 @@
  */
 
 import { useMemo, useRef, useState } from 'react';
+import { addDays, format } from 'date-fns';
 import { toast } from 'sonner';
 import { ArrowDownToLine, ArrowUpFromLine, BookOpen, Eraser, Grid3x3, Minus, Rows3, ShieldCheck } from 'lucide-react';
 import { ConfirmDialog } from '@/components/system/ConfirmDialog';
@@ -327,6 +328,8 @@ export function InputsSection(): React.JSX.Element {
 
 /* ------------------------------------------------------------------ stats + calendar */
 
+const DAY_LEVEL = ['No activity', 'Under 10 min', '10 to 25 min', '25 to 45 min', '45 min or more'] as const;
+
 export function StatsSection(): React.JSX.Element {
   const weeks = 20;
   const levels = useMemo(() => {
@@ -357,7 +360,15 @@ export function StatsSection(): React.JSX.Element {
           <span className="text-caption-1 text-label-secondary">27 Jul – 10 Dec</span>
         </div>
         <div className="overflow-x-auto">
-          <CalendarGrid levels={levels} weeks={weeks} months={months} label="Last 20 weeks, 27 July to 10 December 2026" cell={13} />
+          <CalendarGrid
+            levels={levels}
+            weeks={weeks}
+            months={months}
+            label="Last 20 weeks, 27 July to 10 December 2026. One square per day; use the arrow keys to move between days."
+            cell={13}
+            cellLabel={(i) => `${format(addDays(new Date(2026, 6, 27), i), 'EEE d MMM')} · ${DAY_LEVEL[levels[i] ?? 0]}`}
+            cellData={(i) => ({ 'data-day': format(addDays(new Date(2026, 6, 27), i), 'yyyy-MM-dd') })}
+          />
         </div>
         <Legend scale="ink" className="self-end" />
       </Card>
@@ -380,7 +391,8 @@ export function MapSection(): React.JSX.Element {
         const v = r[ji * 20 + i];
         const level = (v < 0.45 ? 0 : Math.min(4, Math.floor((v - 0.45) * 8) + 1)) as Level;
         const page = (j - 1) * 20 + i + 2;
-        return { level, href: `/showcase?p=${page}`, label: `Page ${page}, level ${level}` };
+        const label = `Page ${page} · ${level === 0 ? 'No mistakes' : `level ${level}`}`;
+        return { level, href: `/showcase?p=${page}`, label, tip: i === 0 ? `${label} · Juz ${j} begins` : label, data: { 'data-page-cell': String(page) } };
       }),
     }));
   }, []);
@@ -421,7 +433,7 @@ export function MapSection(): React.JSX.Element {
         </Menu>
         <ToggleCircle icon={Grid3x3} label="Map" pressed={map} onPressedChange={setMap} />
       </FilterRow>
-      <PageMapGrid rows={rows} columns={20} />
+      <PageMapGrid rows={rows} columns={20} label="Mistakes on each page. Use the arrow keys to move between pages." />
       <div className="flex items-center justify-between">
         <Caption>Each cell is a link to its page. The colours are the page overlay&apos;s mistake levels.</Caption>
         <Legend scale="mistake" low="Fewer" high="More" />

@@ -9,7 +9,8 @@
  * bar's title fades in only after the large title has left, as on iOS.
  *
  * EditableTitle (F206, Gate 3): the session label *is* the large title, edited in place. A pencil
- * puts the caret in it; Enter saves (via blur), Esc reverts, blank clears to the placeholder.
+ * puts the caret in it; Enter saves (via blur), Esc reverts, blank clears to the placeholder. The
+ * field is as wide as its text (growing as you type, up to the row), so the pencil sits beside it.
  */
 
 import { useEffect, useRef, useState } from 'react';
@@ -147,30 +148,38 @@ export function EditableTitle({
   const input = useRef<HTMLInputElement>(null);
   return (
     <div data-editable-title className={cn('group flex min-w-0 items-center gap-2', className)}>
-      <input
-        ref={input}
-        value={draft}
-        maxLength={maxLength}
-        placeholder={placeholder}
-        onChange={(e) => setDraft(e.target.value)}
-        onBlur={() => {
-          const next = draft.trim();
-          if (next !== value.trim()) onCommit(next);
-        }}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter') e.currentTarget.blur();
-          if (e.key === 'Escape') {
-            setDraft(value);
-            const el = e.currentTarget;
-            requestAnimationFrame(() => el.blur());
-          }
-        }}
-        className={cn(
-          '-mx-1.5 min-w-0 flex-1 rounded-[var(--radius-md)] bg-transparent px-1.5 text-large-title text-label outline-none',
-          'placeholder:text-label-tertiary hover:bg-fill-quaternary focus-visible:bg-fill-quaternary focus-visible:shadow-[0_0_0_2px_var(--focus)]',
-        )}
-        {...rest}
-      />
+      {/* The field sizes to its text: an invisible copy (the draft, or the placeholder when empty,
+          plus a space for the caret) sets the box's width, up to the row's width, and the input
+          fills that box. Longer text scrolls inside the field. */}
+      <span className="relative -mx-1.5 block max-w-full min-w-0 flex-initial">
+        <span aria-hidden className="invisible block overflow-hidden px-1.5 text-large-title whitespace-pre">
+          {(draft || placeholder) + ' '}
+        </span>
+        <input
+          ref={input}
+          value={draft}
+          maxLength={maxLength}
+          placeholder={placeholder}
+          onChange={(e) => setDraft(e.target.value)}
+          onBlur={() => {
+            const next = draft.trim();
+            if (next !== value.trim()) onCommit(next);
+          }}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') e.currentTarget.blur();
+            if (e.key === 'Escape') {
+              setDraft(value);
+              const el = e.currentTarget;
+              requestAnimationFrame(() => el.blur());
+            }
+          }}
+          className={cn(
+            'absolute inset-0 size-full min-w-0 rounded-[var(--radius-md)] bg-transparent px-1.5 text-large-title text-label outline-none',
+            'placeholder:text-label-tertiary hover:bg-fill-quaternary focus-visible:bg-fill-quaternary focus-visible:shadow-[0_0_0_2px_var(--focus)]',
+          )}
+          {...rest}
+        />
+      </span>
       <button
         type="button"
         aria-label="Edit label"

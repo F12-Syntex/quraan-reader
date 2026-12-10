@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { ConfirmDialog } from '@/components/system/ConfirmDialog';
 import {
   addSessionMistake,
   deleteMistakes,
@@ -16,7 +17,6 @@ import type { Session } from '@/lib/db/schema';
 import { verseKeyOf } from '@/lib/quran/meta';
 import type { WordKey } from '@/lib/quran/types';
 import { useUi } from '@/lib/store/ui';
-import { ClearMarksDialog } from './ClearMarksDialog';
 import { destructiveUndoToast, infoToast, isStale, plural, replaceStaleSession, saveFailed, undoToast } from './session-utils';
 import { WordPopover, type PopoverTarget } from './WordPopover';
 
@@ -384,7 +384,25 @@ export function WordInteractionLayer({ children }: { children: React.ReactNode }
           openAyah(verseKeyOf(wordKey));
         }}
       />
-      <ClearMarksDialog target={clearTarget} onCancel={() => setClearTarget(null)} onConfirm={confirmClear} />
+      {/* The clear-marks confirm (LAYOUT_PLAN §3.15, F143): deletes every recorded mistake of one
+          word (its whole history). Keep is focused so Enter never destroys. */}
+      <ConfirmDialog
+        open={clearTarget !== null}
+        onOpenChange={(open) => {
+          if (!open) setClearTarget(null);
+        }}
+        title="Clear this word’s marks?"
+        message={
+          clearTarget
+            ? `This deletes all ${plural(clearTarget.count, 'recorded mistake')} on ${clearTarget.wordKey}, from every session. You can undo this right after.`
+            : ''
+        }
+        cancelLabel="Keep"
+        confirmLabel="Clear marks"
+        destructive
+        onConfirm={() => void confirmClear()}
+        data={{ 'data-clear-marks-dialog': true }}
+      />
     </div>
   );
 }

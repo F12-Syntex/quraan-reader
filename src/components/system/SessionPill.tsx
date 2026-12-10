@@ -10,7 +10,11 @@ import { cn } from '@/lib/utils';
  * count reserves three digits, and Finish is a fixed-width trailing segment, so the Finish target
  * never moves (Gate 1 carry-over, F102). Idle is `tinted`, not filled: on the reader the page is the
  * hero, and filled lapis is kept for sheet confirmations (Gate 2, point 4). The scope shows in full or not at all: if it does not fit
- * it wraps onto a clipped second line instead of being cut.
+ * it wraps onto a clipped second line instead of being cut. The live row is spaced tightly (4 px
+ * gaps, a 62 px Finish, the clock reserving exactly its widest string in the current font) and the
+ * scope drops to footnote size below 380 px, so "Free recitation" still shows at a 340 px viewport.
+ * The live pill carries the data hooks the checks and inventory read: `data-session-id` (pass it)
+ * and `data-session-count="N"` (set from `count`).
  */
 
 export function formatClock(seconds: number): string {
@@ -36,6 +40,8 @@ type LiveProps = {
   state: 'live';
   elapsed: number;
   count: number;
+  /** The live session's id, on the pill root (F102 checks read it). */
+  'data-session-id'?: string;
   scope?: string;
   expanded?: boolean;
   onToggle?(): void;
@@ -74,35 +80,37 @@ export function SessionPill(props: IdleProps | LiveProps): React.JSX.Element {
   const { elapsed, count, scope, expanded, onToggle, onFinish, material = 'thick', className } = props;
   const clock = formatClock(elapsed);
   return (
-    <div data-session-bar="active" className={cn(material === 'thick' ? 'glass-thick [--glass-elevation:var(--elev-float)]' : 'glass', 'flex h-14 items-center rounded-full p-1.5', className)}>
+    <div data-session-bar="active" data-session-id={props['data-session-id']} className={cn(material === 'thick' ? 'glass-thick [--glass-elevation:var(--elev-float)]' : 'glass', 'flex h-14 items-center rounded-full p-1.5', className)}>
       <button
         type="button"
         data-session-toggle
         aria-expanded={expanded ?? false}
         onClick={onToggle}
-        className="press focus-ring flex h-full min-w-0 flex-1 items-center gap-1.5 rounded-full pr-2 pl-3.5 text-left outline-none hover:bg-fill-quaternary"
+        className="press focus-ring flex h-full min-w-0 flex-1 items-center gap-1 rounded-full pr-1.5 pl-3 text-left outline-none hover:bg-fill-quaternary"
       >
         <span aria-hidden className="relative flex size-2.5 shrink-0">
           <span className="absolute inset-0 rounded-full bg-tint opacity-40 motion-safe:animate-ping" />
           <span className="relative size-2.5 rounded-full bg-tint" />
         </span>
+        {/* The clock reserves the width of the widest string in its band (m:ss up to 59:59, then
+            h:mm:ss), measured in the real font by an invisible template in the same grid cell. */}
         <span
-          className="shrink-0 text-callout font-semibold tabular-nums text-label"
-          style={{ minWidth: clock.length > 5 ? '7ch' : '5ch' }}
+          className="grid shrink-0 text-callout font-semibold tabular-nums text-label after:invisible after:col-start-1 after:row-start-1 after:content-[attr(data-template)]"
+          data-template={clock.length > 5 ? '0:00:00' : '00:00'}
           data-session-clock
         >
-          {clock}
+          <span className="col-start-1 row-start-1">{clock}</span>
         </span>
         <span aria-hidden className="text-label-tertiary">·</span>
         <span
           className={cn('min-w-[3ch] shrink-0 text-callout font-semibold tabular-nums', count > 0 ? 'text-mistake-text' : 'text-label-secondary')}
-          data-session-count
+          data-session-count={count}
           aria-label={`${count} ${count === 1 ? 'mark' : 'marks'}`}
         >
           {count}
         </span>
         {scope && (
-          <span className="block h-5 min-w-0 flex-1 overflow-hidden text-subhead leading-5 text-label-secondary" data-session-scope>
+          <span className="block h-5 min-w-0 flex-1 overflow-hidden text-subhead leading-5 text-label-secondary max-[379px]:text-footnote max-[379px]:leading-5" data-session-scope>
             {/* a zero-width space gives the line a break point, so a scope that is too wide drops to
                 the clipped second line as a whole instead of being cut */}
             {'\u200B'}
@@ -114,7 +122,7 @@ export function SessionPill(props: IdleProps | LiveProps): React.JSX.Element {
       <button
         type="button"
         onClick={onFinish}
-        className="press focus-ring ml-1 flex h-full w-[4.25rem] shrink-0 items-center justify-center rounded-full bg-fill-tertiary text-callout font-semibold text-label outline-none hover:bg-fill-secondary"
+        className="press focus-ring ml-1 flex h-full w-[3.875rem] shrink-0 items-center justify-center rounded-full bg-fill-tertiary text-callout font-semibold text-label outline-none hover:bg-fill-secondary"
       >
         Finish
       </button>

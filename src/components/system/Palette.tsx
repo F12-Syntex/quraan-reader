@@ -15,7 +15,7 @@ import { Command } from 'cmdk';
 import { Dialog as D } from 'radix-ui';
 import { Search, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { useMediaQuery } from './Sheet';
+import { useMediaQuery, type DataAttrs } from './Sheet';
 import { Kbd } from './Stats';
 
 export function GlassPalette({
@@ -127,6 +127,7 @@ export function PaletteGroup({ heading, children }: { heading: string; children:
   );
 }
 
+/** One result row. Any `data-*` attribute passed (e.g. `data-jump-item`) lands on the row itself. */
 export function PaletteItem({
   value,
   onSelect,
@@ -134,6 +135,7 @@ export function PaletteItem({
   title,
   detail,
   hint,
+  ...data
 }: {
   value: string;
   onSelect(): void;
@@ -142,9 +144,10 @@ export function PaletteItem({
   detail?: React.ReactNode;
   /** Trailing text, e.g. an Arabic surah name or a shortcut. */
   hint?: React.ReactNode;
-}): React.JSX.Element {
+} & DataAttrs): React.JSX.Element {
   return (
     <Command.Item
+      {...data}
       value={value}
       onSelect={onSelect}
       className="flex min-h-11 cursor-default items-center gap-3 rounded-[var(--radius-md)] px-2 text-body text-label outline-none select-none data-[selected=true]:bg-fill-tertiary"

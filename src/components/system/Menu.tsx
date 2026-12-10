@@ -3,11 +3,13 @@
 /*
  * Adapted from the 21st.dev "Dropdown Menu" by Origin UI
  * (https://21st.dev/@originui/components/dropdown-menu, radio-items demo): the enhanced shadcn/Radix
- * dropdown with radio groups, labels and separators, and focus returned only on keyboard close.
+ * dropdown with radio groups, labels and separators, and focus returned only on keyboard close
+ * (MenuContent tracks how the menu closed).
  * Restyled as an iOS context menu: thick glass, 14 px corners, 44 px rows, a leading checkmark for
  * the chosen radio item, caps group labels.
  */
 
+import { useRef } from 'react';
 import { DropdownMenu as M } from 'radix-ui';
 import { Check } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -16,7 +18,24 @@ export const Menu = M.Root;
 export const MenuTrigger = M.Trigger;
 export const MenuRadioGroup = M.RadioGroup;
 
-export function MenuContent({ className, sideOffset = 8, align = 'end', ...props }: React.ComponentProps<typeof M.Content>): React.JSX.Element {
+/**
+ * Focus goes back to the trigger only when the menu was closed from the keyboard (Escape, Enter or
+ * Space on an item). After a pointer close (a tap on an item, outside, or on the trigger again) it
+ * stays put, so a trigger wrapped in a `Tip` (the FilterCircle) does not reopen its tooltip after a
+ * tap. The consumer's own handlers run first; an `onCloseAutoFocus` that calls `preventDefault`
+ * still wins.
+ */
+export function MenuContent({
+  className,
+  sideOffset = 8,
+  align = 'end',
+  onPointerDown,
+  onKeyDown,
+  onPointerDownOutside,
+  onCloseAutoFocus,
+  ...props
+}: React.ComponentProps<typeof M.Content>): React.JSX.Element {
+  const closedByPointer = useRef(false);
   return (
     <M.Portal>
       <M.Content
@@ -29,6 +48,23 @@ export function MenuContent({ className, sideOffset = 8, align = 'end', ...props
           className,
         )}
         {...props}
+        onPointerDown={(e) => {
+          closedByPointer.current = true;
+          onPointerDown?.(e);
+        }}
+        onKeyDown={(e) => {
+          closedByPointer.current = false;
+          onKeyDown?.(e);
+        }}
+        onPointerDownOutside={(e) => {
+          closedByPointer.current = true;
+          onPointerDownOutside?.(e);
+        }}
+        onCloseAutoFocus={(e) => {
+          onCloseAutoFocus?.(e);
+          if (!e.defaultPrevented && closedByPointer.current) e.preventDefault();
+          closedByPointer.current = false;
+        }}
       />
     </M.Portal>
   );
