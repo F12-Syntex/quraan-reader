@@ -72,7 +72,8 @@ export const Review: React.FC<Partial<typeof REVIEW_DEFAULTS> & { duration?: num
           </>
         )}
       </PageCam>
-      <Feather paper={LIGHT.paper} top={featherAt(cam.s)} bottom={list ? 0 : featherAt(cam.s)} />
+      {/* during the push the list's last row reaches the bottom edge: feather it (review round 2 N3) */}
+      <Feather paper={LIGHT.paper} top={featherAt(cam.s)} bottom={list ? interpolate(cam.s, [1.3, 1.4], [0, 1], CL) : featherAt(cam.s)} />
       {list ? (
         <>
           <ConfirmRings frame={f} at={T.click} x={sRow.x} y={sRow.y} />

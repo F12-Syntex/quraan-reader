@@ -8,20 +8,25 @@ import { MACRO, P } from '../cams';
 import { Caption } from '../lib/Caption';
 import { Layers } from '../lib/Layers';
 import { Feather, featherAt } from '../lib/Overlays';
-import { camAt, PageCam } from '../lib/PageCam';
+import { Cam, PageCam, toScreen } from '../lib/PageCam';
+import { PAGE } from '../layout';
 import { CAPTION_COPY } from '../timeline';
 import { LIGHT } from '../theme';
 
 const CL = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
-/** One progress value drives aim and scale (crane-rise-reveal). */
-export const mushafCam = (f: number) =>
-  camAt(
-    [
-      { ...MACRO, frame: 28 },
-      { ...P, frame: 124, ease: Easing.out(Easing.quad) },
-    ],
-    f,
-  );
+/** One progress value drives aim and scale (crane-rise-reveal). The aim is the on-screen position
+ *  of the page's top centre, interpolated with the scale, so the surah header travels straight
+ *  from y 63 to y 43 instead of rising past the frame edge mid-move (review round 2 N2). */
+const ANCHOR = { x: PAGE.x + PAGE.w / 2, y: PAGE.y };
+export const mushafCam = (f: number): Cam => {
+  const t = interpolate(f, [28, 124], [0, 1], { ...CL, easing: Easing.out(Easing.quad) });
+  const s = MACRO.s + (P.s - MACRO.s) * t;
+  const a = toScreen(MACRO, ANCHOR.x, ANCHOR.y);
+  const b = toScreen(P, ANCHOR.x, ANCHOR.y);
+  const x = a.x + (b.x - a.x) * t;
+  const y = a.y + (b.y - a.y) * t;
+  return { cx: ANCHOR.x - (x - 960) / s, cy: ANCHOR.y - (y - 540) / s, s };
+};
 export const MUSHAF_DEFAULTS = { kicker: CAPTION_COPY.mushaf!.kicker, text: CAPTION_COPY.mushaf!.text, sub: CAPTION_COPY.mushaf!.sub! };
 
 export const Mushaf: React.FC<Partial<typeof MUSHAF_DEFAULTS> & { duration?: number }> = ({

@@ -410,9 +410,13 @@ No reverence breach was found. Specifically:
 ### Remaining fix list
 
 - **[P1] Shot 3b toast at 13 px cap, full contrast (frames about 505–651; f543, f640).** Make it texture by dimming the toast text and the Undo label to about 40–50 % and/or blurring them 1–1.5 px, and let the five-word tint and the caption carry the message. The other option is a composition where the toast reaches ≥ 32 px. Either way, re-check that the 613–651 rest stays at 30 f or more.
+  - Resolved (round 2): the 3b toast is dimmed to texture (paper veil 0.6) and the caption shows its text at 34 px as a chip ("Marked", then "Marked 5 words"); the rest still holds ≥ 30 f. Check f520, f543, f640.
 - **[P2] N1. Ayah row sliced at the top edge during the TAP→TOAST glide (frames 425–442, f430).** The feather does not cover the top edge while the camera moves, so the lower half of a row is cut hard at y 0 for about 17 frames. Extend the feather to the top edge for the glide.
+  - Resolved (round 2): top feather on from the first frame of the TAP → TOAST glide. Check f430.
 - **[P2] N2. The surah-name band touches the top edge during the mushaf pull-back (frames 130–155, f140).** It is the header, not an ayah, and it is in motion. Low priority.
+  - Resolved (round 2): the pull-back interpolates the page's on-screen top centre with the scale; the header stays at y 43–63. Check f140.
 - **[P2] N3. Review list's last row (3:2 لَآ إِلَٰهَ) is cut by the bottom edge (frames 1393–1398, f1396).** It is brief and sits inside the click-through. Feather or crop the list at a row boundary.
+  - Resolved (round 2): bottom feather during the list push. Check f1396.
 - **[P2] P2-8. Frame 0 is blank.** Set a poster frame at publish.
 - **[P2] P2-10. Stats at about 26 px, undimmed (f1335).** Dim them or accept them.
 

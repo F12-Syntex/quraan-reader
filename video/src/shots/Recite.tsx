@@ -62,6 +62,45 @@ const Chips: React.FC<{ frame: number; taps: number[] }> = ({ frame, taps }) => 
   </div>
 );
 
+/** 3b: what the product's toast says, at caption size (review round 2). The toast itself is dimmed
+ *  to texture at R, where it would be ≈ 18 px; the texts are the product's own toast strings. */
+const ToastChip: React.FC<{ frame: number }> = ({ frame }) => {
+  const T = RANGE_T;
+  const one = fadeIn(frame, T.stray, T.stray + 5) * (1 - fadeIn(frame, T.undo, T.undo + 5));
+  const five = fadeIn(frame, T.end, T.end + 5);
+  const chip = (label: string, o: number, level: number) => (
+    <span
+      style={{
+        position: 'absolute',
+        left: 0,
+        top: 0,
+        whiteSpace: 'nowrap',
+        fontFamily: SANS,
+        fontSize: 34,
+        fontWeight: 500,
+        lineHeight: 1,
+        padding: '12px 18px',
+        borderRadius: 10,
+        color: LIGHT.ink,
+        background: alpha(LIGHT.mistake, TINT_ALPHA[level]),
+        opacity: o,
+      }}
+    >
+      {label}
+    </span>
+  );
+  return (
+    <div style={{ position: 'relative', height: 58, marginTop: 34 }}>
+      {chip('Marked', one, 1)}
+      {chip('Marked 5 words', five, 1)}
+    </div>
+  );
+};
+
+/** App box of the Undo toast (with its shadow), dimmed to texture where it is too small to read. */
+const TOAST_VEIL = { x: 772, y: 1148, w: 376, h: 80 };
+const toastVeil = (s: number) => interpolate(s, [1.45, 1.9], [0.6, 0], CL);
+
 // ---------------------------------------------------------------------------------------------
 // 3a · recite
 // ---------------------------------------------------------------------------------------------
@@ -128,7 +167,8 @@ export const Recite: React.FC<Partial<typeof RECITE_DEFAULTS> & { duration?: num
       <PageCam cam={cam}>
         <Layers layers={layers} s={cam.s} />
       </PageCam>
-      <Feather paper={LIGHT.paper} top={toastFeather(cam.s)} topSize={300} topSolid={0.45} bottom={featherAt(cam.s)} />
+      {/* top feather from the start of the glide to the toast: no row is cut hard at y 0 (round 2 N1) */}
+      <Feather paper={LIGHT.paper} top={Math.max(toastFeather(cam.s), fadeIn(f, RECITE_T.toastFrom, RECITE_T.toastFrom + 4))} topSize={300} topSolid={0.45} bottom={featherAt(cam.s)} />
       <Ripple frame={f} at={RECITE_T.start} x={sStart.x} y={sStart.y} strength={0.6} />
       {RECITE_T.taps.map((t) => (
         <Ripple key={t} frame={f} at={t} x={sWord.x} y={sWord.y} strength={0.35} />
@@ -197,13 +237,16 @@ export const Range: React.FC<Partial<typeof RANGE_DEFAULTS> & { duration?: numbe
     <AbsoluteFill style={{ background: LIGHT.paper, overflow: 'hidden' }}>
       <PageCam cam={cam}>
         <Layers layers={layers} s={cam.s} />
+        <div style={{ position: 'absolute', left: TOAST_VEIL.x, top: TOAST_VEIL.y, width: TOAST_VEIL.w, height: TOAST_VEIL.h, background: LIGHT.paper, opacity: toastVeil(cam.s) }} />
       </PageCam>
       <Feather paper={LIGHT.paper} top={Math.max(featherAt(cam.s), toastFeather(cam.s))} topSize={cam.s > 1.9 ? 300 : 150} topSolid={0.45} bottom={0} />
       <Ripple frame={f} at={T.stray} {...at(stray)} strength={0.35} />
       <Ripple frame={f} at={T.undo} {...at(undo)} strength={0.6} />
       <Ripple frame={f} at={T.end} {...at(last)} strength={0.35} />
       <Pointer cam={cam} p={ptr} opacity={ptrOpacity} press={press} hold={hold} />
-      <Caption frame={f} from={CAPTION_COPY.range!.from} duration={duration} kicker={kicker} text={text} sub={sub} keepKicker="in" top={RECITE_CAPTION_TOP} />
+      <Caption frame={f} from={CAPTION_COPY.range!.from} duration={duration} kicker={kicker} text={text} sub={sub} keepKicker="in" top={RECITE_CAPTION_TOP}>
+        <ToastChip frame={f} />
+      </Caption>
     </AbsoluteFill>
   );
 };

@@ -558,3 +558,16 @@ Final QA frames (absolute):
 | 8 | 1400 (push), 1408 (dip at the cut, caption steady), 1424 (focus pulse), 1460 (hold) |
 | 9 | 1527, 1560 |
 | 10 | 1593, 1640 |
+
+### Review round 2
+
+- 3b toasts (≈ 18 px at R) are dimmed to texture (paper veil 0.6 over the toast box, ramping in as
+  the camera leaves the toast frame), and the caption carries their text at 34 px as a chip:
+  "Marked" from the stray tap until Undo, then "Marked 5 words" (the product's own toast strings).
+- Mushaf pull-back aims at the page's on-screen top centre (interpolated with the scale), so the
+  surah header moves straight from y 63 to y 43 and never reaches the frame edge.
+- 3a: the top feather is on from the start of the TAP → TOAST glide, so no row is cut hard at y 0.
+- Review: a bottom feather during the list push hides the last row at the frame edge.
+- Timeline, SFX pins and QA frames unchanged (1662 f). Round-2 frames to check: 140, 430, 520,
+  543, 640, 1396.
+
