@@ -163,7 +163,7 @@ export function Showcase(): React.JSX.Element {
         <Section id="inputs" title="Inputs, switches, slider, chips">
           <InputsSection />
         </Section>
-        <Section id="stats" title="Stats, ring, calendar" lede="Numbers first. The ring is the only ornament; the calendar uses the neutral ink ramp.">
+        <Section id="stats" title="Stats and calendar" lede="Numbers first: the streak is the hero. The calendar uses the neutral ink ramp.">
           <StatsSection />
         </Section>
         <Section id="map" title="Filter row and page map" lede="Mistakes in map mode: the unit control, sort and filter menu with tokens, the Map toggle, and the page grid.">

@@ -270,7 +270,7 @@ export function InputsSection(): React.JSX.Element {
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
       <Card>
         <h3 className="text-headline text-label">Start sheet fields</h3>
-        <Caption className="mt-0.5">Pages from 0 is invalid: both fields say so, the hint names the range, Start is disabled (F103).</Caption>
+        <Caption className="mt-0.5">From page 0 is invalid: that field says so (aria-invalid), the hint names the range, Start is disabled (F103).</Caption>
         <div className="mt-4 flex flex-col gap-4" data-invalid-range-demo>
           <SearchField value={q} onValueChange={setQ} placeholder="Search surah by name or number" aria-label="Search surah by name or number" />
           <div>
@@ -301,18 +301,24 @@ export function InputsSection(): React.JSX.Element {
           <GlassCheckbox label="Also delete its 5 mistakes" checked={also} onCheckedChange={(v) => setAlso(v === true)} />
         </div>
         <h3 className="mt-6 text-headline text-label">Busy</h3>
-        <Caption className="mt-0.5">Same width, a spinner, aria-busy, taps ignored. Export, Merge (one transaction), Keep my data safe.</Caption>
-        <div className="mt-3 flex flex-wrap items-center gap-2" data-busy-matrix>
-          <GlassButton loading>Export backup</GlassButton>
-          <GlassButton variant="filled" loading>
-            Merge
-          </GlassButton>
-          <GlassButton variant="tinted" loading>
-            Keep my data safe
-          </GlassButton>
-          <GlassButton variant="destructive" loading>
-            Delete session
-          </GlassButton>
+        <Caption className="mt-0.5">Idle, then busy at the same width: a spinner, aria-busy, taps ignored. Export backup, Import → Merge (one transaction, F203), Keep my data safe (F205).</Caption>
+        <div className="mt-3 flex flex-col items-start gap-2" data-busy-matrix>
+          {(
+            [
+              ['gray', 'Export backup'],
+              ['filled', 'Merge'],
+              ['tinted', 'Keep my data safe'],
+            ] as const
+          ).map(([variant, label]) => (
+            <div key={label} className="flex flex-wrap gap-2">
+              <GlassButton variant={variant} tabIndex={-1}>
+                {label}
+              </GlassButton>
+              <GlassButton variant={variant} loading tabIndex={-1}>
+                {label}
+              </GlassButton>
+            </div>
+          ))}
         </div>
       </Card>
     </div>

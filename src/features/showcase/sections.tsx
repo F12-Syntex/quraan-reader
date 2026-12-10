@@ -324,7 +324,7 @@ const FORCED_HOVER: Record<Variant, string> = {
   plain: 'bg-fill-quaternary',
   destructive: 'bg-[color-mix(in_oklab,var(--mistake)_22%,transparent)]',
 };
-const STATES = ['rest', 'hover', 'pressed', 'focus', 'disabled'] as const;
+const STATES = ['rest', 'hover', 'pressed', 'focus', 'disabled', 'busy'] as const;
 const LABEL: Record<Variant, string> = {
   filled: 'Start recitation',
   tinted: 'Recite again',
@@ -359,6 +359,7 @@ export function ButtonsSection(): React.JSX.Element {
                       variant={v}
                       size="md"
                       disabled={s === 'disabled'}
+                      loading={s === 'busy'}
                       tabIndex={-1}
                       className={cn(
                         (s === 'hover' || s === 'pressed') && FORCED_HOVER[v],

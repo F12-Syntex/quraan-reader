@@ -82,7 +82,7 @@ export const GlassButton = forwardRef<HTMLButtonElement, GlassButtonProps>(funct
     >
       {busy ? (
         <>
-          <span className="invisible inline-flex items-center gap-[inherit]">{children}</span>
+          <span className="inline-flex items-center gap-[inherit] opacity-0">{children}</span>
           <span className="absolute inset-0 grid place-items-center">
             <Spinner />
           </span>

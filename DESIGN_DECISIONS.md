@@ -97,7 +97,9 @@
   (F022/F024) and `EditableTitle` (F206).
 - **Busy state.** `GlassButton` and `ListButtonRow` take `loading`: they keep the same width, show a
   spinner, set `aria-busy` and ignore taps. `ConfirmDialog pending` does the same for its action.
-  This covers Export backup, Import → Merge (one transaction) and Keep my data safe.
+  This covers Export backup, Import → Merge (one transaction) and Keep my data safe. The button
+  matrix has a busy column, and the Inputs card shows each of those three idle beside busy. The label
+  is hidden with opacity, not visibility, so a busy button keeps its accessible name.
 - **Activity ring cut.** The app has no daily goal, so the ring could only show invented data. The
   Progress hero is the current streak numeral with the longest streak beneath it (F222).
 - **Specimens use only real copy, controls and data.** The invented reminder switch, "Delete all

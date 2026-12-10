@@ -77,7 +77,7 @@ export function ConfirmDialog({
               aria-busy={pending || undefined}
               className={cn(glassButtonVariants({ variant: destructive ? 'destructive' : 'filled', size: 'md' }), 'h-auto min-h-11 py-2 whitespace-normal', pending && 'relative disabled:opacity-100')}
             >
-              <span className={cn(pending && 'invisible')}>{confirmLabel}</span>
+              <span className={cn(pending && 'opacity-0')}>{confirmLabel}</span>
               {pending && (
                 <span className="absolute inset-0 grid place-items-center">
                   <Spinner />
