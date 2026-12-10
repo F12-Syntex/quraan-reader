@@ -1,0 +1,11 @@
+node_modules/
+# QA stills and scratch build output (the final mp4s in out/ are committed)
+out/qa/
+out/*.cjs
+out/*.png
+# 4x capture masters (derived textures/cutouts live in public/)
+capture/masters/
+# Remotion / bundler caches
+.cache/
+.remotion/
+node_modules/.cache/

@@ -1,0 +1,24 @@
+{
+  "name": "hifz-reader-promo",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "remotion studio src/index.ts",
+    "capture": "node capture/capture.mjs",
+    "render": "remotion render src/index.ts HifzPromo out/hifz-reader-promo.mp4",
+    "render:silent": "remotion render src/index.ts HifzPromo out/hifz-reader-promo-silent.mp4 --props=props-silent.json",
+    "still": "remotion still src/index.ts HifzPromo",
+    "typecheck": "tsc --noEmit",
+    "check:captions": "esbuild scripts/check-captions.ts --bundle --platform=node --format=cjs --loader:.png=empty --log-level=warning --outfile=out/check-captions.cjs && node out/check-captions.cjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.484",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "remotion": "4.0.484"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.17",
+    "typescript": "6.0.3"
+  }
+}
