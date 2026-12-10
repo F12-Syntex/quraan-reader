@@ -280,19 +280,23 @@ No reverence breach was found. Specifically:
      - or recapture the English paragraph at 4× and display it at ≥ 32 px effective;
      - or keep the product text as texture and set the English as a ≥ 34 px film line beside each block. It must be copied verbatim, because it is a translation of the Quran.
    - Keep the word-by-word darkening.
+   - **Resolved:** Verse blocks re-captured from the reader at phone width (400 px, 4x) and shown at ×2.15 beside the parked page: the English reads at ≈ 33 px; word-by-word darkening kept. Check 1090, 1170.
 2. **Shot 3b never rests. Frames 521–551.**
    - The five-word range tint and the "Marked 5 words" toast land at 521. The ripple is still expanding through 542, and the dip-out starts at 543.
    - The film's most complex interaction is shown for 0.7 s with motion on top.
    - Give 3b at least 30 static frames after the ripple ends (about 547). Per DESIGN risk 9, take the time from shot 5's holds (Tajweed hold 753–784 has room) or from 3a's back-to-F move.
+   - **Resolved:** 3b re-timed (172 f): the hand leaves at end + 18 and the five-word result rests ≥ 30 f before the dip (measured still run in the final render). Check 640.
 3. **The segmented control labels are below the readable minimum, and the ring covers the active label. Frames 712–896.**
    - Labels are 22 px (cap 15 px; 767, 820, 882). They name the feature, so set them ≥ 32 px. The 554 px control has about 180 px per segment, which fits that size.
    - The touch ring stays on "Tajweed" through the whole hold (753–784, also 820). After the click, move it off the control or fade it.
+   - **Resolved:** Segment labels set at 32 px (control 80 px high). After each click the ring drops below the control and fades, so no label is covered in a hold. Check 862, 925, 1000.
 4. **The toast and session bar are DESIGN-"readable" but render at 11 px. Frames 393–423 (f407); also 471 and 540 at R.**
    - "Marked ×3 · Undo" and "0:04 · 3 mistakes" have a cap height of 7–8 px at F (s = 0.83).
    - Pick one:
      - hold the ease-back on a composition where the toast is ≥ 32 px effective;
      - or reclassify the toast and bar as texture: dim or soften them, drop "readable" from DESIGN §7, and let the ×3 chip carry the message.
    - Q11 forbids the in-between state.
+   - **Resolved:** After a 30 f hold on the ×3 word, the camera glides to a toast composition (s 2.4) and holds "Marked ×3 · Undo" at ≈ 33 px for ≥ 30 f; the session bar is off frame there. The 3b toasts stay at R as the pressed button (DESIGN §12 Review round 1). Check 400, 465.
 
 ### P2: recommended
 
@@ -308,10 +312,12 @@ No reverence breach was found. Specifically:
    | 7 | 1159–1185 | 27 f |
 
    §12 allows the dip inside the hold. If time can be found, give 4 and the IndoPak state the full 30 f of stillness.
+   - **Resolved:** Every content hold is now ≥ 30 f of still frames before its dip or caption exit (film 1662 f, 55.4 s): see the measured runs in DESIGN §12 Review round 1.
 2. **Get the owner's sign-off on drawing over ayat.**
    - A 2 px ink slider line crosses all 15 lines of the page (frames 571–661, see f591).
    - Ripple rings sweep over the ayat at 0.32 opacity (f347, f540).
    - The DESIGN chose both, and neither distorts the text. The film's other rule, though, is that nothing sits on the ayat. Consider a lighter line (ring colour, about 50 %) and starting ripples outside the text column.
+   - **Resolved:** Slider line removed (shot 4 is now a cross-fade). Tap ripples are unchanged at 0.32 over the ayat: left for the owner's call.
 3. **Partial rows cut by the frame edge are still legible as sliced ayat.**
 
    | Frames | Composition | Cut |
@@ -323,29 +329,38 @@ No reverence breach was found. Specifically:
    | 1252–1325 (f1262) | J | top row |
 
    The feather fades them to about 40 % but does not remove them. Deepen the feather so the part-row is gone at the edge, or frame on row boundaries, as §2 asks ("where possible").
+   - **Resolved:** Feather deepened: opaque outer band (150 px / 42 %; 300 px / 45 % at the toast frame), so cut rows fade out at the frame edge.
 4. **The caption blinks during the click-through. Frames 1240–1252.**
    - The 6/6 paper dip also covers the unchanged REVIEW caption, so it disappears and returns.
    - Put the caption layer above that dip.
+   - **Resolved:** The click-through dip now sits inside the Review shot under the caption; the caption stays steady. Check 1408.
 5. **The dark-to-paper dip is muddy. Frames 888–896.**
    - Fading paper over the black IndoPak frame passes through a flat grey-brown (f890–893). It is the largest luminance jump in the film.
    - Consider dipping to dark, then fading up to paper, or fading the dark page out to the dark background first.
+   - **Resolved:** Scripts fades its page, caption and control to the dark ground first; the dip to paper runs over an empty frame. Check 1022, 1026.
 6. **The Start recitation click is crammed into the corner. Frames 270–285 (f275).**
    - The button and touch ring sit 10–30 px from the bottom-right edge, and the ring and ripple are clipped by the frame.
    - Frame F slightly higher, or accept it as is.
+   - **Resolved:** Composition F moved 40 app px up: the Start button and ring sit clear of the bottom edge. Check 283.
 7. **The open exit scales the ح brand glyph. Frames 74–81.**
    - `Open.tsx:26` applies `scale(1 − 0.12·out)` to the whole lockup, glyph included.
    - The storyboard says "rise 40 px, fade", and the motion token says "no scale on Arabic". It is the brand icon, not Quran text, but keep the glyph out of the scale for consistency.
+   - **Resolved:** Open exit is rise + fade only; nothing is scaled. Check 77.
 8. **Frame 0 is blank paper.** Players and platforms that thumbnail frame 0 will show an empty card. Set a poster frame (for example f60 or f1479) when publishing.
 9. **The pencil cue is 2.4 dB under its target. Frames 2–18.**
    - It measures −17.3 dBFS against −14.9 expected, which contradicts §12's "every cue within 0.5 dB".
    - Re-measure the gain copy, or correct the §12 claim.
+   - **Resolved:** Peak table corrected to stereo measurements; the pencil renders at −15.0 dBFS against −14.9.
 10. **Progress stats are about 26 px (f1178).** The caption says "Your streak", but the streak "5 days" is small. Consider a gentle push toward the totals row, or accept it as is.
 11. **Shot 9 has a lot of text for its stillness. Frames 1371–1411.**
     - About 33 words are fully visible for about 1.3 s.
     - The Backup sentence ("live only on this device") restates the sub-line ("stay in this browser").
     - Drop or shorten the film sub-line.
+   - **Resolved:** Film sub-line dropped; the Backup card carries the message.
 12. **The colour tags are incomplete.** Only `color_space=bt709` is set. Tag `color_primaries` and `color_trc` as bt709 too (for example `-color_primaries bt709 -color_trc bt709` at mux), so players do not guess.
+   - **Resolved:** Render scripts remux through scripts/tag-bt709.sh: primaries, transfer and matrix all tagged bt709.
 13. **There is a documentation slip in DESIGN §7/§9.** Shot 8's word 3:7:29 is written as تَأْوِيلِهِ. The word at 3:7:29 is تَأْوِيلَهُۥٓ, which is the word the film correctly shows (list row f1230, focus ring f1262). Fix the spec text only.
+   - **Resolved:** DESIGN §7/§9 corrected to تَأْوِيلَهُۥٓ.
 
 ### 无法验证 (could not be verified)
 - **Comparison with the Gallery reference motion samples:** the mp4s are absent locally (only posters are present).

@@ -293,7 +293,7 @@ Time is `m:ss` at 30 fps. "Asset" names refer to §9.
 | 5 | 0:23.1–0:29.9 | **Scripts.** Page 50, seeded. Uthmani light → Tajweed light → Tajweed dark → IndoPak dark. Marked words 3:2:3, 3:2:5, 3:3:2, 3:3:7 stay in view throughout. Assets: `scripts/*`, film-built segmented control. Caption: SCRIPTS / "Change the script. Your marks stay on the same words." + segmented control Uthmani · Tajweed · IndoPak under the sentence. | At SCRIPT. Ring enters from the lower left (20 f), clicks "Tajweed": thumb slides 8 f; page dips out 10 f and Tajweed fades in 14 f. Hold 32 f. Lights down: light and dark Tajweed captures cross-dissolve over 26 f (identical layout, so no ghosting); stage, captions and control change to the dark tokens on the same curve. Hold 20 f. Ring clicks "IndoPak": thumb 8 f, dip, IndoPak in. Hold 32 f. SFX: `switch-click-quick` on each click; nothing on the lights-down. → dip to paper (back to light) into 6. |
 | 6 | 0:29.9–0:34.6 | **Verse by verse.** Page 50 seeded, Uthmani light; then verse blocks 3:1 and 3:2 from the verse-by-verse layout (Arabic, tints on the same words, Saheeh International English). Assets: `reader/page-cutout`, `verses/3-1`, `verses/3-2`. Caption (normal caption column): MEANING / "Verse by verse, with the meaning." / "English: Saheeh International". | Page starts at P and parks: one curve, 30 f ease-in-out, to scale 0.56 at the left of the page zone (screen x 700–1005, y 268–811), whole page visible, clear of the caption column. Verse blocks sit to its right at scale 1.316 (x 1060–1860; 3:1 at y 195–527, 3:2 at y 553–886). Block 3:1 lands at f44 (opacity 6 f, then 14 px rise 12 f, no overshoot); block 3:2 at f78. The English line of each block darkens word by word after it lands. Hold 32 f. SFX: `paper-move-quick` ×2, second quieter. → dip to paper into 7. |
 | 7 | 0:34.6–0:39.8 | **Progress.** `/progress`, seeded: totals (45 · 52 · 5 days · 8 days · 400), recitation calendar, "Mistakes across the Quran" 604-page map. Asset: `progress/seeded` + cell table. Caption: PROGRESS / "Your streak, and a map of all 604 pages." / "The redder the square, the more mistakes on that page." | At PROG, camera fixed. Labels and totals fade in (20 f). Act 1: both grids grow in place from the centre of the block in rings, 3 f per ring plus 0–3 f seeded jitter, each cell opacity + scale 0.8→1, all in the neutral colour. Act 2: calendar days ink in (chronological order) and 26 map cells turn red at scattered seeded times over 42 f, by revealing the real seeded texture. Hold 36 f. SFX: none, or one low `pencil-write-short` trimmed to act 2. → dip to paper into 8. |
-| 8 | 0:39.8–0:44.5 | **Mistakes → the word.** `/mistakes`, seeded, sorted "Most repeated": first row ×8 · 3:7. Then the reader at `/?v=3:7&w=29` (mushaf layout), word تَأْوِيلِهِ on row 9 with the product's focus pulse. Assets: `mistakes/list`, `reader/seeded-full`. Caption: REVIEW / "Every mistake, one tap from its word." / "Most repeated first." | At LIST. Ring glides to the first row (24 f), clicks: two concentric ripples 3 f apart; camera pushes from LIST to c = (781, 420), s = 1.5 over 16 f (the list column stays right of x 700, so the caption column is never crossed). Paper dip centred on the cut (6 f each side). Reader appears at J; the focus ring expands and fades over 48 f exactly as `hifz-focus-pulse` does (ink 35 % → 0, spread 0 → 0.45 em, drawn outside the word). Hold 35 f. SFX: `switch-tap` on the click, `paper-page-turn` under the dip. → dip to paper into 9. |
+| 8 | 0:39.8–0:44.5 | **Mistakes → the word.** `/mistakes`, seeded, sorted "Most repeated": first row ×8 · 3:7. Then the reader at `/?v=3:7&w=29` (mushaf layout), word تَأْوِيلَهُۥٓ on row 9 with the product's focus pulse. Assets: `mistakes/list`, `reader/seeded-full`. Caption: REVIEW / "Every mistake, one tap from its word." / "Most repeated first." | At LIST. Ring glides to the first row (24 f), clicks: two concentric ripples 3 f apart; camera pushes from LIST to c = (781, 420), s = 1.5 over 16 f (the list column stays right of x 700, so the caption column is never crossed). Paper dip centred on the cut (6 f each side). Reader appears at J; the focus ring expands and fades over 48 f exactly as `hifz-focus-pulse` does (ink 35 % → 0, spread 0 → 0.45 em, drawn outside the word). Hold 35 f. SFX: `switch-tap` on the click, `paper-page-turn` under the dip. → dip to paper into 9. |
 | 9 | 0:44.5–0:47.3 | **Private.** Paper. Left: "No account. No server. Works offline." (three short lines, 96 px). Right: the real Backup block from Settings ("Your sessions and mistakes live only on this device. 45 sessions · 400 mistakes stored." + Export backup / Import backup). Asset: `settings/backup`. Sub-line: "Your marks stay in this browser. Export a backup any time." | Words press in one by one (card recipe: scale 1.28→1, blur 7→0, 9 f each, 4 f apart; Latin text only). Backup block fades and rises 14 px at f20. No accent word (nothing here is a mistake); the rule under the text draws at f16–34. Hold 36 f. No SFX. → dip to paper into 10. |
 | 10 | 0:47.3–0:50.0 | **Close.** Lockup again: glyph, "Hifz Reader", hairline, new line "Memorise, one word at a time." Asset: `brand/icon`. | Lockup fades in as one piece (24 f, ease-in-out), hairline draws under it. Static for 57 f to the last frame. Ends on paper, in silence. |
 
@@ -303,6 +303,9 @@ No sentence repeats, and the closing line is not used earlier (P4).
 ---
 
 ## 8. Frame-level timeline
+
+> Planning timeline (1500 f). The film was re-timed after the final review: the shipped frame
+> numbers, durations and QA frames are in §12 "Review round 1".
 
 `SHOTS` is the single source of truth; captions, transitions and SFX derive from it.
 
@@ -333,7 +336,7 @@ Source files (suggested) and QA frames (absolute frame numbers for `npx remotion
 | 5 | `src/shots/Scripts.tsx` | 767 — Tajweed light | 820 — Tajweed dark (compare styleframe C); also check 882 — IndoPak dark |
 | 6 | `src/shots/Verses.tsx` | 956 — page parked whole and clear of the caption, block 3:1 landed | 1021 — both blocks, English fully dark |
 | 7 | `src/shots/Progress.tsx` | 1088 — grids mid-growth, all neutral | 1178 — colourised (compare styleframe D) |
-| 8 | `src/shots/Review.tsx` | 1238 — ripples on row 1, push under way | 1284 — reader, focus ring around تَأْوِيلِهِ, not over it |
+| 8 | `src/shots/Review.tsx` | 1238 — ripples on row 1, push under way | 1284 — reader, focus ring around تَأْوِيلَهُۥٓ, not over it |
 | 9 | `src/shots/Private.tsx` | 1365 — words mid-press, Backup block in | 1395 — static |
 | 10 | `src/shots/Close.tsx` | 1431 — lockup half in | 1479 — static (compare styleframe E) |
 
@@ -457,7 +460,7 @@ reason is given so the final review can check it.
 
 | Shot | Spec | Built | Why |
 |------|------|-------|-----|
-| all | Holds ≥ 30 f after the last change | The 10 f dip-out to the next shot sits inside the end of that hold | Keeps the 1500 f total; the picture is still static under the dip. |
+| all | Holds ≥ 30 f after the last change | The 10 f dip-out to the next shot follows the hold; after the review every content hold is ≥ 30 f of true stillness before the dip or caption exit (see Review round 1) | The picture is still static under the dip. |
 | all | Feather top and bottom of the page zone | Feather strength ramps with scale (none at s ≤ 1.0, full at 1.15); the top feather is used only where text is cut at the top (R, J, LIST), not where the surah frame is in view (MACRO, TAP, SCRIPT) | At P, F, PROG and the parked page nothing is cut, and a top feather over the surah frame only greyed its hairline. |
 | all | App header in the textures | Clipped out of every reader/list texture (app y < 49) | At P its lower edge showed as a faint band at the top of frame. |
 | 1 | Tagline types 28–54 | Types 16–42; letters press at 8 + 2.4·i | So the complete lockup is static for 30 f (44–74) before the 7 f exit, as the card requires. |
@@ -465,7 +468,7 @@ reason is given so the final review can check it.
 | 3a/3b | Ripple 60→380 px, 0.9→0 | Same timing; peak opacity scaled to 0.32 over Arabic and 0.54 over the UI buttons | A full-strength 9 px ink ring crossing ayat read as heavy; the card's decoupled timing is unchanged. |
 | 3b | Long-press "presses and holds 14 f" | Ring held at 0.86 plus a thin 2 px arc that completes over the 14 f | Otherwise a held press is invisible. |
 | 3a/3b | Caption block vertically centred | Both captions share a fixed top (334 px) | The chips make 3a taller; centred blocks made the kept kicker jump at the seam. |
-| 4 | Handle on the folio row | Handle below the folio (app y 1098), line from y 74 | The handle would have passed over the page number. |
+| 4 | Handle on the folio row | Superseded in Review round 1: the slider is gone (cross-fade) | — |
 | 5 | Caption centred | Fixed top 250, segmented control at y 742 | The pointer needs fixed control coordinates. |
 | 6 | Camera P → park on one curve | One curve, but interpolating the page's on-screen corner and the scale instead of the camera centre | Centre interpolation made the page edge dip to x 697.9 mid-move; now it travels straight to x 700 (`npm run check:captions`). |
 | 7 | All cells drawn neutral in act 1 | Cells that turn colour start as level-0 squares; cells that stay neutral show their real crop from the start | Otherwise the juz numbers inside neutral cells were hidden and the last frame would not match the product. Calendar days ink in chronological order over 78–114. |
@@ -492,10 +495,66 @@ reason is given so the final review can check it.
 - Concurrency 3 and a 120 s delay-render timeout: with the 2x/4x textures, concurrency 4 timed
   out loading the bundled font in one tab.
 - QA: `npm run check:captions` sweeps every camera frame (Arabic column left edge ≥ 700 px,
-  caption column ends at 650 px); all shots pass. Review frames for shot 8: 1238 and **1262**.
+  caption column ends at 650 px); all shots pass. Final QA frames: see Review round 1.
 
 ### Repository
 
 - The app's root `tsconfig.json` now excludes `video` (config only). Without it the app's
   `tsc --noEmit` type-checked the film sources and failed on a fresh clone, where
   `video/node_modules` does not exist. No app source was changed.
+
+### Review round 1 (stage 7 fixes)
+
+`REVIEW.md` failed the first render (4 × P1, 13 × P2). Fixed as below; the film is now **1662 f,
+55.4 s** (lead allowance ≈ 56 s). All SFX pins still derive from `SHOTS`.
+
+| Shot | from | dur | Change |
+|------|-----:|----:|--------|
+| 1 open | 0 | 81 | Exit is rise + fade only; no scale on the ح glyph (P2-7). |
+| 2 mushaf | 81 | 164 | Whole-page hold 205–237 (33 f). |
+| 3a recite | 245 | 244 | After tap ×3 the TAP frame holds 30 f (384–421), then the camera glides to **TOAST** (`cams.ts`, s 2.4) and holds the toast "Marked ×3 · Undo" at ≈ 33 px (449–481). The session bar is off frame there (P1-4). F moved 40 app px up so the Start button clears the frame edge (P2-6). |
+| 3b range | 489 | 172 | Leaves from TOAST to R; taps re-pinned +4; the hand leaves at end + 18 and the five-word result rests ≥ 30 f before the dip (P1-2). The 3b toasts stay at R (≈ 17 px): they are the button being pressed, not copy to read. |
+| 4 remember | 661 | 126 | The slider (line across the ayat) is replaced by a 36 f ease-in-out cross-fade of the overlay Off → Full over the whole page, then a still hold ≥ 40 f (lead decision; P2-1, P2-2). Card `before-after-slider-scrub` no longer used; its `paper-slide` cue and file are removed. |
+| 5 scripts | 787 | 242 | Segment labels 32 px (control 80 px high, P1-3). The touch ring drops below the control and fades after each click, so no label is covered in a hold. Holds: Tajweed light, dark and IndoPak each ≥ 30 f. Before the dip the page, caption and control fade to the dark ground, so the dip to paper runs on an empty frame (P2-5). Click 2 at +164. |
+| 6 verses | 1029 | 165 | Verse blocks re-captured from the reader at **phone width (400 px)** and shown at ×2.15: the English reads at ≈ 33 px beside the parked page (P1-1). Word-by-word darkening kept. |
+| 7 progress | 1194 | 162 | Colourised hold ≥ 30 f. Stat row left at ≈ 26 px (P2-10, texture). |
+| 8 review | 1356 | 141 | The click-through dip is drawn inside the shot under the caption, so the unchanged caption no longer blinks (P2-4). |
+| 9 private | 1497 | 84 | Film sub-line dropped; the Backup card says it (P2-11). |
+| 10 close | 1581 | 81 | — |
+
+Also:
+
+- Feather: 150 px with an opaque outer 42 % (300 px / 45 % for TOAST), so a row cut by the frame
+  edge fades out instead of reading as a sliced line (P2-3).
+- Capture: `ONLY=verses node capture/capture.mjs` re-captures one set and merges it into
+  `layout.json`; the verse set uses its own 400×900 viewport at 4x and crops each block to its
+  content (label, Arabic line, English) plus 12–16 px.
+- Render: `npm run render` / `render:silent` remux through `scripts/tag-bt709.sh` (stream copy) so
+  primaries, transfer and matrix are all tagged BT.709 (P2-12).
+- Pencil cue re-measured (stereo peak table): −15.0 dBFS against −14.9 (P2-9).
+- §7/§9: word 3:7:29 is تَأْوِيلَهُۥٓ (P2-13).
+- Not changed: frame 0 is blank paper; set a poster frame (e.g. 60 or 1640) when publishing
+  (P2-8). Tap ripples still cross the ayat at 0.32 opacity for ≈ 0.9 s per tap (P2-2, owner's
+  call; they never distort or cover a word). The foley is still not auditioned.
+
+Measured still runs in the final render (960×540, ≤ 40 px changed > 6 levels, i.e. codec noise
+only): 205–237 (33 f), TAP ×3 384–421 (38), toast 452–481 (30), 3b rest 612–651 (40), shot 4
+702–777 (76), Tajweed light 847–881 (35), dark 902–935 (34), IndoPak 979–1011 (33), verses
+1139–1184 (46), progress 1314–1346 (33), review 1431–1487 (57), private 1533–1573 (41), close
+1605–1661 (57). Every cue still peaks within ±0.4 f of its action, within 0.3 dB of its level.
+
+Final QA frames (absolute):
+
+| shot | frames |
+|------|--------|
+| 1 | 30, 60, 77 (exit, no scale) |
+| 2 | 99 (MACRO), 230 (hold) |
+| 3a | 283 (Start click), 355 (×2), 400 (×3 hold), 465 (toast hold) |
+| 3b | 489 (leaving the toast), 543 (Undo), 579 (dashed anchor), 640 (rest, five words) |
+| 4 | 701 (mid cross-fade), 750 (hold) |
+| 5 | 862 (Tajweed light), 925 (dark), 1000 (IndoPak), 1022 (fading to the ground), 1026 (dip) |
+| 6 | 1090 (3:1 landed), 1170 (hold, English dark) |
+| 7 | 1240 (grid growing), 1335 (colourised hold) |
+| 8 | 1400 (push), 1408 (dip at the cut, caption steady), 1424 (focus pulse), 1460 (hold) |
+| 9 | 1527, 1560 |
+| 10 | 1593, 1640 |
