@@ -2,23 +2,29 @@
 
 import { useEffect } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { ReaderStatusLine } from '@/features/memorise/ReaderStatusLine';
 import { TOTAL_PAGES } from '@/lib/quran/meta';
+import { cn } from '@/lib/utils';
+
+/**
+ * Dialogs that own the arrow keys. The live marks card (the anchored, non-modal sheet beside the
+ * page, LAYOUT_PLAN §3.5) is not one: the page stays live while it is open, as the old inline panel
+ * was. Modal sheets, the inspector (settings, ayah: F041), dialogs and the palette still block.
+ */
+const BLOCKING_DIALOG = '[role="dialog"]:not([data-sheet-form="anchored"])';
 
 function isTypingTarget(t: EventTarget | null): boolean {
   if (!(t instanceof HTMLElement)) return false;
-  return t.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(t.tagName) || !!t.closest('[role="dialog"],[role="menu"],[role="listbox"]');
+  return t.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(t.tagName) || !!t.closest(`${BLOCKING_DIALOG},[role="menu"],[role="listbox"]`);
 }
 
-/**
- * Prev/next controls under the page. The mushaf reads right-to-left, so the NEXT page is on the
- * left: ArrowLeft = next, ArrowRight = prev; on touch, a horizontal swipe to the right = next.
- */
-export function PageNav({ page, onPrev, onNext }: { page: number; onPrev(): void; onNext(): void }): React.JSX.Element {
+
+/** Page-turn keys and swipe (F041, F042): ArrowLeft = next, ArrowRight = prev; a swipe right = next. */
+function usePageTurnInput(onNext: () => void, onPrev: () => void): void {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || isTypingTarget(e.target)) return;
-      if (document.querySelector('[role="dialog"][data-state="open"]')) return;
+      if (document.querySelector(`${BLOCKING_DIALOG}[data-state="open"]`)) return;
       if (e.key === 'ArrowLeft') {
         e.preventDefault();
         onNext();
@@ -55,33 +61,79 @@ export function PageNav({ page, onPrev, onNext }: { page: number; onPrev(): void
       window.removeEventListener('touchend', onTouchEnd);
     };
   }, [onNext, onPrev]);
+}
 
+/**
+ * The page turn under the page (LAYOUT_PLAN §1.4, §1.5): the status line, where the chevrons flank
+ * the folio on phones and tablets (`‹ next · ٥٠ · prev ›`, the mushaf reads right to left, so the
+ * NEXT page is on the left) and only a short message ever replaces the folio. From 1024 px the
+ * chevrons give way to the margin arrows and the line keeps the folio and messages. Also owns the
+ * arrow keys and the swipe, and the sr-only "Page N of 604" announcement.
+ *
+ * The row is 40 px; long messages grow down from it into the gap above the bottom band, so it and
+ * its ancestors never clip (no overflow hidden).
+ */
+export function PageNav({ page, onPrev, onNext, className }: { page: number; onPrev(): void; onNext(): void; className?: string }): React.JSX.Element {
+  usePageTurnInput(onNext, onPrev);
   return (
-    <nav className="mx-auto flex max-w-[34rem] items-center justify-between px-5 py-6 sm:px-8" aria-label="Page navigation" dir="ltr">
-      <Button
-        variant="ghost"
-        size="icon"
-        className="size-10 text-muted-foreground"
-        onClick={onNext}
-        disabled={page >= TOTAL_PAGES}
-        aria-label="Next page"
-      >
-        <ChevronLeft className="size-5" />
-      </Button>
-      {/* The page number is in the header (and the mushaf folio); here it is for screen readers only. */}
+    <nav
+      aria-label="Page navigation"
+      dir="ltr"
+      data-reader-status
+      className={cn(
+        'relative z-10 mx-auto h-10 w-full shrink-0',
+        // desktop: the margin arrows turn the page, the line keeps the folio and messages
+        'lg:[&_[data-status-line]>button]:hidden',
+        className,
+      )}
+    >
+      <ReaderStatusLine page={page} onNext={onNext} onPrev={onPrev} />
       <span className="sr-only" aria-live="polite">
         Page {page} of {TOTAL_PAGES}
       </span>
-      <Button
-        variant="ghost"
-        size="icon"
-        className="size-10 text-muted-foreground"
-        onClick={onPrev}
-        disabled={page <= 1}
-        aria-label="Previous page"
-      >
-        <ChevronRight className="size-5" />
-      </Button>
     </nav>
+  );
+}
+
+/**
+ * Desktop page turn (from 1024 px, F040): a 48 px glass circle in each margin, 56 px from the page,
+ * centred on the page. No captions; the names "Next page" (left, RTL) and "Previous page" stay. The
+ * hover target is a quiet strip the height of the page frame, so the arrow brightens as the pointer
+ * nears it, but only the circle's own column is a button.
+ */
+export function MarginArrows({ page, onPrev, onNext }: { page: number; onPrev(): void; onNext(): void }): React.JSX.Element {
+  return (
+    <div className="pointer-events-none absolute inset-0 z-20 hidden lg:block" data-margin-arrows>
+      <MarginArrow side="left" label="Next page" disabled={page >= TOTAL_PAGES} onClick={onNext} />
+      <MarginArrow side="right" label="Previous page" disabled={page <= 1} onClick={onPrev} />
+    </div>
+  );
+}
+
+function MarginArrow({ side, label, disabled, onClick }: { side: 'left' | 'right'; label: string; disabled: boolean; onClick(): void }): React.JSX.Element {
+  const Icon = side === 'left' ? ChevronLeft : ChevronRight;
+  // The strip starts 32 px from the paper's edge; the 48 px circle in it sits 56 px from the page.
+  const offset = 'calc(50% + var(--paper-w) / 2 + 32px)';
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      disabled={disabled}
+      onClick={onClick}
+      data-margin-arrow={side === 'left' ? 'next' : 'prev'}
+      className="group pointer-events-auto absolute inset-y-0 flex w-24 items-center justify-center outline-none disabled:pointer-events-none"
+      style={side === 'left' ? { right: offset } : { left: offset }}
+    >
+      <span
+        className={cn(
+          'glass flex size-12 items-center justify-center rounded-full text-label-secondary',
+          'transition-[color,opacity,scale] duration-[var(--dur-fast)] ease-[var(--ease-standard)]',
+          'group-hover:text-label group-focus-visible:text-label group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-[var(--focus)] group-active:scale-[var(--press-scale)]',
+          'group-disabled:opacity-35',
+        )}
+      >
+        <Icon className="size-6" strokeWidth={2} aria-hidden />
+      </span>
+    </button>
   );
 }

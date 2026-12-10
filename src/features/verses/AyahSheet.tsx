@@ -1,44 +1,46 @@
 'use client';
 
 import { useState } from 'react';
-import { Drawer, DrawerContent, DrawerDescription, DrawerTitle } from '@/components/ui/drawer';
-import { Sheet, SheetContent, SheetDescription, SheetTitle } from '@/components/ui/sheet';
+import { Sheet } from '@/components/system';
+import { juzOfPage, pageOfVerse, parseVerseKey, SURAHS } from '@/lib/quran/meta';
 import type { VerseKey } from '@/lib/quran/types';
 import { useUi } from '@/lib/store/ui';
-import { AyahSheetBody } from './AyahSheetBody';
-import { useMediaQuery } from './useMediaQuery';
+import { AyahSheetBody, AyahSheetFooter } from './AyahSheetBody';
 
 /**
- * Meaning of one ayah, driven by `useUi().ayahSheet`: a bottom drawer on phones, a right sheet
- * from 768 px. The last verse stays rendered while the sheet animates closed.
+ * Meaning of one ayah (F090-F095, LAYOUT_PLAN §3.4), driven by `useUi().ayahSheet`: the system
+ * Sheet, an inset bottom sheet on phones and a 360 px right inspector from 768 px that starts under
+ * the top band (non-modal there, so the page stays readable beside it). Its header names the surah,
+ * the key, the meaning, the juz and the page; the footer pins Go to verse and Copy translation. The
+ * last verse stays rendered while the sheet animates closed.
+ *
+ * The phone sheet fits its content (up to 88 % of the screen) rather than opening at a medium
+ * detent: a detent would push the pinned footer below the screen edge.
  */
 export function AyahSheet(): React.JSX.Element {
   const current = useUi((s) => s.ayahSheet);
   const closeAyah = useUi((s) => s.closeAyah);
   const [shown, setShown] = useState<VerseKey | null>(current);
   if (current !== null && current !== shown) setShown(current);
-  const desktop = useMediaQuery('(min-width: 768px)');
   const open = current !== null;
-  const onOpenChange = (o: boolean) => {
-    if (!o) closeAyah();
-  };
+  const { surah } = shown ? parseVerseKey(shown) : { surah: 1 };
+  const meta = SURAHS[surah - 1];
+  const page = shown ? pageOfVerse(shown) : 1;
 
-  if (desktop) {
-    return (
-      <Sheet open={open} onOpenChange={onOpenChange}>
-        <SheetContent side="right" className="w-full gap-0 p-0 sm:max-w-[30rem]" data-ayah-sheet>
-          {shown && (
-            <AyahSheetBody verseKey={shown} Title={SheetTitle} Description={SheetDescription} onDone={closeAyah} closeInset />
-          )}
-        </SheetContent>
-      </Sheet>
-    );
-  }
   return (
-    <Drawer open={open} onOpenChange={onOpenChange}>
-      <DrawerContent className="data-[vaul-drawer-direction=bottom]:max-h-[88dvh]" data-ayah-sheet>
-        {shown && <AyahSheetBody verseKey={shown} Title={DrawerTitle} Description={DrawerDescription} onDone={closeAyah} />}
-      </DrawerContent>
-    </Drawer>
+    <Sheet
+      open={open}
+      onOpenChange={(o) => {
+        if (!o) closeAyah();
+      }}
+      title={shown ? `${meta.name} ${shown}` : 'Verse'}
+      subtitle={shown ? `${meta.meaning} · Juz ${juzOfPage(page)} · Page ${page}` : undefined}
+      description={shown ? `Meaning and words of verse ${shown}` : undefined}
+      desktop="inspector"
+      data={{ 'data-ayah-sheet': true }}
+      footer={shown ? <AyahSheetFooter verseKey={shown} onDone={closeAyah} /> : undefined}
+    >
+      {shown && <AyahSheetBody verseKey={shown} />}
+    </Sheet>
   );
 }

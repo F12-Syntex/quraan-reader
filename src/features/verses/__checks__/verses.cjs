@@ -184,7 +184,7 @@ async function main() {
       const { context, page } = await open(browser, {});
       await page.route(pattern, (route) => route.abort());
       await page.goto(`${base}/?p=51`);
-      const alert = page.locator('[role="alert"]');
+      const alert = page.locator('main [role="alert"]');
       await alert.waitFor({ state: 'visible', timeout: TIMEOUT }).catch(() => {});
       ok(await alert.isVisible(), `${label} failure: retry message shown`);
       ok((await page.locator('[data-word-key]').count()) === 0, `${label} failure: no words rendered`);

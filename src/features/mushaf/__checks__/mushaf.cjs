@@ -9,6 +9,7 @@
  *   non-centred rows span the column within 2 px, centred rows are centred
  * - pages 1, 2, 77, 604: one row per line slot, rows fit
  * - live resize 1440 -> 390 re-fits without overflow; ArrowLeft page turn lands ready on page 51
+ * - 1440: one visible Next / Previous page (margin arrows); arrow keys turn pages with the marks card open
  * - seeded data: at least one [data-m]
  * - page font delayed 2 s: no glyph text visible and the reader is not ready meanwhile
  * - text modes (IndoPak; Tajweed without COLRv1 -> tajweed-css): flowing page, every word once, no overflow
@@ -161,6 +162,36 @@ async function main() {
       await page.waitForSelector('[data-m]', { timeout: 5000, state: 'attached' }).catch(() => {});
       const marked = await page.locator('[data-m]').count();
       check(marked > 0, `${label}: [data-m] present (${marked})`);
+      await page.evaluate(() => window.__hifz.clearAll());
+      check(errors.length === 0, `${label}: no console errors ${errors.join(' | ')}`);
+      await context.close();
+    }
+
+    {
+      // Desktop page turn (LAYOUT_PLAN §1.5): caption-free margin arrows named "Next page" /
+      // "Previous page"; the status-line chevrons give way; the arrow keys still turn the page
+      // while the live marks card (a non-modal sheet beside the page) is open.
+      const label = 'desktop arrows + marks card';
+      console.log(label);
+      const { context, page, errors } = await open(browser, { width: 1440 });
+      await ready(page);
+      const names = await page.evaluate(() =>
+        [...document.querySelectorAll('button')].filter((b) => b.getClientRects().length > 0).map((b) => b.getAttribute('aria-label')).filter((n) => /page$/.test(n || '')),
+      );
+      check(names.filter((n) => n === 'Next page').length === 1 && names.filter((n) => n === 'Previous page').length === 1, `${label}: one visible Next and one Previous page button (${names.join(', ')})`);
+      await page.getByRole('button', { name: 'Next page' }).click();
+      await page.waitForFunction(() => document.querySelector('[data-reader-ready="true"]')?.getAttribute('data-page') === '51', null, { timeout: 20000 });
+      check(true, `${label}: margin arrow turns to page 51`);
+      await page.waitForFunction(() => !!window.__hifz, null, { timeout: 20000 });
+      await page.evaluate(() => window.__hifz.actions.startSession());
+      await page.waitForSelector('[data-session-toggle]', { timeout: 20000 });
+      await page.click('[data-session-toggle]');
+      await page.waitForSelector('[data-sheet-form="anchored"]', { timeout: 5000 }).catch(() => {});
+      check(await page.locator('[data-sheet-form="anchored"]').isVisible().catch(() => false), `${label}: marks card open`);
+      await page.keyboard.press('ArrowLeft');
+      await page.waitForFunction(() => document.querySelector('[data-reader-ready="true"]')?.getAttribute('data-page') === '52', null, { timeout: 20000 }).catch(() => {});
+      const now = await page.evaluate(() => document.querySelector('[data-reader-ready]')?.getAttribute('data-page'));
+      check(now === '52', `${label}: ArrowLeft turns the page with the marks card open (page ${now})`);
       await page.evaluate(() => window.__hifz.clearAll());
       check(errors.length === 0, `${label}: no console errors ${errors.join(' | ')}`);
       await context.close();

@@ -66,7 +66,7 @@ function GlossedWord(props: ArabicWordProps): React.JSX.Element {
           dir="ltr"
           lang="en"
           translate="yes"
-          className="mt-1 max-w-[7.5rem] text-center font-sans text-xs leading-[1.35] tracking-normal text-balance text-foreground/60"
+          className="mt-1 max-w-[7.5rem] text-center font-sans text-caption-1 tracking-normal text-balance text-label-secondary"
           data-gloss
         >
           {word.t.trim()}
@@ -97,12 +97,37 @@ export interface VerseBlockProps {
   mode: RenderMode;
   showTranslation: boolean;
   showWordByWord: boolean;
-  divided: boolean;
 }
 
-/** One ayah: verse key (opens the ayah sheet), the Arabic, word-by-word glosses, translation. */
-function VerseBlockImpl({ verse, page, wordPage, mode, showTranslation, showWordByWord, divided }: VerseBlockProps): React.JSX.Element {
+/**
+ * The verse key (F062) as a small capsule set on the reading line, right after the ayah marker (in
+ * RTL that is the line's left end), so it reads as part of the verse rather than a heading 600 px
+ * away. The visible capsule is 24 px; its hit area extends to 44 px.
+ */
+function VerseKeyButton({ verseKey }: { verseKey: FullVerse['k'] }): React.JSX.Element {
   const openAyah = useUi((s) => s.openAyah);
+  return (
+    <button
+      type="button"
+      dir="ltr"
+      lang="en"
+      onClick={() => openAyah(verseKey)}
+      aria-label={`Verse ${verseKey}: meaning and words`}
+      aria-haspopup="dialog"
+      data-verse-key-button={verseKey}
+      className={cn(
+        'press focus-ring relative mr-1.5 inline-flex h-6 shrink-0 translate-y-[-0.12em] items-center rounded-full bg-fill-tertiary px-2 align-middle font-sans',
+        'text-caption-1 font-semibold tracking-normal text-label-secondary tabular-nums outline-none',
+        'hover:bg-fill-secondary hover:text-label before:absolute before:-inset-x-1 before:-inset-y-2.5 before:content-[""]',
+      )}
+    >
+      {verseKey}
+    </button>
+  );
+}
+
+/** One ayah: the Arabic with its key capsule at the end, word-by-word glosses, the translation. */
+function VerseBlockImpl({ verse, page, wordPage, mode, showTranslation, showWordByWord }: VerseBlockProps): React.JSX.Element {
   const { body, tail } = splitTail(verse.words);
   const glyph = isGlyph(mode);
   const arabicStyle: React.CSSProperties = {
@@ -111,36 +136,22 @@ function VerseBlockImpl({ verse, page, wordPage, mode, showTranslation, showWord
     lineHeight: showWordByWord ? WBW_LINE_HEIGHT[mode] : LINE_HEIGHT[mode],
   };
   return (
-    <article
-      className={cn('py-9 sm:py-11', divided && 'border-t border-border')}
-      data-verse-block={verse.k}
-      aria-label={`Verse ${verse.k}`}
-    >
-      <div className="flex items-center sm:mb-1">
-        <button
-          type="button"
-          onClick={() => openAyah(verse.k)}
-          className="-ml-2 inline-flex h-10 min-w-10 items-center justify-center rounded-md px-2 text-[0.72rem] font-medium tracking-[0.08em] text-muted-foreground tabular-nums transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60"
-          aria-label={`Verse ${verse.k}: meaning and words`}
-          aria-haspopup="dialog"
-          data-verse-key-button={verse.k}
-        >
-          {verse.k}
-        </button>
-      </div>
-
+    <article className="py-4" data-verse-block={verse.k} aria-label={`Verse ${verse.k}`}>
       {showWordByWord ? (
         <div dir="rtl" lang="ar" translate="no" className="flex flex-wrap items-start gap-x-[0.42em] gap-y-[0.7em]" style={arabicStyle}>
           {body.map((w) => (
             <GlossedWord key={w.k} word={w} page={wordPage.get(w.k) ?? page} viewPage={page} mode={mode} />
           ))}
-          {tail.length > 0 && (
-            <span className="inline-flex items-start gap-x-[0.42em]">
-              {tail.map((w) => (
-                <GlossedWord key={w.k} word={w} page={wordPage.get(w.k) ?? page} viewPage={page} mode={mode} />
-              ))}
+          <span className="inline-flex items-start gap-x-[0.42em]">
+            {tail.map((w) => (
+              <GlossedWord key={w.k} word={w} page={wordPage.get(w.k) ?? page} viewPage={page} mode={mode} />
+            ))}
+            <span className="flex h-[1.75em] items-center">
+              <span className="flex text-base leading-none">
+                <VerseKeyButton verseKey={verse.k} />
+              </span>
             </span>
-          )}
+          </span>
         </div>
       ) : (
         <p dir="rtl" lang="ar" translate="no" className="text-start [&_.word-token]:leading-[1.55]" style={arabicStyle}>
@@ -150,24 +161,24 @@ function VerseBlockImpl({ verse, page, wordPage, mode, showTranslation, showWord
               <ArabicWord word={w} page={wordPage.get(w.k) ?? page} viewPage={page} mode={mode} />
             </Fragment>
           ))}
-          {tail.length > 0 && (
-            <>
-              {body.length > 0 && <WordGap glyph={glyph} />}
-              <span className="whitespace-nowrap">
-                {tail.map((w, i) => (
-                  <Fragment key={w.k}>
-                    {i > 0 && <WordGap glyph={glyph} />}
-                    <ArabicWord word={w} page={wordPage.get(w.k) ?? page} viewPage={page} mode={mode} />
-                  </Fragment>
-                ))}
-              </span>
-            </>
-          )}
+          {body.length > 0 && <WordGap glyph={glyph} />}
+          {/* the last word, the ayah marker and the key never wrap apart */}
+          <span className="whitespace-nowrap">
+            {tail.map((w, i) => (
+              <Fragment key={w.k}>
+                {i > 0 && <WordGap glyph={glyph} />}
+                <ArabicWord word={w} page={wordPage.get(w.k) ?? page} viewPage={page} mode={mode} />
+              </Fragment>
+            ))}
+            <span className="text-base leading-none">
+              <VerseKeyButton verseKey={verse.k} />
+            </span>
+          </span>
         </p>
       )}
 
       {showTranslation && (
-        <p className="mt-3 max-w-[40rem] text-[0.95rem] leading-7 text-pretty text-foreground/75 sm:mt-4" data-translation>
+        <p className="mt-2 max-w-[62ch] text-[1.0625rem] leading-6 text-pretty text-label-secondary" data-translation>
           {verse.tr}
         </p>
       )}
