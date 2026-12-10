@@ -72,3 +72,11 @@
   the surface. Levels 1–4 keep `chart-2..5`.
 - **Showcase toasts use their own toaster** (`<GlassToaster id="showcase"/>` with `toasterId`), so
   they never double up with the app's current Sonner until Phase 4 swaps it.
+- **Fills under tint text on glass are opaque** (`--lens-fill`, `--tint-fill-glass`, mixed with the
+  thick solid). Measured on thick glass, the translucent lens and Start fills let the active tab
+  label and "Start" drop to 3.91:1 over the page; opaque, they are 4.95 / 5.32 (light) and 5.48 /
+  5.70 (dark) whatever scrolls behind.
+- **Phone glass budget on tab screens:** header bar, tab bar and mini pill. A toast on a phone is
+  solid thick, not a fourth blur.
+- **Sheets take focus.** vaul leaves focus on the trigger by default; our sheets set `autoFocus`, so
+  focus lands on the sheet's close circle (no keyboard pops up) and returns to the trigger on close.

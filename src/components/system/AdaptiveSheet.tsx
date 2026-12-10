@@ -53,7 +53,7 @@ export function AdaptiveSheet(props: AdaptiveSheetProps): React.JSX.Element {
 
 function PhoneSheet({ open, onOpenChange, title, description, snapPoints, footer, children, className }: AdaptiveSheetProps): React.JSX.Element {
   return (
-    <Drawer.Root open={open} onOpenChange={onOpenChange} snapPoints={snapPoints}>
+    <Drawer.Root open={open} onOpenChange={onOpenChange} snapPoints={snapPoints} autoFocus>
       <Drawer.Portal>
         <Drawer.Overlay className="glass-scrim fixed inset-0 z-50" />
         <Drawer.Content
@@ -81,7 +81,7 @@ function PhoneSheet({ open, onOpenChange, title, description, snapPoints, footer
 
 function InspectorSheet({ open, onOpenChange, title, description, footer, children, className }: AdaptiveSheetProps): React.JSX.Element {
   return (
-    <Drawer.Root open={open} onOpenChange={onOpenChange} direction="right" modal={false}>
+    <Drawer.Root open={open} onOpenChange={onOpenChange} direction="right" modal={false} autoFocus>
       <Drawer.Portal>
         <Drawer.Content
           data-adaptive-sheet="inspector"

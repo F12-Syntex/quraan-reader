@@ -222,6 +222,9 @@ box-shadow: var(--glass-edge), var(--glass-elevation, var(--elev-float));
 - **Cap: at most 3 backdrop-filtered layers on screen on phones.** The reading screen's budget is the
   tab bar, the session pill, and one of a status capsule or a sheet. A sheet's scrim (`glass-scrim`)
   is a plain dim colour with no blur. A fourth glass surface on a phone has to be `glass-solid` or opaque.
+  On tab screens the budget is the scrolled header bar, the tab bar and the mini pill; a toast on
+  top of those renders `glass-solid` (it is brief and thick-toned anyway). The phone palette's card
+  and its close circle count as one modal layer over a scrim, with the chrome under the scrim.
 - **Paper is never glass.** Never put backdrop blur over the page or under ayat. Chrome over the page
   sits in the page's margins (status line below, tab bar and pill in the bottom bar), never over ayat.
 
@@ -303,7 +306,7 @@ box-shadow ring instead, so the session outline stays visible. The ring is the t
 |---|---|---|
 | canvas | 5.95:1 | 8.43:1 |
 | paper | 6.32:1 | 7.95:1 |
-| regular glass over ambient | ≥ 5.34:1 | ≥ 7.05:1 |
+| regular glass over ambient | ≥ 5.75:1 | ≥ 7.05:1 |
 
 All of these clear the 3:1 non-text minimum (WCAG 1.4.11).
 
@@ -319,7 +322,8 @@ All of these clear the 3:1 non-text minimum (WCAG 1.4.11).
 | mistake-text on canvas | 5.80 | 7.14 |
 | tint-foreground on tint | 6.59 | 8.43 |
 | tint on tint-fill (tinted button, e.g. the idle Start, over canvas) | 4.99 | 6.38 |
-| active tab label: tint on the lens (fill-tertiary over regular glass) | 4.91 | 5.65 |
+| active tab label: tint on `lens-fill` (opaque, any backdrop) | 4.95 | 5.48 |
+| idle Start: tint on `tint-fill-glass` (opaque, any backdrop) | 5.32 | 5.70 |
 
 ### Text on glass
 
@@ -328,12 +332,12 @@ case* is pure black under light glass, or pure white under dark glass, which the
 
 | Material | Backdrop | Light: label / secondary / tint | Dark: label / secondary / tint |
 |---|---|---|---|
-| regular | canvas | 16.01 / 6.57 / 5.72 | 14.63 / 7.20 / 7.66 |
-| regular | ambient (min of 3) | 14.95 / 6.13 / 5.34 | 13.46 / 6.62 / 7.05 |
-| regular | worst case | 6.89 / 2.83 / 2.46 | 5.46 / 2.68 / 2.86 |
-| thick | canvas | 16.13 / 6.62 / 5.76 | 14.20 / 6.99 / 7.44 |
-| thick | worst case | 11.80 / **4.84** / 4.21 | 10.31 / **5.07** / 5.40 |
-| thin | worst case | 3.35 / 1.37 / 1.20 | 3.22 / 1.59 / 1.69 |
+| regular | canvas | 16.01 / 6.57 / 6.16 | 14.63 / 7.20 / 7.66 |
+| regular | ambient (min of 3) | 14.95 / 6.13 / 5.75 | 13.46 / 6.62 / 7.05 |
+| regular | worst case | 6.89 / 2.83 / 2.65 | 5.46 / 2.68 / 2.86 |
+| thick | canvas | 16.13 / 6.62 / 6.21 | 14.20 / 6.99 / 7.44 |
+| thick | worst case | 11.80 / **4.84** / 4.54 | 10.31 / **5.07** / 5.40 |
+| thin | worst case | 3.35 / 1.37 / 1.29 | 3.22 / 1.59 / 1.69 |
 
 (The table above is computed. §7.1 is measured over the real app, and it is what decides the
 materials.)
@@ -341,23 +345,31 @@ materials.)
 ### 7.1 Text on glass over real scrolled content (measured, Gate 2 point 6)
 
 `scripts/glass-contrast.cjs` loads the built app at 390×844 (DPR 2) with demo data seeded by the
-test script, hides the app's own fixed chrome, and lays two probes the size of the bottom row (tabs
-188×56 and pill 178×56) over the content at eight positions (several heights and scroll offsets) on
-the reader (`/?p=50`, `/?p=3`: Arabic page with overlay), `/mistakes`, `/progress` (calendar) and
-`/sessions`. It screenshots the glass and computes the contrast of each text colour against **every
-pixel** behind it. Below is the minimum across routes and positions (the 2nd percentile is in
-`redesign-screens/phase3/glass-contrast.txt`).
+test script, hides the app's own fixed chrome, and lays three bottom-row probes over the content at
+eight positions (several heights and scroll offsets) on the reader (`/?p=50`, `/?p=3`: Arabic page
+with overlay), `/mistakes`, `/progress` (calendar) and `/sessions`. The probes are bare glass, glass
+with the tab lens fill, and glass with the idle Start fill. Text colours are read from the live CSS
+variables. It screenshots the glass and computes the contrast of each text colour against **every
+pixel** behind it. Below is the minimum across routes and positions (per-route minimum and 2nd
+percentile: `redesign-screens/phase3/glass-contrast.txt`).
 
-| Material | Theme | label | label-secondary | tint | mistake-text |
-|---|---|---|---|---|---|
-| regular | light | 9.21 | **3.78** | **3.55** | **3.46** |
-| regular | dark | 7.57 | **3.73** | **3.97** | **3.36** |
-| thick | light | 12.64 | 5.19 | 4.87 | 4.74 |
-| thick | dark | 10.16 | 5.00 | 5.32 | 4.51 |
+| Material | Theme | label | label-secondary | tint | mistake-text | tint on lens | tint on Start fill |
+|---|---|---|---|---|---|---|---|
+| regular | light | 9.13 | **3.75** | **3.52** | **3.43** | 5.04 | 5.32 |
+| regular | dark | 7.82 | **3.85** | **4.09** | **3.47** | 5.48 | 5.70 |
+| thick | light | 12.53 | 5.14 | 4.82 | 4.70 | 4.95 | 5.32 |
+| thick | dark | 10.42 | 5.13 | 5.46 | 4.63 | 5.48 | 5.70 |
 
-Before Gate 2 the light tint and mistake-text were `#2b5bc8` and `#b03c22`: on thick they measured
-4.52 and **4.41**. Both were darkened a step (`#2956c0`, `#a8391f`; the hue is kept) so thick clears
-4.5 with margin; every solid-surface pair above improved too.
+Two fixes came out of this:
+
+- **Light tint and mistake-text, one step darker.** With the Phase 2 values (`#2b5bc8`, `#b03c22`)
+  thick measured 4.52 and **4.41** at the worst spot. Now `#2956c0` and `#a8391f`; the hue is kept and
+  every solid-surface pair above improved too.
+- **Fills under tint text are opaque.** With the translucent `fill-tertiary` lens and `tint-fill`
+  Start, tint text measured as low as **3.91** (dark) even on thick glass, because the fill darkens
+  whatever scrolls behind. `--lens-fill` and `--tint-fill-glass` are now mixes with the thick solid
+  (`color-mix(in oklab, var(--label) 10% | var(--tint) 12%, var(--glass-thick-solid))`), so those two
+  labels are fixed numbers whatever is behind. `tint-fill` stays for tinted controls on the canvas.
 
 The rules that follow:
 

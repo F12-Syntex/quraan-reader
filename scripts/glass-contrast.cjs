@@ -4,7 +4,13 @@
 // Seeds demo data through window.__hifz like scripts/smoke.cjs (the test drives it, never the route).
 const { chromium } = require('playwright');
 const base = process.argv[2] || 'http://localhost:4173';
-const TEXT = { light: { label: '#1f1b16', secondary: '#5f584d', tint: '#2956c0', mistake: '#a8391f' }, dark: { label: '#ece8df', secondary: '#a9a498', tint: '#82a8ff', mistake: '#ef7a61' } };
+// Three probes per position across the bottom row: bare glass (all text colours), glass with the
+// tab bar's lens fill under the active label (tint), and glass with the tinted Start fill (tint).
+const PROBES = [
+  { left: 8, width: 120, fill: null, keys: ['label', 'secondary', 'tint', 'mistake'] },
+  { left: 136, width: 120, fill: 'var(--lens-fill)', keys: ['tint'], name: 'tint on lens' },
+  { left: 264, width: 118, fill: 'var(--tint-fill-glass)', keys: ['tint'], name: 'tint on tint-fill' },
+];
 (async () => {
   const browser = await chromium.launch();
   const rows = [];
@@ -20,27 +26,37 @@ const TEXT = { light: { label: '#1f1b16', secondary: '#5f584d', tint: '#2956c0',
       await page.waitForSelector(route.startsWith('/?') ? '[data-reader-ready="true"]' : '[data-screen-ready="true"]', { timeout: 30000, state: 'attached' });
       await page.waitForTimeout(600);
       for (const mat of ['glass', 'glass-thick']) {
-        let worst = { label: 99, secondary: 99, tint: 99, mistake: 99 };
-        let p2 = { label: 99, secondary: 99, tint: 99, mistake: 99 };
+        const worst = {};
+        const p2 = {};
         const H = await page.evaluate(() => Math.max(document.documentElement.scrollHeight, document.body.scrollHeight) - innerHeight);
         for (const [f, by] of [[0, 8], [0, 200], [0, 400], [0, 600], [0.5, 8], [0.5, 300], [1, 8], [1, 300]]) {
-          await page.evaluate(([m, y, by]) => {
+          await page.evaluate(([m, y, by, probes]) => {
             window.scrollTo(0, y);
             document.querySelectorAll('[data-probe]').forEach((e) => e.remove());
             for (const e of document.querySelectorAll('body *')) { const cs = getComputedStyle(e); if ((cs.position === 'fixed' || cs.position === 'sticky') && !e.closest('[data-probe]')) e.style.visibility = 'hidden'; }
-            // where the tab bar sits (bottom-left, 188x56) and the pill (rest of the row)
-            for (const [l, w] of [[8, 188], [204, 178]]) {
+            for (const pr of probes) {
               const d = document.createElement('div');
               d.dataset.probe = '';
               d.className = m;
-              Object.assign(d.style, { position: 'fixed', left: l + 'px', bottom: by + 'px', width: w + 'px', height: '56px', borderRadius: '28px', zIndex: 99999 });
+              Object.assign(d.style, { position: 'fixed', left: pr.left + 'px', bottom: by + 'px', width: pr.width + 'px', height: '56px', borderRadius: '28px', zIndex: 99999, padding: '6px' });
+              const inner = document.createElement('div');
+              inner.dataset.inner = '';
+              Object.assign(inner.style, { width: '100%', height: '100%', borderRadius: '22px', background: pr.fill || 'transparent' });
+              d.appendChild(inner);
               document.body.appendChild(d);
             }
-          }, [mat, Math.round(H * f), by]);
+          }, [mat, Math.round(H * f), by, PROBES]);
           await page.waitForTimeout(120);
-          for (const el of await page.$$('[data-probe]')) {
-            const box = await el.boundingBox();
-            const buf = await page.screenshot({ clip: { x: box.x + 14, y: box.y + 8, width: box.width - 28, height: box.height - 16 } });
+          const els = await page.$$('[data-probe] > [data-inner]');
+          for (let pi = 0; pi < els.length; pi++) {
+            const box = await els[pi].boundingBox();
+            const pr = PROBES[pi];
+            const buf = await page.screenshot({ clip: { x: box.x + 10, y: box.y + 4, width: box.width - 20, height: box.height - 8 } });
+            const text = await page.evaluate((keys) => {
+              const cs = getComputedStyle(document.documentElement);
+              const v = { label: '--label', secondary: '--label-secondary', tint: '--tint', mistake: '--mistake-text' };
+              return Object.fromEntries(keys.map((k) => [k, cs.getPropertyValue(v[k]).trim()]));
+            }, pr.keys);
             const res = await page.evaluate(async ([b64, text]) => {
               const img = new Image();
               img.src = 'data:image/png;base64,' + b64;
@@ -60,8 +76,8 @@ const TEXT = { light: { label: '#1f1b16', secondary: '#5f584d', tint: '#2956c0',
                 out[k] = [arr[0], arr[Math.floor(arr.length * 0.02)]];
               }
               return out;
-            }, [buf.toString('base64'), TEXT[theme]]);
-            for (const k of Object.keys(res)) { worst[k] = Math.min(worst[k], res[k][0]); p2[k] = Math.min(p2[k], res[k][1]); }
+            }, [buf.toString('base64'), text]);
+            for (const k of Object.keys(res)) { const kk = pr.name || k; worst[kk] = Math.min(worst[kk] ?? 99, res[k][0]); p2[kk] = Math.min(p2[kk] ?? 99, res[k][1]); }
           }
         }
         const fmt = (o) => Object.entries(o).map(([k, v]) => `${k} ${v.toFixed(2)}`).join(' · ');

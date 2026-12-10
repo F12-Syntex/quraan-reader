@@ -76,7 +76,7 @@ export function GlassSheet({
   footer?: React.ReactNode;
 }): React.JSX.Element {
   return (
-    <Drawer.Root open={open} onOpenChange={onOpenChange}>
+    <Drawer.Root open={open} onOpenChange={onOpenChange} autoFocus>
       <Drawer.Portal>
         <Drawer.Overlay className="glass-scrim fixed inset-0 z-50" />
         <Drawer.Content

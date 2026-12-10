@@ -70,7 +70,7 @@ export function TabBar({ items, value, onSelect, form, material = 'thick', class
         {lens && (
           <span
             aria-hidden
-            className="absolute inset-y-0 left-0 rounded-full bg-fill-tertiary"
+            className="absolute inset-y-0 left-0 rounded-full bg-lens-fill"
             style={{
               width: lens.w,
               translate: `${lens.x}px 0`,

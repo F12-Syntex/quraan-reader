@@ -53,6 +53,8 @@
   --color-tint-pressed: var(--tint-pressed);
   --color-tint-foreground: var(--tint-foreground);
   --color-tint-fill: var(--tint-fill);
+  --color-tint-fill-glass: var(--tint-fill-glass);
+  --color-lens-fill: var(--lens-fill);
   --color-focus: var(--focus);
   --color-control-thumb: var(--control-thumb);
   --color-mistake: var(--mistake);
@@ -210,6 +212,12 @@
   --tint-pressed: #224aa6;
   --tint-foreground: #ffffff;
   --tint-fill: rgb(41 86 192 / 0.12);
+  /* Fills that sit on glass under tint text (idle Start, the active tab's lens). Opaque mixes with
+     the thick solid, so the label's contrast no longer depends on what scrolls behind the glass
+     (DESIGN_SYSTEM.md §7.1). */
+  --tint-fill-glass: color-mix(in oklab, var(--tint) 12%, var(--glass-thick-solid));
+  --tint-fill-glass-hover: color-mix(in oklab, var(--tint) 18%, var(--glass-thick-solid));
+  --lens-fill: color-mix(in oklab, var(--label) 10%, var(--glass-thick-solid));
   --focus: #2956c0;
   --control-thumb: #ffffff;
   /* mistakes: the overlay levels keep their 14 / 24 / 32 / 40 % intensities */
@@ -303,6 +311,12 @@
   --tint-pressed: #6b93ef;
   --tint-foreground: #0b0b0c;
   --tint-fill: rgb(130 168 255 / 0.18);
+  /* Fills that sit on glass under tint text (idle Start, the active tab's lens). Opaque mixes with
+     the thick solid, so the label's contrast no longer depends on what scrolls behind the glass
+     (DESIGN_SYSTEM.md §7.1). */
+  --tint-fill-glass: color-mix(in oklab, var(--tint) 12%, var(--glass-thick-solid));
+  --tint-fill-glass-hover: color-mix(in oklab, var(--tint) 18%, var(--glass-thick-solid));
+  --lens-fill: color-mix(in oklab, var(--label) 10%, var(--glass-thick-solid));
   --focus: #82a8ff;
   --control-thumb: #3a3a3f;
   --mistake: #e8674c;
@@ -707,6 +721,15 @@ main[data-layout] {
 [data-transparency="reduce"] .glass-bar { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 :is([data-transparency="reduce"], .glass-solid) .glass-thick,
 .glass-thick.glass-solid { background-color: var(--glass-thick-solid); }
+/* Phone glass budget (§5): header bar + tab bar + mini pill are the three; a toast on top is solid. */
+@media (width < 48rem) {
+  .glass-toaster .glass-thick {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background-image: none;
+    background-color: var(--glass-thick-solid);
+  }
+}
 
 /* ------------------------------------------------------------------ paper (the page surface)
    Opaque, never blurred, never translucent, never under the ambient field's colour. */

@@ -53,7 +53,7 @@ export function SessionPill(props: IdleProps | LiveProps): React.JSX.Element {
           type="button"
           aria-label="Start recitation"
           onClick={onStart}
-          className="press focus-ring flex h-full min-w-[5.5rem] flex-1 items-center justify-center gap-2 rounded-full bg-tint-fill px-3 text-callout font-semibold text-tint outline-none hover:bg-[color-mix(in_oklab,var(--tint)_22%,transparent)]"
+          className="press focus-ring flex h-full min-w-[5.5rem] flex-1 items-center justify-center gap-2 rounded-full bg-tint-fill-glass px-3 text-callout font-semibold text-tint outline-none hover:bg-[var(--tint-fill-glass-hover)]"
         >
           <Play className="size-4 fill-current" aria-hidden />
           {/* Never a bare ▶: the pill keeps room for the word (min-w-36); the tab bar gives way first. */}

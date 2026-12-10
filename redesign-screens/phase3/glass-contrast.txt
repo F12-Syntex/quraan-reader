@@ -1,20 +1,20 @@
-light	/?p=50	glass	min: label 9.21 · secondary 3.78 · tint 3.55 · mistake 3.46	| p2: label 11.66 · secondary 4.78 · tint 4.49 · mistake 4.37
-light	/?p=50	glass-thick	min: label 12.64 · secondary 5.19 · tint 4.87 · mistake 4.74	| p2: label 13.88 · secondary 5.70 · tint 5.34 · mistake 5.21
-light	/?p=3	glass	min: label 9.33 · secondary 3.83 · tint 3.59 · mistake 3.50	| p2: label 11.66 · secondary 4.78 · tint 4.49 · mistake 4.37
-light	/?p=3	glass-thick	min: label 12.73 · secondary 5.22 · tint 4.90 · mistake 4.77	| p2: label 13.88 · secondary 5.70 · tint 5.34 · mistake 5.21
-light	/mistakes	glass	min: label 9.94 · secondary 4.08 · tint 3.83 · mistake 3.73	| p2: label 13.85 · secondary 5.68 · tint 5.33 · mistake 5.20
-light	/mistakes	glass-thick	min: label 13.63 · secondary 5.59 · tint 5.25 · mistake 5.11	| p2: label 14.39 · secondary 5.90 · tint 5.54 · mistake 5.40
-light	/progress	glass	min: label 9.23 · secondary 3.79 · tint 3.55 · mistake 3.46	| p2: label 12.06 · secondary 4.95 · tint 4.64 · mistake 4.52
-light	/progress	glass-thick	min: label 12.64 · secondary 5.19 · tint 4.87 · mistake 4.74	| p2: label 14.12 · secondary 5.79 · tint 5.44 · mistake 5.30
-light	/sessions	glass	min: label 10.90 · secondary 4.47 · tint 4.20 · mistake 4.09	| p2: label 12.26 · secondary 5.03 · tint 4.72 · mistake 4.60
-light	/sessions	glass-thick	min: label 13.88 · secondary 5.70 · tint 5.34 · mistake 5.21	| p2: label 14.14 · secondary 5.80 · tint 5.44 · mistake 5.30
-dark	/?p=50	glass	min: label 7.57 · secondary 3.73 · tint 3.97 · mistake 3.36	| p2: label 10.14 · secondary 4.99 · tint 5.31 · mistake 4.50
-dark	/?p=50	glass-thick	min: label 10.16 · secondary 5.00 · tint 5.32 · mistake 4.51	| p2: label 11.70 · secondary 5.76 · tint 6.13 · mistake 5.20
-dark	/?p=3	glass	min: label 7.69 · secondary 3.79 · tint 4.03 · mistake 3.42	| p2: label 10.17 · secondary 5.00 · tint 5.33 · mistake 4.52
-dark	/?p=3	glass-thick	min: label 10.16 · secondary 5.00 · tint 5.32 · mistake 4.51	| p2: label 11.39 · secondary 5.60 · tint 5.96 · mistake 5.06
-dark	/mistakes	glass	min: label 8.34 · secondary 4.10 · tint 4.37 · mistake 3.70	| p2: label 11.87 · secondary 5.84 · tint 6.22 · mistake 5.27
-dark	/mistakes	glass-thick	min: label 11.23 · secondary 5.52 · tint 5.88 · mistake 4.99	| p2: label 12.34 · secondary 6.07 · tint 6.46 · mistake 5.48
-dark	/progress	glass	min: label 7.94 · secondary 3.91 · tint 4.16 · mistake 3.53	| p2: label 10.29 · secondary 5.06 · tint 5.39 · mistake 4.57
-dark	/progress	glass-thick	min: label 10.45 · secondary 5.14 · tint 5.47 · mistake 4.64	| p2: label 12.02 · secondary 5.92 · tint 6.30 · mistake 5.34
-dark	/sessions	glass	min: label 9.41 · secondary 4.63 · tint 4.93 · mistake 4.18	| p2: label 10.78 · secondary 5.31 · tint 5.65 · mistake 4.79
-dark	/sessions	glass-thick	min: label 11.04 · secondary 5.43 · tint 5.78 · mistake 4.90	| p2: label 11.87 · secondary 5.84 · tint 6.22 · mistake 5.27
+light	/?p=50	glass	min: label 9.14 · secondary 3.75 · tint 3.52 · mistake 3.43 · tint on lens 5.04 · tint on tint-fill 5.32	| p2: label 11.01 · secondary 4.52 · tint 4.24 · mistake 4.13 · tint on lens 5.09 · tint on tint-fill 5.32
+light	/?p=50	glass-thick	min: label 12.53 · secondary 5.14 · tint 4.82 · mistake 4.70 · tint on lens 4.95 · tint on tint-fill 5.32	| p2: label 13.38 · secondary 5.49 · tint 5.15 · mistake 5.02 · tint on lens 5.04 · tint on tint-fill 5.32
+light	/?p=3	glass	min: label 9.66 · secondary 3.96 · tint 3.72 · mistake 3.62 · tint on lens 5.04 · tint on tint-fill 5.32	| p2: label 11.12 · secondary 4.56 · tint 4.28 · mistake 4.17 · tint on lens 5.09 · tint on tint-fill 5.32
+light	/?p=3	glass-thick	min: label 12.88 · secondary 5.29 · tint 4.96 · mistake 4.83 · tint on lens 4.95 · tint on tint-fill 5.32	| p2: label 13.50 · secondary 5.54 · tint 5.20 · mistake 5.06 · tint on lens 5.04 · tint on tint-fill 5.32
+light	/mistakes	glass	min: label 9.13 · secondary 3.75 · tint 3.52 · mistake 3.43 · tint on lens 5.04 · tint on tint-fill 5.32	| p2: label 11.57 · secondary 4.75 · tint 4.46 · mistake 4.34 · tint on lens 5.09 · tint on tint-fill 5.32
+light	/mistakes	glass-thick	min: label 12.98 · secondary 5.32 · tint 5.00 · mistake 4.87 · tint on lens 4.95 · tint on tint-fill 5.32	| p2: label 13.74 · secondary 5.64 · tint 5.29 · mistake 5.16 · tint on lens 5.04 · tint on tint-fill 5.32
+light	/progress	glass	min: label 9.91 · secondary 4.07 · tint 3.82 · mistake 3.72 · tint on lens 5.04 · tint on tint-fill 5.32	| p2: label 12.38 · secondary 5.08 · tint 4.77 · mistake 4.65 · tint on lens 5.09 · tint on tint-fill 5.32
+light	/progress	glass-thick	min: label 12.98 · secondary 5.32 · tint 5.00 · mistake 4.87 · tint on lens 4.95 · tint on tint-fill 5.32	| p2: label 13.75 · secondary 5.64 · tint 5.29 · mistake 5.16 · tint on lens 5.04 · tint on tint-fill 5.32
+light	/sessions	glass	min: label 10.16 · secondary 4.17 · tint 3.91 · mistake 3.81 · tint on lens 5.04 · tint on tint-fill 5.32	| p2: label 11.68 · secondary 4.79 · tint 4.50 · mistake 4.38 · tint on lens 5.09 · tint on tint-fill 5.32
+light	/sessions	glass-thick	min: label 13.12 · secondary 5.38 · tint 5.05 · mistake 4.92 · tint on lens 4.95 · tint on tint-fill 5.32	| p2: label 13.75 · secondary 5.64 · tint 5.29 · mistake 5.16 · tint on lens 5.04 · tint on tint-fill 5.32
+dark	/?p=50	glass	min: label 7.94 · secondary 3.91 · tint 4.16 · mistake 3.53 · tint on lens 5.48 · tint on tint-fill 5.70	| p2: label 9.40 · secondary 4.63 · tint 4.92 · mistake 4.18 · tint on lens 5.48 · tint on tint-fill 5.70
+dark	/?p=50	glass-thick	min: label 10.47 · secondary 5.15 · tint 5.49 · mistake 4.65 · tint on lens 5.48 · tint on tint-fill 5.70	| p2: label 11.40 · secondary 5.61 · tint 5.97 · mistake 5.06 · tint on lens 5.48 · tint on tint-fill 5.70
+dark	/?p=3	glass	min: label 7.84 · secondary 3.86 · tint 4.11 · mistake 3.48 · tint on lens 5.48 · tint on tint-fill 5.70	| p2: label 9.58 · secondary 4.71 · tint 5.02 · mistake 4.25 · tint on lens 5.48 · tint on tint-fill 5.70
+dark	/?p=3	glass-thick	min: label 10.42 · secondary 5.13 · tint 5.46 · mistake 4.63 · tint on lens 5.48 · tint on tint-fill 5.70	| p2: label 11.08 · secondary 5.45 · tint 5.80 · mistake 4.92 · tint on lens 5.48 · tint on tint-fill 5.70
+dark	/mistakes	glass	min: label 7.82 · secondary 3.85 · tint 4.09 · mistake 3.47 · tint on lens 5.48 · tint on tint-fill 5.70	| p2: label 10.14 · secondary 4.99 · tint 5.31 · mistake 4.50 · tint on lens 5.48 · tint on tint-fill 5.70
+dark	/mistakes	glass-thick	min: label 11.21 · secondary 5.51 · tint 5.87 · mistake 4.98 · tint on lens 5.48 · tint on tint-fill 5.70	| p2: label 12.19 · secondary 6.00 · tint 6.39 · mistake 5.41 · tint on lens 5.48 · tint on tint-fill 5.70
+dark	/progress	glass	min: label 8.61 · secondary 4.24 · tint 4.51 · mistake 3.82 · tint on lens 5.48 · tint on tint-fill 5.70	| p2: label 10.94 · secondary 5.38 · tint 5.73 · mistake 4.86 · tint on lens 5.48 · tint on tint-fill 5.70
+dark	/progress	glass-thick	min: label 11.24 · secondary 5.53 · tint 5.89 · mistake 4.99 · tint on lens 5.48 · tint on tint-fill 5.70	| p2: label 11.86 · secondary 5.84 · tint 6.21 · mistake 5.27 · tint on lens 5.48 · tint on tint-fill 5.70
+dark	/sessions	glass	min: label 8.72 · secondary 4.29 · tint 4.57 · mistake 3.87 · tint on lens 5.48 · tint on tint-fill 5.70	| p2: label 10.17 · secondary 5.00 · tint 5.33 · mistake 4.52 · tint on lens 5.48 · tint on tint-fill 5.70
+dark	/sessions	glass-thick	min: label 10.62 · secondary 5.22 · tint 5.56 · mistake 4.71 · tint on lens 5.48 · tint on tint-fill 5.70	| p2: label 11.83 · secondary 5.82 · tint 6.19 · mistake 5.25 · tint on lens 5.48 · tint on tint-fill 5.70
