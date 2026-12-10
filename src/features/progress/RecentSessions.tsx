@@ -1,0 +1,98 @@
+'use client';
+
+import Link from 'next/link';
+import { differenceInCalendarDays, differenceInCalendarYears, format } from 'date-fns';
+import { ChevronRight } from 'lucide-react';
+import { ListGroup } from '@/components/system/GroupedList';
+import { sessionMinutes } from '@/lib/db/derive';
+import type { Session } from '@/lib/db/schema';
+import { SURAHS } from '@/lib/quran/meta';
+import { cn } from '@/lib/utils';
+
+// The same row copy as src/features/sessions (features may not import each other).
+
+type Row = Session & { mistakeCount: number };
+
+function rangeText(r: Session['range']): string | null {
+  if (!r) return null;
+  if (r.kind === 'surah') return SURAHS[r.surah - 1]?.name ?? `Surah ${r.surah}`;
+  if (r.kind === 'juz') return `Juz ${r.juz}`;
+  return r.from === r.to ? `Page ${r.from}` : `Pages ${r.from}–${r.to}`;
+}
+
+function minutes(min: number): string {
+  if (min < 1) return '< 1 min';
+  if (min < 60) return `${min} min`;
+  const h = Math.floor(min / 60);
+  const m = min % 60;
+  return m ? `${h} h ${m} min` : `${h} h`;
+}
+
+function dayLabel(at: number, now: number): string {
+  const d = differenceInCalendarDays(now, at);
+  if (d === 0) return 'Today';
+  if (d === 1) return 'Yesterday';
+  return format(at, differenceInCalendarYears(now, at) === 0 ? 'EEE d MMM' : 'EEE d MMM yyyy');
+}
+
+function SessionRow({ s, now }: { s: Row; now: number }): React.JSX.Element {
+  const live = s.endedAt === null;
+  const scoped = s.label?.trim() || rangeText(s.range);
+  return (
+    <Link
+      href={`/sessions?id=${encodeURIComponent(s.id)}`}
+      prefetch={false}
+      data-recent-session={s.id}
+      data-live={live ? 'true' : undefined}
+      className="focus-ring-inset grid min-h-14 grid-cols-[5.25rem_minmax(0,1fr)_auto_auto] items-center gap-x-2.5 px-4 md:gap-x-3 py-2 outline-none transition-colors duration-[var(--dur-fast)] hover:bg-fill-quaternary active:bg-fill-tertiary md:grid-cols-[8rem_minmax(0,1fr)_auto_auto]"
+    >
+      <span className="flex min-w-0 flex-col">
+        <span className="truncate text-subhead text-label md:text-body">{live ? 'In progress' : dayLabel(s.startedAt, now)}</span>
+        <span className="text-footnote text-label-secondary tabular-nums">{format(s.startedAt, 'HH:mm')}</span>
+      </span>
+      <span className={cn('flex min-w-0 items-center gap-2 truncate text-subhead md:text-body', scoped ? 'text-label' : 'text-label-secondary')}>
+        {live && <span className="size-2 shrink-0 rounded-full bg-tint" aria-hidden />}
+        <span className="truncate">{scoped || 'Free recitation'}</span>
+      </span>
+      <span className="flex flex-col items-end text-right tabular-nums">
+        <span className="text-subhead text-label-secondary">
+          <span className="font-semibold text-label">{s.mistakeCount}</span> {s.mistakeCount === 1 ? 'mistake' : 'mistakes'}
+        </span>
+        <span className="text-footnote text-label-secondary">{minutes(sessionMinutes(s, now))}</span>
+      </span>
+      <ChevronRight className="size-4 shrink-0 text-label-tertiary" strokeWidth={2.6} aria-hidden />
+    </Link>
+  );
+}
+
+/**
+ * "Recent sessions" (LAYOUT_PLAN §3.10): an In progress row when a session is live, then the five
+ * latest, under one "See all ›" header link to /sessions. No second "See all" below.
+ */
+export function RecentSessions({ sessions, now }: { sessions: Row[]; now: number }): React.JSX.Element | null {
+  if (sessions.length === 0) return null;
+  const live = sessions.filter((s) => s.endedAt === null);
+  const done = sessions.filter((s) => s.endedAt !== null).slice(0, 5);
+  return (
+    <section aria-labelledby="recent-sessions" data-recent-sessions>
+      <div className="flex items-center justify-between gap-3 pr-2 pl-4">
+        <h2 id="recent-sessions" className="text-headline text-label">
+          Recent sessions
+        </h2>
+        <Link
+          href="/sessions"
+          data-see-all
+          className="focus-ring inline-flex h-11 items-center gap-0.5 rounded-full px-1 text-subhead font-semibold text-tint outline-none hover:underline"
+        >
+          See all
+          <ChevronRight className="size-4" strokeWidth={2.6} aria-hidden />
+        </Link>
+      </div>
+      <ListGroup>
+        {[...live, ...done].map((s) => (
+          <SessionRow key={s.id} s={s} now={now} />
+        ))}
+      </ListGroup>
+    </section>
+  );
+}

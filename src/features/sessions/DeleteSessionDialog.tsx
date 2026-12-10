@@ -1,46 +1,36 @@
 'use client';
 
-import { useId, useState } from 'react';
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from '@/components/ui/alert-dialog';
-import { Button } from '@/components/ui/button';
-import { Checkbox } from '@/components/ui/checkbox';
-import { Label } from '@/components/ui/label';
+import { useState } from 'react';
+import { ConfirmDialog } from '@/components/system/ConfirmDialog';
+import { GlassCheckbox } from '@/components/system/Controls';
 
 /**
- * Delete confirmation. "Also delete its N mistakes" is UNCHECKED every time the dialog opens:
- * by default the session goes but its mistakes stay in the history.
+ * Delete confirmation (F207, LAYOUT_PLAN §3.15), opened from the detail's ⋯ menu. "Also delete its N
+ * mistakes" is UNCHECKED every time the dialog opens: by default the session goes but its mistakes
+ * stay in the history. The dialog stays open, spinning, until the delete has finished.
  */
 export function DeleteSessionDialog({
+  open,
+  onOpenChange,
   mistakeCount,
   onConfirm,
 }: {
+  open: boolean;
+  onOpenChange(open: boolean): void;
   mistakeCount: number;
   onConfirm(deleteMistakes: boolean): Promise<void>;
 }): React.JSX.Element {
-  const [open, setOpen] = useState(false);
   const [alsoMistakes, setAlsoMistakes] = useState(false);
   const [pending, setPending] = useState(false);
-  const boxId = useId();
+  const [wasOpen, setWasOpen] = useState(open);
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open) setAlsoMistakes(false);
+  }
   const n = mistakeCount;
   const noun = n === 1 ? 'mistake' : 'mistakes';
 
-  const onOpenChange = (v: boolean) => {
-    if (pending) return;
-    if (v) setAlsoMistakes(false);
-    setOpen(v);
-  };
-
-  const confirm = async (e: React.MouseEvent) => {
+  const confirm = async (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     if (pending) return;
     setPending(true);
@@ -48,47 +38,39 @@ export function DeleteSessionDialog({
       await onConfirm(alsoMistakes && n > 0);
     } finally {
       setPending(false);
-      setOpen(false);
+      onOpenChange(false);
     }
   };
 
   return (
-    <AlertDialog open={open} onOpenChange={onOpenChange}>
-      <AlertDialogTrigger asChild>
-        <Button variant="ghost" className="h-10 px-3 text-muted-foreground hover:text-destructive" data-delete-session>
-          Delete session
-        </Button>
-      </AlertDialogTrigger>
-      <AlertDialogContent>
-        <AlertDialogHeader>
-          <AlertDialogTitle>Delete this session?</AlertDialogTitle>
-          <AlertDialogDescription>
-            {n === 0
-              ? 'It has no mistakes. Only the session record is removed.'
-              : `The session is removed from your history. Its ${n} ${noun} are kept and still count towards your progress, unless you choose to delete them too.`}
-          </AlertDialogDescription>
-        </AlertDialogHeader>
-        {n > 0 && (
-          <div className="flex items-center gap-3 py-1">
-            <Checkbox
-              id={boxId}
-              checked={alsoMistakes}
-              onCheckedChange={(v) => setAlsoMistakes(v === true)}
-              disabled={pending}
-              data-delete-mistakes-box
-            />
-            <Label htmlFor={boxId} className="font-normal">
-              Also delete its {n} {noun}
-            </Label>
-          </div>
-        )}
-        <AlertDialogFooter>
-          <AlertDialogCancel disabled={pending}>Cancel</AlertDialogCancel>
-          <AlertDialogAction variant="destructive" onClick={confirm} disabled={pending} data-confirm-delete>
-            {pending ? 'Deleting…' : alsoMistakes && n > 0 ? `Delete session and ${n} ${noun}` : 'Delete session'}
-          </AlertDialogAction>
-        </AlertDialogFooter>
-      </AlertDialogContent>
-    </AlertDialog>
+    <ConfirmDialog
+      open={open}
+      onOpenChange={(v) => {
+        if (!pending) onOpenChange(v);
+      }}
+      title="Delete this session?"
+      message={
+        n === 0
+          ? 'It has no mistakes. Only the session record is removed.'
+          : `The session is removed from your history. Its ${n} ${noun} are kept and still count towards your progress, unless you choose to delete them too.`
+      }
+      body={
+        n > 0 ? (
+          <GlassCheckbox
+            label={`Also delete its ${n} ${noun}`}
+            checked={alsoMistakes}
+            onCheckedChange={(v) => setAlsoMistakes(v === true)}
+            disabled={pending}
+            data-delete-mistakes-box
+          />
+        ) : undefined
+      }
+      destructive
+      confirmLabel={alsoMistakes && n > 0 ? `Delete session and ${n} ${noun}` : 'Delete session'}
+      onConfirm={confirm}
+      pending={pending}
+      confirmData={{ 'data-confirm-delete': true }}
+      data={{ 'data-delete-dialog': true }}
+    />
   );
 }

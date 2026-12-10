@@ -12,7 +12,8 @@ interface Tip {
 
 /**
  * One delegated tooltip for a whole grid (adapted from the 21st.dev Activity Heatmap Calendar):
- * cells carry `data-tip`; hover or focus shows a single fixed bubble above the cell.
+ * cells carry `data-tip`; hover or focus shows a single fixed bubble above the cell. The bubble is
+ * the same thick-glass capsule as the system `Tip`.
  */
 export function useCellTip(): {
   handlers: {
@@ -57,7 +58,7 @@ export function useCellTip(): {
     <div
       ref={ref}
       role="tooltip"
-      className="pointer-events-none fixed z-50 w-max max-w-[calc(100vw-16px)] rounded-md bg-foreground px-2.5 py-1.5 text-xs tabular-nums text-background shadow-sm"
+      className="glass-thick pointer-events-none fixed z-50 w-max max-w-[calc(100vw-16px)] rounded-full px-3 py-1 text-footnote font-semibold text-label tabular-nums [--glass-elevation:var(--elev-float)]"
       style={{ left: 8, top: 8, visibility: 'hidden' }}
     >
       {tip.text}

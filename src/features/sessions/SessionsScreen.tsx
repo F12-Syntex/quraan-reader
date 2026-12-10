@@ -1,47 +1,90 @@
 'use client';
 
-import { useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { Skeleton } from '@/components/ui/skeleton';
+import { TabHeader } from '@/components/shell/TabHeader';
+import { BackCapsule } from '@/components/system/LargeTitle';
+import { GlassButton } from '@/components/system/GlassButton';
+import { useMediaQuery } from '@/components/system/Sheet';
+import { EmptyState, Skeleton } from '@/components/system/States';
 import { useSessions } from '@/lib/db/hooks';
+import { cn } from '@/lib/utils';
 import { SessionDetail } from './SessionDetail';
 import { SessionList } from './SessionList';
 import { useScreenReady } from './useScreenReady';
 
-function ListView(): React.JSX.Element {
+const PAGE_BOTTOM = 'pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-16';
+
+function ListPane({ selectedId, compact, onReady }: { selectedId: string | null; compact: boolean; onReady(ready: boolean): void }): React.JSX.Element {
   const sessions = useSessions();
   const [now] = useState(() => Date.now());
   const ready = useScreenReady(sessions !== undefined);
+  useEffect(() => onReady(ready), [ready, onReady]);
   return (
-    <div className="mt-8" data-screen-ready={ready ? 'true' : undefined}>
-      {sessions === undefined && (
-        <div className="space-y-3" aria-busy="true">
-          <Skeleton className="h-14 w-full" />
-          <Skeleton className="h-14 w-full" />
-        </div>
-      )}
-      {sessions !== undefined && sessions.length === 0 && (
-        <p className="max-w-sm text-sm leading-6 text-muted-foreground" data-empty>
-          No sessions yet. Start a recitation from the{' '}
-          <Link href="/" className="text-foreground underline underline-offset-4">
-            reader
-          </Link>
-          .
-        </p>
-      )}
-      {sessions !== undefined && sessions.length > 0 && <SessionList sessions={sessions} now={now} />}
+    <div>
+      <TabHeader title="Sessions" leading={<BackCapsule href="/progress" label="Progress" />} />
+      <div className="px-4 md:px-0">
+        {sessions === undefined && (
+          <div className="flex flex-col gap-3" aria-busy="true">
+            <Skeleton className="h-14 w-full rounded-[var(--radius-xl)]" />
+            <Skeleton className="h-14 w-full rounded-[var(--radius-xl)]" />
+          </div>
+        )}
+        {sessions !== undefined && sessions.length === 0 && (
+          <EmptyState
+            data-empty
+            className="mt-2"
+            message="No sessions yet. Start a recitation from the reader."
+            action={
+              <GlassButton asChild variant="tinted">
+                <Link href="/">Start recitation</Link>
+              </GlassButton>
+            }
+          />
+        )}
+        {sessions !== undefined && sessions.length > 0 && <SessionList sessions={sessions} now={now} selectedId={selectedId} compact={compact} />}
+      </div>
     </div>
   );
 }
 
-/** Session history (`/sessions`) or one session (`/sessions?id=…`). */
+/**
+ * Sessions, pushed under Progress (LAYOUT_PLAN §3.13, §3.14). `/sessions` is the list, alone and
+ * centred at every width (no empty detail pane). `/sessions?id=…` is the detail: pushed full screen
+ * below 1024 px, and from 1024 px a split with the list on the left and the detail on the right.
+ * One `data-screen-ready` covers both panes.
+ */
 export function SessionsScreen(): React.JSX.Element {
   const id = useSearchParams().get('id');
+  const split = useMediaQuery('(min-width: 1024px)');
+  const [listReady, setListReady] = useState(false);
+  const [detailReady, setDetailReady] = useState(false);
+  const onListReady = useCallback((r: boolean) => setListReady(r), []);
+  const onDetailReady = useCallback((r: boolean) => setDetailReady(r), []);
+
+  const showList = !id || split;
+  const ready = (!showList || listReady) && (!id || detailReady);
+
   return (
-    <div className="mx-auto max-w-3xl px-5 pt-8 pb-24 sm:px-8 sm:pt-12">
-      <h1 className="text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">Sessions</h1>
-      {id ? <SessionDetail key={id} id={id} /> : <ListView />}
+    <div
+      data-screen-ready={ready ? 'true' : undefined}
+      className={cn(
+        'mx-auto w-full md:px-8',
+        PAGE_BOTTOM,
+        id && split ? 'grid max-w-[1172px] grid-cols-[380px_minmax(0,720px)] justify-center gap-6 lg:px-6' : 'md:max-w-[704px] lg:max-w-[784px]',
+      )}
+    >
+      {showList && (
+        <div className={cn(id && split && 'sticky top-[calc(4rem+env(safe-area-inset-top))] max-h-[calc(100dvh-4rem-env(safe-area-inset-top))] self-start overflow-y-auto overscroll-contain pb-8')}>
+          <ListPane selectedId={id} compact={!!id && split} onReady={onListReady} />
+        </div>
+      )}
+      {id && (
+        <div className="min-w-0">
+          <SessionDetail key={id} id={id} inSplit={split} onReady={onDetailReady} />
+        </div>
+      )}
     </div>
   );
 }

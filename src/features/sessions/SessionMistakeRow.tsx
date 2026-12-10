@@ -3,10 +3,13 @@
 import { memo } from 'react';
 import Link from 'next/link';
 import { differenceInCalendarDays, formatDistanceStrict } from 'date-fns';
+import { ChevronRight } from 'lucide-react';
+import { CountBadge } from '@/components/system/Stats';
 import { readerHref } from '@/lib/nav';
 import type { VerseKey, WordKey } from '@/lib/quran/types';
 
-// Same row as src/features/mistakes/MistakeRow.tsx (features may not import each other).
+// Same row as src/features/mistakes/MistakeRow.tsx (features may not import each other). The badge
+// counts this session; the line under the verse key gives the all-time count (`data-count`).
 
 export interface SessionWord {
   wordKey: WordKey;
@@ -43,39 +46,43 @@ export const SessionMistakeRow = memo(function SessionMistakeRow({
   const before = words?.[w.word - 2];
   const after = words?.[w.word];
   return (
-    <li>
-      <Link
-        href={readerHref({ verse: w.verseKey, word: w.word })}
-        prefetch={false}
-        data-mistake-row={w.wordKey}
-        data-count={w.count}
-        className="flex min-h-16 items-center gap-4 rounded-md px-2 py-3 outline-none transition-colors duration-150 hover:bg-muted/60 focus-visible:ring-2 focus-visible:ring-ring"
-      >
-        <span
-          data-m={w.level}
-          className="inline-flex h-6 min-w-8 shrink-0 items-center justify-center rounded-md px-1.5 text-xs font-medium tabular-nums"
-          aria-label={`Marked ${w.count} ${w.count === 1 ? 'time' : 'times'} in all`}
-        >
-          ×{w.count}
+    <Link
+      href={readerHref({ verse: w.verseKey, word: w.word })}
+      prefetch={false}
+      data-mistake-row={w.wordKey}
+      data-count={w.count}
+      className="focus-ring-inset flex min-h-16 items-center gap-3 py-2.5 pr-3 pl-4 outline-none transition-colors duration-[var(--dur-fast)] [--row-inset:4.25rem] hover:bg-fill-quaternary active:bg-fill-tertiary"
+    >
+      <span aria-hidden>
+        <CountBadge count={w.inSession} level={w.level} />
+      </span>
+      <span className="flex w-[6.75rem] shrink-0 flex-col sm:w-auto">
+        <span className="text-body text-label tabular-nums">{w.verseKey}</span>
+        <span className="text-footnote text-label-secondary">
+          <span className="sr-only">Marked {w.inSession === 1 ? 'once' : `${w.inSession} times`} </span>
+          this session · ×{w.count} all time
+          <span className="sr-only">, {lastSeen(w.lastAt, now)}</span>
         </span>
-        <span className="flex min-w-0 shrink-0 flex-col gap-0.5">
-          <span className="text-sm tabular-nums">{w.verseKey}</span>
-          <span className="text-xs text-muted-foreground">{lastSeen(w.lastAt, now)}</span>
-        </span>
-        <span className="min-w-0 flex-1 text-right">
-          {status === 'ready' && word !== undefined ? (
-            <span dir="rtl" lang="ar" translate="no" className="block truncate font-uthmani text-[1.6rem] leading-[2.6rem] sm:text-[1.75rem]">
-              {before && <span className="text-muted-foreground/70">{before} </span>}
-              <span className="text-foreground">{word}</span>
-              {after && <span className="text-muted-foreground/70"> {after}</span>}
-            </span>
-          ) : status === 'error' ? (
-            <span className="text-xs text-muted-foreground">Text unavailable</span>
-          ) : (
-            <span className="ml-auto block h-5 w-28 animate-pulse rounded bg-muted" aria-hidden="true" />
-          )}
-        </span>
-      </Link>
-    </li>
+      </span>
+      <span className="flex min-w-0 flex-1 justify-end">
+        {status === 'ready' && word !== undefined ? (
+          <span
+            dir="rtl"
+            lang="ar"
+            translate="no"
+            className="block max-w-full truncate rounded-[var(--radius-sm)] bg-paper px-2.5 font-uthmani text-[1.5rem] leading-[2.5rem] shadow-[0_0_0_0.5px_var(--paper-edge)] sm:text-[1.65rem]"
+          >
+            {before && <span className="text-label-tertiary">{before} </span>}
+            <span className="text-label">{word}</span>
+            {after && <span className="text-label-tertiary"> {after}</span>}
+          </span>
+        ) : status === 'error' ? (
+          <span className="text-footnote text-label-secondary">Text unavailable</span>
+        ) : (
+          <span className="skeleton block h-9 w-32 rounded-[var(--radius-sm)]" aria-hidden="true" />
+        )}
+      </span>
+      <ChevronRight className="size-4 shrink-0 text-label-tertiary" strokeWidth={2.6} aria-hidden />
+    </Link>
   );
 });

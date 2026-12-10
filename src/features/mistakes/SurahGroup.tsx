@@ -2,9 +2,12 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { SurahName } from '@/components/quran/SurahName';
+import { GlassButton } from '@/components/system/GlassButton';
+import { ListGroup } from '@/components/system/GroupedList';
 import type { WordStat } from '@/lib/db/derive';
 import { SURAHS } from '@/lib/quran/meta';
 import { useSurah } from '@/lib/quran/data';
+import { cn } from '@/lib/utils';
 import { MistakeRow } from './MistakeRow';
 
 interface GroupProps {
@@ -24,15 +27,15 @@ function LoadedRows({ surah, rows, now, onSettled }: Omit<GroupProps, 'count'>):
   }, [status, surah, onSettled]);
   return (
     <>
-      <ul className="divide-y divide-border/60">
+      <ListGroup>
         {rows.map((r) => (
           <MistakeRow key={r.wordKey} stat={r} words={data?.verses[r.ayah - 1]?.w} status={status} now={now} />
         ))}
-      </ul>
+      </ListGroup>
       {error && (
-        <button type="button" onClick={retry} className="mt-2 h-10 px-2 text-xs text-muted-foreground underline underline-offset-4">
+        <GlassButton variant="plain" size="sm" onClick={retry} className="mt-1.5 ml-1">
           Could not load the text of this surah. Retry
-        </button>
+        </GlassButton>
       )}
     </>
   );
@@ -40,11 +43,11 @@ function LoadedRows({ surah, rows, now, onSettled }: Omit<GroupProps, 'count'>):
 
 function PlaceholderRows({ rows, now }: { rows: WordStat[]; now: number }): React.JSX.Element {
   return (
-    <ul className="divide-y divide-border/60">
+    <ListGroup>
       {rows.map((r) => (
         <MistakeRow key={r.wordKey} stat={r} words={undefined} status="loading" now={now} />
       ))}
-    </ul>
+    </ListGroup>
   );
 }
 
@@ -67,15 +70,43 @@ export function SurahGroup({ surah, rows, count, now, onSettled }: GroupProps): 
     return () => io.disconnect();
   }, [visible]);
 
+  // Stuck: the header has reached its sticky offset. Only then does it take an opaque canvas and a
+  // hairline (at rest it sits on the ambient field like any other label).
+  const sentinel = useRef<HTMLDivElement | null>(null);
+  const header = useRef<HTMLElement | null>(null);
+  const [stuck, setStuck] = useState(false);
+  useEffect(() => {
+    const s = sentinel.current;
+    const h = header.current;
+    if (!s || !h) return;
+    const top = parseFloat(getComputedStyle(h).top) || 0;
+    const io = new IntersectionObserver(([e]) => setStuck(!e.isIntersecting && e.boundingClientRect.top < (e.rootBounds?.top ?? 0) + top), {
+      rootMargin: `-${Math.ceil(top)}px 0px 0px 0px`,
+    });
+    io.observe(s);
+    return () => io.disconnect();
+  }, []);
+
   return (
     <section ref={ref} data-surah-group={surah} aria-label={`${meta?.name ?? `Surah ${surah}`}, ${count} mistakes`}>
-      <header className="sticky top-[calc(3rem+env(safe-area-inset-top))] z-10 -mx-2 flex items-center justify-between gap-3 bg-background/95 px-2 py-2.5 backdrop-blur-sm">
-        <span className="flex min-w-0 items-baseline gap-2.5">
-          <span className="text-xs text-muted-foreground tabular-nums">{surah}</span>
-          <span className="truncate text-sm font-medium">{meta?.name}</span>
-          <SurahName id={surah} className="text-[1.35rem] text-foreground/75" />
-        </span>
-        <span className="shrink-0 text-xs text-muted-foreground tabular-nums" data-group-count={count}>
+      {/* Sticky under the phone's compact bar (44 px) or the tablet/desktop band (64 px). Opaque
+          canvas when stuck, not glass: the tab screens' glass budget is the bar, the tab bar and the
+          mini pill. */}
+      <div ref={sentinel} aria-hidden className="h-px" />
+      <header
+        ref={header}
+        data-stuck={stuck ? 'true' : undefined}
+        className={cn(
+          'sticky top-[calc(2.75rem+env(safe-area-inset-top))] z-10 -mt-px flex min-h-11 items-center justify-between gap-3 px-4 transition-[background-color,box-shadow] duration-[var(--dur-fast)] md:top-[calc(4rem+env(safe-area-inset-top))]',
+          stuck && 'bg-canvas shadow-[0_0.5px_0_var(--separator)]',
+        )}
+      >
+        <h2 className="flex min-w-0 items-center gap-2">
+          <span className="text-footnote text-label-secondary tabular-nums">{surah}</span>
+          <span className="truncate text-headline text-label">{meta?.name}</span>
+          <SurahName id={surah} className="text-[1.3rem] text-label-secondary" />
+        </h2>
+        <span className="shrink-0 text-subhead text-label-secondary tabular-nums" data-group-count={count}>
           {count} {count === 1 ? 'mistake' : 'mistakes'}
         </span>
       </header>

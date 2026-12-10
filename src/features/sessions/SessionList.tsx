@@ -3,53 +3,81 @@
 import { useMemo } from 'react';
 import Link from 'next/link';
 import { format } from 'date-fns';
+import { ChevronRight } from 'lucide-react';
+import { ListGroup } from '@/components/system/GroupedList';
 import { sessionMinutes } from '@/lib/db/derive';
 import type { Session } from '@/lib/db/schema';
 import { cn } from '@/lib/utils';
-import { dayLabel, formatMinutes, rangeText, sessionTitle } from './format';
+import { dayLabel, formatMinutes, sessionTitle } from './format';
 
 type Row = Session & { mistakeCount: number };
 
-function SessionRow({ s, now }: { s: Row; now: number }): React.JSX.Element {
+/**
+ * A session row (F261): date over time, the title (a label or range in primary weight, "Free
+ * recitation" in secondary), mistakes over minutes, chevron. `compact` is the narrow list pane of
+ * the desktop split, where the date column shrinks.
+ */
+function SessionRow({ s, now, selected, compact }: { s: Row; now: number; selected: boolean; compact: boolean }): React.JSX.Element {
   const live = s.endedAt === null;
   const title = sessionTitle(s);
-  const range = s.label ? rangeText(s) : null;
+  const scoped = !!(s.label?.trim() || s.range);
   return (
-    <li>
-      <Link
-        href={`/sessions?id=${encodeURIComponent(s.id)}`}
-        prefetch={false}
-        data-session-row={s.id}
-        data-count={s.mistakeCount}
-        data-live={live ? 'true' : undefined}
-        className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 rounded-md px-2 py-3.5 outline-none transition-colors duration-150 hover:bg-muted/60 focus-visible:ring-2 focus-visible:ring-ring sm:grid-cols-[8.5rem_minmax(0,1fr)_auto]"
-      >
-        <span className="flex items-baseline gap-2 text-sm tabular-nums sm:flex-col sm:gap-0.5">
-          <span>{dayLabel(s.startedAt, now)}</span>
-          <span className="text-xs text-muted-foreground">{format(s.startedAt, 'HH:mm')}</span>
+    <Link
+      href={`/sessions?id=${encodeURIComponent(s.id)}`}
+      prefetch={false}
+      scroll={!compact}
+      data-session-row={s.id}
+      data-count={s.mistakeCount}
+      data-live={live ? 'true' : undefined}
+      aria-current={selected ? 'page' : undefined}
+      className={cn(
+        'focus-ring-inset grid min-h-14 items-center gap-x-2.5 px-4 md:gap-x-3 py-2 outline-none transition-colors duration-[var(--dur-fast)] hover:bg-fill-quaternary active:bg-fill-tertiary',
+        compact ? 'grid-cols-[6.5rem_minmax(0,1fr)_auto_auto]' : 'grid-cols-[5.25rem_minmax(0,1fr)_auto_auto] md:grid-cols-[8rem_minmax(0,1fr)_auto_auto]',
+        selected && 'bg-fill-tertiary hover:bg-fill-tertiary',
+      )}
+    >
+      <span className="flex min-w-0 flex-col">
+        <span className="truncate text-subhead text-label md:text-body">{dayLabel(s.startedAt, now)}</span>
+        <span className="text-footnote text-label-secondary tabular-nums">{format(s.startedAt, 'HH:mm')}</span>
+      </span>
+      <span className="flex min-w-0 items-center gap-2">
+        {live && <span className="size-2 shrink-0 rounded-full bg-tint" aria-label="Live" role="img" data-live-dot />}
+        <span className={cn('truncate text-subhead', !compact && 'md:text-body', scoped ? 'text-label' : 'text-label-secondary')}>{title}</span>
+      </span>
+      <span className="flex flex-col items-end text-right tabular-nums">
+        <span className="text-subhead text-label-secondary">
+          <span className="font-semibold text-label">{s.mistakeCount}</span> {s.mistakeCount === 1 ? 'mistake' : 'mistakes'}
         </span>
-        <span className="col-start-1 row-start-2 flex min-w-0 items-center gap-2 sm:col-start-2 sm:row-start-1">
-          {live && (
-            <span className="size-2 shrink-0 rounded-full bg-foreground" aria-label="Live" role="img" data-live-dot />
-          )}
-          <span className={cn('truncate text-sm', !s.label && !s.range && 'text-muted-foreground')}>{title}</span>
-          {range && <span className="hidden truncate text-xs text-muted-foreground sm:inline">{range}</span>}
+        <span className="text-footnote text-label-secondary">
+          {live ? `live · ${formatMinutes(sessionMinutes(s, now))}` : formatMinutes(sessionMinutes(s, now))}
         </span>
-        <span className="col-start-2 row-span-2 row-start-1 flex flex-col items-end gap-0.5 text-right tabular-nums sm:col-start-3 sm:row-span-1">
-          <span className="text-sm">
-            {s.mistakeCount} <span className="text-muted-foreground">{s.mistakeCount === 1 ? 'mistake' : 'mistakes'}</span>
-          </span>
-          <span className="text-xs text-muted-foreground">
-            {live ? `live · ${formatMinutes(sessionMinutes(s, now))}` : formatMinutes(sessionMinutes(s, now))}
-          </span>
-        </span>
-      </Link>
-    </li>
+      </span>
+      <ChevronRight className="size-4 shrink-0 text-label-tertiary" strokeWidth={2.6} aria-hidden />
+    </Link>
   );
 }
 
-/** Session history, newest first, grouped by month; an active session is pinned on top. */
-export function SessionList({ sessions, now }: { sessions: Row[]; now: number }): React.JSX.Element {
+function GroupHeader({ title, detail }: { title: string; detail?: string }): React.JSX.Element {
+  return (
+    <div className="flex min-h-8 items-end justify-between gap-3 px-4 pb-1.5">
+      <h2 className="text-headline text-label">{title}</h2>
+      {detail && <span className="text-subhead text-label-secondary tabular-nums">{detail}</span>}
+    </div>
+  );
+}
+
+/** Session history (F260), newest first, in inset cards by month; a live session is pinned on top. */
+export function SessionList({
+  sessions,
+  now,
+  selectedId = null,
+  compact = false,
+}: {
+  sessions: Row[];
+  now: number;
+  selectedId?: string | null;
+  compact?: boolean;
+}): React.JSX.Element {
   const { active, months } = useMemo(() => {
     const active = sessions.filter((s) => s.endedAt === null);
     const months: { key: string; label: string; rows: Row[] }[] = [];
@@ -64,30 +92,25 @@ export function SessionList({ sessions, now }: { sessions: Row[]; now: number })
   }, [sessions]);
 
   return (
-    <div className="space-y-10" data-session-list>
+    <div className="flex flex-col gap-6" data-session-list>
       {active.length > 0 && (
         <section aria-label="In progress">
-          <h2 className="mb-2 px-2 text-xs text-muted-foreground">In progress</h2>
-          <ul className="divide-y divide-border/60">
+          <GroupHeader title="In progress" />
+          <ListGroup>
             {active.map((s) => (
-              <SessionRow key={s.id} s={s} now={now} />
+              <SessionRow key={s.id} s={s} now={now} selected={s.id === selectedId} compact={compact} />
             ))}
-          </ul>
+          </ListGroup>
         </section>
       )}
       {months.map((m) => (
         <section key={m.key} aria-label={m.label}>
-          <h2 className="mb-2 flex items-baseline justify-between px-2 text-xs text-muted-foreground">
-            <span>{m.label}</span>
-            <span className="tabular-nums">
-              {m.rows.length} {m.rows.length === 1 ? 'session' : 'sessions'}
-            </span>
-          </h2>
-          <ul className="divide-y divide-border/60">
+          <GroupHeader title={m.label} detail={`${m.rows.length} ${m.rows.length === 1 ? 'session' : 'sessions'}`} />
+          <ListGroup>
             {m.rows.map((s) => (
-              <SessionRow key={s.id} s={s} now={now} />
+              <SessionRow key={s.id} s={s} now={now} selected={s.id === selectedId} compact={compact} />
             ))}
-          </ul>
+          </ListGroup>
         </section>
       ))}
     </div>

@@ -4,20 +4,25 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { format } from 'date-fns';
-import { ArrowLeft, Play, RotateCcw } from 'lucide-react';
+import { ChevronLeft, Ellipsis, Play, RotateCcw, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { SurahName } from '@/components/quran/SurahName';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Skeleton } from '@/components/ui/skeleton';
+import { TabHeader } from '@/components/shell/TabHeader';
+import { GlassButton } from '@/components/system/GlassButton';
+import { ListGroup } from '@/components/system/GroupedList';
+import { EditableTitle } from '@/components/system/LargeTitle';
+import { Menu, MenuContent, MenuItem, MenuTrigger } from '@/components/system/Menu';
+import { useMediaQuery } from '@/components/system/Sheet';
+import { EmptyState, Skeleton } from '@/components/system/States';
+import { StatTile } from '@/components/system/Stats';
 import { deleteSession, renameSession, startSession } from '@/lib/db/actions';
 import { sessionMinutes } from '@/lib/db/derive';
 import { useActiveSession, useSession, useWordStats } from '@/lib/db/hooks';
 import type { MistakeEvent, Session } from '@/lib/db/schema';
+import { firstPageOfRange } from '@/lib/db/validate';
+import { readerHref } from '@/lib/nav';
 import { useSurah } from '@/lib/quran/data';
 import { SURAHS } from '@/lib/quran/meta';
-import { readerHref } from '@/lib/nav';
-import { firstPageOfRange } from '@/lib/db/validate';
 import { DeleteSessionDialog } from './DeleteSessionDialog';
 import { formatMinutes, pagesText, rangeText } from './format';
 import { SessionMistakeRow, type SessionWord } from './SessionMistakeRow';
@@ -41,49 +46,22 @@ function SurahBlock({
   }, [status, surah, onSettled]);
   return (
     <section aria-label={SURAHS[surah - 1]?.name}>
-      <h3 className="flex items-baseline gap-2.5 px-2 py-2 text-sm">
-        <span className="text-xs text-muted-foreground tabular-nums">{surah}</span>
-        <span className="font-medium">{SURAHS[surah - 1]?.name}</span>
-        <SurahName id={surah} className="text-[1.35rem] text-foreground/75" />
+      <h3 className="flex min-h-10 items-center gap-2 px-4">
+        <span className="text-footnote text-label-secondary tabular-nums">{surah}</span>
+        <span className="text-headline text-label">{SURAHS[surah - 1]?.name}</span>
+        <SurahName id={surah} className="text-[1.3rem] text-label-secondary" />
       </h3>
-      <ul className="divide-y divide-border/60">
+      <ListGroup>
         {words.map((w) => (
           <SessionMistakeRow key={w.wordKey} w={w} words={data?.verses[w.ayah - 1]?.w} status={status} now={now} />
         ))}
-      </ul>
+      </ListGroup>
       {error && (
-        <button type="button" onClick={retry} className="mt-2 h-10 px-2 text-xs text-muted-foreground underline underline-offset-4">
+        <GlassButton variant="plain" size="sm" onClick={retry} className="mt-1.5 ml-1">
           Could not load the text of this surah. Retry
-        </button>
+        </GlassButton>
       )}
     </section>
-  );
-}
-
-function LabelEditor({ session }: { session: Session }): React.JSX.Element {
-  const [value, setValue] = useState(session.label ?? '');
-  const save = () => {
-    if (value.trim() === (session.label ?? '')) return;
-    renameSession(session.id, value).catch(() => toast.error('Could not rename the session'));
-  };
-  return (
-    <Input
-      value={value}
-      onChange={(e) => setValue(e.target.value)}
-      onBlur={save}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter') e.currentTarget.blur();
-        if (e.key === 'Escape') {
-          setValue(session.label ?? '');
-          requestAnimationFrame(() => (e.target as HTMLInputElement).blur());
-        }
-      }}
-      placeholder="Add a label"
-      aria-label="Session label"
-      maxLength={80}
-      className="h-10 border-transparent bg-transparent px-2 text-lg shadow-none hover:border-border focus-visible:border-ring dark:bg-transparent"
-      data-session-label
-    />
   );
 }
 
@@ -118,27 +96,26 @@ function wordsOf(mistakes: MistakeEvent[], stats: ReturnType<typeof useWordStats
 }
 
 /**
- * Back into recitation from a session: "Continue recitation" while it is live (the reader reopens
- * the last page read), "Recite again" for a finished one (a new session, same range and label).
+ * Back into recitation from a session (F208): "Continue recitation" while it, or another session, is
+ * live (the reader reopens the last page read); "Recite again" for a finished one (a new session,
+ * same range and label, opened at the range's first page). The one filled action on the screen.
  */
-function SessionActions({ session }: { session: Session }): React.JSX.Element | null {
+function SessionAction({ session, size, className }: { session: Session; size: 'md' | 'lg'; className?: string }): React.JSX.Element | null {
   const router = useRouter();
   const active = useActiveSession();
   const [busy, setBusy] = useState(false);
   if (active === undefined) return null;
-  const live = session.endedAt === null;
-  if (live || active) {
+  if (session.endedAt === null || active) {
     return (
-      <Button asChild className="h-10 rounded-full px-5" data-continue-session>
-        <Link href="/">
-          <Play className="size-4 fill-current" aria-hidden />
+      <GlassButton asChild variant="filled" size={size} className={className}>
+        <Link href="/" data-continue-session>
+          <Play className="fill-current" aria-hidden />
           Continue recitation
         </Link>
-      </Button>
+      </GlassButton>
     );
   }
   const again = async () => {
-    if (busy) return;
     setBusy(true);
     try {
       await startSession({ range: session.range, label: session.label });
@@ -150,24 +127,37 @@ function SessionActions({ session }: { session: Session }): React.JSX.Element | 
     }
   };
   return (
-    <Button variant="outline" className="h-10 rounded-full px-5" onClick={again} disabled={busy} data-recite-again>
-      <RotateCcw className="size-4" aria-hidden />
+    <GlassButton variant="filled" size={size} className={className} onClick={again} loading={busy} data-recite-again>
+      <RotateCcw aria-hidden />
       Recite again
-    </Button>
+    </GlassButton>
   );
 }
 
-/** One session: stats, editable label, its mistakes in reading order, delete. */
-export function SessionDetail({ id }: { id: string }): React.JSX.Element {
+/**
+ * One session (F263, F264, LAYOUT_PLAN §3.14). The label is the large title, edited in place (F206);
+ * unlabelled, the placeholder is the session's scope with a pencil. Stat tiles, then its mistakes in
+ * reading order. Recite again / Continue is pinned above the tab bar on phones and trails the title
+ * from 768 px; delete lives in the ⋯ menu (F207). `inSplit`: the right pane of the desktop split,
+ * where the list pane's header already carries the back capsule.
+ */
+export function SessionDetail({ id, inSplit = false, onReady }: { id: string; inSplit?: boolean; onReady(ready: boolean): void }): React.JSX.Element {
   const router = useRouter();
   const session = useSession(id);
   const stats = useWordStats();
+  const wide = useMediaQuery('(min-width: 768px)');
   const [now] = useState(() => Date.now());
   const [deleting, setDeleting] = useState(false);
+  const [confirmOpen, setConfirmOpen] = useState(false);
   const groups = useMemo(() => (session ? [...wordsOf(session.mistakes, stats)] : []), [session, stats]);
   const [settled, setSettled] = useState<ReadonlySet<number>>(() => new Set());
   const onSettled = useCallback((s: number) => setSettled((prev) => (prev.has(s) ? prev : new Set(prev).add(s))), []);
-  const ready = useScreenReady(session !== undefined && groups.every(([s]) => settled.has(s)));
+  const ready = useScreenReady(session !== undefined && !deleting && groups.every(([s]) => settled.has(s)));
+  useEffect(() => onReady(ready), [ready, onReady]);
+
+  // In the split the list pane's header owns the band's back capsule: an empty node here keeps
+  // TabHeader from portalling a second one.
+  const leading = inSplit ? <></> : undefined;
 
   const onDelete = async (deleteMistakes: boolean) => {
     setDeleting(true);
@@ -181,101 +171,160 @@ export function SessionDetail({ id }: { id: string }): React.JSX.Element {
     }
   };
 
-  const back = (
-    <Link href="/sessions" className="-ml-2 inline-flex h-10 items-center gap-1.5 rounded-md px-2 text-sm text-muted-foreground hover:text-foreground">
-      <ArrowLeft className="size-4" />
-      Sessions
-    </Link>
-  );
-
   if (session === undefined || deleting) {
     return (
-      <div className="mt-6 space-y-4" aria-busy="true" data-screen-ready={ready && !deleting ? 'true' : undefined}>
-        {back}
-        <Skeleton className="h-8 w-1/2" />
-        <Skeleton className="h-16 w-full" />
+      <div aria-busy="true">
+        <TabHeader title="Session" leading={leading} titleSlot={<Skeleton className="h-10 w-2/3" />} />
+        <div className="flex flex-col gap-3 px-4 md:px-0">
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+            {[0, 1, 2, 3].map((i) => (
+              <Skeleton key={i} className="h-[4.5rem] rounded-[var(--radius-2xl)]" />
+            ))}
+          </div>
+          <Skeleton className="h-16 w-full rounded-[var(--radius-xl)]" />
+        </div>
       </div>
     );
   }
 
   if (session === null) {
     return (
-      <div className="mt-6" data-screen-ready={ready ? 'true' : undefined}>
-        {back}
-        <p className="mt-6 text-sm text-muted-foreground" data-not-found>
-          This session no longer exists.
-        </p>
+      <div>
+        <TabHeader title="Session" leading={leading} />
+        <EmptyState
+          className="mt-2"
+          message={<span data-not-found>This session no longer exists.</span>}
+          action={
+            <GlassButton asChild variant="tinted">
+              <Link href="/sessions">
+                <ChevronLeft aria-hidden />
+                Sessions
+              </Link>
+            </GlassButton>
+          }
+        />
       </div>
     );
   }
 
-  const live = session.endedAt === null;
   const minutes = sessionMinutes(session, now);
   const range = rangeText(session);
-  const facts: { label: string; value: string; key: string }[] = [
+  const scope = range ?? 'Free recitation';
+  const label = session.label?.trim() ?? '';
+  const facts: { key: string; label: string; value: string }[] = [
     { key: 'duration', label: 'Duration', value: formatMinutes(minutes) },
     { key: 'mistakes', label: 'Mistakes', value: String(session.mistakes.length) },
     { key: 'pages', label: session.pages.length === 1 ? 'Page' : 'Pages', value: session.pages.length ? pagesText(session.pages) : '—' },
-    { key: 'range', label: 'Range', value: range ?? 'Free recitation' },
+    { key: 'range', label: 'Range', value: range ?? 'Free' },
   ];
+  const when = `${format(session.startedAt, 'EEE d MMM yyyy · HH:mm')}${session.endedAt !== null ? `–${format(session.endedAt, 'HH:mm')}` : ''}`;
+
+  const menu = (
+    <Menu modal={false}>
+      <MenuTrigger asChild>
+        <GlassButton variant="glass" shape="circle" className="glass-thick" aria-label="More actions" data-session-menu>
+          <Ellipsis className="size-5" aria-hidden />
+        </GlassButton>
+      </MenuTrigger>
+      <MenuContent>
+        <MenuItem destructive onSelect={() => setConfirmOpen(true)} data-delete-session>
+          <Trash2 className="size-4" aria-hidden />
+          Delete session…
+        </MenuItem>
+      </MenuContent>
+    </Menu>
+  );
 
   return (
-    <div className="mt-6" data-screen-ready={ready ? 'true' : undefined} data-session-detail={session.id}>
-      {back}
-      <p className="mt-6 text-sm text-muted-foreground tabular-nums">
-        {format(session.startedAt, 'EEEE d MMMM yyyy · HH:mm')}
-        {session.endedAt !== null && ` – ${format(session.endedAt, 'HH:mm')}`}
-        {live && (
-          <span className="ml-2 inline-flex items-center gap-1.5 text-foreground">
-            <span className="size-2 rounded-full bg-foreground" aria-hidden="true" />
-            live
-          </span>
-        )}
-      </p>
-      <div className="-mx-2 mt-2">
-        <LabelEditor key={session.id} session={session} />
-      </div>
-
-      <dl className="mt-6 grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-4">
-        {facts.map((f) => (
-          <div key={f.key} className="min-w-0">
-            <dt className="text-xs text-muted-foreground">{f.label}</dt>
-            <dd className="mt-1 truncate text-lg tabular-nums" data-stat={f.key} title={f.value}>
-              {f.value}
-            </dd>
-          </div>
-        ))}
-      </dl>
-
-      <div className="mt-8">
-        <SessionActions session={session} />
-      </div>
-
-      <section className="mt-12" aria-labelledby="session-mistakes">
-        <h2 id="session-mistakes" className="mb-3 text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
-          Mistakes in reading order
-        </h2>
-        {groups.length === 0 ? (
-          <p className="px-2 text-sm text-muted-foreground">
-            No mistakes in this session.{' '}
-            {session.pages[0] !== undefined && (
-              <Link href={readerHref({ page: session.pages[0] })} className="text-foreground underline underline-offset-4">
-                Open page {session.pages[0]}
-              </Link>
+    <div data-session-detail={session.id} className="pb-20 md:pb-0">
+      <TabHeader
+        title={label || scope}
+        leading={leading}
+        titleSlot={
+          <EditableTitle
+            key={session.id}
+            value={label}
+            placeholder={scope}
+            onCommit={(next) => {
+              renameSession(session.id, next).catch(() => toast.error('Could not rename the session'));
+            }}
+            aria-label="Session label"
+            // Size the field to its text so the pencil sits beside the title, not at the far edge
+            // (field-sizing where supported, the size attribute elsewhere).
+            size={Math.max(6, (label || scope).length + 1)}
+            className="w-fit max-w-full [&_input]:flex-none [&_input]:max-w-full [&_input]:[field-sizing:content]"
+            data-session-label
+          />
+        }
+        subtitle={
+          <span className="tabular-nums">
+            {when}
+            {session.endedAt === null && (
+              <span className="ml-2 inline-flex items-center gap-1.5 text-tint">
+                <span className="size-2 rounded-full bg-tint" aria-hidden />
+                live
+              </span>
             )}
-          </p>
-        ) : (
-          <div className="space-y-6">
-            {groups.map(([surah, words]) => (
-              <SurahBlock key={surah} surah={surah} words={words} now={now} onSettled={onSettled} />
-            ))}
-          </div>
-        )}
-      </section>
+          </span>
+        }
+        actions={
+          wide ? (
+            <>
+              <SessionAction session={session} size="md" />
+              {menu}
+            </>
+          ) : (
+            menu
+          )
+        }
+      />
 
-      <div className="mt-14 border-t border-border pt-4">
-        <DeleteSessionDialog mistakeCount={session.mistakes.length} onConfirm={onDelete} />
+      <div className="flex flex-col gap-6 px-4 md:px-0">
+        <section aria-label="Session totals" className="grid grid-cols-2 gap-3 md:grid-cols-4">
+          {facts.map((f) => (
+            <StatTile
+              key={f.key}
+              label={f.label}
+              value={
+                <span className="block max-w-full min-w-0 truncate text-title-2" title={f.value}>
+                  {f.value}
+                </span>
+              }
+              data-stat={f.key}
+            />
+          ))}
+        </section>
+
+        <section aria-labelledby="session-mistakes">
+          <h2 id="session-mistakes" className="px-4 pb-1 text-headline text-label">
+            Mistakes in reading order
+          </h2>
+          {groups.length === 0 ? (
+            <p className="px-4 py-2 text-subhead text-label-secondary">
+              No mistakes in this session.{' '}
+              {session.pages[0] !== undefined && (
+                <Link href={readerHref({ page: session.pages[0] })} className="focus-ring rounded-sm font-semibold text-tint outline-none hover:underline">
+                  Open page {session.pages[0]}
+                </Link>
+              )}
+            </p>
+          ) : (
+            <div className="flex flex-col gap-2">
+              {groups.map(([surah, words]) => (
+                <SurahBlock key={surah} surah={surah} words={words} now={now} onSettled={onSettled} />
+              ))}
+            </div>
+          )}
+        </section>
       </div>
+
+      {!wide && (
+        <div className="fixed inset-x-3 bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+4rem)] z-30">
+          <SessionAction session={session} size="lg" className="w-full shadow-float" />
+        </div>
+      )}
+
+      <DeleteSessionDialog open={confirmOpen} onOpenChange={setConfirmOpen} mistakeCount={session.mistakes.length} onConfirm={onDelete} />
     </div>
   );
 }

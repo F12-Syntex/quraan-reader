@@ -2,14 +2,17 @@
 
 import { memo } from 'react';
 import Link from 'next/link';
+import { ChevronRight } from 'lucide-react';
+import { CountBadge } from '@/components/system/Stats';
 import type { WordStat } from '@/lib/db/derive';
 import { readerHref } from '@/lib/nav';
 import { lastSeen, wordInContext } from './model';
 
 /**
- * One marked word: the word in Uthmanic Hafs with one word of context each side, its verse key,
- * a count badge tinted by intensity level (the shared `[data-m]` overlay CSS), and when it was
- * last marked. Clicking opens the reader on that word.
+ * One marked word (F242, F246): a count badge tinted by intensity level (the overlay's fills), the
+ * verse key over when it was last marked, and the word in Uthmanic Hafs with one word of context
+ * each side, set on a slip of paper so the Arabic sits on the same surface as the mushaf. The whole
+ * row opens the reader on that word.
  */
 export const MistakeRow = memo(function MistakeRow({
   stat,
@@ -24,44 +27,40 @@ export const MistakeRow = memo(function MistakeRow({
 }): React.JSX.Element {
   const ctx = wordInContext(words, stat.word);
   return (
-    <li>
-      <Link
-        href={readerHref({ verse: stat.verseKey, word: stat.word })}
-        prefetch={false}
-        data-mistake-row={stat.wordKey}
-        data-count={stat.count}
-        className="flex min-h-16 items-center gap-4 rounded-md px-2 py-3 outline-none transition-colors duration-150 hover:bg-muted/60 focus-visible:ring-2 focus-visible:ring-ring"
-      >
-        <span
-          data-m={stat.level}
-          className="inline-flex h-6 min-w-8 shrink-0 items-center justify-center rounded-md px-1.5 text-xs font-medium tabular-nums"
-          aria-label={`Marked ${stat.count} ${stat.count === 1 ? 'time' : 'times'}`}
-        >
-          ×{stat.count}
-        </span>
-        <span className="flex min-w-0 shrink-0 flex-col gap-0.5">
-          <span className="text-sm tabular-nums">{stat.verseKey}</span>
-          <span className="text-xs text-muted-foreground">{lastSeen(stat.lastAt, now)}</span>
-        </span>
-        <span className="min-w-0 flex-1 text-right">
-          {status === 'ready' && ctx.word !== undefined ? (
-            <span
-              dir="rtl"
-              lang="ar"
-              translate="no"
-              className="block truncate font-uthmani text-[1.6rem] leading-[2.6rem] sm:text-[1.75rem]"
-            >
-              {ctx.before && <span className="text-muted-foreground/70">{ctx.before} </span>}
-              <span className="text-foreground">{ctx.word}</span>
-              {ctx.after && <span className="text-muted-foreground/70"> {ctx.after}</span>}
-            </span>
-          ) : status === 'error' ? (
-            <span className="text-xs text-muted-foreground">Text unavailable</span>
-          ) : (
-            <span className="ml-auto block h-5 w-28 animate-pulse rounded bg-muted" aria-hidden="true" />
-          )}
-        </span>
-      </Link>
-    </li>
+    <Link
+      href={readerHref({ verse: stat.verseKey, word: stat.word })}
+      prefetch={false}
+      data-mistake-row={stat.wordKey}
+      data-count={stat.count}
+      className="focus-ring-inset flex min-h-16 items-center gap-3 py-2.5 pr-3 pl-4 outline-none transition-colors duration-[var(--dur-fast)] [--row-inset:4.25rem] hover:bg-fill-quaternary active:bg-fill-tertiary"
+    >
+      <span aria-hidden>
+        <CountBadge count={stat.count} level={stat.level} />
+      </span>
+      <span className="sr-only">Marked {stat.count === 1 ? 'once' : `${stat.count} times`},</span>
+      <span className="flex min-w-0 shrink-0 flex-col">
+        <span className="text-body text-label tabular-nums">{stat.verseKey}</span>
+        <span className="text-footnote text-label-secondary">{lastSeen(stat.lastAt, now)}</span>
+      </span>
+      <span className="flex min-w-0 flex-1 justify-end">
+        {status === 'ready' && ctx.word !== undefined ? (
+          <span
+            dir="rtl"
+            lang="ar"
+            translate="no"
+            className="block max-w-full truncate rounded-[var(--radius-sm)] bg-paper px-2.5 font-uthmani text-[1.5rem] leading-[2.5rem] shadow-[0_0_0_0.5px_var(--paper-edge)] sm:text-[1.65rem]"
+          >
+            {ctx.before && <span className="text-label-tertiary">{ctx.before} </span>}
+            <span className="text-label">{ctx.word}</span>
+            {ctx.after && <span className="text-label-tertiary"> {ctx.after}</span>}
+          </span>
+        ) : status === 'error' ? (
+          <span className="text-footnote text-label-secondary">Text unavailable</span>
+        ) : (
+          <span className="skeleton block h-9 w-32 rounded-[var(--radius-sm)]" aria-hidden="true" />
+        )}
+      </span>
+      <ChevronRight className="size-4 shrink-0 text-label-tertiary" strokeWidth={2.6} aria-hidden />
+    </Link>
   );
 });

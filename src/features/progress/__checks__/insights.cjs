@@ -78,17 +78,78 @@ async function noOverflow(page, label) {
         check(shown[k] === expected[k], `stats row ${k} = ${shown[k]} (recomputed ${expected[k]})`);
       }
 
+      const calendarDays = await page.locator('[data-calendar] [data-day]').count();
+      check(calendarDays > 360, `calendar shows ~53 weeks of days (${calendarDays})`);
+      const range = (await page.locator('[data-calendar-range]').textContent()) || '';
+      check(/^Last 53 weeks · /.test(range), `calendar range states the weeks shown (${range})`);
+      check(
+        (await page.locator('[data-calendar]').getAttribute('aria-label') || '').startsWith(range),
+        'calendar carries the range as its accessible name',
+      );
+      check((await page.locator('[data-page-cell]').count()) === 0, 'Progress no longer holds the Quran heatmap (moved to Mistakes → Map)');
+      const seeAll = page.locator('a[href="/sessions"]');
+      check((await seeAll.count()) === 1, `Recent sessions has exactly one "See all" (${await seeAll.count()})`);
+      const recent = await page.locator('[data-recent-session]').count();
+      check(recent >= 1 && recent <= 6, `Recent sessions lists up to 5 (+ live) rows (${recent})`);
+      check((await page.locator('[data-stat="mistakes"]').getAttribute('href')) === '/mistakes', 'Mistakes stat tile links to the Mistakes tab');
+
+      await page.screenshot({ path: path.join(OUT, 'progress-1440.png'), fullPage: true });
+      await seeAll.click();
+      await page.waitForURL((u) => u.pathname === '/sessions', { timeout: T }).catch(() => {});
+      check(new URL(page.url()).pathname === '/sessions', `See all opens /sessions (${page.url()})`);
+      await ctx.close();
+    }
+
+    // ---------------------------------------------------------------- Mistakes → Map (desktop)
+    {
+      const { ctx, page } = await newPage(browser, 1440);
+      await seed(page);
+      await open(page, '/mistakes?view=map');
       const cells = await page.locator('[data-page-cell]').count();
       check(cells === 604, `Quran heatmap has 604 page cells (${cells})`);
       const c50 = Number(await page.locator('[data-page-cell="50"]').getAttribute('data-count'));
       check(c50 >= 12, `page 50 cell shows the seeded density (${c50})`);
-      const calendarDays = await page.locator('[data-calendar] [data-day]').count();
-      check(calendarDays > 360, `calendar shows ~53 weeks of days (${calendarDays})`);
+      const markers = await page.$$eval('[data-page-map] > div > span:first-child', (els) => els.map((e) => e.textContent));
+      check(markers[0] === 'Juz 1·2' && markers.includes('Juz 29·30'), `40-column map rows carry juz markers (${markers.slice(0, 2).join(', ')} …)`);
+      check((await page.locator('[data-quran-map] [data-legend]').count()) === 1, 'map legend has swatches (Fewer … More)');
+      const toggle = page.getByRole('button', { name: 'Map', exact: true });
+      check((await toggle.getAttribute('aria-pressed')) === 'true', 'Map toggle is pressed on ?view=map');
+      check((await page.locator('[data-chip]').count()) === 0, 'map state: the word chips give way to the unit control');
+      check((await page.locator('[data-surah-list] [data-surah-row]').count()) > 0, 'By surah list (left pane) has rows');
+      await page.locator('[aria-label="Heatmap unit"] [data-option="juz"]').click();
+      check((await page.locator('[data-juz-cell]').count()) === 30, 'Heatmap unit Juz shows 30 juz cells');
+      await page.locator('[aria-label="Heatmap unit"] [data-option="pages"]').click();
+      await toggle.hover();
+      const tip = await page
+        .waitForSelector('[data-tip][data-state]', { timeout: 3000 })
+        .then((e) => e.textContent())
+        .catch(() => null);
+      check(tip === 'Map', `Map toggle shows a "Map" tooltip on desktop hover (${tip})`);
+      await page.screenshot({ path: path.join(OUT, 'mistakes-map-1440.png'), fullPage: true });
 
-      await page.screenshot({ path: path.join(OUT, 'progress-1440.png'), fullPage: true });
+      await toggle.click();
+      await page.waitForURL((u) => u.pathname === '/mistakes' && !u.searchParams.has('view'), { timeout: T }).catch(() => {});
+      check((await page.getByRole('button', { name: 'Map', exact: true }).getAttribute('aria-pressed')) === 'false', 'pressing Map again returns to Words');
+      await page.goBack();
+      await page.waitForURL((u) => u.searchParams.get('view') === 'map', { timeout: T }).catch(() => {});
+      check(new URL(page.url()).searchParams.get('view') === 'map', 'browser back returns to the Map view');
       await page.locator('[data-page-cell="50"]').click();
       await page.waitForURL((u) => u.pathname === '/' && u.search === '?p=50', { timeout: T }).catch(() => {});
       check(new URL(page.url()).search === '?p=50', `clicking cell 50 navigates to /?p=50 (${page.url()})`);
+
+      // F008 / F011: ?surah=N filters the Words view; a left-pane row filters in place.
+      await open(page, '/mistakes?surah=2');
+      const groupsS = await page.$$eval('[data-surah-group]', (els) => els.map((e) => e.getAttribute('data-surah-group')));
+      check(groupsS.length === 1 && groupsS[0] === '2', `?surah=2 shows only Al-Baqarah (${groupsS.join(',')})`);
+      await open(page, '/mistakes?surah=500');
+      check((await page.locator('[data-surah-group]').count()) > 1, '?surah=500 is ignored (all surahs)');
+      const row = page.locator('[data-surah-row][data-count]:not([data-count="0"])').nth(1);
+      const rowSurah = await row.getAttribute('data-surah-row');
+      await row.click();
+      await page.waitForURL((u) => u.searchParams.get('surah') === rowSurah, { timeout: T }).catch(() => {});
+      await page.waitForTimeout(300);
+      const groupsR = await page.$$eval('[data-surah-group]', (els) => els.map((e) => e.getAttribute('data-surah-group')));
+      check(groupsR.length === 1 && groupsR[0] === rowSurah, `left-pane surah ${rowSurah} filters the list in place (${groupsR.join(',')})`);
       await ctx.close();
     }
 
@@ -148,6 +209,9 @@ async function noOverflow(page, label) {
       let target = await pick();
       let before = await counts();
       await open(page, `/sessions?id=${encodeURIComponent(target.id)}`);
+      check((await page.locator('[data-session-list]').count()) === 1, 'desktop ?id: list pane beside the detail');
+      check((await page.locator('[data-delete-session]').count()) === 0, 'Delete is tucked in the ⋯ menu');
+      await page.locator('[data-session-menu]').click();
       await page.locator('[data-delete-session]').click();
       const box = page.locator('[data-delete-mistakes-box]');
       await box.waitFor({ timeout: T });
@@ -165,11 +229,16 @@ async function noOverflow(page, label) {
         target.id,
       );
       check(orphaned === 0, 'unchecked: no event still points at the deleted session');
+      const stuck = await page.evaluate(() => getComputedStyle(document.body).pointerEvents);
+      check(stuck !== 'none', `after the dialog closes the page takes pointer input again (${stuck})`);
+      await open(page, '/sessions');
+      check((await page.locator('[data-session-detail]').count()) === 0, '/sessions without ?id shows the list alone (no empty detail pane)');
 
       // checked
       target = await pick();
       before = await counts();
       await open(page, `/sessions?id=${encodeURIComponent(target.id)}`);
+      await page.locator('[data-session-menu]').click();
       await page.locator('[data-delete-session]').click();
       await page.locator('[data-delete-mistakes-box]').click();
       check((await page.locator('[data-delete-mistakes-box]').getAttribute('data-state')) === 'checked', 'checked box toggles on');
@@ -188,15 +257,34 @@ async function noOverflow(page, label) {
     {
       const { ctx, page } = await newPage(browser, 390);
       await seed(page);
-      for (const route of ['/progress', '/mistakes', '/sessions', '/sessions?id=demo-session-45']) {
+      for (const route of ['/progress', '/mistakes', '/mistakes?view=map', '/sessions', '/sessions?id=demo-session-45']) {
         await open(page, route);
         await noOverflow(page, route);
+        if (route === '/progress') {
+          const r = (await page.locator('[data-calendar-range]').textContent()) || '';
+          check(/^Last 20 weeks · /.test(r), `390: calendar shows 20 weeks and says so (${r})`);
+        }
+        if (route === '/mistakes?view=map') {
+          const m = await page.$$eval('[data-page-map] > div > span:first-child', (els) => els.map((e) => e.textContent));
+          check(m.length === 31 && m[0] === 'Juz 1' && m[2] === 'Juz 3' && m[29] === 'Juz 30', `390: one juz per 20-cell row (${m.length} rows)`);
+          check((await page.locator('[data-surah-list]').count()) === 1, '390: By surah card under the map');
+        }
+        if (route === '/mistakes') {
+          const y = await page.locator('[data-surah-group]').first().evaluate((e) => e.getBoundingClientRect().top);
+          check(y <= 230, `390: first group header lands near the top (y ${Math.round(y)})`);
+        }
+        if (route.startsWith('/sessions?id')) {
+          check((await page.locator('[data-session-list]').count()) === 0, '390: ?id is a pushed full screen');
+          check((await page.locator('[data-session-label]').count()) === 1, '390: the session label is the editable title');
+        }
         await page.screenshot({ path: path.join(OUT, `${route.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '')}-390.png`), fullPage: true });
       }
       await page.evaluate(() => window.__hifz.clearAll());
       for (const route of ['/progress', '/mistakes', '/sessions']) {
         await open(page, route);
         check((await page.locator('[data-empty]').count()) === 1, `${route}: quiet empty state without data`);
+        const start = page.locator('[data-empty] a[href="/"]');
+        check((await start.count()) === 1 && (await start.textContent()) === 'Start recitation', `${route}: empty state offers Start recitation`);
       }
       await ctx.close();
     }
