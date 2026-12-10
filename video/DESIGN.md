@@ -434,3 +434,66 @@ does.
    specified by coordinates only; judge it on the first still (frame 956) before building the rest.
 9. **50.0 s is the ceiling.** If a shot needs more time, take it from shot 5's holds or merge
    shot 9 into shot 10; do not shorten any hold below 30 f.
+
+---
+
+## 12. Deviations (stages 4–6, implementation)
+
+Small changes made while building the film. Each keeps the intent of the spec above; the
+reason is given so the final review can check it.
+
+### Capture (stage 4)
+
+| Spec | Built | Why |
+|------|-------|-----|
+| 2x context for textures plus a second 4x context for cutouts | One **4x master** (7680×5200) per state from one context; the 2x texture is a Lanczos downscale of it and every 4x cutout is a crop of it at whole-px rounded CSS boxes (`capture/process.py`) | Textures and cutouts are then pixel-registered by construction (no second page load that could shift a glyph). |
+| Session bar cutouts at 0:03 / 0:04 / 0:05 | Full-state captures `s4` (0:03) and `s4b` (0:04); the bar is only seen at F, where the 2x texture is sharp | The texture swap at 3a local 158 makes the timer tick once during the last hold. |
+| Toast cutouts separately | The session cutouts (`s2`–`s8`) are the page box extended to y 1216, so they include the toast | One cutout per state. |
+| IndoPak page selector `[data-glyph-page]` | `[data-glyph-page], .mushaf-flow` and a fixed script cutout region (600, 56, 800×1190) for all four scripts | IndoPak renders a flowing page, not a glyph page. |
+| Sonner toasts with the clock paused | After every action: short real waits plus `clock.runFor` steps, then `runFor(300)` so a replaced toast has unmounted | Sonner mounts and removes toasts with timers. |
+| Light/dark Tajweed pair | Identical geometry asserted at capture time; the dissolve is kept | Risk 3 checked. |
+
+### Picture (stage 5)
+
+| Shot | Spec | Built | Why |
+|------|------|-------|-----|
+| all | Holds ≥ 30 f after the last change | The 10 f dip-out to the next shot sits inside the end of that hold | Keeps the 1500 f total; the picture is still static under the dip. |
+| all | Feather top and bottom of the page zone | Feather strength ramps with scale (none at s ≤ 1.0, full at 1.15); the top feather is used only where text is cut at the top (R, J, LIST), not where the surah frame is in view (MACRO, TAP, SCRIPT) | At P, F, PROG and the parked page nothing is cut, and a top feather over the surah frame only greyed its hairline. |
+| all | App header in the textures | Clipped out of every reader/list texture (app y < 49) | At P its lower edge showed as a faint band at the top of frame. |
+| 1 | Tagline types 28–54 | Types 16–42; letters press at 8 + 2.4·i | So the complete lockup is static for 30 f (44–74) before the 7 f exit, as the card requires. |
+| 3a/3b | Touch ring 104 px | Diameter max(104, 70·s + 24) px | DESIGN risk 5 (word width + 24 px) at TAP (126 px). |
+| 3a/3b | Ripple 60→380 px, 0.9→0 | Same timing; peak opacity scaled to 0.32 over Arabic and 0.54 over the UI buttons | A full-strength 9 px ink ring crossing ayat read as heavy; the card's decoupled timing is unchanged. |
+| 3b | Long-press "presses and holds 14 f" | Ring held at 0.86 plus a thin 2 px arc that completes over the 14 f | Otherwise a held press is invisible. |
+| 3a/3b | Caption block vertically centred | Both captions share a fixed top (334 px) | The chips make 3a taller; centred blocks made the kept kicker jump at the seam. |
+| 4 | Handle on the folio row | Handle below the folio (app y 1098), line from y 74 | The handle would have passed over the page number. |
+| 5 | Caption centred | Fixed top 250, segmented control at y 742 | The pointer needs fixed control coordinates. |
+| 6 | Camera P → park on one curve | One curve, but interpolating the page's on-screen corner and the scale instead of the camera centre | Centre interpolation made the page edge dip to x 697.9 mid-move; now it travels straight to x 700 (`npm run check:captions`). |
+| 7 | All cells drawn neutral in act 1 | Cells that turn colour start as level-0 squares; cells that stay neutral show their real crop from the start | Otherwise the juz numbers inside neutral cells were hidden and the last frame would not match the product. Calendar days ink in chronological order over 78–114. |
+| 8 | Focus pulse 58–106 "as `hifz-focus-pulse`" | Implemented with the CSS keyframes' per-interval `ease-out` (bezier 0, 0, 0.58, 1): the ring is visible about 58–85 and gone by 92 | Faithful to the product; QA frame **1262** added because 1284 falls after the pulse. |
+| 8 | List push keeps the list right of x 700 | Rows stay right of x 700.5; the faint group-header background reaches x 652 | Still clear of the caption column (ends at 650); no Arabic there. |
+| 9 | — | Backup block shown at 2.3× on a card-colour panel (product radius and border) | Reads as a settings card rather than a floating crop. |
+
+### Sound (stage 6)
+
+| Spec | Built | Why |
+|------|-------|-----|
+| `pencil-write-short` at 0.18 | A +19.6 dB copy (`pencil-write-short-gain.mp3`) at 0.18 of its peak | The library file peaks near −20 dB; the gain copy keeps every `<Audio>` volume ≤ 1. Recorded in `public/audio/ATTRIBUTION.md`. |
+| Pins `mushaf + 0`, `remember + 20`, `verses + 44 / + 78`, `review + 46` | `mushaf + 4`, `remember + 22`, `verses + 50 / + 84`, `review + 52` | Peaks aligned to the moment that reads as the event: page fully in, fastest point of the sweep, verse block at full opacity, the cut itself. `paper-slide` and `paper-move-quick` have their quiet first 8 f trimmed (`trimBefore`). |
+| Explicit `durationInFrames` | Kept; samples longer than their slot fade over its last 4 f | Avoids clicks from hard cuts. |
+| Output names `promo.mp4`, `promo-silent.mp4` | `out/hifz-reader-promo.mp4`, `out/hifz-reader-promo-silent.mp4` (`--props=props-silent.json`, `{"sfx": false}`) | Names the product. |
+| Every file auditioned | Levels and peak alignment were measured on the render; the foley could not be listened to in this environment | Listen before publishing; the silent version is always valid. |
+
+### Render
+
+- `remotion.config.ts` sets `setColorSpace('bt709')`: the default render was tagged BT.601
+  (`bt470bg`) and the paper decoded as (247, 241, 234) instead of `#f7f3ea`.
+- Concurrency 3 and a 120 s delay-render timeout: with the 2x/4x textures, concurrency 4 timed
+  out loading the bundled font in one tab.
+- QA: `npm run check:captions` sweeps every camera frame (Arabic column left edge ≥ 700 px,
+  caption column ends at 650 px); all shots pass. Review frames for shot 8: 1238 and **1262**.
+
+### Repository
+
+- The app's root `tsconfig.json` now excludes `video` (config only). Without it the app's
+  `tsc --noEmit` type-checked the film sources and failed on a fresh clone, where
+  `video/node_modules` does not exist. No app source was changed.
