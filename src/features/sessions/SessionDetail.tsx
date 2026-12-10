@@ -252,7 +252,7 @@ export function SessionDetail({ id, inSplit = false, onReady }: { id: string; in
             // Size the field to its text so the pencil sits beside the title, not at the far edge
             // (field-sizing where supported, the size attribute elsewhere).
             size={Math.max(6, (label || scope).length + 1)}
-            className="w-fit max-w-full [&_input]:flex-none [&_input]:max-w-full [&_input]:[field-sizing:content]"
+            className="w-fit max-w-full [&_input]:flex-initial [&_input]:[field-sizing:content]"
             data-session-label
           />
         }
