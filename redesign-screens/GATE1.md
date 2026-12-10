@@ -49,3 +49,24 @@ fix, not a redesign.
    - Update the F020 and F223 rows to match items 1 and 2.
    - Add the missing `redesign-screens/wireframes/INDEX.md`.
    - Demote the settings subtitle "Changes apply as you make them." to the sheet's accessible description. It stays in the DOM, but it is no longer a visible fourth header line (`settings-390.png`).
+
+---
+
+# Round 2
+
+## APPROVED
+
+All eight items are fixed, and I checked them on the rebuilt screens, not just in §7. The reader is now
+a page, a title, two circles and one pill. That is the product.
+
+1. **Parity is restored.** The F020 scroll edge now lives on the scroll container (`progress-scrolled-390.png`, `reader-verses-*.png`). The calendar has its month and weekday labels and a true range label: "Last 20 weeks" at 390, "Last 53 weeks" at 1440 (`progress-*.png`). The veto's cause is gone.
+2. **Status line, long messages (`reader-storage-blocked-390.png`, `reader-session-newsession-390.png`).** Accepted. Both messages sit in the gap between the page (which ends at y 690) and the bottom row (which starts at y 776), so nothing crosses ayat. F123 appears once after a 30-minute idle. F127 appears once per load, and it means marking is impossible anyway. Swipe and the arrow keys still turn the page, so the chevrons yielding for 4 s or 12 s is the right trade. Short capsules now sit between the chevrons (`reader-session-undo-390.png`), which is exactly what I asked for.
+3. **Map view: the unit control replaces the chips (`mistakes-map-*.png`).** Accepted. The chips filter *words*, and the baseline heatmap never had them. One row whose controls belong to the current view is the inevitable answer. The juz row labels and the Fewer/More swatches make the grid readable.
+4. **Mistakes words (`mistakes-390.png`).** The first group header now lands at y ≈ 200. Content comes first.
+5. **Desktop reader and 1440 lists (`reader-1440.png`, `reader-session-1440.png`, `sessions-1440.png`, `progress-1440.png`).**
+   - The reader has three quiet clusters, and one search door with `⌘K` inside the title.
+   - The empty detail pane is gone.
+   - Progress has one "See all".
+6. **Carry into Phase 2 (not blocking):**
+   - The map toggle circle is now the only way between Words and Map, so it must have the accessible name "Map", `aria-pressed`, and an unmistakable pressed state.
+   - The phone live pill is the only chrome mid-recitation, so its Finish target and timer must stay rock-steady as the count grows (F102).
