@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hifz Reader film — styleframe</title>
+<style>
+  /* Tokens copied from src/app/globals.css (product is the single source of the film's look). */
+  :root{
+    --paper:#f7f3ea; --ink:#1f1b16; --card:#fbf8f1; --muted:#efe9dc; --muted-fg:#756e61;
+    --border:#e6dfd0; --ring:#b3aa98; --mistake:#c8472d;
+    --d-paper:#0b0b0c; --d-ink:#ece8df; --d-card:#141416; --d-muted:#1b1b1e; --d-muted-fg:#8b877e;
+    --d-border:#232326; --d-mistake:#e8674c;
+    --sans: "Inter", ui-sans-serif, system-ui, sans-serif; /* system-ui resolved to Inter in the captures */
+  }
+  html,body{margin:0;background:#d9d4c8;font-family:var(--sans);-webkit-font-smoothing:antialiased}
+  h2{font:500 20px/1 var(--sans);color:#3a342b;margin:40px 0 12px 40px}
+  .frame{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--paper);color:var(--ink);margin:0 0 0 40px}
+  .frame.dark{background:var(--d-paper);color:var(--d-ink)}
+  .tex{position:absolute;left:0;top:0;width:1920px;height:1300px;transform-origin:0 0;max-width:none}
+  /* Edge feather: partial lines dissolve into paper instead of being hard-cut by the frame edge. */
+  .feather{position:absolute;left:660px;right:0;height:84px;pointer-events:none}
+  .feather.t{top:0;background:linear-gradient(var(--paper),transparent)}
+  .feather.b{bottom:0;background:linear-gradient(transparent,var(--paper))}
+  .dark .feather.t{background:linear-gradient(var(--d-paper),transparent)}
+  .dark .feather.b{background:linear-gradient(transparent,var(--d-paper))}
+  /* Caption column: x 96–650. Nothing here may ever overlap Quran text. */
+  .cap{position:absolute;left:96px;width:554px;top:50%;transform:translateY(-50%)}
+  .kicker{font:500 32px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted-fg);margin:0 0 30px}
+  .dark .kicker{color:var(--d-muted-fg)}
+  .line{font:600 66px/1.1 var(--sans);letter-spacing:-.022em;margin:0}
+  .line em{font-style:normal;color:var(--mistake)}
+  .dark .line em{color:var(--d-mistake)}
+  .sub{font:400 34px/1.32 var(--sans);color:var(--muted-fg);margin:30px 0 0;letter-spacing:-.005em}
+  .dark .sub{color:var(--d-muted-fg)}
+  .rule{width:64px;height:1px;background:var(--ring);margin:0 0 30px}
+  .dark .rule{background:#4a4740}
+  /* touch ring: hollow, so it never covers glyphs */
+  .ring{position:absolute;width:104px;height:104px;border-radius:50%;border:3px solid color-mix(in oklab,var(--ink) 55%,transparent);transform:translate(-50%,-50%)}
+  .ring.rip{width:168px;height:168px;border-width:2px;border-color:color-mix(in oklab,var(--ink) 18%,transparent)}
+  .count{display:inline-flex;gap:14px;margin-top:34px}
+  .chip{font:500 34px/1 var(--sans);padding:12px 18px;border-radius:10px;font-variant-numeric:tabular-nums;color:var(--ink)}
+  .chip.off{color:color-mix(in oklab,var(--muted-fg) 60%,transparent)}
+  /* segmented control (film-built from Segmented.tsx tokens, x1.7) */
+  .seg{display:grid;grid-template-columns:repeat(3,1fr);width:554px;height:68px;padding:3px;box-sizing:border-box;border-radius:17px;background:var(--muted);margin-top:44px}
+  .seg span{display:flex;align-items:center;justify-content:center;font:500 22px/1 var(--sans);color:var(--muted-fg);border-radius:14px}
+  .seg span.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.10)}
+  .dark .seg{background:var(--d-muted)} .dark .seg span{color:var(--d-muted-fg)}
+  .dark .seg span.on{background:#2a2a2e;color:var(--d-ink);box-shadow:0 1px 3px rgba(0,0,0,.5)}
+  /* brand lockup */
+  .lock{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .lock img{width:168px;height:168px;display:block}
+  .lock .hr{width:544px;height:1px;background:var(--ring);opacity:.8}
+  .lock h1{font:600 124px/1 var(--sans);letter-spacing:-.035em;margin:34px 0 34px}
+  .lock p{font:400 36px/1 var(--sans);color:var(--muted-fg);margin:34px 0 0;letter-spacing:.01em}
+</style>
+</head>
+<body>
+
+<h2>A · Shot 2 “Mushaf” — macro start (tightest caption case: s = 2.1, page column still clear of the caption column)</h2>
+<div class="frame" id="fA">
+  <img class="tex" src="assets/p50-uthmani-light-clean.png" style="transform:translate(-714.8px,-107px) scale(2.1)">
+  <div class="feather t"></div><div class="feather b"></div>
+  <div class="cap">
+    <p class="kicker">Mushaf</p>
+    <div class="rule"></div>
+    <p class="line">The Madani mushaf, line for line.</p>
+    <p class="sub">604 pages · 15 lines · the King Fahd Complex glyph fonts</p>
+  </div>
+</div>
+
+<h2>B · Shot 3 “Recite &amp; tap” — pushed in, second tap on the same word (×2 tint), hollow touch ring</h2>
+<div class="frame" id="fB">
+  <img class="tex" src="assets/p50-session-tap2.png" style="transform:translate(-197.6px,-72px) scale(1.45)">
+  <div class="feather b"></div>
+  <div class="ring rip" style="left:1206px;top:467px"></div>
+  <div class="ring" style="left:1206px;top:467px"></div>
+  <div class="cap">
+    <p class="kicker">Recite</p>
+    <div class="rule"></div>
+    <p class="line">Tap the word you <em>missed.</em></p>
+    <p class="sub">Tap it again and the tint deepens.</p>
+    <div class="count">
+      <span class="chip off">×1</span>
+      <span class="chip" style="background:color-mix(in oklab,var(--mistake) 24%,transparent)">×2</span>
+      <span class="chip off">×3</span>
+    </div>
+  </div>
+</div>
+
+<h2>C · Shot 6 “Scripts” — Tajweed in dark; marks sit on the same words</h2>
+<div class="frame dark" id="fC">
+  <img class="tex" src="assets/p50-tajweed-dark-seeded.png" style="transform:translate(-365.6px,-114.5px) scale(1.636)">
+  <div class="feather b"></div>
+  <div class="cap">
+    <p class="kicker">Scripts</p>
+    <div class="rule"></div>
+    <p class="line">Change the script. Your <em>marks</em> stay on the same words.</p>
+    <div class="seg"><span>Uthmani</span><span class="on">Tajweed</span><span>IndoPak</span></div>
+  </div>
+</div>
+
+<h2>D · Shot 8 “Progress” — calendar, streaks and the 604-page map (after the colourise act)</h2>
+<div class="frame" id="fD">
+  <img class="tex" src="assets/progress-seeded.png" style="transform:translate(221.6px,-70.8px) scale(1.05)">
+  <div class="cap">
+    <p class="kicker">Progress</p>
+    <div class="rule"></div>
+    <p class="line">Your streak, and a map of all 604 pages.</p>
+    <p class="sub">The redder the square, the more <span style="color:var(--mistake)">mistakes</span> on that page.</p>
+  </div>
+</div>
+
+<h2>E · Shots 1 / 11 — brand lockup (held ≥ 1 s)</h2>
+<div class="frame" id="fE">
+  <div class="lock">
+    <img src="assets/icon-512.png" alt="">
+    <h1>Hifz Reader</h1>
+    <div class="hr"></div>
+    <p>A quiet Quran reader for memorisation</p>
+  </div>
+</div>
+
+</body>
+</html>
