@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { GlassButton } from '@/components/system/GlassButton';
-import { GlassSheet } from '@/components/system/GlassSheet';
+import { Sheet } from '@/components/system/Sheet';
 import { SessionPill } from '@/components/system/SessionPill';
 import { StatusCapsule, StatusLine, arabicNumeral } from '@/components/system/StatusLine';
 import { cn } from '@/lib/utils';
@@ -153,7 +153,7 @@ function SheetDemo(): React.JSX.Element {
       <GlassButton variant="filled" className="mt-3" onClick={() => setOpen(true)}>
         Open sheet
       </GlassButton>
-      <GlassSheet open={open} onOpenChange={setOpen} title="Settings" description="Changes apply as you make them.">
+      <Sheet open={open} onOpenChange={setOpen} title="Settings" description="Changes apply as you make them." desktop="inspector">
         <div className="corner-continuous mt-1 overflow-hidden rounded-2xl bg-fill-quaternary">
           {['Script', 'Layout', 'Text size', 'Past mistakes', 'Theme'].map((r) => (
             <div key={r} className="flex h-12 items-center border-b border-separator px-4 text-body text-label last:border-0">
@@ -162,7 +162,7 @@ function SheetDemo(): React.JSX.Element {
           ))}
         </div>
         <p className="mt-2 px-4 text-footnote text-label-secondary">Imports merge; nothing is overwritten.</p>
-      </GlassSheet>
+      </Sheet>
     </Card>
   );
 }

@@ -7,11 +7,14 @@
  * plus leading and action slots. Rebuilt without a motion library: a scroll listener sets
  * data-scroll-edge (F020 reads the attribute) and data-condensed; CSS does the rest. The compact
  * bar's title fades in only after the large title has left, as on iOS.
+ *
+ * EditableTitle (F206, Gate 3): the session label *is* the large title, edited in place. A pencil
+ * puts the caret in it; Enter saves (via blur), Esc reverts, blank clears to the placeholder.
  */
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ChevronLeft } from 'lucide-react';
+import { ChevronLeft, Pencil } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 /**
@@ -57,6 +60,7 @@ export function LargeTitleHeader({
   actions,
   scrollRoot,
   keepLarge = false,
+  titleSlot,
   className,
 }: {
   title: string;
@@ -66,10 +70,12 @@ export function LargeTitleHeader({
   /** The scrolling element, when it is not the window (previews, split panes). */
   scrollRoot?: React.RefObject<HTMLElement | null>;
   keepLarge?: boolean;
+  /** Replaces the large h1 (e.g. an EditableTitle). `title` still names the compact bar. */
+  titleSlot?: React.ReactNode;
   className?: string;
 }): React.JSX.Element {
   const edge = useScrollEdge(scrollRoot);
-  const titleRef = useRef<HTMLHeadingElement>(null);
+  const titleRef = useRef<HTMLDivElement>(null);
   const [condensed, setCondensed] = useState(false);
 
   useEffect(() => {
@@ -109,11 +115,70 @@ export function LargeTitleHeader({
         <div className="flex min-w-0 items-center justify-end gap-2">{actions}</div>
       </div>
       <div className="px-4 pt-1 pb-3">
-        <h1 ref={titleRef} className="text-large-title text-label">
-          {title}
-        </h1>
+        <div ref={titleRef}>{titleSlot ?? <h1 className="text-large-title text-label">{title}</h1>}</div>
         {subtitle && <p className="mt-0.5 text-subhead text-label-secondary">{subtitle}</p>}
       </div>
     </>
+  );
+}
+
+export function EditableTitle({
+  value,
+  onCommit,
+  placeholder = 'Add a label',
+  maxLength = 80,
+  className,
+  ...rest
+}: {
+  /** The saved value ('' = none). */
+  value: string;
+  /** Called on blur when the trimmed text changed; '' clears. */
+  onCommit(next: string): void;
+  placeholder?: string;
+  maxLength?: number;
+  className?: string;
+} & Omit<React.InputHTMLAttributes<HTMLInputElement>, 'value' | 'onChange' | 'className'>): React.JSX.Element {
+  const [draft, setDraft] = useState(value);
+  const [saved, setSaved] = useState(value);
+  if (saved !== value) {
+    setSaved(value);
+    setDraft(value);
+  }
+  const input = useRef<HTMLInputElement>(null);
+  return (
+    <div data-editable-title className={cn('group flex min-w-0 items-center gap-2', className)}>
+      <input
+        ref={input}
+        value={draft}
+        maxLength={maxLength}
+        placeholder={placeholder}
+        onChange={(e) => setDraft(e.target.value)}
+        onBlur={() => {
+          const next = draft.trim();
+          if (next !== value.trim()) onCommit(next);
+        }}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter') e.currentTarget.blur();
+          if (e.key === 'Escape') {
+            setDraft(value);
+            const el = e.currentTarget;
+            requestAnimationFrame(() => el.blur());
+          }
+        }}
+        className={cn(
+          '-mx-1.5 min-w-0 flex-1 rounded-[var(--radius-md)] bg-transparent px-1.5 text-large-title text-label outline-none',
+          'placeholder:text-label-tertiary hover:bg-fill-quaternary focus-visible:bg-fill-quaternary focus-visible:shadow-[0_0_0_2px_var(--focus)]',
+        )}
+        {...rest}
+      />
+      <button
+        type="button"
+        aria-label="Edit label"
+        onClick={() => input.current?.focus()}
+        className="press focus-ring grid size-8 shrink-0 place-items-center rounded-full text-label-secondary outline-none hover:bg-fill-quaternary hover:text-tint"
+      >
+        <Pencil className="size-4" aria-hidden />
+      </button>
+    </div>
   );
 }

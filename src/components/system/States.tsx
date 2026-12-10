@@ -40,7 +40,7 @@ export function EmptyState({
 }
 
 export function ErrorState({
-  title = 'Something went wrong',
+  title,
   message,
   action,
   className,
@@ -56,7 +56,7 @@ export function ErrorState({
       <span className="flex size-14 items-center justify-center rounded-[var(--radius-xl)] bg-mistake-1 text-mistake-text">
         <AlertCircle className="size-6" aria-hidden />
       </span>
-      <p className="text-headline text-label">{title}</p>
+      {title && <p className="text-headline text-label">{title}</p>}
       <p className="max-w-[36ch] text-subhead text-label-secondary">{message}</p>
       {action && <div className="mt-1 flex flex-wrap items-center justify-center gap-2">{action}</div>}
     </div>

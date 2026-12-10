@@ -15,7 +15,7 @@ import { Command } from 'cmdk';
 import { Dialog as D } from 'radix-ui';
 import { Search, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { useMediaQuery } from './AdaptiveSheet';
+import { useMediaQuery } from './Sheet';
 import { Kbd } from './Stats';
 
 export function GlassPalette({

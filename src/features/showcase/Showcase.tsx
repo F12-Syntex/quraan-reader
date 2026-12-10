@@ -16,6 +16,7 @@ import {
   MapSection,
   MiniPillDemo,
   OverlaysSection,
+  ReaderBandSection,
   StatesSection,
   StatsSection,
 } from './library';
@@ -140,7 +141,7 @@ export function Showcase(): React.JSX.Element {
             <SheetPreview />
             <div className="text-subhead text-label-secondary">
               <p>Partial-height sheets float inset from the screen edges with a 34 px continuous corner, the way iOS 26 does.</p>
-              <p className="mt-2">The live sheet (Motion, below) uses the same surface on vaul: drag to dismiss, Esc closes, focus is trapped.</p>
+              <p className="mt-2">The live sheet (Motion, below) is the same `Sheet`: drag to dismiss on phones, Esc closes, focus moves in.</p>
             </div>
           </div>
         </Section>
@@ -149,6 +150,9 @@ export function Showcase(): React.JSX.Element {
         </Section>
         <Section id="library" title="Component library" lede="Every shared piece the new screens are built from, where it came from on 21st.dev, and where it goes.">
           <InventorySection />
+        </Section>
+        <Section id="reader-band" title="Reader top band" lede="The title capsule opens the jump palette; the layout pair and Aa sit at the right.">
+          <ReaderBandSection />
         </Section>
         <Section id="header" title="Large title and back" lede="Tab screens open on a large title; the bar gets glass and a hairline only when content scrolls under it.">
           <HeaderSection />
@@ -165,7 +169,7 @@ export function Showcase(): React.JSX.Element {
         <Section id="map" title="Filter row and page map" lede="Mistakes in map mode: the unit control, sort and filter menu with tokens, the Map toggle, and the page grid.">
           <MapSection />
         </Section>
-        <Section id="overlays" title="Sheets, popover, palette, dialogs, toast">
+        <Section id="overlays" title="Sheets, popover, palette, dialogs, toast" lede="One Sheet with four forms, the word popover, the palette, the three confirm dialogs, a toast.">
           <OverlaysSection />
         </Section>
         <Section id="states" title="Empty, error, loading">

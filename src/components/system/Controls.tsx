@@ -9,9 +9,14 @@
  * (https://21st.dev/@halaska-studio/components/slider, MIT): a thin track with an accent fill and
  * a thumb that grows while held. Rebuilt on Radix Slider (keyboard, RTL, touch) with a 28 px white
  * thumb on a 4 px track, like iOS.
+ *
+ * Checkbox: our own, on Radix Checkbox (Gate 3: "also delete its mistakes" in the delete dialog,
+ * F207). A 22 px rounded square, tint-filled with a white check when on; the label is the hit area.
  */
 
-import { Slider as SliderPrimitive, Switch as SwitchPrimitive } from 'radix-ui';
+import { useId } from 'react';
+import { Check } from 'lucide-react';
+import { Checkbox as CheckboxPrimitive, Slider as SliderPrimitive, Switch as SwitchPrimitive } from 'radix-ui';
 import { cn } from '@/lib/utils';
 
 export function GlassSwitch({ className, ...props }: React.ComponentProps<typeof SwitchPrimitive.Root>): React.JSX.Element {
@@ -57,5 +62,38 @@ export function GlassSlider({ className, ...props }: React.ComponentProps<typeof
         />
       ))}
     </SliderPrimitive.Root>
+  );
+}
+
+export function GlassCheckbox({
+  label,
+  hint,
+  className,
+  id,
+  ...props
+}: { label: React.ReactNode; hint?: React.ReactNode } & React.ComponentProps<typeof CheckboxPrimitive.Root>): React.JSX.Element {
+  const auto = useId();
+  const cid = id ?? auto;
+  return (
+    <div className={cn('flex items-start gap-3 text-left', className)}>
+      <CheckboxPrimitive.Root
+        id={cid}
+        data-glass-checkbox
+        className={cn(
+          'peer mt-px grid size-[22px] shrink-0 place-items-center rounded-[7px] outline-none focus-ring',
+          'bg-fill-tertiary shadow-[inset_0_0_0_1.5px_var(--separator)] transition-colors duration-[var(--dur-fast)]',
+          'data-[state=checked]:bg-tint data-[state=checked]:shadow-none disabled:opacity-40',
+        )}
+        {...props}
+      >
+        <CheckboxPrimitive.Indicator className="text-tint-foreground data-[state=checked]:animate-[hifz-pop_var(--dur-fast)_var(--ease-out-soft)]">
+          <Check className="size-4" strokeWidth={3} aria-hidden />
+        </CheckboxPrimitive.Indicator>
+      </CheckboxPrimitive.Root>
+      <label htmlFor={cid} className="min-w-0 cursor-pointer text-subhead text-label select-none peer-disabled:cursor-default peer-disabled:opacity-40">
+        {label}
+        {hint && <span className="block text-footnote text-label-secondary">{hint}</span>}
+      </label>
+    </div>
   );
 }

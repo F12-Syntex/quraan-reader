@@ -5,11 +5,9 @@
  * (https://21st.dev/@beratberkayg/components/stat-card): one big value over a quiet label. Its
  * moving halo, rotating ray and pulsing glow are dropped: on a glance screen the number is the
  * ornament. Rebuilt as surface cards on our type scale with tabular numerals.
+
  *
- * ActivityRing: adapted from the 21st.dev "Apple Activity Ring" by Kokonut UI
- * (https://21st.dev/@kokonutd/components/apple-activity-ring, MIT): an SVG track plus a round-capped
- * progress stroke drawn from 12 o'clock. One ring, our tint (or ink), no gradient or glow, and the
- * draw-in is CSS (dashoffset) that holds still under reduced motion.
+ * The Activity Ring (21st 3223) was cut at Gate 3: the product has no goal for a ring to measure.
  */
 
 import Link from 'next/link';
@@ -23,7 +21,6 @@ export function HeroStat({
   unit,
   label,
   detail,
-  ring,
   className,
   ...rest
 }: {
@@ -31,12 +28,10 @@ export function HeroStat({
   unit?: string;
   label: string;
   detail?: React.ReactNode;
-  /** Optional ring beside the number (e.g. streak vs longest). */
-  ring?: React.ReactNode;
   className?: string;
 } & Omit<React.HTMLAttributes<HTMLDivElement>, 'children'>): React.JSX.Element {
   return (
-    <div data-hero-stat className={cn(card, 'flex items-center justify-between gap-4 p-5', className)} {...rest}>
+    <div data-hero-stat className={cn(card, 'p-5', className)} {...rest}>
       <div className="min-w-0">
         <p className="text-subhead font-semibold text-label-secondary">{label}</p>
         <p className="mt-1 flex items-baseline gap-1.5">
@@ -45,7 +40,6 @@ export function HeroStat({
         </p>
         {detail && <p className="mt-2 text-footnote text-label-secondary">{detail}</p>}
       </div>
-      {ring}
     </div>
   );
 }
@@ -82,50 +76,6 @@ export function StatTile({
   ) : (
     <div data-stat-tile className={cls} {...rest}>
       {inner}
-    </div>
-  );
-}
-
-/** One progress ring. `value / max` of the circle is drawn, from the top, clockwise. */
-export function ActivityRing({
-  value,
-  max,
-  size = 64,
-  stroke = 8,
-  tone = 'tint',
-  label,
-  children,
-  className,
-}: {
-  value: number;
-  max: number;
-  size?: number;
-  stroke?: number;
-  tone?: 'tint' | 'ink';
-  /** Accessible name, e.g. "5 of 8 days, longest streak". */
-  label: string;
-  children?: React.ReactNode;
-  className?: string;
-}): React.JSX.Element {
-  const r = (size - stroke) / 2;
-  const c = 2 * Math.PI * r;
-  const frac = max > 0 ? Math.max(0, Math.min(1, value / max)) : 0;
-  return (
-    <div className={cn('relative inline-flex shrink-0 items-center justify-center', className)} style={{ width: size, height: size }} role="img" aria-label={label}>
-      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="-rotate-90" aria-hidden>
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" strokeWidth={stroke} className="stroke-fill-tertiary" />
-        <circle
-          cx={size / 2}
-          cy={size / 2}
-          r={r}
-          fill="none"
-          strokeWidth={stroke}
-          strokeLinecap="round"
-          className={cn('activity-ring', tone === 'tint' ? 'stroke-tint' : 'stroke-label')}
-          style={{ strokeDasharray: c, ['--ring-c' as string]: c, strokeDashoffset: c * (1 - frac) }}
-        />
-      </svg>
-      {children && <span className="absolute inset-0 flex items-center justify-center text-footnote font-semibold text-label tabular-nums">{children}</span>}
     </div>
   );
 }

@@ -906,14 +906,12 @@ main[data-layout] {
 }
 [data-motion="reduce"] .skeleton { animation: none; }
 
-/* ------------------------------------------------------------------ activity ring draw-in */
-.activity-ring {
-  animation: hifz-ring-draw var(--dur-spring-smooth) var(--ease-spring-smooth) both;
-}
-@keyframes hifz-ring-draw {
-  from { stroke-dashoffset: var(--ring-c); }
-}
+
+/* ------------------------------------------------------------------ busy spinner (GlassButton / ListButtonRow loading)
+   Work in progress must stay visible, so reduced motion slows the turn rather than stopping it. */
+.spinner { animation: hifz-spin 0.8s linear infinite; }
+@keyframes hifz-spin { to { rotate: 360deg; } }
 @media (prefers-reduced-motion: reduce) {
-  .activity-ring { animation: none; }
+  .spinner { animation-duration: 2.4s; }
 }
-[data-motion="reduce"] .activity-ring { animation: none; }
+[data-motion="reduce"] .spinner { animation-duration: 2.4s; }

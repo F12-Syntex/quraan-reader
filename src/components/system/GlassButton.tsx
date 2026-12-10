@@ -41,24 +41,55 @@ export const glassButtonVariants = cva(
   },
 );
 
+/** A 16 px activity arc (busy state). Spins; under reduced motion it spins slower, never stops. */
+export function Spinner({ className }: { className?: string }): React.JSX.Element {
+  return (
+    <svg viewBox="0 0 16 16" aria-hidden data-spinner className={cn('spinner size-4', className)}>
+      <circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" strokeOpacity="0.22" strokeWidth="2" />
+      <path d="M8 1.75a6.25 6.25 0 0 1 6.25 6.25" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 export interface GlassButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement>,
     VariantProps<typeof glassButtonVariants> {
   asChild?: boolean;
+  /**
+   * Busy (Gate 3, point 6): a spinner over the label, which stays in place (invisible) so the width
+   * never changes; `aria-busy`, and taps are ignored. Not available with `asChild`.
+   */
+  loading?: boolean;
 }
 
 export const GlassButton = forwardRef<HTMLButtonElement, GlassButtonProps>(function GlassButton(
-  { className, variant, size, shape, asChild = false, type, ...props },
+  { className, variant, size, shape, asChild = false, loading = false, type, onClick, children, ...props },
   ref,
 ) {
   const Comp = asChild ? Slot.Root : 'button';
+  const busy = loading && !asChild;
   return (
     <Comp
       ref={ref}
       type={asChild ? undefined : (type ?? 'button')}
       data-variant={variant ?? 'gray'}
-      className={cn(glassButtonVariants({ variant, size, shape }), className)}
+      data-loading={busy || undefined}
+      aria-busy={busy || undefined}
+      aria-disabled={busy || undefined}
+      onClick={busy ? (e: React.MouseEvent<HTMLButtonElement>) => e.preventDefault() : onClick}
+      className={cn(glassButtonVariants({ variant, size, shape }), busy && 'relative cursor-progress', className)}
       {...props}
-    />
+    >
+      {busy ? (
+        <>
+          <span className="invisible inline-flex items-center gap-[inherit]">{children}</span>
+          <span className="absolute inset-0 grid place-items-center">
+            <Spinner />
+          </span>
+        </>
+      ) : (
+        children
+      )}
+    </Comp>
   );
 });

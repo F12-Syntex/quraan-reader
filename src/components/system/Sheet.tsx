@@ -1,0 +1,239 @@
+'use client';
+
+/*
+ * The one sheet of the system (Gate 3, point 3). Anatomy adapted from the 21st.dev "Drawer" by
+ * wensity (https://21st.dev/@wensity/components/drawer): an inset floating sheet with a grabber, a
+ * titled header, a close control and a scroll body. Rebuilt on vaul and Radix Dialog (both already
+ * in the stack) on our thick glass. `SheetSurface` is the shared skin; `Sheet` picks the form:
+ *
+ *  - phone (< 768 px), every sheet: the inset bottom sheet (vaul), modal, optional detents;
+ *  - `desktop="inspector"`: a 360 px right panel under the top band (settings, ayah sheet),
+ *    non-modal so the page stays live;
+ *  - `desktop="centre"`: a centred card (start sheet 480, summary 420), modal, scrim behind;
+ *  - `desktop="anchored"`: a non-modal card in the right margin above the session pill, 340 wide,
+ *    max 60vh (the live marks sheet, LAYOUT_PLAN §3.5). Words stay tappable; Esc closes it.
+ */
+
+import { useSyncExternalStore } from 'react';
+import { X } from 'lucide-react';
+import { Dialog } from 'radix-ui';
+import { Drawer } from 'vaul';
+import { cn } from '@/lib/utils';
+
+/** Reactive media query (SSR: false). */
+export function useMediaQuery(query: string): boolean {
+  return useSyncExternalStore(
+    (cb) => {
+      const m = window.matchMedia(query);
+      m.addEventListener('change', cb);
+      return () => m.removeEventListener('change', cb);
+    },
+    () => window.matchMedia(query).matches,
+    () => false,
+  );
+}
+
+/** `data-*` hooks the check scripts query (e.g. `data-settings-sheet`), set on the dialog element. */
+export type DataAttrs = Partial<Record<`data-${string}`, string | boolean>>;
+
+/**
+ * The sheet's look, without the dialog behaviour: grabber, title (with an optional subtitle), close
+ * circle, body and footer. With an `action` (Finish on the live marks sheet) the title moves to the
+ * leading edge and the action sits before the close circle. Static previews use it too.
+ */
+export function SheetSurface({
+  title,
+  subtitle,
+  onClose,
+  children,
+  footer,
+  titleSlot,
+  action,
+  grabber = true,
+  className,
+}: {
+  title: string;
+  subtitle?: React.ReactNode;
+  onClose?(): void;
+  children: React.ReactNode;
+  footer?: React.ReactNode;
+  /** Replace the plain title node (e.g. Drawer.Title / Dialog.Title for the accessible name). */
+  titleSlot?: React.ReactNode;
+  /** A header action before the close circle (e.g. Finish on the live marks sheet). */
+  action?: React.ReactNode;
+  /** Off for centred, inspector and anchored forms (they are not dragged). */
+  grabber?: boolean;
+  className?: string;
+}): React.JSX.Element {
+  return (
+    <div data-sheet className={cn('glass-thick corner-continuous flex max-h-full flex-col overflow-hidden rounded-[var(--radius-4xl)]', className)}>
+      {grabber ? <div aria-hidden className="mx-auto mt-2 h-[5px] w-9 shrink-0 rounded-full bg-fill" /> : <div aria-hidden className="h-2 shrink-0" />}
+      <div className={cn('flex shrink-0 items-center gap-2 pr-3', action ? 'pl-4' : 'pl-14', subtitle ? 'min-h-14 py-1' : 'h-12')}>
+        <div className={cn('flex min-w-0 flex-1 flex-col', action ? 'items-start' : 'items-center')}>
+          {titleSlot ?? <h2 className="truncate text-headline text-label">{title}</h2>}
+          {subtitle && <p className="max-w-full truncate text-footnote text-label-secondary tabular-nums">{subtitle}</p>}
+        </div>
+        {action}
+        {!action && <span aria-hidden className="w-3" />}
+        <button
+          type="button"
+          aria-label="Close"
+          onClick={onClose}
+          className="press focus-ring flex size-8 shrink-0 items-center justify-center rounded-full bg-fill-tertiary text-label-secondary outline-none hover:bg-fill-secondary hover:text-label"
+        >
+          <X className="size-4" strokeWidth={2.4} aria-hidden />
+        </button>
+      </div>
+      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-4">{children}</div>
+      {footer && <div className="shrink-0 px-4 pt-2 pb-4">{footer}</div>}
+    </div>
+  );
+}
+
+export interface SheetProps {
+  open: boolean;
+  onOpenChange(open: boolean): void;
+  title: string;
+  subtitle?: React.ReactNode;
+  /** Accessible description (visually hidden), e.g. "Changes apply as you make them." */
+  description?: string;
+  /** The form from 768 px up. Phones always get the bottom sheet. */
+  desktop?: 'inspector' | 'centre' | 'anchored';
+  /** Centre card width in px. */
+  width?: number;
+  /** Phone detents, as vaul snap points (fractions of the viewport). */
+  snapPoints?: (number | string)[];
+  /** Header action before the close circle (Finish on the live marks sheet). */
+  action?: React.ReactNode;
+  footer?: React.ReactNode;
+  data?: DataAttrs;
+  children: React.ReactNode;
+  className?: string;
+}
+
+export function Sheet(props: SheetProps): React.JSX.Element {
+  const wide = useMediaQuery('(min-width: 768px)');
+  if (!wide) return <PhoneSheet {...props} />;
+  if (props.desktop === 'centre') return <CentreSheet {...props} />;
+  if (props.desktop === 'anchored') return <AnchoredSheet {...props} />;
+  return <InspectorSheet {...props} />;
+}
+
+function PhoneSheet({ open, onOpenChange, title, subtitle, description, snapPoints, action, footer, data, children, className }: SheetProps): React.JSX.Element {
+  return (
+    <Drawer.Root open={open} onOpenChange={onOpenChange} snapPoints={snapPoints} autoFocus>
+      <Drawer.Portal>
+        <Drawer.Overlay className="glass-scrim fixed inset-0 z-50" />
+        <Drawer.Content
+          {...data}
+          data-sheet-form="phone"
+          className={cn(
+            'fixed inset-x-2 bottom-[max(0.5rem,env(safe-area-inset-bottom))] z-50 mx-auto flex max-w-lg flex-col outline-none',
+            snapPoints ? 'h-[92dvh]' : 'max-h-[88dvh]',
+          )}
+        >
+          <Drawer.Description className="sr-only">{description ?? title}</Drawer.Description>
+          <SheetSurface
+            title={title}
+            subtitle={subtitle}
+            action={action}
+            onClose={() => onOpenChange(false)}
+            footer={footer}
+            className={cn('h-full [--glass-elevation:var(--elev-modal)]', className)}
+            titleSlot={<Drawer.Title className="truncate text-headline text-label">{title}</Drawer.Title>}
+          >
+            {children}
+          </SheetSurface>
+        </Drawer.Content>
+      </Drawer.Portal>
+    </Drawer.Root>
+  );
+}
+
+function InspectorSheet({ open, onOpenChange, title, subtitle, description, action, footer, data, children, className }: SheetProps): React.JSX.Element {
+  return (
+    <Drawer.Root open={open} onOpenChange={onOpenChange} direction="right" modal={false} autoFocus>
+      <Drawer.Portal>
+        <Drawer.Content
+          {...data}
+          data-sheet-form="inspector"
+          className="fixed top-[72px] right-6 z-40 flex max-h-[calc(100dvh-96px)] w-[360px] flex-col outline-none"
+        >
+          <Drawer.Description className="sr-only">{description ?? title}</Drawer.Description>
+          <SheetSurface
+            title={title}
+            subtitle={subtitle}
+            action={action}
+            grabber={false}
+            onClose={() => onOpenChange(false)}
+            footer={footer}
+            className={cn('[--glass-elevation:var(--elev-overlay)]', className)}
+            titleSlot={<Drawer.Title className="truncate text-headline text-label">{title}</Drawer.Title>}
+          >
+            {children}
+          </SheetSurface>
+        </Drawer.Content>
+      </Drawer.Portal>
+    </Drawer.Root>
+  );
+}
+
+function CentreSheet({ open, onOpenChange, title, subtitle, description, width = 480, action, footer, data, children, className }: SheetProps): React.JSX.Element {
+  return (
+    <Dialog.Root open={open} onOpenChange={onOpenChange}>
+      <Dialog.Portal>
+        <Dialog.Overlay className="glass-scrim fixed inset-0 z-50 data-[state=open]:animate-[hifz-fade-in_var(--dur-base)_var(--ease-out-soft)]" />
+        <Dialog.Content
+          {...data}
+          data-sheet-form="centre"
+          className="fixed top-[12vh] left-1/2 z-50 flex max-h-[76vh] -translate-x-1/2 flex-col outline-none data-[state=open]:animate-[hifz-pop_var(--dur-base)_var(--ease-out-soft)]"
+          style={{ width: `min(${width}px, calc(100vw - 32px))` }}
+        >
+          <Dialog.Description className="sr-only">{description ?? title}</Dialog.Description>
+          <SheetSurface
+            title={title}
+            subtitle={subtitle}
+            action={action}
+            grabber={false}
+            onClose={() => onOpenChange(false)}
+            footer={footer}
+            className={cn('[--glass-elevation:var(--elev-modal)]', className)}
+            titleSlot={<Dialog.Title className="truncate text-headline text-label">{title}</Dialog.Title>}
+          >
+            {children}
+          </SheetSurface>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
+  );
+}
+
+/** Non-modal: no scrim, no focus trap, outside taps (marking words) never close it; Esc does. */
+function AnchoredSheet({ open, onOpenChange, title, subtitle, description, action, footer, data, children, className }: SheetProps): React.JSX.Element {
+  return (
+    <Dialog.Root open={open} onOpenChange={onOpenChange} modal={false}>
+      <Dialog.Portal>
+        <Dialog.Content
+          {...data}
+          data-sheet-form="anchored"
+          onInteractOutside={(e) => e.preventDefault()}
+          className="fixed right-6 bottom-[88px] z-40 flex max-h-[60vh] w-[340px] flex-col outline-none data-[state=open]:animate-[hifz-pop_var(--dur-base)_var(--ease-out-soft)]"
+        >
+          <Dialog.Description className="sr-only">{description ?? title}</Dialog.Description>
+          <SheetSurface
+            title={title}
+            subtitle={subtitle}
+            action={action}
+            grabber={false}
+            onClose={() => onOpenChange(false)}
+            footer={footer}
+            className={cn('[--glass-elevation:var(--elev-overlay)]', className)}
+            titleSlot={<Dialog.Title className="truncate text-headline text-label">{title}</Dialog.Title>}
+          >
+            {children}
+          </SheetSurface>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
+  );
+}

@@ -80,3 +80,28 @@
   solid thick, not a fourth blur.
 - **Sheets take focus.** vaul leaves focus on the trigger by default; our sheets set `autoFocus`, so
   focus lands on the sheet's close circle (no keyboard pops up) and returns to the trigger on close.
+
+## Gate 3 veto fixes
+
+- **One sheet.** `GlassSheet` and `AdaptiveSheet` are merged into `Sheet` (`Sheet.tsx`). It has four
+  forms: phone bottom sheet; and from 768 px a non-modal inspector, a centred card, or an anchored
+  card. The anchored card is the live-marks card above the session pill (LAYOUT_PLAN §3.5). It is
+  non-modal, so the page stays tappable while it is open, and outside clicks don't close it (Esc
+  does). Finish sits in the header as `action`.
+- **Real semantics where checks query them.** When `SegmentedControl` switches panels it renders
+  tablist/tab with `aria-selected` and a matching tabpanel (`semantics="tabs"`). memorise.cjs finds
+  the start sheet's Pages tab by role. Every segment keeps `data-option`; filter chips add
+  `data-chip`.
+- **The real controls are in the library:** `GlassCheckbox` (the delete dialog's "Also delete its
+  mistakes", in a `body` slot on `ConfirmDialog`), `IconToggleGroup` (F023), `TitleCapsule`
+  (F022/F024) and `EditableTitle` (F206).
+- **Busy state.** `GlassButton` and `ListButtonRow` take `loading`: they keep the same width, show a
+  spinner, set `aria-busy` and ignore taps. `ConfirmDialog pending` does the same for its action.
+  This covers Export backup, Import → Merge (one transaction) and Keep my data safe.
+- **Activity ring cut.** The app has no daily goal, so the ring could only show invented data. The
+  Progress hero is the current streak numeral with the longest streak beneath it (F222).
+- **Specimens use only real copy, controls and data.** The invented reminder switch, "Delete all
+  data", the pages/rate stats, the 30-day review list and the juz pushed view are gone. The start
+  sheet tabs are Surah / Pages / Juz. The word popover leads with a full-width "Mark mistake". The
+  empty state and delete dialog use the app's own copy. `ErrorState` no longer invents a default
+  title.

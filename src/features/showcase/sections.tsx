@@ -10,7 +10,6 @@ import {
   Plus,
   Rows3,
   Search,
-  Settings,
   SlidersHorizontal,
 } from 'lucide-react';
 import { GlassButton, glassButtonVariants } from '@/components/system/GlassButton';
@@ -18,9 +17,10 @@ import { SegmentedControl } from '@/components/system/SegmentedControl';
 import { SessionPill } from '@/components/system/SessionPill';
 import { StatusCapsule, StatusLine } from '@/components/system/StatusLine';
 import { TabBar, type TabItem } from '@/components/system/TabBar';
+import { TitleCapsule } from '@/components/system/ReaderChrome';
 import { ToggleCircle } from '@/components/system/ToggleCircle';
 import { AmbientField } from '@/components/system/AmbientField';
-import { SheetSurface } from '@/components/system/GlassSheet';
+import { SheetSurface } from '@/components/system/Sheet';
 import { cn } from '@/lib/utils';
 
 export const TABS: readonly TabItem[] = [
@@ -160,7 +160,7 @@ const TYPE: [string, string, string, string][] = [
   ['large-title', '34/41 bold', 'Progress', 'text-large-title'],
   ['title-1', '28/34 bold', 'Recent sessions', 'text-title-1'],
   ['title-2', '22/28 semibold', 'Across the Quran', 'text-title-2'],
-  ['title-3', '20/25 semibold', 'Ali ʿImran', 'text-title-3'],
+  ['title-3', '20/25 semibold', "Ali 'Imran", 'text-title-3'],
   ['headline', '17/22 semibold', 'Marked in this session', 'text-headline'],
   ['body', '17/22 regular', 'Tap a word you got wrong to mark it.', 'text-body'],
   ['callout', '16/21 regular', 'Start a recitation of a surah, pages or juz', 'text-callout'],
@@ -389,9 +389,6 @@ export function ButtonsSection(): React.JSX.Element {
         <GlassButton variant="glass" shape="circle" aria-label="Search">
           <Search />
         </GlassButton>
-        <GlassButton variant="glass" shape="circle" aria-label="Settings">
-          <Settings />
-        </GlassButton>
         <GlassButton variant="glass" shape="circle" aria-label="Reading settings" className="text-callout">
           Aa
         </GlassButton>
@@ -438,6 +435,7 @@ export function ControlsSection(): React.JSX.Element {
             <>
               <SegmentedControl
                 aria-label="Show"
+                optionAttr="chip"
                 size="sm"
                 className="h-11 min-w-0 flex-1"
                 value={chip}
@@ -445,7 +443,7 @@ export function ControlsSection(): React.JSX.Element {
                 options={[
                   { value: 'all', label: 'All' },
                   { value: 'recurring', label: 'Recurring' },
-                  { value: 'week', label: '7 days' },
+                  { value: 'week', label: 'Last 7 days' },
                 ]}
               />
               <GlassButton variant="glass" shape="circle" aria-label="Sort and filter">
@@ -521,24 +519,18 @@ export function NavigationSection(): React.JSX.Element {
       <div className="relative h-[220px] overflow-hidden rounded-[var(--radius-4xl)] shadow-raised" data-frame="desktop">
         <AmbientField contained />
         <div className="absolute inset-x-4 top-3 flex items-center justify-between gap-3">
-          <GlassButton variant="glass" className="gap-2 px-3.5">
-            <span className="font-surah-names text-[1.4rem] leading-none" role="img" aria-label="Surah Ali Imran">
-              003
-            </span>
-            <span className="text-footnote text-label-secondary">Juz 3</span>
-            <kbd className="rounded-md bg-fill-tertiary px-1.5 font-sans text-caption-2 text-label-secondary">⌘K</kbd>
-          </GlassButton>
+          <TitleCapsule surah={3} juz={3} page={50} onOpen={() => {}} />
           <TabBar form="desktop" items={TABS} value={tabD} onSelect={setTabD} className="hidden sm:block" />
           <div className="flex gap-2">
-            <GlassButton variant="glass" shape="circle" aria-label="Settings">
-              <Settings />
+            <GlassButton variant="glass" shape="circle" aria-label="Reading settings" className="glass-thick text-callout">
+              Aa
             </GlassButton>
           </div>
         </div>
         <TabBar form="desktop" items={TABS} value={tabD} onSelect={setTabD} className="absolute top-[4.25rem] left-1/2 w-max -translate-x-1/2 sm:hidden" />
         <p className="absolute top-[7.25rem] left-4 text-caption-1 text-label-secondary sm:top-auto sm:bottom-4">Tablet and desktop · top-centre pill, icon + label inline</p>
         <div className="absolute right-4 bottom-4 w-[300px] max-w-[60%]">
-          <SessionPill state="live" elapsed={754} count={5} scope="Ali ʿImran" />
+          <SessionPill state="live" elapsed={754} count={5} scope="Ali 'Imran" />
         </div>
       </div>
     </div>
@@ -554,7 +546,7 @@ export function PillSection(): React.JSX.Element {
         <Caption className="mt-2">Live · Finish never moves as the count and clock grow</Caption>
         <div className="relative flex flex-col gap-2" data-pill-stability>
           <SessionPill state="live" elapsed={42} count={0} scope="Free recitation" />
-          <SessionPill state="live" elapsed={754} count={5} scope="Ali ʿImran" />
+          <SessionPill state="live" elapsed={754} count={5} scope="Ali 'Imran" />
           <SessionPill state="live" elapsed={3600} count={128} scope="Pages 50–52" />
           <SessionPill state="live" elapsed={3600} count={128} scope="Al-Baqarah, verses 1–141 and the rest of the juz" />
           <span aria-hidden className="pointer-events-none absolute inset-y-0 right-[4.625rem] w-px border-l border-dashed border-tint" />
@@ -647,7 +639,7 @@ export function FocusSection(): React.JSX.Element {
         <span className="flex h-full items-center rounded-full bg-control-thumb px-3 text-subhead font-semibold text-label shadow-raised outline-2 -outline-offset-2 outline-focus outline-solid">
           Recurring
         </span>
-        <span className="px-3 text-subhead font-semibold text-label-secondary">7 days</span>
+        <span className="px-3 text-subhead font-semibold text-label-secondary">Last 7 days</span>
       </div>
       <span className="paper inline-flex rounded-xl px-3 py-1">
         <span className="word-token font-uthmani text-[1.6rem] leading-[1.7] text-label" style={{ boxShadow: '0 0 0 2.5px var(--ring)' }} lang="ar" dir="rtl">

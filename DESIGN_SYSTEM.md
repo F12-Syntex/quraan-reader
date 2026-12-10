@@ -413,28 +413,29 @@ is in `COMPONENTS_21ST.md`.
 
 | Component | What it is |
 |---|---|
-| `GlassButton` | cva button. Variants: `filled`, `tinted`, `gray`, `glass`, `plain`, `destructive`. Sizes: `sm` 32, `md` 44, `lg` 50. Shapes: capsule, `circle`. `asChild` |
-| `SegmentedControl` | Generic radiogroup with a sliding thumb. Arrow, Home and End keys. Sizes `md` 36 and `sm` 32 |
+| `GlassButton`, `Spinner` | cva button. Variants: `filled`, `tinted`, `gray`, `glass`, `plain`, `destructive`. Sizes: `sm` 32, `md` 44, `lg` 50. Shapes: capsule, `circle`. `asChild`. `loading`: same width (label kept but hidden), centred spinner, `aria-busy`, taps ignored. The spinner slows to 2.4 s under reduced motion rather than stopping |
+| `SegmentedControl`, `segmentPanelProps` | Generic control with a sliding thumb. Arrow, Home and End keys. Sizes `md` 36 and `sm` 32. `semantics="radio"` (default: radiogroup/radio) for a setting, `semantics="tabs"` (tablist/tab, `aria-selected`, `aria-controls`) when it switches panels, as in the start sheet's Surah / Pages / Juz; `segmentPanelProps(idBase, value)` gives the matching tabpanel. Every segment carries `data-option`, and `optionAttr` adds e.g. `data-chip` |
 | `ToggleCircle` | 44 px glass circle with `aria-pressed`, tint-filled when pressed, with a tooltip of its label (the desktop "Map" tooltip, Gate 2 point 5) |
 | `Tip` | Radix tooltip as a small thick-glass capsule. 400 ms delay, no arrow. For icon-only controls |
 | `TabBar` | `form="phone"` (56 px, icon over label; items shrink to 46 px before the pill gives way) and `form="desktop"` (44 px, inline). Spring lens, `aria-current`, thick by default |
 | `SessionPill` | Idle: a **tinted** Start capsule (filled is reserved for the confirm in the start sheet) plus a scoped chevron; the label never drops below "Start" (min 88 px). Live: dot, clock, count and scope, with Finish fixed |
 | `MiniPill` | The live session on a tab screen: a link back to the reader with dot, clock, count and chevron |
 | `StatusLine` / `StatusCapsule` | Chevrons around the folio. A short message replaces the folio, long ones get two lines at column width. Undo has a countdown ring |
-| `LargeTitleHeader`, `BackCapsule`, `useScrollEdge` | 34 pt large title in the content that condenses into a 44 pt sticky bar; the bar takes `glass-bar` (glass plus bottom hairline) only when content is under it |
-| `GlassSheet` / `SheetSurface` | vaul sheet: inset 8 px, 34 px continuous corner, grabber, centred title, close circle, scrim |
-| `AdaptiveSheet` | One API, three forms: phone bottom sheet with detents; from 768 px either a non-modal right inspector (settings) or a centred card (start, summary, ayah) |
+| `LargeTitleHeader`, `BackCapsule`, `useScrollEdge`, `EditableTitle` | 34 pt large title in the content that condenses into a 44 pt sticky bar; the bar takes `glass-bar` (glass plus bottom hairline) only when content is under it. `EditableTitle` is the session label as the large title, edited in place (Enter saves, Esc reverts, blank clears) |
+| `Sheet` / `SheetSurface` | The one sheet. Phone (<768 px): vaul bottom sheet, inset 8 px, 34 px continuous corner, grabber, detents, scrim. From 768 px, `desktop=` `inspector` (non-modal right panel: settings, ayah), `centre` (card at 12vh: start, summary) or `anchored` (non-modal card above the session pill that stays open on outside clicks: live marks, LAYOUT_PLAN §3.5). Focus goes to the close circle. Optional header `action` (Finish) left-aligns the title |
 | `GlassPopover` | Radix popover on thick glass with an arrow: the word popover |
 | `GlassPalette`, `PaletteGroup`, `PaletteItem` | cmdk palette. Desktop: centred 560 at 18vh with key hints. Phone: bottom, field last, detached close circle |
-| `ConfirmDialog` | iOS alert: 300 px thick card, Cancel focused, destructive or filled action. Import and delete |
+| `ConfirmDialog` | iOS alert: 300 px thick card, Cancel focused, destructive or filled action. Import, delete, clear marks. `body` slot for a control (the delete dialog's "Also delete its mistakes" checkbox); `pending` disables both buttons and spins the action; `onConfirm` gets the event so the caller can keep it open while work runs |
 | `Menu` (+ `MenuContent`, `MenuRadioItem`, `MenuItem destructive`…) | Radix dropdown as a thick-glass context menu: sort and filter, row actions |
 | `FilterRow`, `FilterCircle`, `FilterToken`, `Chip` | The Mistakes control row: control, sort/filter circle with active badge, removable tokens; chips for palette grammar |
-| `ListSection`, `ListGroup`, `ListRow`, `ListLinkRow`, `ListButtonRow`, `RowIcon`, `MeterBar` | Inset grouped lists: 44 pt rows, hairlines inset to the text column, header/footer text, chevrons, destructive rows |
-| `HeroStat`, `StatTile`, `ActivityRing`, `CountBadge`, `Kbd` | Progress numbers, the single ring (draws in, static under reduced motion), mistake-level count badges |
+| `ListSection`, `ListGroup`, `ListRow`, `ListLinkRow`, `ListButtonRow`, `RowIcon`, `MeterBar` | Inset grouped lists: 44 pt rows, hairlines inset to the text column, header/footer text, chevrons, destructive rows. `ListButtonRow loading` swaps the trailing for a spinner (Export backup, Keep my data safe) |
+| `HeroStat`, `StatTile`, `CountBadge`, `Kbd` | Progress numbers (the hero is the current streak, longest streak beneath), mistake-level count badges. The activity ring was cut at Gate 3: the app has no goal to fill it |
 | `CalendarGrid`, `PageMapGrid`, `Legend` | Shells: weeks-as-columns calendar on the ink ramp; page map on the mistake scale with a juz marker column and cells as links |
 | `EmptyState`, `ErrorState`, `LoadingState`, `Skeleton` | Centred empty and error blocks with one action; skeleton lines with a shimmer that stops under reduced motion |
 | `GlassToaster` | Sonner restyled as a thick-glass capsule, one at a time, above the bottom row |
-| `GlassSwitch`, `GlassSlider` | Radix switch (51×31, tint when on) and slider (4 px track, 28 px thumb) |
+| `GlassSwitch`, `GlassSlider`, `GlassCheckbox` | Radix switch (51×31, tint when on), slider (4 px track, 28 px thumb) and checkbox (22 px, 7 px corner, tint with a white check) |
+| `TitleCapsule` | The reader's title: surah name, Juz, and Page only in verse by verse; opens the jump palette; ⌘K hint from 1024 px |
+| `IconToggleGroup` | Two-option icon switch (Layout). From 640 px two `aria-pressed` buttons named by their option; on phones one circle named by the switch it makes ("Switch to mushaf") |
 | `SearchField`, `TextField`, `NumberField` | Filled fields with focus ring, hint and error (`aria-invalid`) |
 | `AmbientField` | The signature layer (§8) |
 

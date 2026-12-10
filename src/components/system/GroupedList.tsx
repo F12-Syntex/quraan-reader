@@ -12,6 +12,7 @@ import { forwardRef } from 'react';
 import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { Spinner } from './GlassButton';
 
 /** A titled group: caps header (with an optional trailing link), the inset card, a footnote. */
 export function ListSection({
@@ -96,7 +97,7 @@ const rowCls = (leading: boolean, interactive: boolean, className?: string) =>
   );
 
 /** A static row (no action). */
-export function ListRow(props: RowBase & React.HTMLAttributes<HTMLDivElement>): React.JSX.Element {
+export function ListRow(props: RowBase & Omit<React.HTMLAttributes<HTMLDivElement>, 'title'>): React.JSX.Element {
   const { leading, title, subtitle, detail, trailing, chevron, destructive, className, ...rest } = props;
   return (
     <div data-list-row className={rowCls(!!leading, false, className)} {...rest}>
@@ -116,11 +117,29 @@ export function ListLinkRow({ href, chevron = true, ...props }: RowBase & { href
 }
 
 /** A row that acts (opens a sheet, exports, deletes). */
-export const ListButtonRow = forwardRef<HTMLButtonElement, RowBase & Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'title'>>(function ListButtonRow(props, ref) {
-  const { leading, title, subtitle, detail, trailing, chevron, destructive, className, type, ...rest } = props;
+export const ListButtonRow = forwardRef<
+  HTMLButtonElement,
+  RowBase & { /** Busy: a spinner replaces the trailing content; aria-busy; taps ignored. */ loading?: boolean } & Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'title'>
+>(function ListButtonRow(props, ref) {
+  const { leading, title, subtitle, detail, trailing, chevron, destructive, loading = false, className, type, onClick, ...rest } = props;
   return (
-    <button ref={ref} type={type ?? 'button'} data-list-row className={rowCls(!!leading, true, className)} {...rest}>
-      <RowInner {...{ leading, title, subtitle, detail, trailing, chevron, destructive }} />
+    <button
+      ref={ref}
+      type={type ?? 'button'}
+      data-list-row
+      data-loading={loading || undefined}
+      aria-busy={loading || undefined}
+      aria-disabled={loading || undefined}
+      onClick={loading ? (e) => e.preventDefault() : onClick}
+      className={rowCls(!!leading, true, cn(loading && 'cursor-progress', className))}
+      {...rest}
+    >
+      <RowInner
+        {...{ leading, title, subtitle, destructive }}
+        detail={loading ? undefined : detail}
+        chevron={loading ? false : chevron}
+        trailing={loading ? <Spinner className="text-label-secondary" /> : trailing}
+      />
     </button>
   );
 });
