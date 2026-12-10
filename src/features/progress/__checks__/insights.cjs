@@ -66,6 +66,59 @@ async function noBoxOverflow(page, sel, label) {
   check(out.length === 0, `${label}: nothing runs past the viewport edge${out.length ? ` (${out.join(', ')})` : ''}`);
 }
 
+/** GATE4 D1: no element that clips with "…" (text-overflow: ellipsis) holds Arabic, and every Arabic
+ *  run in a mistake row shows whole (nothing scrolled out of its box). */
+const ARABIC = /[؀-ۿݐ-ݿࢠ-ࣿﭐ-﷿ﹰ-﻿]/;
+async function noClippedArabic(page, label) {
+  await page.waitForSelector('[data-mistake-row] [lang="ar"]', { timeout: T });
+  const r = await page.evaluate((src) => {
+    const ar = new RegExp(src);
+    const ellipsis = [...document.querySelectorAll('body *')].filter(
+      (e) => getComputedStyle(e).textOverflow === 'ellipsis' && ar.test(e.textContent || ''),
+    );
+    const slips = [...document.querySelectorAll('[data-mistake-row] [lang="ar"]')];
+    const clipped = slips.filter(
+      (e) =>
+        e.clientWidth === 0 ||
+        e.scrollWidth > e.clientWidth + 1 ||
+        (getComputedStyle(e).overflow !== 'visible' && e.scrollHeight > e.clientHeight + 1),
+    );
+    return { ellipsis: ellipsis.length, slips: slips.length, clipped: clipped.length, sample: clipped[0]?.textContent?.slice(0, 40) ?? '' };
+  }, ARABIC.source);
+  check(r.slips > 0 && r.ellipsis === 0, `${label}: no ellipsis box holds Arabic (${r.ellipsis} of ${r.slips} rows)`);
+  check(r.clipped === 0, `${label}: every Arabic phrase shows whole (${r.clipped} clipped${r.sample ? `: ${r.sample}` : ''})`);
+}
+
+/** [50,51,52,60] -> ["50–52", "60"] (the runs the session detail shows). */
+function pageRuns(pages) {
+  const out = [];
+  for (let i = 0; i < pages.length; ) {
+    let j = i;
+    while (j + 1 < pages.length && pages[j + 1] === pages[j] + 1) j++;
+    out.push(i === j ? String(pages[i]) : `${pages[i]}–${pages[j]}`);
+    i = j + 1;
+  }
+  return out;
+}
+
+/** GATE4 D2, D4, D5: every box in `sel` has a width, nothing inside it clips with "…", and its text
+ *  fits (scrollWidth <= clientWidth). `min` is how many boxes must match. */
+async function notTruncated(page, sel, label, min = 1) {
+  const r = await page.evaluate((sel) => {
+    const els = [...document.querySelectorAll(sel)];
+    const bad = els.filter((e) => {
+      const all = [e, ...e.querySelectorAll('*')];
+      return (
+        e.clientWidth === 0 ||
+        all.some((x) => x.scrollWidth > x.clientWidth + 1 && getComputedStyle(x).display !== 'inline') ||
+        all.some((x) => getComputedStyle(x).textOverflow === 'ellipsis')
+      );
+    });
+    return { n: els.length, bad: bad.length, sample: bad.slice(0, 3).map((e) => e.textContent.trim().slice(0, 24)) };
+  }, sel);
+  check(r.n >= min && r.bad === 0, `${label}: ${r.n} labels, none truncated${r.bad ? ` (${r.bad} cut: ${r.sample.join(' | ')})` : ''}`);
+}
+
 const activeAttr = (page, attr) => page.evaluate((a) => document.activeElement?.getAttribute(a), attr);
 const tipText = (page) => page.locator('[data-cell-tip-bubble]').textContent().catch(() => null);
 
@@ -323,6 +376,53 @@ const tipText = (page) => page.locator('[data-cell-tip-bubble]').textContent().c
         await open(page, `/sessions?id=${id}`);
         await noOverflow(page, `${width}: ${id}`);
         await noBoxOverflow(page, '[data-session-detail]', `${width}: session detail ${id}`);
+      }
+      await ctx.close();
+    }
+
+    // ---------------------------------------------------------------- GATE4 D1-D5: nothing truncated
+    // Quran text is never cut with "…" (D1); the juz markers (D2), surah names (D3), session dates
+    // (D4) and the session's pages (D5) show in full, with the page list as visible text.
+    for (const width of [390, 1440]) {
+      const { ctx, page } = await newPage(browser, width);
+      await seed(page);
+      await open(page, '/mistakes');
+      await noClippedArabic(page, `${width}: /mistakes`);
+      if (width === 1440) {
+        await page.locator('[data-surah-breakdown="pane"] button', { hasText: /Show all/ }).click().catch(() => {});
+        await notTruncated(page, '[data-surah-breakdown="pane"] [data-surah-row] > span:nth-child(2)', '1440: surah pane names (D3)', 100);
+      }
+      for (const id of ['demo-session-01', 'demo-session-45']) {
+        await open(page, `/sessions?id=${id}`);
+        await noClippedArabic(page, `${width}: session detail ${id}`);
+        await notTruncated(page, '[data-session-detail] [data-stat]', `${width}: session detail ${id} stat tiles (D5)`, 4);
+        check((await page.locator('[data-session-detail] [data-stat] [title]').count()) === 0, `${width}: ${id} stat values do not hide behind a tooltip`);
+        const pages = await page.evaluate(async (id) => (await window.__hifz.db.sessions.get(id)).pages, id);
+        const shown = await page.locator('[data-session-pages]').innerText().catch(() => '');
+        const tokens = new Set(shown.split(/[^\d–]+/).filter(Boolean));
+        const covered = pageRuns(pages).every((t) => tokens.has(t));
+        check(pages.length > 0 && covered,`${width}: ${id} lists all ${pages.length} pages as visible text (${shown.replace(/\s+/g, ' ').slice(0, 60)})`);
+      }
+      // D4: every date on the list (and in the compact pane beside a detail) shows whole
+      await open(page, '/sessions');
+      await notTruncated(page, '[data-session-row] > span:first-child, [data-session-row] > span:nth-child(2)', `${width}: /sessions dates and titles (D4)`, 20);
+      if (width === 1440) {
+        await open(page, '/sessions?id=demo-session-45');
+        await notTruncated(page, '[data-session-row] > span:first-child, [data-session-row] > span:nth-child(2)', '1440: compact list pane dates and titles (D4)', 20);
+      }
+      await open(page, '/progress');
+      await notTruncated(page, '[data-recent-session] > span:first-child, [data-recent-session] > span:nth-child(2)', `${width}: recent session dates and titles`, 1);
+      // D2: the juz marker column fits its labels (one juz per row at 390, two at 768 and 1440)
+      await open(page, '/mistakes?view=map');
+      await notTruncated(page, '[data-page-map] > div > span:first-child', `${width}: map juz markers (D2)`, 16);
+      if (width === 390) {
+        await page.setViewportSize({ width: 768, height: 1024 });
+        await open(page, '/mistakes?view=map');
+        await notTruncated(page, '[data-page-map] > div > span:first-child', '768: map juz markers (D2)', 16);
+        await notTruncated(page, '[data-surah-breakdown="card"] [data-surah-row] > span:nth-child(2)', '768: By surah names', 1);
+        await page.setViewportSize({ width: 390, height: 844 });
+        await open(page, '/mistakes?view=map');
+        await notTruncated(page, '[data-surah-breakdown="card"] [data-surah-row] > span:nth-child(2)', '390: By surah names', 1);
       }
       await ctx.close();
     }

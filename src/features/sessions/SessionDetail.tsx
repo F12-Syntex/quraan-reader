@@ -24,7 +24,7 @@ import { readerHref } from '@/lib/nav';
 import { useSurah } from '@/lib/quran/data';
 import { SURAHS } from '@/lib/quran/meta';
 import { DeleteSessionDialog } from './DeleteSessionDialog';
-import { formatMinutes, pagesText, rangeText } from './format';
+import { formatMinutes, pageRuns, rangeText } from './format';
 import { SessionMistakeRow, type SessionWord } from './SessionMistakeRow';
 import { useScreenReady } from './useScreenReady';
 
@@ -216,7 +216,8 @@ export function SessionDetail({ id, inSplit = false, onReady }: { id: string; in
   const facts: { key: string; label: string; value: string }[] = [
     { key: 'duration', label: 'Duration', value: formatMinutes(minutes) },
     { key: 'mistakes', label: 'Mistakes', value: String(session.mistakes.length) },
-    { key: 'pages', label: session.pages.length === 1 ? 'Page' : 'Pages', value: session.pages.length ? pagesText(session.pages) : '—' },
+    // A count; the pages themselves are listed in full under the tiles (GATE4 D5).
+    { key: 'pages', label: 'Pages', value: String(session.pages.length) },
     { key: 'range', label: 'Range', value: range ?? 'Free' },
   ];
   const when = `${format(session.startedAt, 'EEE d MMM yyyy · HH:mm')}${session.endedAt !== null ? `–${format(session.endedAt, 'HH:mm')}` : ''}`;
@@ -278,19 +279,36 @@ export function SessionDetail({ id, inSplit = false, onReady }: { id: string; in
       />
 
       <div className="flex flex-col gap-6 px-4 md:px-0">
-        <section aria-label="Session totals" className="grid grid-cols-2 gap-3 md:grid-cols-4">
-          {facts.map((f) => (
-            <StatTile
-              key={f.key}
-              label={f.label}
-              value={
-                <span className="block max-w-full min-w-0 truncate text-title-2" title={f.value}>
-                  {f.value}
+        <section aria-label="Session totals" className="flex flex-col gap-2.5">
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+            {facts.map((f) => (
+              <StatTile
+                key={f.key}
+                label={f.label}
+                // values wrap rather than truncate ("Al-Mumtahanah", "Pages 500–502" at 340)
+                value={<span className="block text-title-2 break-words">{f.value}</span>}
+                data-stat={f.key}
+              />
+            ))}
+          </div>
+          {session.pages.length > 0 && (
+            <p data-session-pages className="px-4 text-subhead text-label-secondary">
+              {session.pages.length === 1 ? 'Read on page ' : 'Read on pages '}
+              {pageRuns(session.pages).map((run, i) => (
+                <span key={run.from} className="whitespace-nowrap">
+                  {i > 0 && ', '}
+                  <Link
+                    href={readerHref({ page: run.from })}
+                    prefetch={false}
+                    aria-label={run.from === run.to ? `Open page ${run.from}` : `Open pages ${run.from} to ${run.to}`}
+                    className="focus-ring rounded-sm font-semibold text-tint tabular-nums outline-none hover:underline"
+                  >
+                    {run.from === run.to ? run.from : `${run.from}–${run.to}`}
+                  </Link>
                 </span>
-              }
-              data-stat={f.key}
-            />
-          ))}
+              ))}
+            </p>
+          )}
         </section>
 
         <section aria-labelledby="session-mistakes">

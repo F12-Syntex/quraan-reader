@@ -14,7 +14,21 @@ import { cn } from '@/lib/utils';
 const ROW =
   'focus-ring-inset flex min-h-13 w-full items-center gap-3 px-4 py-2 text-left outline-none transition-colors duration-[var(--dur-fast)] hover:bg-fill-quaternary active:bg-fill-tertiary';
 
-function Row({ s, count, max, selected, meter }: { s: SurahMeta; count: number; max: number; selected: boolean; meter: boolean }): React.JSX.Element {
+function Row({
+  s,
+  count,
+  max,
+  selected,
+  meter,
+  pane,
+}: {
+  s: SurahMeta;
+  count: number;
+  max: number;
+  selected: boolean;
+  meter: boolean;
+  pane: boolean;
+}): React.JSX.Element {
   // F011: a surah with mistakes opens its words; one without opens the reader on its first page.
   const href = count > 0 ? `/mistakes?surah=${s.id}` : readerHref({ page: s.page });
   return (
@@ -25,11 +39,13 @@ function Row({ s, count, max, selected, meter }: { s: SurahMeta; count: number; 
       data-surah-row={s.id}
       data-count={count}
       aria-current={selected ? 'true' : undefined}
-      className={cn(ROW, selected && 'bg-fill-tertiary hover:bg-fill-tertiary')}
+      // the 300 px desktop pane packs the fixed columns tighter so the name gets the room (GATE4 D3)
+      className={cn(ROW, pane && 'gap-2', selected && 'bg-fill-tertiary hover:bg-fill-tertiary')}
     >
-      <span className="w-7 shrink-0 text-footnote text-label-secondary tabular-nums">{s.id}</span>
+      <span className={cn('shrink-0 text-footnote text-label-secondary tabular-nums', pane ? 'w-6' : 'w-7')}>{s.id}</span>
       <span className="flex min-w-0 flex-1 flex-col gap-1.5">
-        <span className="truncate text-body text-label">{s.name}</span>
+        {/* never cut: a name too long even for that ("Al-Mumtahanah") wraps (GATE4 D3) */}
+        <span className="text-body break-words text-label">{s.name}</span>
         {meter && count > 0 && <MeterBar value={count} max={max} className="max-w-40" />}
       </span>
       <span className="grid h-8 shrink-0 place-items-center rounded-[var(--radius-sm)] bg-paper px-1.5 shadow-[0_0_0_0.5px_var(--paper-edge)]">
@@ -43,6 +59,8 @@ function Row({ s, count, max, selected, meter }: { s: SurahMeta; count: number; 
 
 const DIVIDED =
   '[&>*+*]:relative [&>*+*]:before:absolute [&>*+*]:before:top-0 [&>*+*]:before:right-0 [&>*+*]:before:left-[3.75rem] [&>*+*]:before:h-px [&>*+*]:before:scale-y-50 [&>*+*]:before:bg-separator [&>*+*]:before:content-[""]';
+// the pane's separators start at its (tighter) name column
+const DIVIDED_PANE = '[&>*+*]:before:left-[3rem]';
 const CARD = 'corner-continuous overflow-hidden rounded-[var(--radius-xl)] bg-surface shadow-[0_0_0_0.5px_var(--separator)]';
 
 /**
@@ -101,11 +119,11 @@ export function SurahBreakdown({
         {withMistakes.length === 0 && !pane && (
           <p className="px-4 py-3 text-subhead text-label-secondary">No mistakes marked in any surah yet.</p>
         )}
-        <div data-surah-list className={DIVIDED}>
+        <div data-surah-list className={cn(DIVIDED, pane && DIVIDED_PANE)}>
           {withMistakes.map((r) => (
-            <Row key={r.s.id} s={r.s} count={r.count} max={max} selected={selected === r.s.id} meter={!pane} />
+            <Row key={r.s.id} s={r.s} count={r.count} max={max} selected={selected === r.s.id} meter={!pane} pane={pane} />
           ))}
-          {showAll && without.map((r) => <Row key={r.s.id} s={r.s} count={0} max={max} selected={false} meter={false} />)}
+          {showAll && without.map((r) => <Row key={r.s.id} s={r.s} count={0} max={max} selected={false} meter={false} pane={pane} />)}
         </div>
       </div>
       {without.length > 0 && (

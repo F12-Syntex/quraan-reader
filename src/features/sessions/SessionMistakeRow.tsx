@@ -9,7 +9,8 @@ import { readerHref } from '@/lib/nav';
 import type { VerseKey, WordKey } from '@/lib/quran/types';
 
 // Same row as src/features/mistakes/MistakeRow.tsx (features may not import each other). The badge
-// counts this session; the line under the verse key gives the all-time count (`data-count`).
+// counts this session; the line under the verse key gives the all-time count (`data-count`). The
+// Arabic wraps between whole words rather than being cut with "…" (GATE4 D1).
 
 export interface SessionWord {
   wordKey: WordKey;
@@ -70,7 +71,7 @@ export const SessionMistakeRow = memo(function SessionMistakeRow({
             dir="rtl"
             lang="ar"
             translate="no"
-            className="block max-w-full truncate rounded-[var(--radius-sm)] bg-paper px-2.5 font-uthmani text-[1.5rem] leading-[2.5rem] shadow-[0_0_0_0.5px_var(--paper-edge)] sm:text-[1.65rem]"
+            className="block max-w-full rounded-[var(--radius-sm)] bg-paper px-2.5 text-start font-uthmani text-[1.5rem] leading-[2.5rem] break-normal whitespace-normal text-balance shadow-[0_0_0_0.5px_var(--paper-edge)] sm:text-[1.65rem]"
           >
             {before && <span className="text-label-tertiary">{before} </span>}
             <span className="text-label">{word}</span>

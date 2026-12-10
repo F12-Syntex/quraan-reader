@@ -12,7 +12,8 @@ import { lastSeen, wordInContext } from './model';
  * One marked word (F242, F246): a count badge tinted by intensity level (the overlay's fills), the
  * verse key over when it was last marked, and the word in Uthmanic Hafs with one word of context
  * each side, set on a slip of paper so the Arabic sits on the same surface as the mushaf. The whole
- * row opens the reader on that word.
+ * row opens the reader on that word. The phrase is never cut with "…": when it does not fit on one
+ * line it wraps between whole words onto a second (GATE4 D1).
  */
 export const MistakeRow = memo(function MistakeRow({
   stat,
@@ -48,7 +49,7 @@ export const MistakeRow = memo(function MistakeRow({
             dir="rtl"
             lang="ar"
             translate="no"
-            className="block max-w-full truncate rounded-[var(--radius-sm)] bg-paper px-2.5 font-uthmani text-[1.5rem] leading-[2.5rem] shadow-[0_0_0_0.5px_var(--paper-edge)] sm:text-[1.65rem]"
+            className="block max-w-full rounded-[var(--radius-sm)] bg-paper px-2.5 text-start font-uthmani text-[1.5rem] leading-[2.5rem] break-normal whitespace-normal text-balance shadow-[0_0_0_0.5px_var(--paper-edge)] sm:text-[1.65rem]"
           >
             {ctx.before && <span className="text-label-tertiary">{ctx.before} </span>}
             <span className="text-label">{ctx.word}</span>

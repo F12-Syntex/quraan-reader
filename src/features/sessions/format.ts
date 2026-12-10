@@ -26,23 +26,28 @@ export function formatMinutes(min: number): string {
   return m ? `${h} h ${m} min` : `${h} h`;
 }
 
-/** "Today" | "Yesterday" | "Tue 8 Dec" | "Tue 8 Dec 2025". */
+/** "Today" | "Yesterday" | "Tue 8 Dec" (never longer than "Wed 28 May", so the list's date column fits it). */
 export function dayLabel(at: number, now: number): string {
   const d = differenceInCalendarDays(now, at);
   if (d === 0) return 'Today';
   if (d === 1) return 'Yesterday';
-  return format(at, differenceInCalendarYears(now, at) === 0 ? 'EEE d MMM' : 'EEE d MMM yyyy');
+  return format(at, 'EEE d MMM');
 }
 
-/** Compact page list: [50,51,52,60] -> "50–52, 60". */
-export function pagesText(pages: number[]): string {
-  const out: string[] = [];
+/** The line under the day: "20:38", or "2025 · 20:38" for a session from another year. */
+export function timeLabel(at: number, now: number): string {
+  return format(at, differenceInCalendarYears(now, at) === 0 ? 'HH:mm' : 'yyyy · HH:mm');
+}
+
+/** Runs of consecutive pages: [50,51,52,60] -> [{50, 52}, {60, 60}]. */
+export function pageRuns(pages: number[]): { from: number; to: number }[] {
+  const out: { from: number; to: number }[] = [];
   let i = 0;
   while (i < pages.length) {
     let j = i;
     while (j + 1 < pages.length && pages[j + 1] === pages[j] + 1) j++;
-    out.push(i === j ? String(pages[i]) : `${pages[i]}–${pages[j]}`);
+    out.push({ from: pages[i], to: pages[j] });
     i = j + 1;
   }
-  return out.join(', ');
+  return out;
 }

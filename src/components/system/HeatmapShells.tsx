@@ -276,7 +276,7 @@ export function PageMapGrid({
 }: {
   rows: { marker: string; cells: MapCell[] }[];
   columns: number;
-  /** Marker column width in px (34 at 20 columns, 52 at 40). */
+  /** Minimum marker column width in px (34 at 20 columns, 52 at 40); it grows to fit the labels. */
   marker?: number;
   /** Accessible name of the grid, e.g. "Mistakes on each page". */
   label?: string;
@@ -317,11 +317,15 @@ export function PageMapGrid({
       aria-label={label}
       onKeyDown={onKeyDown}
       {...handlers}
-      className={cn('flex flex-col gap-[3px]', className)}
+      className={cn('grid items-center gap-[3px]', className)}
+      // One grid for every row (rows are `display: contents`), so the marker column is as wide as
+      // the widest label ("Juz 30", "Juz 29·30") in any font, never less than `marker`, and the
+      // label is never cut (GATE4 D2).
+      style={{ gridTemplateColumns: `max-content repeat(${columns}, minmax(0, 1fr))` }}
     >
       {rows.map((r, ri) => (
-        <div key={ri} className="grid items-center gap-[3px]" style={{ gridTemplateColumns: `${marker}px repeat(${columns}, minmax(0, 1fr))` }}>
-          <span aria-hidden className="truncate pr-1 text-caption-2 text-label-secondary tabular-nums">
+        <div key={ri} className="contents">
+          <span aria-hidden className="col-start-1 pr-1 text-caption-2 whitespace-nowrap text-label-secondary tabular-nums" style={{ minWidth: marker }}>
             {r.marker}
           </span>
           {r.cells.map((c) => {

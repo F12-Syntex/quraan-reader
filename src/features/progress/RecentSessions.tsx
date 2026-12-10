@@ -32,7 +32,12 @@ function dayLabel(at: number, now: number): string {
   const d = differenceInCalendarDays(now, at);
   if (d === 0) return 'Today';
   if (d === 1) return 'Yesterday';
-  return format(at, differenceInCalendarYears(now, at) === 0 ? 'EEE d MMM' : 'EEE d MMM yyyy');
+  return format(at, 'EEE d MMM');
+}
+
+/** "20:38", or "2025 · 20:38" for another year (the year moves here so the day column fits). */
+function timeLabel(at: number, now: number): string {
+  return format(at, differenceInCalendarYears(now, at) === 0 ? 'HH:mm' : 'yyyy · HH:mm');
 }
 
 function SessionRow({ s, now }: { s: Row; now: number }): React.JSX.Element {
@@ -44,15 +49,15 @@ function SessionRow({ s, now }: { s: Row; now: number }): React.JSX.Element {
       prefetch={false}
       data-recent-session={s.id}
       data-live={live ? 'true' : undefined}
-      className="focus-ring-inset grid min-h-14 grid-cols-[5.25rem_minmax(0,1fr)_auto_auto] items-center gap-x-2.5 px-4 md:gap-x-3 py-2 outline-none transition-colors duration-[var(--dur-fast)] hover:bg-fill-quaternary active:bg-fill-tertiary md:grid-cols-[8rem_minmax(0,1fr)_auto_auto]"
+      className="focus-ring-inset grid min-h-14 grid-cols-[6rem_minmax(0,1fr)_auto_auto] items-center gap-x-2.5 px-4 md:gap-x-3 py-2 outline-none transition-colors duration-[var(--dur-fast)] hover:bg-fill-quaternary active:bg-fill-tertiary md:grid-cols-[8rem_minmax(0,1fr)_auto_auto]"
     >
-      <span className="flex min-w-0 flex-col">
-        <span className="truncate text-subhead text-label md:text-body">{live ? 'In progress' : dayLabel(s.startedAt, now)}</span>
-        <span className="text-footnote text-label-secondary tabular-nums">{format(s.startedAt, 'HH:mm')}</span>
+      <span className="flex flex-col whitespace-nowrap">
+        <span className="text-subhead text-label md:text-body">{live ? 'In progress' : dayLabel(s.startedAt, now)}</span>
+        <span className="text-footnote text-label-secondary tabular-nums">{timeLabel(s.startedAt, now)}</span>
       </span>
-      <span className={cn('flex min-w-0 items-center gap-2 truncate text-subhead md:text-body', scoped ? 'text-label' : 'text-label-secondary')}>
+      <span className={cn('flex min-w-0 items-center gap-2 text-subhead md:text-body', scoped ? 'text-label' : 'text-label-secondary')}>
         {live && <span className="size-2 shrink-0 rounded-full bg-tint" aria-hidden />}
-        <span className="truncate">{scoped || 'Free recitation'}</span>
+        <span className="min-w-0 break-words">{scoped || 'Free recitation'}</span>
       </span>
       <span className="flex flex-col items-end text-right tabular-nums">
         <span className="text-subhead text-label-secondary">
