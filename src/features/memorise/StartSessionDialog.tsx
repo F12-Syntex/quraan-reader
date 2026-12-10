@@ -37,6 +37,8 @@ export function StartSessionDialog(): React.JSX.Element {
       desktop="centre"
       width={480}
       data={{ 'data-start-session-dialog': true }}
+      // phones: a large detent that keeps its height when the tab changes
+      className="max-md:min-h-[min(80dvh,44rem)]"
       footer={
         <GlassButton type="submit" form={FORM_ID} variant="filled" size="lg" className="w-full" disabled={!valid} loading={busy}>
           Start
@@ -271,6 +273,11 @@ function PickList({
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       e.preventDefault();
       move(e.key === 'ArrowDown' ? 1 : -1);
+    } else if (e.key === 'Enter' && header && (e.target as HTMLElement).tagName === 'INPUT') {
+      // Enter in the search picks a row (the chosen one if it is still listed, else the first match);
+      // it does not start the session with a row the search has hidden.
+      e.preventDefault();
+      if (items.length > 0 && !items.some((it) => it.id === value)) onSelect(items[0].id);
     }
   };
 

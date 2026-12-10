@@ -5,8 +5,9 @@ import { toast } from 'sonner';
 
 /**
  * The memorise layer's feedback (LAYOUT_PLAN §1.4). On the reader every message goes to the status
- * line under the page (`ReaderStatusLine`), never over ayat. Off the reader, or while a modal sheet or
- * dialog covers the page, it falls back to the app toaster (top-centre over the backdrop).
+ * line under the page (`ReaderStatusLine`), never over ayat. Off the reader (no status line mounted),
+ * or while a modal sheet or alert covers the page (the line is under its scrim), it goes to the app
+ * toaster instead, top-centre over the backdrop. A message is never shown in both places.
  *
  * Two slots:
  *  - `primary`: one message at a time. A newer message replaces the current one (a new mark replaces

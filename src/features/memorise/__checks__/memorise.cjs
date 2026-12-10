@@ -139,7 +139,7 @@ async function desktopPass(browser, theme) {
     // start via the bar
     await page.getByRole('button', { name: 'Start recitation', exact: true }).click();
     await page.waitForSelector('[data-session-bar="active"]');
-    const sid = await page.getAttribute('[data-session-id]', 'data-session-id');
+    const sid = await page.getAttribute('[data-session-bar="active"]', 'data-session-id');
     assert(sid, 'active bar has no session id');
 
     const keys = await wordKeys(page);
@@ -221,14 +221,14 @@ async function desktopPass(browser, theme) {
     for (const k of rapid) await word(page, k).click({ delay: 0 });
     await waitCount(page, 5, 'rapid taps');
     await waitSel(page, 'main [data-s]', 5, 'rapid taps');
-    await page.waitForFunction(() => document.querySelector('[data-session-bar="active"] [data-session-count]')?.textContent === '5');
+    await page.waitForFunction(() => document.querySelector('[data-session-count]')?.getAttribute('data-session-count') === '5');
     await shot(page, `${tag}-05-five-marked`);
 
     // reload mid-session -> still active, marks still shown
     await page.reload({ waitUntil: 'domcontentloaded' });
     await page.waitForSelector('[data-reader-ready="true"]', { timeout: TIMEOUT, state: 'attached' });
     await page.waitForSelector('[data-session-bar="active"]', { timeout: TIMEOUT });
-    assert((await page.getAttribute('[data-session-id]', 'data-session-id')) === sid, 'reload: different session');
+    assert((await page.getAttribute('[data-session-bar="active"]', 'data-session-id')) === sid, 'reload: different session');
     await waitSel(page, 'main [data-s]', 5, 'after reload');
 
     // ayah marker opens the ayah sheet state, marks nothing
@@ -373,7 +373,7 @@ async function desktopPass(browser, theme) {
     // tab coming back (visibilitychange) closes a stale session too
     await page.getByRole('button', { name: 'Start recitation', exact: true }).click();
     await page.waitForSelector('[data-session-bar="active"]');
-    const sid3 = await page.getAttribute('[data-session-id]', 'data-session-id');
+    const sid3 = await page.getAttribute('[data-session-bar="active"]', 'data-session-id');
     const staleAt3 = await backdate(sid3);
     await page.waitForTimeout(300);
     await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));

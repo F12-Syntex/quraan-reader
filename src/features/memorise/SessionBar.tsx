@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { SessionPill, useMediaQuery } from '@/components/system';
 import { finishSession, requestPersistence, startSession } from '@/lib/db/actions';
 import { useActiveSession, useSession } from '@/lib/db/hooks';
@@ -76,6 +76,15 @@ function ActiveBar({ session, onFinished }: { session: Session; onFinished(id: s
   const elapsed = useElapsed(session.startedAt);
   const title = sessionTitle(session);
 
+  // The system pill carries no data hooks; put the session id and the count value (F102,
+  // `[data-session-count="3"]`) on its elements, as the checks and the inventory read them.
+  const root = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const bar = root.current?.querySelector<HTMLElement>('[data-session-bar]');
+    bar?.setAttribute('data-session-id', session.id);
+    bar?.querySelector<HTMLElement>('[data-session-count]')?.setAttribute('data-session-count', String(count));
+  });
+
   // The latest "Marked" capsule belongs to the line the sheet now stands over; the sheet's own − undoes marks.
   useEffect(() => {
     if (open) dismissMemoriseToast();
@@ -98,9 +107,9 @@ function ActiveBar({ session, onFinished }: { session: Session; onFinished(id: s
 
   return (
     <div
+      ref={root}
       role="region"
       aria-label={`Recitation session, ${plural(count, 'mistake')}`}
-      data-session-id={session.id}
       className="flex w-full min-w-0 flex-1 justify-center"
     >
       <SessionPill

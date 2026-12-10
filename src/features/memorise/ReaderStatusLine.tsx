@@ -112,40 +112,40 @@ function TimedCapsule({ m, long, onAction }: { m: StatusMessage; long: boolean; 
   );
 }
 
-/** `● Tap the last word  ✕ Cancel` while a range start is set (F110, F112, F114). */
+/**
+ * `● Tap the last word  ✕ Cancel` while a range start is set (F110, F112-F114). The whole capsule is
+ * the cancel button, as the old chip was.
+ */
 function RangeCapsule({ onCancel }: { onCancel(): void }): React.JSX.Element {
-  // Only a press that started on Cancel cancels: the release of the long-press that set the
+  // Only a press that started on the capsule cancels: the release of the long-press that set the
   // anchor (which began on a word, before this button existed) must not.
   const pressed = useRef(false);
   return (
-    <div
+    <button
+      type="button"
+      data-range-hint
       data-status-capsule="range"
-      className="glass flex h-9 max-w-full animate-rise items-center gap-2 rounded-full pr-1.5 pl-3.5 text-subhead text-label [--glass-elevation:var(--elev-raised)] motion-reduce:animate-none"
+      onPointerDown={() => {
+        pressed.current = true;
+      }}
+      onClick={(e) => {
+        e.stopPropagation();
+        // e.detail === 0: keyboard activation (Enter / Space)
+        if (!pressed.current && e.detail !== 0) return;
+        pressed.current = false;
+        onCancel();
+      }}
+      className="glass press focus-ring flex h-9 max-w-full animate-rise items-center gap-2 rounded-full pr-1.5 pl-3.5 text-subhead text-label outline-none [--glass-elevation:var(--elev-raised)] motion-reduce:animate-none"
     >
       <span className="relative flex size-2 shrink-0" aria-hidden>
         <span className="absolute inset-0 rounded-full bg-mistake opacity-50 motion-safe:animate-ping" />
         <span className="relative size-2 rounded-full bg-mistake" />
       </span>
       <span className="min-w-0 truncate">Tap the last word</span>
-      <button
-        type="button"
-        data-range-hint
-        aria-label="Cancel range"
-        onPointerDown={() => {
-          pressed.current = true;
-        }}
-        onClick={(e) => {
-          e.stopPropagation();
-          // e.detail === 0: keyboard activation (Enter / Space)
-          if (!pressed.current && e.detail !== 0) return;
-          pressed.current = false;
-          onCancel();
-        }}
-        className="press focus-ring flex h-7 shrink-0 items-center gap-1 rounded-full px-2.5 font-semibold text-tint outline-none hover:bg-fill-quaternary"
-      >
+      <span className="flex h-7 shrink-0 items-center gap-1 rounded-full px-2.5 font-semibold text-tint">
         <X className="size-3.5" strokeWidth={2.6} aria-hidden />
         Cancel
-      </button>
-    </div>
+      </span>
+    </button>
   );
 }
