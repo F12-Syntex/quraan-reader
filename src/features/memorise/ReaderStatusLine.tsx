@@ -186,7 +186,7 @@ function MessageCapsule({ m, long, more, onAction }: { m: StatusMessage; long: b
           type="button"
           onClick={onAction}
           className={cn(
-            'press focus-ring flex h-7 shrink-0 items-center gap-1.5 rounded-full px-2.5 font-semibold text-tint outline-none hover:bg-fill-quaternary',
+            'press focus-ring flex h-7 shrink-0 items-center gap-1.5 rounded-full px-2.5 font-semibold text-tint outline-none hover:bg-fill-quaternary dark:bg-[var(--tint-fill-glass)] dark:hover:bg-[var(--tint-fill-glass-hover)]',
             long && '-my-0.5 self-center',
           )}
         >
