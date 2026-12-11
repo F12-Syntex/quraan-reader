@@ -2,7 +2,7 @@
 
 ## VETO
 
-This is close. The shell, the insights, the memorise flow, dark mode and reduced transparency are right, and nothing of the old app is left. But the **default reading view of the product**, the Uthmani glyph mushaf, is square-cropped through a line of Quran text, with no frame and no cue. This happens on any screen shorter than about 790 px of viewport: a 1024x768 iPad in landscape, a 1280x720 or 1366x768 laptop with browser chrome, and a 375x667 iPhone SE. That is the first thing a user sees. It is the round-1 B2 failure, fixed only for flowing pages. We don't ship a Quran reader that cuts the page in half on a laptop.
+This is close. The shell, the insights, the memorise flow, dark mode and reduced transparency are right, and nothing of the old app is left. But the **default reading view of the product**, the Uthmani glyph mushaf, is square-cropped through a line of Quran text, with no frame and no cue. This happens on short viewports. From 1024 to about 1200 wide, where the pill row sits under the page, it is cut below about 840 px of viewport height: a 1024x768 or 1112x834 iPad in landscape, and 1180x820. From 1280 wide, where the pill sits in the margin, it is cut below about 760 px: 1280x720, 1366x650 (a 1366x768 laptop with browser chrome) and 1536x730. It also happens on a 375x667 iPhone SE. That is the first thing a user sees. It is the round-1 B2 failure, fixed only for flowing pages. We don't ship a Quran reader that cuts the page in half on a laptop.
 
 Gate 4 missed it, and so did I. Every after-shot is taken at 1440x900, 768x1024 or 390x844, all tall enough for the page to fit. The validator only checks horizontal overflow (VALIDATION.md, responsive section). I found it live at 1024x768.
 
@@ -14,11 +14,11 @@ Two required fixes. Fix 1 is the reason for the veto. Fix 2 is an unmet Gate 4 r
 
 ### 1. The glyph mushaf page is cut square when it doesn't fit (blocks the gate)
 
-**What's wrong.** The column floor is `clamp(min(22rem, width fit x 0.9), height fit, 34rem)` (`src/features/mushaf/geometry.ts:31`, comment at :15). At fontScale 1 it holds the QPC page at 655 px tall. On viewports below about 790 px, `main` scrolls the page, which the approved plan allows (LAYOUT_PLAN.md:35-39, "the page scrolls inside its own container"). The problem is how that looks. Glyph pages are excluded from the closed paper card (`ReaderScreen.tsx:273`, `framed = !(mushaf && glyph)`) and from the cue (`ContinuesCue.tsx:9`: "the exact glyph pages (which never scroll inside a card)", passed in as `enabled={framed}` at `ReaderScreen.tsx:344`). That assumption is false. The result:
+**What's wrong.** The column floor is `clamp(min(22rem, width fit x 0.9), height fit, 34rem)` (`src/features/mushaf/geometry.ts:31`, comment at :15). At fontScale 1 it holds the QPC page at 655 px tall. `main` ends at the viewport height minus 120 px where the pill row sits under the page (1024 to about 1200 wide), and minus 40 px where the pill sits in the margin (1280 and up). The 655 px page ends at y 719. So below about 840 px of height in the first case, and about 760 px in the second, `main` scrolls the page, which the approved plan allows (LAYOUT_PLAN.md:35-39, "the page scrolls inside its own container"). The problem is how that looks. Glyph pages are excluded from the closed paper card (`ReaderScreen.tsx:273`, `framed = !(mushaf && glyph)`) and from the cue (`ContinuesCue.tsx:9`: "the exact glyph pages (which never scroll inside a card)", passed in as `enabled={framed}` at `ReaderScreen.tsx:344`). That assumption is false. The result:
 
 - The paper page has no bottom edge. `main`'s bottom slices straight through a line of glyphs, with no rounded rim, no folio and no "continues" chevron.
 - On the same viewport, IndoPak does it right: a closed card plus a chevron below the rim (`scratchpad gate4ceo/live/fit2-1024x768-indopak.png`). One script looks finished and the default one looks broken.
-- LAYOUT_PLAN.md:38 scopes the floor to "small phones, large fontScale". F032 promises "whole page visible on laptop". At fontScale 1 on a 1024x768 tablet or a 1280x720 laptop, neither holds.
+- LAYOUT_PLAN.md:35 applies the 22 rem floor to the laptop column too, and I approved that. But the same paragraph promises (F032) "whole page visible on laptop", and :38 expects the floor to bite only on "small phones, large fontScale". At fontScale 1 on a 1024x768 tablet or a 1280x720 laptop, the floor breaks that promise. The approved plan contradicts itself on short desktop viewports. Below, I amend it.
 
 **Repro.** `/?p=50`, Uthmani, Mushaf, fontScale 1, light. Measured on HEAD bb91d0f, static build:
 
@@ -34,13 +34,17 @@ Two required fixes. Fix 1 is the reason for the veto. Fix 2 is an unmet Gate 4 r
 | 390x844 | 60 to 703 (643) | 703 (643) | 691 | fits |
 | 1024x768, IndoPak | 64 to 1685 (1621) | 648 (584) | n/a | closed card plus cue: correct |
 
-Screens (my scratchpad, not committed): `gate4ceo/live/fit-1024x768.png`, `fit3-1280x720-uthmani.png`, `fit3-1366x650-uthmani.png`, `fit3-1536x730-uthmani-bot.png`, `fit2-1180x820-uthmani.png`, `fit4-375x667-uthmani.png`, `1024-light-rt-01-reader.png`. The same happens in dark mode and under reduced transparency.
+Screens are in my scratchpad and not committed: `/tmp/claude-0/s/281634926804/scratchpad/gate4ceo/live/fit-1024x768.png`, `.../live/fit3-1280x720-uthmani.png`, `.../live/fit3-1366x650-uthmani.png`, `.../live/fit3-1536x730-uthmani-bot.png`, `.../live/fit2-1180x820-uthmani.png`, `.../live/fit2-1112x834-uthmani-bot.png`, `.../live/fit4-375x667-uthmani.png` and `.../live/1024-light-rt-01-reader.png`. I measured the light theme only. The geometry doesn't depend on the theme, and I saw the same cut live at 1024x768 under reduced transparency.
 
 **Exact fix.**
 
-1. **Let the page fit where the plan says it fits.** From 1024 wide, at fontScale 1, the height fit must win. Drop the 22 rem floor at ≥1024, or lower it to about 17 rem, so the whole 15-line page plus its rim shows between the top band and the status row. The floor is a phone rule (LAYOUT_PLAN.md:38), so keep it below 1024. A 1024x768 tablet and a 1366x650 laptop then show a complete page, slightly smaller, like 1440x900 does now.
+1. **Let the page fit on tablets and laptops (an amendment to the approved plan).** At ≥1024 wide and fontScale 1, the height fit must win, so the whole 15-line page and its rim show between the top band and the status row or pill row. This changes the floor in LAYOUT_PLAN.md:35 for that range, and I'm approving the change here. Drop the floor at ≥1024, or lower it. My suggestion is about 17 rem, which fits 1366x650 by my arithmetic but is untested. Keep the 22 rem floor below 1024. Log the amendment in LAYOUT_PLAN.md and DESIGN_DECISIONS.md.
 2. **Wherever a glyph page must still scroll** (phones under the floor, any width at fontScale above 1), give it the same treatment as flowing pages. That means a closed, rounded paper card with the bottom rim drawn and the content scrolling inside it, no fade over ayat, and `ContinuesCue` below the rim. Set `framed` / `enabled` from "this page overflows its scrollport", not from `!(mushaf && glyph)`, and update the comment at `ContinuesCue.tsx:9`. Never a square cut through glyphs.
-3. **Close the hole in the validator.** Add a vertical-fit assertion to the validation suite at 1024x768, 1280x720, 1366x650, 1536x730, 1180x820 and 375x667, for all three scripts. The test: the page bottom must be at or above the scrollport bottom, or the page must have `data-paper-frame` with the cue on. Add after-shots at 1024x768 and 375x667 to `capture-after.cjs` and the INDEX.
+3. **Close the hole in the validator** with a vertical-fit assertion, for the glyph script at fontScale 1:
+   - At 1024x768, 1112x834, 1180x820, 1280x720, 1366x650 and 1536x730, the whole page fits: page bottom at or above the scrollport bottom.
+   - At 375x667 and 320x568, and at any size with fontScale above 1, either the page fits or it has `data-paper-frame` with `data-continues="on"` until the end.
+   - Flowing scripts keep the framed-with-cue rule at every size.
+   - Add after-shots at 1024x768, 1366x650 and 375x667 to `capture-after.cjs` and the INDEX.
 4. Log the change in DESIGN_DECISIONS.md, replacing "QPC glyph pages are unchanged".
 
 ### 2. "In progress" row still wraps "Free recitation" (Gate 4 round-2 condition 2, not fully met)
@@ -81,7 +85,7 @@ Round 1 (18):
 | 14 | Reduced evidence shots | Met |
 | 15 | Import confirm shot | Met |
 | 16 | Ragged Arabic boxes | Met |
-| 17 | Faint folio in dark mode | Met (15 px) |
+| 17 | Faint folio in dark mode | Met (15 px, legible in `after/reader-mushaf-p50-390-dark.jpg`) |
 | 18 | Sessions title tight under the band | Met |
 
 Round 2 (4):
@@ -90,7 +94,7 @@ Round 2 (4):
 |---|---|
 | Juz 30 wrap | Met (↳) |
 | Continues cue | Met for flowing pages; not for glyph pages, see fix 1 |
-| Page slide animated, instant under reduced motion | Logged decision |
+| Page slide animated, instant under reduced motion | Logged decision; I did not re-check it |
 | 768 inspector | Met |
 
 ## Non-blocking notes
