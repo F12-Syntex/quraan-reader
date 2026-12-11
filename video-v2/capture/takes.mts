@@ -17,7 +17,7 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import {
-  HANDLES, PROFILES, TAKE_LEN, TAKE_PROFILE, TODAY, W, actsForTake, vactsForTake, S11_PHONE_TOUCH,
+  HANDLES, PROFILES, TAKE_LEN, TAKE_PROFILE, TODAY, W, actsForTake, vactsForTake,
   type TakeId,
 } from '../src/timeline.ts';
 
@@ -353,21 +353,11 @@ async function rigP() {
   await to(rig, TAKE_LEN.P3 + HANDLES);
   end(rig, 'P3', dir, { boxesAt: bx, url: rig.page.url() });
 
-  // P4: the phone clip in S11, on the page C4 jumped to
+  // P4: the phone clip in S11, on the page C4 jumped to (no touch: REVIEW P1, the popover was unreadable)
   await L.go(rig, c4url(), READER);
   dir = begin(rig, 'P4');
-  const target = await rig.page.evaluate(() => {
-    const words = [...document.querySelectorAll('main [data-reader-ready="true"] [data-word-key]:not([data-end])')] as HTMLElement[];
-    const mid = innerHeight * 0.45;
-    words.sort((a, b) => Math.abs(a.getBoundingClientRect().top - mid) - Math.abs(b.getBoundingClientRect().top - mid));
-    return words[0]?.dataset.wordKey;
-  });
-  log('P4 touch word', target);
-  await runActs(rig, [{ kind: 'press', takeAt: S11_PHONE_TOUCH, sel: W(target), note: 'S11 phone word' }], async () => {
-    await L.quiesce(rig); expect(await exists(rig, '[data-word-popover]'), 'P4 word popover');
-  });
   await to(rig, TAKE_LEN.P4 + HANDLES);
-  end(rig, 'P4', dir, { word: target });
+  end(rig, 'P4', dir, { url: c4url() });
   await rig.browser.close();
 }
 

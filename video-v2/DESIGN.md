@@ -14,7 +14,7 @@ Contents: 17 as built (read this first for frame numbers), 1 brief, 2 what is al
 - **Audience**: huffaz, students and teachers. They know the Madani mushaf by sight and will notice anything wrong with the Arabic.
 - **One idea**: "calm paper, quiet glass" (the app's own design idea). The film is the app, filmed.
 - **Tone**: calm, reverent, premium, Apple-like pacing. No hype, no shake, no glitch.
-- **Formats**: main film 1920x1080, 30 fps, 1800 frames (60.0 s). Vertical cut 1080x1920, 30 fps, 840 frames (28.0 s). **As built: 1805 frames (60.17 s) and 875 frames (29.17 s); see §17.**
+- **Formats**: main film 1920x1080, 30 fps, 1800 frames (60.0 s). Vertical cut 1080x1920, 30 fps, 840 frames (28.0 s). **As built (after the fix round): 1924 frames (64.13 s) and 960 frames (32.00 s); see §17.**
 - **What v1 got wrong** (video/REVIEW.md, verdict FAIL): constructed styleframes stood in for the product, text meant to be read was too small, one shot never came to rest. v2 answers each: real footage only, every readable text has a minimum size in the storyboard, every shot has a rest written into its frame budget.
 
 ## 2. What may appear on screen
@@ -146,7 +146,7 @@ Implement with `assets/lib/PageCam` in flat mode (it is exactly this transform) 
 | 8 | Palette, settings inspector, light/dark | S5, S7 | Real keyboard shortcut and typing; real click on the Aa button; real click on Dark |
 | 9 | Phone 390 and desktop 1440 | S11, all of the vertical cut | Two real captures side by side in plain rounded frames; the phone clip takes a real touch |
 
-## 8. Storyboard, main film 16:9 (1800 frames; as built 1805, timeline in §17)
+## 8. Storyboard, main film 16:9 (1800 frames; as built 1924 after the fix round, timeline in §17)
 
 Frame ranges are film frames. `t` is frames from the start of the shot. Takes are shot to these timings, so film frame = take frame + a fixed offset and nothing is retimed. "Min text" is the smallest text the viewer is meant to read, in output pixels (floor: 32).
 
@@ -240,7 +240,7 @@ Measured boxes (css px) to plan against; re-read them at capture time:
 - **1100x620**: with the inspector open paper [198,77,320,494], inspector [716,72,360,452], script control [748,350,296,36], theme control after a 600 px scroll [748,156,296,36]; IndoPak frame [62,68,592,432].
 - **390x844**: paper [12,64,366,652]; status line [12,703,366,40]; idle bar [208,776,170,56]; live bar [12,776,366,56]; tabs Read [16,780,60,48], Progress [76,780,60,48], Mistakes [136,780,60,48]; Aa [334,8,44,44]. Words on page 282: 17:5:6 at x 270-333, y 460; 17:7:2 at x 272-330 and 17:7:5 at x 118-145, y 588. Sheets are bottom sheets.
 
-## 11. Vertical cut 9:16 (840 frames, 28.0 s; as built 875, timeline in §17)
+## 11. Vertical cut 9:16 (840 frames, 28.0 s; as built 960 after the fix round, timeline in §17)
 
 Made only from rig P takes: a real phone-width capture with real touch. Two framings:
 
@@ -353,69 +353,101 @@ App build: `5261a000e46187298d15b292e51366075d9eb86b` (later commits on the bran
 
 ### Lead's decisions applied
 
-1. **Honest heatmap fill, before and after.** A new take **C0** opens Progress before the session (streak 5 days, today's cell empty, the app's own tip on hover reads "14 Mar · No activity") and is cut in after S1 as **S1b** (94 frames). S8 (take C3, after the session) shows streak 6 and the tip "14 Mar · 1 session · 7 min · 3 mistakes". Both states are real app renders; nothing is drawn. The vertical cut gets the same beat (**V1b**, take P0, 60 frames). To pay for S1b the other shots were trimmed: S1 150 to 145, S3 300 to 290, S4 110 to 102, S5 165 to 150, S6 236 to 220, S8 115 to 125 (+10, it now carries the tip hold), S11 94 to 70, S12 85 to 64. Main film 1805 frames (60.17 s).
+1. **Honest heatmap fill, before and after.** A new take **C0** opens Progress before the session (streak 5 days, today's cell empty, the app's own tip on hover reads "14 Mar · No activity") and is cut in after S1 as **S1b** (94 frames). S8 (take C3, after the session) shows streak 6 and the tip "14 Mar · 1 session · 7 min · 3 mistakes". Both states are real app renders; nothing is drawn. The vertical cut gets the same beat (**V1b**, take P0, 60 frames). To pay for S1b the other shots were trimmed: S1 150 to 145, S3 300 to 290, S4 110 to 102, S5 165 to 150, S6 236 to 220, S8 115 to 125 (+10, it now carries the tip hold), S11 94 to 70, S12 85 to 64. Main film 1805 frames (60.17 s) in the first build; the fix round re-timed it to 1924 (see "Fix round").
 2. **Pointer ring.** Thin hollow ring (44 px, 2.5 px stroke) while approaching; on the press it becomes the touch ripple (44 to 96 px) and the ring is gone within 10 frames of the press (long-press: within 10 frames of the release). Mouse movement after the last press shows the ring for at most 10 frames after the last move. `check.ts` asserts the ring is never visible more than 10 frames after a press or move, so it never rests over the ayahs.
 
 ### Timeline
 
-Main: 1805 frames
+As built after the fix round (REVIEW.md). The table below replaces the first build's (1805 and 875 frames).
+
+Main: 1924 frames
 | Shot | Film frames | Length | Take @take frame | Caption | SFX (src, event film frame) |
 |---|---|---|---|---|---|
-| S1 Mushaf | 0-145 | 145 | C1 @0 | "The Madani mushaf, line for line." t60-138 (x96 y340) | none |
-| S1b Progress, before | 145-239 | 94 | C0 @0, dip | none | none |
-| S2 Start | 239-344 | 105 | C1 @145, dip | none | paper-move-quick 263, switch-tap 323 |
-| S3 Core loop | 344-634 | 290 | C1 @250 | "Tap the word you missed." t20-122 (x96 y476); "Long-press to mark a range." t150-242 (x96 y476) | switch-tap 392, switch-tap 418, switch-tap 444, switch-light 496, pencil-write-short-gain 548, switch-click-quick 598 |
-| S4 Finish | 634-736 | 102 | C2 @0, dip | none | paper-move-quick 662, switch-tap 722 |
-| S5 Remember | 736-886 | 150 | C2 @102 | "Next time, the page remembers." t100-150 (x96 y340) | key-a 750, key-a 770, key-b 775, key-a 780, key-b 785, key-a 790, paper-page-turn 820 |
-| S6 Verses | 886-1106 | 220 | C2 @252 | "Verse by verse, with meanings." t38-90 (x1424 y340) | switch-click-quick 906, switch-tap 1016, paper-move-quick 1052 |
-| S7 Scripts | 1106-1326 | 220 | S1 @0, dip | "Same marks. Every script." t62-118 (x713 y760) | paper-move-quick 1128, switch-click-quick 1174, switch-click-quick 1228, switch-click-quick 1286 |
-| S8 Progress, after | 1326-1451 | 125 | C3 @0, dip | none | switch-tap 1340 |
-| S9 Map | 1451-1526 | 75 | C4 @0, dip | none | switch-tap 1463, switch-click-quick 1483 |
-| S10 Jump | 1526-1671 | 145 | C4 @75 | "Tap one. Jump to the word." t100-145 (x96 y476) | switch-click-quick 1540, switch-click-quick 1570, paper-page-turn 1610 |
-| S11 Both | 1671-1741 | 70 | W1 @0, dip | "Phone or desktop. Same reader." t30-70 (x96 y60) | none |
-| S12 Title | 1741-1805 | 64 | none | none | none |
+| S1 Mushaf | 0-130 | 130 | C1 @0 | "The Madani mushaf, line for line." t56-128 (x96 y340) | none |
+| S1b Progress, before | 130-254 | 124 | C0 @0, dip | "Today: nothing yet." t56-124 (x1560 y452) | none |
+| S2 Start | 254-341 | 87 | C1 @130, dip | none | paper-move-quick 272, switch-tap 320 |
+| S3 Core loop | 341-653 | 312 | C1 @217 | "Tap the word you missed." t20-150 (x96 y476); "Long-press to mark a range." t160-268 (x96 y476) | switch-tap 389, switch-tap 429, switch-tap 469, switch-light 513, pencil-write-trim 565, switch-click-quick 619 |
+| S4 Finish | 653-739 | 86 | C2 @0, dip | none | paper-move-quick 675, switch-tap 725 |
+| S5 Remember | 739-905 | 166 | C2 @86 | "Next time, the page remembers." t98-166 (x96 y340) | key-a 759, key-a 779, key-b 784, key-a 789, key-b 794, key-a 799, paper-page-turn 833 |
+| S6 Verses | 905-1113 | 208 | C2 @252 | "Verse by verse, with meanings." t14-83 (x1424 y340) | switch-click-quick 919, switch-tap 1015, paper-move-quick 1055 |
+| S7 Scripts | 1113-1335 | 222 | S1 @0, dip | "Same marks. Every script." t50-118 (x713 y760) | paper-move-quick 1135, switch-click-quick 1181, switch-click-quick 1239, switch-click-quick 1299 |
+| S8 Progress, after | 1335-1483 | 148 | C3 @0, dip | "Today: logged." t80-148 (x1560 y452) | switch-tap 1349 |
+| S9 Map | 1483-1595 | 112 | C4 @0, dip | "Every page, at a glance." t58-125 (x1568 y600) | switch-tap 1495, switch-click-quick 1529 |
+| S10 Jump | 1595-1775 | 180 | C4 @112 | "Tap one. Jump to the word." t111-179 (x96 y476) | switch-click-quick 1609, switch-click-quick 1643, paper-page-turn 1703 |
+| S11 Both | 1775-1860 | 85 | W1 @0, dip | "Phone or desktop. Same reader." t12-80 (x96 y60) | none |
+| S12 Title | 1860-1924 | 64 | none | none | none |
 
-Vertical: 875 frames
+Vertical: 960 frames
 | Shot | Film frames | Length | Take @take frame | Caption | SFX (src, event film frame) |
 |---|---|---|---|---|---|
-| V1 Mushaf | 0-95 | 95 | P1 @0 | "The Madani mushaf, line for line." t10-55 | none |
-| V1b Progress, before | 95-155 | 60 | P0 @0, dip | none | none |
-| V2 Start | 155-245 | 90 | P1 @95, dip | none | paper-move-quick 175, switch-tap 220 |
-| V3 Loop | 245-455 | 210 | P1 @185 | none | switch-tap 265, switch-tap 285, switch-tap 305, switch-light 339, pencil-write-short-gain 385, switch-click-quick 419 |
-| V4 Finish | 455-555 | 100 | P2 @0, dip | none | paper-move-quick 471, switch-tap 539 |
-| V5 Progress, after | 555-635 | 80 | P3 @0, dip | none | switch-tap 569 |
-| V6 Map | 635-720 | 85 | P3 @80 | none | switch-tap 657, switch-click-quick 671 |
-| V7 Jump | 720-815 | 95 | P3 @165 | "Tap one. Jump to the word." t58-95 | switch-click-quick 728, paper-page-turn 754 |
-| V8 Title | 815-875 | 60 | none | none | none |
+| V1 Mushaf | 0-105 | 105 | P1 @0 | "The Madani mushaf, line for line." t4-71 | none |
+| V1b Progress, before | 105-155 | 50 | P0 @0, dip | none | none |
+| V2 Start | 155-241 | 86 | P1 @105, dip | none | paper-move-quick 173, switch-tap 217 |
+| V3 Loop | 241-506 | 265 | P1 @191 | "Tap the word you missed." t8-118; "Long-press to mark a range." t124-226 | switch-tap 261, switch-tap 301, switch-tap 341, switch-light 381, pencil-write-trim 437, switch-click-quick 471 |
+| V4 Finish | 506-586 | 80 | P2 @0, dip | none | paper-move-quick 522, switch-tap 570 |
+| V5 Progress, after | 586-656 | 70 | P3 @0, dip | none | switch-tap 600 |
+| V6 Map | 656-766 | 110 | P3 @70 | none | switch-tap 678, switch-click-quick 726 |
+| V7 Jump | 766-896 | 130 | P3 @180 | "Tap one. Jump to the word." t52-128 | switch-click-quick 774, paper-page-turn 826 |
+| V8 Title | 896-960 | 64 | none | none | none |
 
-Camera keys are in `CAM_KEYS` / `VCAM_KEYS` (`src/timeline.ts`); S1b and S8 use the same two framings (`PROG_WIDE` K(2.15,150,110) for the streak tile and heatmap, `PROG_TIP` K(2.5,480,280) for today's cell and its tip).
+Camera keys are in `CAM_KEYS` / `VCAM_KEYS` (`src/timeline.ts`); S1b and S8 use the same two framings (`PROG_WIDE` K(2.15,150,110) for the streak tile and heatmap, `PROG_TIP` K(2.5,512,280) for today's cell and its tip, with the caption in the free margin right of the heatmap card). S9 uses `MAP_K` K(2.41,483,102); S10 ends on the target word at K(2.5, word centre x − 384, word centre y − 205). V3 uses the `window` framing (`V_WINDOW`: s 2.585 at (36,275), 1008x1564, y0 239, top edge in the gap between two mushaf lines).
 
 ### Takes
 
 | Take | Rig | Covers | Frames (+15 handles) |
 |---|---|---|---|
-| C0 | C 1280x720 @3 | S1b, Progress before the session | 94 |
-| C1 | C | S1 to S3 | 540 |
-| C2 | C | S4 to S6 (after advance 7 min) | 472 |
-| C3 | C | S8, Progress after | 125 |
-| C4 | C | S9, S10 | 220 |
-| S1 | S 1100x620 @3 | S7 | 220 |
-| W1 | W 1440x810 @2 | S11 desktop | 70 |
-| P0, P1, P2, P3, P4 | P 390x844 @3, touch | V1b; V1 to V3; V4; V5 to V7; S11 phone | 60, 395, 100, 260, 70 |
+| C0 | C 1280x720 @3 | S1b, Progress before the session | 124 |
+| C1 | C | S1 to S3 | 529 |
+| C2 | C | S4 to S6 (after advance 7 min) | 460 |
+| C3 | C | S8, Progress after | 148 |
+| C4 | C | S9, S10 | 292 |
+| S1 | S 1100x620 @3 | S7 | 222 |
+| W1 | W 1440x810 @2 | S11 desktop | 85 |
+| P0, P1, P2, P3, P4 | P 390x844 @3, touch | V1b; V1 to V3; V4; V5 to V7; S11 phone (no touch) | 50, 456, 80, 310, 85 |
 
 Each take is recorded by `capture/takes.mts` on `capture/stepper.cjs` (frame-stepped clock, CDP animation stepping, real mouse, touch, keyboard and wheel). Every press is asserted to land on its planned frame. Per frame the track also stores the protected UI boxes (page, verses card, sheets, dialogs, popover, session bar, status line, palette, tip, Progress tiles, map, chips, rows, and the reader's margin arrows) for the caption check.
 
 ### Deviations from this plan
 
 1. **Caption positions.** The reader's page-turn arrow circles (`[data-margin-arrow] > span`) sit in the caption column at y about 520 to 620 on S1, S5 and S6. Those three captions moved up to y 340; S3 and S10 stay at y 476. The caption check now protects the arrows too and passes with zero hits.
-2. **Caption timings** follow the trims (S1 t60-138, S5 t100-150, S11 t30-70).
-3. **Sound.** No paper-slide on camera moves (§14 says no sound on camera moves; the §8 S1 and V1 cells listed one). Ctrl+K and the five typed letters use two single keystrokes cut from `keyboard.mp3` (`key-a`, `key-b`), one per real key event, instead of switch-light plus a trimmed keyboard bed. Levels are the §14 levels scaled by 7/6 so the loudest cue sits at the 0.35 cap. Measured in the final mp4s (`scripts/measure-av-offset.py`, ffmpeg ebur128): main -26.9 LUFS integrated, vertical -28.0 LUFS, true peak -9.3 dBFS; below the -24 target because the 0.35 cap wins. Every cue is placed from the recorded event frame; every peak lands within 0.48 frame of its event (45 cues), with the output offset measured at 1.28 frames.
+2. **Caption timings**: see the timeline table; since the fix round every caption is fully visible for at least 45 frames, and S1b, S8, S9 and V3 have captions (none in the first build).
+3. **Sound.** No paper-slide on camera moves (§14 says no sound on camera moves; the §8 S1 and V1 cells listed one). Ctrl+K and the five typed letters use two single keystrokes cut from `keyboard.mp3` (`key-a`, `key-b`), one per real key event, instead of switch-light plus a trimmed keyboard bed. Levels are the §14 levels scaled by 7/6 so the loudest cue sits at the 0.35 cap. Since the fix round the versions with sound get one fixed gain after the render (`scripts/loudness.sh`) to about -21 LUFS with true peak at most -1.5 dBTP (the first build was -26.9 / -28.0 LUFS); the pencil cue is trimmed to its first stroke (`pencil-write-trim.mp3`, 0.4 s). Every cue is placed from the recorded event frame; every peak lands within 0.48 frame of its event (45 cues), with the output offset measured at 1.28 frames.
 4. **Ring** per the lead's decision 2 instead of §12's 45-frame idle fade.
 5. **Helpers.** PageCam and ClipCard are copied and adapted (`src/lib/`, origin noted); FlashCut is not copied because the dip is a plain opacity layer; the skill's helpers module is not needed.
 6. **Capture intermediates** are PNG per frame, encoded per take to x264 crf 12, `-g 15 -bf 0`, then deleted.
-7. **Vertical**: V1b added (60 frames). V3 presses retimed so every state holds 30 frames or more: taps at t20, 40, 60 (were 20, 44, 68), long-press at t94 (was 100), range end t140, Undo t174 (was 180). V6: Map at t36 (was 42), push to full-bleed t40-58 (was t46-66), so the map is camera-still for 35 frames before Map-off. 875 frames (29.17 s).
-8. **Minimum text size**: measured css sizes (getComputedStyle on the capture build): streak label 15, tip bubble 13, verse translation 17, inspector body 16, settings segment labels 15. `PROG_WIDE` is K(2.15,150,110) (was 2.0 in blocking, 2.3 in §8) so "Current streak" is 32.3 px; the S7 hold is K(2.14,180,66) (was 2.11, 31.7 px) so the segment labels are 32.1 px. The verse translation is 28.9 px at the verse-list framing (s 1.7) and 39.1 px in the pushed hold (s 2.3, t122-166), which is the hold the text relies on. `check.ts` asserts every listed text at 32 px or more through its hold.
+7. **Vertical**: V1b added. *Correction (fix round):* the first build said the V3 retime made every state hold 30 frames or more. That was computed from press frames, not measured, and it was wrong: taps 20 frames apart held about 20 frames on screen, and the Mistakes list in V6 and V7 held 13 and 26 frames. The holds are now measured on the clips (see "Fix round" below), and every key state in both films holds at least 30 frames.
+8. **Minimum text size**: measured css sizes (getComputedStyle on the capture build): streak label 15, tip bubble 13, verse translation 17, inspector body 16, settings segment labels 15. `PROG_WIDE` is K(2.15,150,110) (was 2.0 in blocking, 2.3 in §8) so "Current streak" is 32.3 px; the S7 hold is K(2.14,180,66) (was 2.11, 31.7 px) so the segment labels are 32.1 px. The verse translation is 28.9 px at the verse-list framing (s 1.7) and 36.5 px in the pushed hold (s 2.15, t106-150; was s 2.3, which cut 3:2's English after "the"), which is the hold the text relies on. `check.ts` asserts every listed text at 32 px or more through its hold.
 9. **Fonts**: the font `delayRender` is taken in the root component, not at module load (a module-load handle was dropped by Remotion's own init and its timer killed the first full render after 118 s).
+
+### Fix round (REVIEW.md)
+
+The independent review failed the first build on the 1 s hold rule. Changes:
+
+- **Holds are measured, not planned.** `scripts/take-diff.py` counts, per take frame, the pixels of the real clip (1/8 scale) that moved by more than 10. The pointer is not in the clips, so this is the app's own picture. `check.ts` now times every key state from the first frame of the change that shows it to the first frame of the next change (at least 150 moved pixels; hovers, the session timer and carets stay below that), or to the cut, and fails under 30 frames. The plan-based list is gone. `scripts/measure-holds.py` repeats the timing on the rendered mp4s, on camera-still frames, with the ring and captions masked.
+- **Retimes and re-shoots** (all takes re-shot):
+  - Taps ×1, ×2, ×3 are 40 frames apart in both films (S3 t48, 88, 128; V3 t20, 60, 100).
+  - The Mistakes list holds 48 to 52 frames in V6 and V7, and 34 frames in S9 (Map moved to t46).
+  - S2's Start is at t66 and V2's at t62; S5's Enter is at t94; S7 is retimed so Tajweed, Dark and IndoPak each hold 33 frames.
+  - The S6 ayah inspector slides in over 22 frames, so Meaning of verse is at t150, and the inspector is then still for 33 frames.
+  - The check also asserts that each state stays on screen for at least 24 frames after its own entrance animation has ended.
+  - The vertical is 960 frames (32.0 s). The main film is 1924 frames (64.1 s). Shot lengths against the first build: S1 145→130, S1b 94→124, S2 105→87, S3 290→312, S4 102→86, S5 150→166, S6 220→208, S7 220→222, S8 125→148, S9 75→112, S10 145→180, S11 70→85, S12 64.
+- **Blank flashes.** The app's route entrance is a 0.24 ms Web Animation. On the frozen timeline it was captured at its first keyframe (opacity 0), giving one chrome-only frame on each route change. `stepper.cjs` now finishes any one-shot animation shorter than a frame before each screenshot. `scripts/scan-blank.py` finds no flash in any of the four renders.
+- **S11** no longer has the phone touch: the popover was unreadable, and the shot is now 85 frames. The title starts after the S11 fade has ended (`TITLE_IN` 12), so it is a clean dip.
+- **S10 payoff.** The Recurring list holds camera-still (t51 to 82). The camera then settles on the target word's framing (s 2.5, word centred) at t104, before the jump at t108, so the app's 1.6 s focus pulse plays on a still frame.
+- **S6.** The meaning hold is at s 2.15, so "…the Ever-Living, the Self-Sustaining." is fully in frame.
+- **New captions,** in the same style and checked against the live UI boxes:
+  - S1b: "Today: nothing yet."
+  - S8: "Today: logged."
+  - S9: "Every page, at a glance."
+  - V3: "Tap the word you missed." and "Long-press to mark a range."
+- **Sound.** The pencil is trimmed. One fixed gain after the render brings it to about −21 LUFS.
+- **Not changed (review P3):**
+  - The streak framing (`PROG_WIDE`) still crops the March columns. Showing them would need s ≤ 1.9, and "Current streak" would then fall below the 32 px minimum. The heatmap fill itself is shown in `PROG_TIP`.
+  - The other P3 items are unchanged:
+    - the half-cut "Start recitation" pill in S5;
+    - the Arabic cut at the left edge in the S6 inspector hold;
+    - the Recurring chip's top rows, which are the app's data;
+    - the timer jump after S4.
 
 ### Checks run on the final takes and renders
 

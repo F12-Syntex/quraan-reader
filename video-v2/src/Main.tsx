@@ -8,7 +8,7 @@ import { ClipCard } from './lib/ClipCard';
 import { PageCam } from './lib/PageCam';
 import { Ring } from './lib/Ring';
 import { SFX } from './sfx';
-import { isDark, ringAt, TAKES } from './takes';
+import { isDark, ringAt } from './takes';
 import { DARK, EASE_SOFT, LIGHT, mix } from './theme';
 import { Title } from './Title';
 import { CAPTIONS, DIP_HALF, S11_DESK, S11_PHONE, SHOT_LIST, SHOTS, TOTAL, type Shot, type TakeId } from './timeline';
@@ -32,9 +32,7 @@ export const Both: React.FC<{ startT: number }> = ({ startT }) => {
   const out = interpolate(t, [dur, dur + S11_FADE_OUT], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   const deskIn = interpolate(t, [5, 30], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: EASE_SOFT });
   const phoneIn = interpolate(t, [12, 40], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: EASE_SOFT });
-  const ps = S11_PHONE.w / TAKES.P4.w;
   const rise = 40 * (1 - phoneIn);
-  const st = ringAt('P4', t);
   return (
     <AbsoluteFill style={{ background: LIGHT.canvas, opacity: out }}>
       <ClipCard
@@ -45,7 +43,6 @@ export const Both: React.FC<{ startT: number }> = ({ startT }) => {
         src="clips/P4.mp4" trimBefore={startT} width={S11_PHONE.w} height={S11_PHONE.h} radius={S11_PHONE.r}
         style={{ position: 'absolute', left: S11_PHONE.x, top: S11_PHONE.y + rise, opacity: phoneIn }}
       />
-      <Ring st={st} dark={false} fade={phoneIn} toScreen={(x, y) => [S11_PHONE.x + x * ps, S11_PHONE.y + rise + y * ps]} />
     </AbsoluteFill>
   );
 };

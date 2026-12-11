@@ -1,6 +1,6 @@
 # Hifz Reader film v2
 
-A 60 s promo (1920x1080) and a 29 s vertical cut (1080x1920) made only from frame-stepped captures of the real app, driven by real mouse, touch, keyboard and wheel input. The plan is `DESIGN.md`; §17 there records what was built and how it differs from the plan.
+A 64 s promo (1920x1080) and a 32 s vertical cut (1080x1920) made only from frame-stepped captures of the real app, driven by real mouse, touch, keyboard and wheel input. The plan is `DESIGN.md`; §17 there records what was built and how it differs from the plan.
 
 The capture clips are not in git (about 1 GB at 4K). Regenerate them as below.
 
@@ -26,6 +26,8 @@ node capture/takes.mts P          # P0..P4 (390x844 @3, touch)
 # encoded to clips/<take>.mp4 (x264 crf 12, -g 15 -bf 0, bt709) as soon as it ends and its PNGs deleted.
 # 4. Copy clips into public/clips and tracks into src/takes/.
 node scripts/link-clips.mjs       # add --proxy to use the proxies
+# 5. Measure what each clip really shows, frame by frame (feeds the hold check).
+python3 scripts/take-diff.py      # -> src/takeDiff.json (committed; re-run after any re-shoot)
 ```
 
 Each take script asserts the states it expects (exit code 2 if one fails) and records `track.json`: pointer, every input event, and the protected boxes of the UI per frame.
@@ -34,12 +36,20 @@ Each take script asserts the states it expects (exit code 2 if one fails) and re
 
 ```sh
 npm ci
-npm run check        # camera limits, presses on plan and in frame, captions vs. live UI boxes, holds, ring, SFX timing
+npm run check        # camera limits, presses on plan and in frame, captions vs. live UI boxes, ring, SFX timing,
+                     # and key-state holds >= 30 f measured on the clips (src/takeDiff.json), not on the plan
 npm run typecheck
 npm run studio       # preview
 npm run render       # out/hifz-reader-v2{,-silent}.mp4 and out/hifz-reader-v2-vertical{,-silent}.mp4
 node scripts/stills.mjs HifzV2 out/qa 60,500,900 1   # stills for review
+# QA on the rendered files (run npm run check first: it writes .cache/holds.json and .cache/film-*.json)
+python3 scripts/measure-holds.py out/hifz-reader-v2.mp4 m            # every key state >= 30 f in the mp4
+python3 scripts/measure-holds.py out/hifz-reader-v2-vertical.mp4 v
+python3 scripts/scan-blank.py out/hifz-reader-v2.mp4                 # one- or two-frame blank flashes
+python3 scripts/scan-blank.py out/hifz-reader-v2-vertical.mp4 108 192
 ```
+
+The versions with sound get one fixed gain after the render (`scripts/loudness.sh`, about -21 LUFS, true peak at most -1.5 dBTP).
 
 `src/timeline.ts` is the single source of truth (shots, presses, camera keys, captions). `src/workbench.ts` is the video-shotcraft workbench manifest.
 

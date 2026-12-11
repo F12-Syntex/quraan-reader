@@ -1,5 +1,5 @@
 // Copies the encoded takes into public/clips/ and their tracks into src/takes/ (hashes dropped).
-//   node scripts/link-clips.mjs [--proxy]
+//   node scripts/link-clips.mjs [--proxy] [C1 P3 ...]   (default: all takes)
 // Remotion's static server does not follow symlinks, so the clips are copied.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -10,7 +10,8 @@ const pub = path.join(here, '..', 'public', 'clips');
 const src = path.join(here, '..', 'src', 'takes');
 fs.mkdirSync(pub, { recursive: true });
 fs.mkdirSync(src, { recursive: true });
-const takes = ['C0', 'C1', 'C2', 'C3', 'C4', 'S1', 'W1', 'P0', 'P1', 'P2', 'P3', 'P4'];
+const only = process.argv.slice(2).filter((a) => !a.startsWith('--'));
+const takes = only.length ? only : ['C0', 'C1', 'C2', 'C3', 'C4', 'S1', 'W1', 'P0', 'P1', 'P2', 'P3', 'P4'];
 for (const t of takes) {
   const clip = path.join(ROOT, 'clips', t + '.mp4');
   const track = path.join(ROOT, 'tracks', t + '.json');

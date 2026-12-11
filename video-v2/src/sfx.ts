@@ -20,7 +20,8 @@ export const FILES: Record<Exclude<SfxName, 'keyboard'> | 'key-a' | 'key-b', Fil
   'switch-click-quick': { src: 'switch-click-quick.mp3', lag: 0.44, volume: 0.35, dur: 32 },
   'paper-move-quick': { src: 'paper-move-quick.mp3', lag: 12.67, volume: 0.26, dur: 28 },
   'paper-page-turn': { src: 'paper-page-turn.mp3', lag: 4.33, volume: 0.32, dur: 15 },
-  'pencil-write-short-gain': { src: 'pencil-write-short-gain.mp3', lag: 0.2, volume: 0.29, dur: 29 },
+  // trimmed to its first stroke (0.4 s, 0.14 s fade; REVIEW P3-10): one sound per tap, not a scribble
+  'pencil-write-short-gain': { src: 'pencil-write-trim.mp3', lag: 0.2, volume: 0.29, dur: 13 },
   'key-a': { src: 'key-a.mp3', lag: 0.33, volume: 0.25, dur: 4 },
   'key-b': { src: 'key-b.mp3', lag: 0.31, volume: 0.23, dur: 4 },
 };

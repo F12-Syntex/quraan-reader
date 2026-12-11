@@ -3,7 +3,7 @@
 // keys the camera is completely still. `fit` and word keys are resolved from the take's recorded boxes.
 import { TAKES, type Box } from './takes';
 import {
-  CAM_KEYS, SHOTS, SHOT_LIST, VCAM_KEYS, VSHOTS, VSHOT_LIST, V_BLEED_S, V_FRAMED,
+  CAM_KEYS, SHOTS, SHOT_LIST, VCAM_KEYS, VSHOTS, VSHOT_LIST, V_BLEED_S, V_FRAMED, V_WINDOW,
   type K, type ShotId, type TakeId, type VShotId,
 } from './timeline';
 import { EASE_SOFT } from './theme';
@@ -49,12 +49,16 @@ export const fitK = (take: TakeId, box: Box, pad: number, maxS: number): K => {
   return clampK({ s, x0: cx - OUT_W / 2 / s, y0: cy - OUT_H / 2 / s }, take);
 };
 
-/** DESIGN §8 note 2: after the S10 jump, s 2.4, x0 112, y0 = clamp(wordCentreY - 225, 0, 270). */
+/** S10 jump target (REVIEW P2-5): s 2.5 with the target word at the frame centre horizontally and
+ *  just above centre; y0 = word centre - 205 puts the top edge in the gap between two mushaf lines
+ *  (line pitch 37.3 css) and keeps the bottom of the page in frame. */
+export const WORD_S = 2.5;
 const wordK = (take: TakeId): K => {
   const fb = (TAKES[take].fitBoxes ?? {}) as Record<string, unknown>;
   const f = fb.focus as Box | null;
+  const cx = f ? f[0] + f[2] / 2 : 640;
   const cy = f ? f[1] + f[3] / 2 : 400;
-  return clampK({ s: 2.4, x0: 112, y0: Math.max(0, Math.min(270, cy - 225)) }, take);
+  return clampK({ s: WORD_S, x0: cx - OUT_W / 2 / WORD_S, y0: cy - 205 }, take);
 };
 
 type FilmKey = { f: number; k: K };
@@ -117,10 +121,12 @@ export const activeAt = (F: number): Active | null => {
 // ---------------------------------------------------------------------------------------------
 
 export type VCam = { s: number; x: number; y: number; w: number; h: number; r: number; y0: number; shadow: number };
-const vFrom = (mode: 'framed' | 'bleed', y0 = 0): VCam =>
+const vFrom = (mode: 'framed' | 'bleed' | 'window', y0 = 0): VCam =>
   mode === 'framed'
     ? { s: V_FRAMED.s, x: V_FRAMED.x, y: V_FRAMED.y, w: V_FRAMED.w, h: V_FRAMED.h, r: V_FRAMED.r, y0: 0, shadow: 1 }
-    : { s: V_BLEED_S, x: 0, y: 0, w: 1080, h: 1920, r: 0, y0, shadow: 0 };
+    : mode === 'window'
+      ? { s: V_WINDOW.s, x: V_WINDOW.x, y: V_WINDOW.y, w: V_WINDOW.w, h: V_WINDOW.h, r: V_WINDOW.r, y0, shadow: 1 }
+      : { s: V_BLEED_S, x: 0, y: 0, w: 1080, h: 1920, r: 0, y0, shadow: 0 };
 
 const vKeysByTake = new Map<TakeId, { f: number; c: VCam }[]>();
 for (const key of VCAM_KEYS) {

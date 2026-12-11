@@ -113,6 +113,10 @@ function endTake(rig, extra = {}) {
 async function frame(rig, n = 1) {
   for (let i = 0; i < n; i++) {
     await quiesce(rig);
+    // A one-shot animation shorter than one frame (the app's route-entrance fade runs 0.24 ms) cannot be
+    // seen at 30 fps, but with the timeline frozen a new one would be captured at its first keyframe
+    // (opacity 0), giving a one-frame blank screen. Finish those before the picture.
+    await rig.page.evaluate((dt) => { for (const a of document.getAnimations()) { try { const c = a.effect && a.effect.getComputedTiming(); if (c && c.endTime !== Infinity && c.endTime < dt && (Number(a.currentTime) || 0) < c.endTime) a.finish(); } catch {} } }, DT);
     // Optional per-frame probe (live protected boxes, theme), recorded next to the pointer track.
     if (rig.onFrame) rig.perFrame.push(await rig.onFrame(rig));
     if (rig.noShots) {

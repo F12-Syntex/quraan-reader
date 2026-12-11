@@ -1,15 +1,4 @@
 {
- "56:Tap the word\\nyou missed.": [
-  344.6,
-  320.3
- ],
- "56:Same marks.\\nEvery script.": [
-  345.3,
-  333.9
- ],
- "56:imran": [
-  150.3
- ],
  "56:The Madani mushaf,\\nline for line.": [
   539.6,
   307.3
@@ -18,31 +7,43 @@
   228.3,
   478.2
  ],
- "56:Long-press to\\nmark a range.": [
-  370.9,
-  363.9
+ "56:Today:\\nlogged.": [
+  180.6,
+  201.0
+ ],
+ "56:Today:\\nnothing yet.": [
+  180.6,
+  315.6
  ],
  "56:Phone or desktop. Same reader.": [
   844.5
  ],
- "56:Next time,\\nthe page remembers.": [
-  271.0,
-  565.9
+ "56:Tap the word\\nyou missed.": [
+  344.6,
+  320.3
+ ],
+ "56:Long-press to\\nmark a range.": [
+  370.9,
+  363.9
  ],
  "56:Verse by verse,\\nwith meanings.": [
   411.6,
   404.3
  ],
- "52:Tap the word\\nyou missed.": [
-  320.1,
-  297.8
+ "56:Same marks.\\nEvery script.": [
+  345.3,
+  333.9
  ],
- "52:Same marks.\\nEvery script.": [
-  320.8,
-  310.5
+ "56:Every page,\\nat a glance.": [
+  316.3,
+  304.6
  ],
- "52:imran": [
-  139.5
+ "56:Next time,\\nthe page remembers.": [
+  271.0,
+  565.9
+ ],
+ "56:imran": [
+  150.3
  ],
  "52:The Madani mushaf,\\nline for line.": [
   501.4,
@@ -52,19 +53,42 @@
   212.6,
   444.0
  ],
+ "52:Today:\\nlogged.": [
+  167.9,
+  186.3
+ ],
+ "52:Today:\\nnothing yet.": [
+  167.9,
+  293.1
+ ],
+ "52:Phone or desktop. Same reader.": [
+  783.9
+ ],
+ "52:Tap the word\\nyou missed.": [
+  320.1,
+  297.8
+ ],
  "52:Long-press to\\nmark a range.": [
   344.5,
   338.5
  ],
- "52:Phone or desktop. Same reader.": [
-  783.9
+ "52:Verse by verse,\\nwith meanings.": [
+  382.3,
+  375.9
+ ],
+ "52:Same marks.\\nEvery script.": [
+  320.8,
+  310.5
+ ],
+ "52:Every page,\\nat a glance.": [
+  293.8,
+  283.1
  ],
  "52:Next time,\\nthe page remembers.": [
   251.4,
   525.8
  ],
- "52:Verse by verse,\\nwith meanings.": [
-  382.3,
-  375.9
+ "52:imran": [
+  139.5
  ]
 }

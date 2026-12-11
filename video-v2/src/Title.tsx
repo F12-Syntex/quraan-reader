@@ -2,12 +2,13 @@
 import React from 'react';
 import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame } from 'remotion';
 import { EASE_SOFT, LIGHT, SANS, SHADOW } from './theme';
+import { TITLE_IN } from './timeline';
 
 export const TITLE = { name: 'Hifz Reader', description: 'A calm Quran reader for memorisation.' }; // public/manifest.webmanifest
 
 export const Title: React.FC<{ layout: 'wide' | 'tall' }> = ({ layout }) => {
   const t = useCurrentFrame();
-  const k = interpolate(t, [8, 28], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: EASE_SOFT });
+  const k = interpolate(t, [TITLE_IN, TITLE_IN + 20], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: EASE_SOFT });
   const tall = layout === 'tall';
   return (
     <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center', flexDirection: 'column', opacity: k, transform: `translateY(${12 * (1 - k)}px)` }}>
