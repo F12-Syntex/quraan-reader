@@ -136,7 +136,7 @@ export type CamKey = { shot: ShotId; t: number; k: K | { fit: string[]; pad: num
 export const C_FIT: K = { s: 1.5, x0: 0, y0: 0 };
 export const S_FIT: K = { s: 1920 / 1100, x0: 0, y0: 0 };
 /** One framing for both Progress visits, so only the streak and today's cell change. */
-export const PROG_WIDE: K = { s: 2.0, x0: 160, y0: 110 };
+export const PROG_WIDE: K = { s: 2.15, x0: 150, y0: 110 }; // streak label 15 css -> 32.3 px (min text)
 export const PROG_TIP: K = { s: 2.5, x0: 480, y0: 280 };
 
 export const CAM_KEYS: CamKey[] = [
@@ -166,8 +166,8 @@ export const CAM_KEYS: CamKey[] = [
   { shot: 's6', t: 194, k: { s: 2.1, x0: 365, y0: 60 } },
   { shot: 's7', t: 0, k: S_FIT },
   { shot: 's7', t: 22, k: S_FIT },
-  { shot: 's7', t: 52, k: { s: 2.11, x0: 180, y0: 66 } },
-  { shot: 's7', t: 180, k: { s: 2.11, x0: 180, y0: 66 } },
+  { shot: 's7', t: 52, k: { s: 2.14, x0: 180, y0: 66 } },
+  { shot: 's7', t: 180, k: { s: 2.14, x0: 180, y0: 66 } },
   { shot: 's7', t: 200, k: { s: 1.85, x0: 40, y0: 36 } },
   { shot: 's8', t: 0, k: C_FIT },
   { shot: 's8', t: 20, k: C_FIT },

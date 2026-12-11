@@ -182,6 +182,30 @@ for (const [name, a, b] of HOLDS) {
   info.push(`hold ${n.toString().padStart(3)} f  ${name}`);
 }
 
+// 5b. minimum text size (DESIGN §8 note 3, §16): css px x camera scale >= 32 through each hold that
+// depends on that text. css sizes: measured with getComputedStyle on the capture build (marked m) or
+// from DESIGN §8 (marked d).
+const MIN_TEXT: [string, keyof typeof SHOTS, number, number, number][] = [
+  ['S1b streak label "Current streak" (15 m)', 'before', 10, 42, 15],
+  ['S1b tip bubble (13 m)', 'before', 62, 94, 13],
+  ['S2 sheet body (17 d)', 's2', 54, 84, 17],
+  ['S3 status capsule (15 d)', 's3', 24, 290, 15],
+  ['S4 summary rows (15 d)', 's4', 58, 88, 15],
+  ['S5 palette input (17 d)', 's5', 14, 84, 17],
+  ['S6 translation (17 m), pushed hold', 's6', 122, 166, 17],
+  ['S6 inspector body (16 m)', 's6', 194, 220, 16],
+  ['S7 segment labels (15 m)', 's7', 52, 180, 15],
+  ['S8 streak label (15 m)', 's8', 42, 72, 15],
+  ['S8 tip bubble (13 m)', 's8', 92, 125, 13],
+  ['S10 row titles (17 d)', 's10', 40, 84, 17],
+];
+for (const [name, id, t0, t1, css] of MIN_TEXT) {
+  let min = Infinity;
+  for (let t = t0; t < t1; t++) { const F = SHOTS[id].from + t; const a = activeAt(F); if (!a || a.take === 'W1') continue; min = Math.min(min, camAt(a.take, F).s * css); }
+  if (min < 32) fail(`min text: ${name} is ${min.toFixed(1)} px (< 32)`);
+  info.push(`text ${min.toFixed(1).padStart(5)} px  ${name}`);
+}
+
 // 6. ring never rests --------------------------------------------------------------------------
 for (const take of Object.keys(TAKES) as TakeId[]) {
   const st = ringStates(take);

@@ -332,6 +332,8 @@ Recorded deviations from the skill's defaults, all on purpose:
 
 ## 16. Acceptance
 
+(As built: footage runs to frame 1740 and the timeline moved; §17 lists the current frames and the checks that were run.)
+
 Render stills at film frames 60, 140, 228, 365, 440, 475, 540, 625, 740, 815, 900, 990, 1055, 1150, 1210, 1275, 1380, 1465, 1540, 1610, 1690, 1780 and look at every one. Then run the skill's final review (`references/final-review.md`).
 
 The film passes only if all of these hold:
@@ -386,7 +388,7 @@ Vertical: 875 frames
 | V7 Jump | 720-815 | 95 | P3 @165 | "Tap one. Jump to the word." t58-95 | switch-click-quick 728, paper-page-turn 754 |
 | V8 Title | 815-875 | 60 | none | none | none |
 
-Camera keys are in `CAM_KEYS` / `VCAM_KEYS` (`src/timeline.ts`); S1b and S8 use the same two framings (`PROG_WIDE` K(2.0,160,110) for the streak tile and heatmap, `PROG_TIP` K(2.5,480,280) for today's cell and its tip).
+Camera keys are in `CAM_KEYS` / `VCAM_KEYS` (`src/timeline.ts`); S1b and S8 use the same two framings (`PROG_WIDE` K(2.15,150,110) for the streak tile and heatmap, `PROG_TIP` K(2.5,480,280) for today's cell and its tip).
 
 ### Takes
 
@@ -412,11 +414,14 @@ Each take is recorded by `capture/takes.mts` on `capture/stepper.cjs` (frame-ste
 5. **Helpers.** PageCam and ClipCard are copied and adapted (`src/lib/`, origin noted); FlashCut is not copied because the dip is a plain opacity layer; the skill's helpers module is not needed.
 6. **Capture intermediates** are PNG per frame, encoded per take to x264 crf 12, `-g 15 -bf 0`, then deleted.
 7. **Vertical**: V1b added (60 frames). V3 presses retimed so every state holds 30 frames or more: taps at t20, 40, 60 (were 20, 44, 68), long-press at t94 (was 100), range end t140, Undo t174 (was 180). V6: Map at t36 (was 42), push to full-bleed t40-58 (was t46-66), so the map is camera-still for 35 frames before Map-off. 875 frames (29.17 s).
-8. **Fonts**: the font `delayRender` is taken in the root component, not at module load (a module-load handle was dropped by Remotion's own init and its timer killed the first full render after 118 s).
+8. **Minimum text size**: measured css sizes (getComputedStyle on the capture build): streak label 15, tip bubble 13, verse translation 17, inspector body 16, settings segment labels 15. `PROG_WIDE` is K(2.15,150,110) (was 2.0 in blocking, 2.3 in §8) so "Current streak" is 32.3 px; the S7 hold is K(2.14,180,66) (was 2.11, 31.7 px) so the segment labels are 32.1 px. The verse translation is 28.9 px at the verse-list framing (s 1.7) and 39.1 px in the pushed hold (s 2.3, t122-166), which is the hold the text relies on. `check.ts` asserts every listed text at 32 px or more through its hold.
+9. **Fonts**: the font `delayRender` is taken in the root component, not at module load (a module-load handle was dropped by Remotion's own init and its timer killed the first full render after 118 s).
 
 ### Checks run on the final takes and renders
 
-- `npm run check`: camera limits (1676 frames), 38 presses on their planned frames and at least 24 px inside the frame, 605 caption frames against live UI boxes (zero hits), 36 key-state holds all at least 30 frames (main and vertical), ring never visible more than 10 frames after a press or move, 45 SFX cues on their events and at most 0.35.
+- `npm run check`: camera limits (1676 frames), 38 presses on their planned frames and at least 24 px inside the frame, 605 caption frames against live UI boxes (zero hits), 36 key-state holds all at least 30 frames (main and vertical), 12 minimum-text holds at 32 px or more, ring never visible more than 10 frames after a press or move, 45 SFX cues on their events and at most 0.35.
 - Every take script's state expectations pass (states are read after stepping 12 frames on the app's clock).
 - Rendered picture against takes: film frames F390-395 compared with C1 frames at offsets -1, 0, +1; offset 0 matches (no trim off-by-one).
+- Today's heatmap cell at 1:1 in the tip holds (F225 before, F1440 after): empty before, filled (level 1) after, beside the app's tip bubble, not under it or the ring.
+- Not run here: the skill's independent final review (`references/final-review.md` needs a clean-context reviewer agent) and workbench `npm run parity` (needs the skill's workbench installed and opened, whose dev server uses port 5198). `src/workbench.ts` is typechecked only.
 - All four mp4s: H.264 yuv420p, bt709 primaries, transfer and matrix; 1805 and 875 frames at 30 fps.
