@@ -171,3 +171,246 @@ The focus outline on the target word (3:7 تأويله) plays from m1616 to m163
 - [F-S1] to [F-S3]: Gallery card fidelity (crane-rise-reveal, cursor-flyover, cursor-performance). No Gallery reference clips or `library.json` were supplied to the reviewer.
 - Workbench parity (`npm run parity`, not run).
 - The cause of the P2-1 blank frames.
+
+---
+
+## Round 2
+
+Reviewer: a second clean-context agent, read-only. I used the same method and took every number from the rendered files, not from DESIGN.md §17.
+
+**Renders reviewed (out/, 2026-12-11 10:52 to 11:08):**
+- `hifz-reader-v2.mp4`: 1924 frames, 1920x1080, 30 fps, AAC 48 kHz.
+- `hifz-reader-v2-silent.mp4`: video only.
+- `hifz-reader-v2-vertical.mp4`: 960 frames, 1080x1920, 30 fps, AAC 48 kHz.
+- `hifz-reader-v2-vertical-silent.mp4`: video only.
+
+All four are H.264 yuv420p and tagged bt709. Frame numbers are 0-based (`m` = 16:9 film, `v` = 9:16 film).
+
+**Evidence gathered:**
+- Contact sheets of every 6th frame of both films.
+- Every frame of both films decoded at 1/4 scale, with per-frame luma, spread and frame-difference. I segmented both films into still and moving runs.
+- A 3-frame spike test for flash frames, and a low-spread test for blank frames.
+- ±3 frames at every cut and at every route change.
+- 1:1 crops of the Arabic (S3, S6, S7 IndoPak dark, S10, V7), of the captions and of the title.
+- Caption opacity measured on the frames.
+- framemd5 of every decoded frame, sound against silent.
+- ebur128, astats and volumedetect.
+- A 2 ms energy envelope with burst detection, checked against all 30 + 15 SFX events derived from `timeline.ts`.
+- `git diff e7c1e22..HEAD` of the composition sources and `capture/stepper.cjs`.
+
+### Verdict: **PASS WITH NITS**
+
+- No P1.
+- All eight hard rules (a) to (h) pass on the rendered files.
+- Every round-1 P1 and P2 is fixed, with one exception: the vertical part of P2-2 is only partly fixed, and that is listed below as the one remaining P2.
+- The re-shoot added no new rule breach.
+
+**How I counted holds.** The verdict uses round 1's rule: a hold runs from the first frame of a state to the next state change or the cut, so a camera move during a hold does not end it.
+
+On a stricter reading, where a camera move also ends the hold, seven states have fewer than 30 frames of still camera:
+
+| State | Still camera | Frames |
+|---|---|---|
+| IndoPak | m1317 to m1335 | 19 |
+| S10 list after Map off | m1631 to m1645 | 15 |
+| S7 Settings | m1161 to m1183 | 23 |
+| S2 Start sheet | m294 to m320 | about 27 |
+| S4 summary | m698 to m725 | 28 |
+| V2 sheet | v192 to v219 | 28 |
+| V7 Mistakes list (a round-1 P1 row) | v778 to v794, then a move, then v813 to v828 | 17 + 16 |
+
+If that stricter reading is the one meant, these become P2 items. The fix would be to move the camera before the press, or to hold the camera still for at least 30 frames after the state appears. The lead should decide which reading applies.
+
+### Round-1 findings: status
+
+#### P1-1: 1 s holds. **Fixed.**
+
+I measured each hold from the first frame of the state to the next state change, or to the cut. Camera moves are not counted as a change here; see "How I counted holds" above.
+
+| Film | State | Frames | Hold |
+|---|---|---|---|
+| 16:9 | Marked | m392 → m432 | 40 |
+| 16:9 | ×2 | → m472 | 40 |
+| 16:9 | ×3 | → m527 | 55 |
+| 16:9 | anchor | → m568 | 41 |
+| 16:9 | Marked 4 words | → m622 | 54 |
+| 16:9 | after Undo | → m654 (dip) | 32 |
+| 9:16 | Marked | v264 → v304 | 40 |
+| 9:16 | ×2 | → v344 | 40 |
+| 9:16 | ×3 | → v395 | 51 |
+| 9:16 | anchor | → v440 | 45 |
+| 9:16 | 4 words | → v474 | 34 |
+| 9:16 | after Undo | → v507 | 33 |
+| 9:16 | Mistakes list (V6) | v681 → v729 | 48 |
+| 9:16 | Mistakes list (V7) | v777 → v829 | 52 |
+| 16:9 | Mistakes list (S9) | m1498 → m1530 | 32 (§17 says 34; it is still at least 30) |
+
+S11 no longer has the phone touch: there is no ring and no audio burst in m1775 to m1860.
+
+Every other state listed in timeline.ts also holds at least 30 frames:
+
+| State | Frames | Hold |
+|---|---|---|
+| Start sheet | m273 → m321 | 48 |
+| Summary | m676 → m726 | 50 |
+| Query "imran" | m799 → m833 | 34 |
+| Page 50 | m833 → m920 | 87 |
+| Verses | → m1019 | 99 |
+| Popover | → m1056 | 37 |
+| Inspector | → m1113 | 57 |
+| Settings | m1136 → m1184 | 48 |
+| Tajweed | → m1217 | 33 |
+| Dark | m1242 → m1275 | 33 |
+| IndoPak | m1300 → m1335 | 35 |
+| Streak 6 | m1352 → about m1408 (estimated; still camera m1372 to m1401 is 30) | about 56 |
+| Tip | about m1408 (estimated) → m1483 (still m1421 to m1475) | about 75 |
+| Map | about m1532 (estimated) → m1610 (still m1551 to m1598) | about 78 |
+| List | → m1646 | 36 |
+| Recurring | → m1706 | 60 |
+| Jump | → m1775 | 69 |
+| V1b | v116 → v155 | 40 at full opacity |
+| V2 sheet | v176 → v220 | 44 |
+| V4 summary | v525 → v573 | 48 |
+| V5 Progress | v603 → v681 | 78 |
+| V6 map | v729 → v777 | 48 |
+| V7 jump | v829 → v897 | 68 |
+| Title (fully opaque) | m1882 → m1923 | 42 |
+| V8 title (fully opaque) | v918 → v959 | 42 |
+
+#### P2-1: one-frame blank screens. **Fixed.**
+
+- Each route change now lands on a fully painted frame: m833, m1352, m1498, m1706, v603, v681 and v829. I checked these at full resolution.
+- The spike scan finds no flash frame in either film.
+- The only low-spread frames are the planned 10-frame dips to the canvas colour, centred on m135, m259, m658, m1118, m1340, m1488, m1780, v110, v160, v511 and v591.
+- The fix in `stepper.cjs` only finishes Web Animations whose end time is less than one frame. This does not change how the real app looks.
+
+#### P2-2: muted clarity. **Fixed in 16:9; partly fixed in 9:16** (see P2-A below).
+
+New captions in the 16:9:
+- S1b "Today: nothing yet." (m186 to m254)
+- S8 "Today: logged." (m1415 to m1483)
+- S9 "Every page, at a glance."
+
+The vertical now has two V3 captions. The longest gap without a caption in the 16:9 is 7.6 s (m609 to m837).
+
+#### P2-3: short captions. **Fixed.**
+
+I measured the frames at full opacity in the mp4 where the background is static:
+
+| Caption | Fully opaque |
+|---|---|
+| S1 | 60 f |
+| S5 | 55 f |
+| S6 | 55 f |
+| S9 | 53 f |
+| S10 | 56 f |
+| S11 | 54 f |
+
+The other captions fade in or out during camera moves, so I took their opaque runs from the still/moving segmentation:
+
+| Caption | Fully opaque, frames | Frames |
+|---|---|---|
+| V1 | v10 to v61 | about 52 |
+| V3a | v255 to v349 | 95 |
+| V3b | v371 to v457 | 87 |
+| V7 | v824 to v884 | 61 |
+| S3a | m367 to m481 | 115 |
+| S7 | m1169 to about m1220 (the fade-out overlaps the scroll) | about 52 |
+| S8 | about m1427 to m1475 (fade-out from m1476 to m1482) | about 49 |
+| S1b | about m198 to m244 | about 46 |
+
+S1b's opaque run is estimated because its fade-in overlaps the move to the tip framing. It matches the planned 46.
+
+All captions:
+- are 6 words or fewer;
+- are Inter SemiBold, sharp at 1:1;
+- sit in the canvas margins, never over a page, and never over the Arabic.
+
+#### P2-4: S6 English cut. **Fixed.**
+
+From m1008 to m1052, both lines of 3:2's English, "…the Ever-Living, the Self-Sustaining.", are in frame.
+
+#### P2-5: S10 payoff. **Fixed.**
+
+- The camera is still from m1697.
+- The jump lands at m1706.
+- The focus outline on تأويله plays on a still frame from about m1707 to m1735.
+- The word sits at the frame centre (x about 915 to 1005).
+
+#### Round-1 P3s
+
+Fixed:
+- **P3-6:** the S11 touch is removed.
+- **P3-7:** the title now follows a clean dip, with the canvas at m1872.
+- **P3-10:** the pencil is a 12-frame burst. Its first transient is at +1 f and is as loud as anything after it.
+- **P3-11:** loudness is now in range (see "Checked and passing" below).
+
+Unchanged, as §17 says. They are still visible but I do not escalate them:
+- **P3-1:** S6 inspector hold, m1080 to m1113: the basmala and 3:2 are cut at the left edge.
+- **P3-2:** `PROG_WIDE` crops the streak tile and the March columns (m141 to m174, m1372 to m1401).
+- **P3-3:** the S5 pill.
+- **P3-4:** the Recurring chip's top rows look identical before and after.
+- **P3-8:** the timer jump.
+
+### New or remaining findings
+
+#### P2-A. The vertical's before/after beat is still unexplained to a muted viewer
+
+**The problem:**
+- V1b (v106 to v165) cuts from the mushaf to a Progress page showing "5 days". It has no caption and no hover tip.
+- Its payoff, V5 "6 days" (v603 to v681), comes 15 s later and also has no caption.
+- V5 and V6 (the Mistakes list and the page map) have no caption either. The gap without a caption runs from v467 to v818 (11.7 s), across Finish, the summary, Progress, Mistakes and Map.
+- The 16:9 fixed exactly this with "Today: nothing yet." and "Today: logged."
+- The vertical is the cut most likely to be watched muted.
+
+**Fix:**
+- Reuse the two 16:9 captions in the top margin over V1b and V5. A caption needs 12 + 45 + 10 = 67 f. V1b is only 50 f, with a dip at each end, so it has to grow by about 20 to 27 f; the caption can also run into the dips.
+- Optionally add "Every page, at a glance." over V6.
+
+This is not a hard-rule breach, so it does not block the PASS. It is the one thing I would still fix.
+
+#### P3, new in the re-shoot
+
+1. **The V4 → V5 dip blinks** (v586 to v596). It dips to the canvas and back to an identical reader frame: v590 and v592 differ by 0.03 mean. Nothing changes across it, so it reads as a blink. Use a straight cut, or cut on the Progress tap.
+2. **The jump ripple crosses the Arabic for about 5 frames** (m1706 to m1711 and v829 to v835).
+   - The row's tap point now lies over the newly painted page. The ring sits on "لَهُمْ" and "عَلَيْهِ" in the 16:9 (top right of the page) and on line 3 in the 9:16.
+   - It is gone within 10 frames of the press (m1713, v836), so the page is not at rest. This is the same allowed press ripple as the S3/V3 taps and the long-press, which sit on words by design. The only difference is that here it lands on text that was not the press target, just as the page arrives.
+   - Fix: fade the ripple on the route change, or end it at the frame the page paints.
+3. **The S10 pre-jump push-in** (m1677 to m1705) zooms the Mistakes list to s 2.5, centred on where the word will appear. For about 1 s the frame shows the surah column and the left half of the rows, with every row's Arabic preview off-frame right.
+   - The clicked row ("×8 3:7 last 4 days ago") is still readable, so this is framing only.
+   - Fix: a cut, or a push that keeps the row's Arabic preview in frame, would read better.
+4. **The focus pulse is faint.** It is a pale grey outline that shows for about 1 s in the 16:9. In the vertical (v829 to about v860), at the phone-in-frame scale, the word is about 70 px wide and the outline is easy to miss.
+5. **The palette shows for only 19 f before typing starts** (Ctrl+K at m759, the first letter at m779). It reads as one gesture, and the resulting state ("imran" → Ali 'Imran) holds 34 f.
+6. **Some camera moves start at full speed with no ease-in** (first-frame mean difference): m740 (12.7), m906 (14.7) and v657 (23.1). Each reads as a small snap.
+
+### Checked and passing (round 2)
+
+- **(a) Real footage.**
+  - The composition sources have not changed since round 1, apart from removing S11's phone ring and timing the title by `TITLE_IN`.
+  - Every frame is an app clip, a caption, the ring, a dip or the end title. The end title uses the app icon and the manifest text.
+  - `page.evaluate` is still used only for seeding, reading and checks.
+- **(b) Arabic.**
+  - 1:1 crops at m400, m1030, m1100, m1175 (Tajweed), m1310 (IndoPak dark), m1707 to m1765 and v832 to v860 are sharp, with no blur or shake.
+  - Captions never cover the ayahs. The only exception is the ripple in new P3-2.
+- **(c) Captions.** See P2-3 above.
+- **(d) Holds.** See P1-1 above.
+- **(e) No flash frames.**
+  - Cuts that continue the same take are seamless: m341, m739, m905, m1595, v241, v656 and v766.
+  - All dips are smooth 5 + 5 frame fades.
+  - The title dips are clean: m1872 and v908.
+- **(f) Sound.**
+  - There are 30 bursts for 30 events in the 16:9 and 15 for 15 in the 9:16. No burst is unexplained and no press is silent.
+  - Switch, key and click peaks are within −0.54 to +0.36 f of their events.
+  - Page-turn peaks are at −0.38 f.
+  - Paper-move peaks are at 0 ± 0.1 f. By design, their tails start 9 f early.
+  - Long-press and pencil onsets are within 1.3 f.
+  - Visible state changes follow 0 to 3 f after the sound.
+  - No music.
+  - Loudness: 16:9 −21.0 LUFS, true peak −3.2 dBFS; 9:16 −21.1 LUFS, true peak −2.2 dBFS. Sample peaks are −3.5 and −2.5 dB. Nothing clips.
+- **(g) Silent versions.** framemd5 of every decoded frame matches: 1924/1924 and 960/960. The silent files have no audio stream.
+- **(h) No personal data.** Only demo seed data appears (14 Mar 2026, Al-Isra / Free recitation). No names, emails or URLs.
+
+### Cannot verify (unchanged)
+
+- Gallery card fidelity: no Gallery reference was supplied.
+- Workbench parity (`npm run parity`).
