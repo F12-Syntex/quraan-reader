@@ -499,3 +499,7 @@ Compared `git show pre-redesign:src/app/globals.css` with HEAD and `git diff --s
 - Gate scripts were run under `flock /tmp/hifz-build.lock` for the build only.
 - Coverage: vertical fit (5.1) is asserted for the glyph scripts at fontScale 1 at 13 viewports; horizontal fit (5.3) at fontScale 0.8, 1, 1.3 and 1.6 for every script and layout, with the inspector open and closed. Vertical fit at larger font scales is not asserted (by design the glyph page then scrolls in its closed card); it is covered by screenshots.
 
+
+## Postscript (after round 4)
+- The round-4 P2 issue (Tab looped inside the non-modal inspector) is fixed in e8e298f. Tab now leaves the inspector for the page, Shift+Tab returns to the opener, and Esc returns focus to the opener from anywhere. `A11Y-inspector-tab-reach-1024/-1440` 2/2 PASS, validate-keyboard 40/40, and validate-hfit with the inspector open 291/291.
+- CEO final gate round 3: **APPROVED** (redesign-screens/FINAL_GATE.md).
