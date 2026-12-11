@@ -1,0 +1,344 @@
+# Hifz Reader film v2: director's plan
+
+Stages 0 to 3 of video-shotcraft (autonomous free creation). This file is the whole brief for the implementer. Nothing here needs a follow-up question; where something could not be measured in advance it says so and says what to do.
+
+The rule that governs every decision below, in the user's words: **"to actually showcase the app, not creating your own content"**.
+
+Contents: 1 brief, 2 what is allowed on screen, 3 design spec, 4 capture method, 5 capture profiles and encoding, 6 camera notation, 7 feature to shot map, 8 storyboard 16:9, 9 proof that the method works, 10 take scripts, 11 vertical cut, 12 pointer ring, 13 captions and the caption check, 14 sound, 15 skill cards used and deviations, 16 acceptance.
+
+---
+
+## 1. Product brief
+
+- **Product**: Hifz Reader, a browser-only Quran reader for people memorising the Quran. A reciter (or their listener) taps the words that went wrong; the app remembers them and shows them on the page next time.
+- **Audience**: huffaz, students and teachers. They know the Madani mushaf by sight and will notice anything wrong with the Arabic.
+- **One idea**: "calm paper, quiet glass" (the app's own design idea). The film is the app, filmed.
+- **Tone**: calm, reverent, premium, Apple-like pacing. No hype, no shake, no glitch.
+- **Formats**: main film 1920x1080, 30 fps, 1800 frames (60.0 s). Vertical cut 1080x1920, 30 fps, 840 frames (28.0 s).
+- **What v1 got wrong** (video/REVIEW.md, verdict FAIL): constructed styleframes stood in for the product, text meant to be read was too small, one shot never came to rest. v2 answers each: real footage only, every readable text has a minimum size in the storyboard, every shot has a rest written into its frame budget.
+
+## 2. What may appear on screen
+
+| Layer | Allowed | Notes |
+|---|---|---|
+| App pixels | Yes, always | Only from the takes in section 10: the real static build, real input. |
+| Camera on those pixels | Yes | Pan, push-in, pull-back, crop. No rotation of Quran text beyond 0 degrees (see 15). |
+| Plain rounded frame around a capture | Yes | Shots S11, V1, V7 only. A rounded rectangle with the app's shadow token. No bezel, notch, buttons or device art. |
+| Captions | Yes, 8 in the main film | At most 6 words, Inter SemiBold, app tokens, never over Quran text or any app panel (checked by script, section 13). |
+| Pointer ring | Yes | A hollow ring that follows the recorded pointer. The only thing ever drawn over a page, and only so the tap can be seen (section 12). |
+| End title | Yes, one | The real app icon file, the manifest name and the manifest description. |
+| Anything else | No | No mock UI, no drawn cards, charts, chips or toggles, no re-set Arabic, no stand-in graphics, no fake device. If the app does not do it on camera, it is not in the film. |
+
+Two things are added in Remotion that are not app pixels: captions and the pointer ring. Nothing else.
+
+## 3. Design spec (from the app's own tokens, DESIGN_SYSTEM.md)
+
+| Token | Light | Dark | Used in the film for |
+|---|---|---|---|
+| canvas | `#f7f3ea` | `#0b0b0c` | Stage colour behind framed captures, dip colour, end title |
+| label | `#1f1b16` | `#ece8df` | Captions, end title name |
+| label-secondary | `#5f584d` | `#a9a498` | End title description |
+| tint | `#2956c0` | `#82a8ff` | Long-press arc on the pointer ring |
+| shadow | `0 1px 2px rgb(48 36 16/.06), 0 8px 24px rgb(48 36 16/.10)` | same umber, alpha x2 | Rounded frames, icon |
+
+- **Type**: the app's stack resolves to Inter on the capture machine (`fc-match system-ui` gives Inter), so captions match the UI in the footage. Bundle `video/public/fonts/Inter-{Regular,SemiBold}.otf` (already in the repo, OFL).
+  - Caption: Inter SemiBold 56/64, letter-spacing -0.012em (the app's large-title tracking), colour label.
+  - End title: name 72/84 SemiBold, description 34/44 Regular in label-secondary.
+- **Radii**: desktop frame 22, phone frame 44 (16:9) and 72 (9:16), icon 44 on a 192 px icon. These follow the app's 26/34 px sheet radii scaled to output.
+- **Motion**: the app's `ease-out-soft` `cubic-bezier(.16,1,.3,1)` for every camera move and caption. Caption in: 12 frames, opacity 0 to 1 and 8 px rise. Out: 10 frames, opacity only. No springs with overshoot on the camera.
+- **Colour pipeline**: sRGB capture (`--force-color-profile=srgb`), clips tagged bt709, Remotion render tagged bt709 (v1 was untagged).
+
+## 4. Capture method (recommendation)
+
+**Recommended and proven: frame-stepped capture of the real app under controlled time.** Code: `video-v2/capture/stepper.cjs` (tested, see section 9).
+
+How it works:
+
+1. The real static build runs in headless Chromium (preinstalled Playwright 1.63, `require('playwright')`; never `playwright install`).
+2. Time does not run by itself. For each film frame the script moves app time on by exactly 1/30 s, then takes one screenshot.
+   - JS time (Date, timers, requestAnimationFrame): Playwright `page.clock`, paused, moved with `runFor`. `clock.install()` alone leaves time running; `pauseAt()` is required.
+   - CSS time (transitions, keyframes, the vaul sheets, the ambient bloom drift): CDP `Animation.setPlaybackRate(0)` freezes it, then each animation's `currentTime` is advanced by hand. Animations still finish and fire their events, so sheets unmount and capsules leave as in real use.
+   - IndexedDB and React commits are on no clock, so `quiesce()` waits in real time until the DOM stops changing before each screenshot.
+3. Input is real: `page.mouse` move/down/up along an eased path (one move per frame, so hover states are real), CDP `Input.dispatchTouchEvent` for the phone, `page.keyboard` for keys, `page.mouse.wheel` for scrolling. No store calls and no `__hifz.actions` on camera.
+4. Each frame is a CDP `Page.captureScreenshot` PNG at the device pixel ratio. `clip.scale` must be passed or CDP returns 1x.
+5. The pointer position and every press are written per frame to `track.json`, so the pointer ring can be drawn later in exact sync.
+
+Why this one:
+
+| Method | Verdict | Reason |
+|---|---|---|
+| Frame-stepped (this) | **Use** | Every frame is a lossless screenshot at 2x to 3x. No dropped or doubled frames. Interactions land on exact film frames, so takes are shot to the storyboard and never retimed. Repeatable. |
+| CDP `Page.startScreencast` | Rejected | Frames arrive at irregular times and must be resampled to 30 fps, which gives judder on the slow ambient drift. JPEG frames. |
+| Playwright `recordVideo` | Rejected | Low-bitrate VP8 at viewport size (1x). Soft text, banding on the paper tone. |
+| `HeadlessExperimental.beginFrame` | Rejected | Not supported through Playwright's launch path; known to hang. |
+
+The three rejected methods were rejected on these known properties, not on a bake-off. Only the recommended method was run.
+
+Cost: about 0.85 s per frame at 3840x2160, 0.5 s at 2880x1620, 0.1 to 0.3 s for the phone. The whole film is about 45 minutes of capture.
+
+## 5. Capture profiles, data and encoding
+
+Build and serve (the build rewrites the repo's `out/`; take the lock):
+
+```
+flock /tmp/hifz-build.lock sh -c 'npm run build && rm -rf /tmp/claude-0/s/281634926804/scratchpad/out-video2 && cp -r out /tmp/claude-0/s/281634926804/scratchpad/out-video2'
+cd /tmp/claude-0/s/281634926804/scratchpad && npx serve@14.2.8 out-video2 -l 4190      # ports 4173-4180 belong to other agents
+```
+
+Stop the server by its process id when done.
+
+| Profile | Viewport (css) | DPR | Frame size | Used for | Output px per css px |
+|---|---|---|---|---|---|
+| **C** desktop | 1280x720 | 3 | 3840x2160 | Everything on desktop except scripts | 1.5 (fit) to 3.0 (native) |
+| **S** scripts | 1100x620 | 3 | 3300x1860 | Shot S7 (so page and inspector both fit at readable size) | 1.745 (fit) to 2.11 |
+| **W** wide | 1440x810 | 2 | 2880x1620 | The desktop window in S11 only (it is shown at 0.875 scale) | 0.875 |
+| **P** phone | 390x844, touch | 3 | 1170x2532 | Phone clip in S11 and the whole vertical cut | 1.015 (S11), 1.867 to 2.769 (vertical) |
+
+Never show a clip above its native scale (3.0 for C, S and P).
+
+**Data**: demo data only. Before the first take on each rig, off camera: open `/progress`, wait for `window.__hifz`, call `window.__hifz.seedDemo()`. It is deterministic (fixed seed) and dated from the fake clock, fixed at **2026-03-14 09:41 UTC**. Nothing personal is ever loaded. Service workers are blocked.
+
+Facts about the seed that the storyboard relies on (verified):
+- Page **282** (start of Al-Isra, surah header and basmala) has no seeded mistakes. It is the clean page for the opening and the core loop.
+- Page **50** (start of Ali 'Imran) has 12 or more seeded marks at mixed intensity. It is the "later read" page.
+- Streak is 5 ending yesterday; after the session recorded in S3/S4 it reads **6 days**, and today's heatmap cell reads "14 Mar · 1 session · 7 min · N mistakes".
+
+**Settings** are injected by `stepper.open()` through localStorage before first load: Uthmani, mushaf layout, light theme, translation on.
+
+**Disk and encoding**: a 3840x2160 PNG frame is about 10 MB (the ambient grain does not compress). Encode each take as soon as it ends, then delete its PNGs. Keep frames and clips in the scratchpad, not in git.
+
+```
+ffmpeg -y -framerate 30 -i %05d.png -c:v libx264 -preset slow -crf 12 -g 15 -bf 0 -pix_fmt yuv420p \
+  -vf "scale=out_color_matrix=bt709:out_range=tv" -color_primaries bt709 -color_trc bt709 -colorspace bt709 -movflags +faststart take.mp4
+```
+
+Measured on a test encode at crf 10: flat colours move by 1 to 2 levels out of 255 (paper 252,250,245 became 251,249,243). That is acceptable. `-g 15 -bf 0` keeps seeking exact for Remotion `OffthreadVideo`. If a colour match ever matters more (the S11 stage colour against a clip edge), sample the stage colour from the encoded clip instead of using the token.
+
+## 6. Camera notation
+
+All camera moves are a 2D transform of a clip. No 3D tilt is used (reason in section 15).
+
+`K(s, x0, y0)`: s is output pixels per css pixel of the take; (x0, y0) is the css point at the top-left of the output frame. The clip is drawn at width `W*s` at `left = -x0*s`, `top = -y0*s`. The visible css area is `1920/s` by `1080/s`.
+
+Hard limits, enforced by a build-time assert: `0 <= x0`, `x0 + 1920/s <= W`, `0 <= y0`, `y0 + 1080/s <= H`, `s <= 3`. The camera never shows anything outside the capture.
+
+`fit(box, pad)` means the largest K that shows `box` plus `pad` css pixels on each side, clamped to the limits. It is used where a box could not be measured ahead; `stepper.boxes()` gives the box at capture time.
+
+Moves interpolate s, x0 and y0 together with one progress value and `ease-out-soft`. Between moves the camera is completely still: the footage itself carries the life (ambient drift, the app's own motion).
+
+Implement with `assets/lib/PageCam` in flat mode (it is exactly this transform) wrapping an `OffthreadVideo`, or `assets/lib/ClipCard` for the framed clips in S11 after changing its square `size` prop to width and height and replacing its dark card styling with the tokens in section 3.
+
+## 7. Feature to shot map
+
+| # | Required feature | Shot | How the app itself shows it |
+|---|---|---|---|
+| 1 | Mushaf page, Madani lines, QPC glyph fonts, glass shell, ambient bloom | S1 | Real page 282 from 3x close-up pulled back to the whole shell; the bloom drifts because app time runs |
+| 2a | Start sheet | S2 | Real click on the session bar chevron; the sheet opens with Al-Isra preselected; real click on Start |
+| 2b | Tap tints, again x2, x3 | S3 | Three real clicks on word 17:5:6; capsule reads Marked, Marked x2, Marked x3 |
+| 2c | Long-press range | S3 | Real 533 ms press on 17:7:2 (hint "Tap the last word"), real click on 17:7:5; capsule "Marked 4 words" (expected from the word keys; the probe marked a 5-word range) |
+| 2d | Undo in the status capsule | S3 | Real click on Undo; the four marks go |
+| 2e | Finish, session summary | S4 | Real click on Finish after a 7 minute time-lapse cut; summary shows Mistakes 3, Duration 7 min |
+| 3 | Past mistakes by intensity on a later read | S5 | The jump lands on page 50 with the seeded marks at three intensities |
+| 4 | Uthmani to Tajweed (dark) to IndoPak, marks stay | S7 | Real clicks in the settings inspector; the same words stay tinted through all three |
+| 5 | Verse view with English, word popover, ayah sheet | S6 | Real click on the layout toggle, real click on a word, real click on "Meaning of verse" |
+| 6 | Heatmap, streaks, 604-page map | S8, S9 | Real click on the Progress tab, hover on today's cell; real click on Mistakes then Map |
+| 7 | Mistakes list with filters, tap to jump | S10 | Real click on the Recurring chip, real click on a row, the reader opens on that word with the focus pulse |
+| 8 | Palette, settings inspector, light/dark | S5, S7 | Real keyboard shortcut and typing; real click on the Aa button; real click on Dark |
+| 9 | Phone 390 and desktop 1440 | S11, all of the vertical cut | Two real captures side by side in plain rounded frames; the phone clip takes a real touch |
+
+## 8. Storyboard, main film 16:9 (1800 frames)
+
+Frame ranges are film frames. `t` is frames from the start of the shot. Takes are shot to these timings, so film frame = take frame + a fixed offset and nothing is retimed. "Min text" is the smallest text the viewer is meant to read, in output pixels (floor: 32).
+
+| Shot | Frames | Take | Real app state and real interaction | Camera | Caption | Min text | SFX (film frame) |
+|---|---|---|---|---|---|---|---|
+| **S1 Mushaf** | 0-150 | C1 | Page 282, idle, Uthmani, light. No input. Bloom drifts. | `K(3.0,320,70)` hold t0-20, pull back t20-115 to `K(1.5,0,0)`, rest t115-150 | "The Madani mushaf, line for line." in t100, out S2 t12-22. x96 y476 w470 | Quran lines only | paper-slide, soft (20) |
+| **S2 Start** | 150-255 | C1 | Cursor to chevron `button[aria-label^="Start a recitation of a surah"]` t0-22, click t24. Start sheet opens (Al-Isra preselected). Cursor to "Start" t66-84, click t84. Sheet closes, bar goes live. | Still at fit until t24; push t24-54 to `K(1.95,147,83)`; hold; from t88 move to S3 frame | none | Sheet body 17 css = 33 | paper-move-quick (174), switch-tap (234) |
+| **S3 Core loop** | 255-555 | C1 | Tap 17:5:6 at t48, t74, t100: tint deepens, capsule Marked / x2 / x3. Long-press 17:7:2 down t152 up t168: dashed anchor, hint. Tap 17:7:5 at t204: "Marked 4 words". Click Undo at t254: marks go. Rest to t300. | Arrive `K(2.4,112,270)` by t24, then completely still to t300. Page sits right of centre; status capsule in frame. | A "Tap the word you missed." t20-122. B "Long-press to mark a range." t150-242. Both x96 y476 w470 | Capsule 15 css = 36 | switch-tap (303, 329, 355), switch-light (407), pencil-write-short (459), switch-click-quick (509) |
+| **S4 Finish** | 555-665 | C2 | Cut: 7 minutes of app time pass off camera, the bar timer now reads 7:xx. Cursor to Finish t10-28, click t28. Summary opens. Cursor to Done t84-96, click t96. | Dip t0-10. `K(1.75,183,103)` to t28; push t28-58 to `K(2.2,203,68)`; hold t58-96 | none | Summary rows 15 css = 33 | paper-move-quick (583), switch-tap (651) |
+| **S5 Remember** | 665-830 | C2 | Ctrl/Cmd+K at t14: palette. Type i,m,r,a,n at t34,39,44,49,54. Result "3. Ali 'Imran ... p. 50". Enter at t84: reader opens page 50 with past marks at three intensities. | Glide t0-14 to `K(2.0,160,0)`; hold; t84-114 to `K(1.8,0,74)`; slow push to `K(1.84,0,80)` by t165 | "Next time, the page remembers." t108-165. x96 y476 w470 | Palette input 17 css = 34 | switch-light (679), keyboard, trimmed (699-719), paper-page-turn (749) |
+| **S6 Verses** | 830-1066 | C2 | Click `[data-icon-toggle] [data-option="verses"]` at t20: verse list with English. Tap a word of verse 3:2 at t140: word popover with gloss. Click "Meaning of verse" at t176: ayah inspector slides in, page shifts left. | t0-18 to `K(1.7,151,0)`; t92-122 push to `K(2.3,222,68)`; t176-204 to `K(2.1,366,60)`; hold t204-236 | "Verse by verse, with meanings." t40-98, on the right: x1424 y476 w440 | Translation 15 css = 34.5 at 2.3; inspector 15 css = 31.5 (see note 3) | switch-click-quick (850), switch-tap (970), paper-move-quick (1006) |
+| **S7 Scripts** | 1066-1286 | S1 | Page 50. Click Aa at t22: glass inspector. Click Tajweed t68: colour appears, marks stay. Wheel +600 t100-112, click Dark t122. Wheel -600 t156-168, click IndoPak t180: marks stay, page widens. | Dip t0-10. Fit `K(1.745,0,0)`; push t22-52 to `K(2.11,180,66)`; t180-200 to `K(1.85,40,36)` | "Same marks. Every script." t62-118 in the gap between page and inspector: x738 y760 w400 | Segment labels 15 css = 32 | paper-move-quick (1088), switch-click-quick (1134, 1188, 1246) |
+| **S8 Progress** | 1286-1401 | C3 | Click "Progress" tab at t4. Streak tile reads 6 days. Cursor glides to today's cell in the heatmap, hovers at t84: tip "14 Mar · 1 session · 7 min · ...". | Dip t0-10. Fit to t18; t18-40 to `K(2.3,140,60)`; t55-80 to `fit(heatmap, 24)`, s <= 2.2; still from t80 | none (the app's own title "Progress" is 78 px) | Tile label 13 css = 30 (see note 3) | switch-tap (1290) |
+| **S9 Map** | 1401-1476 | C4 | Click "Mistakes" tab at t0. Click `role=button[name="Map"]` at t24: the 604-page map. | Dip t0-10 at fit; t24-50 to `fit(map, 20)`; still t50-75 | none | Map legend, measure | switch-tap (1401), switch-click-quick (1425) |
+| **S10 Jump** | 1476-1621 | C4 | Click Map off at t14: list. Click `[data-chip="recurring"]` t44: list filters. Click first `[data-mistake-row]` t84: reader opens on that word, focus pulse. | t14-40 to `K(2.0,320,120)`; t84-112 to the word frame (rule below); still t112-145 | "Tap one. Jump to the word." t100-145. x96 y476 w470 | Row title 17 css = 34 | switch-click-quick (1490, 1520), paper-page-turn (1560) |
+| **S11 Both** | 1621-1715 | C4 tail + W1 + P4 | Desktop: the same page at 1440 wide. Phone: the same page at 390 wide; one real touch on a word at t50 opens the word popover. | Desktop settles t0-35 into its slot 1260x709 at (96,186) r22; phone rises t12-40 into 396x857 at (1438,112) r44; still from t40 | "Phone or desktop. Same reader." t30-94. x96 y60 w1200 | Clip UI is small by design; the caption carries the shot | switch-tap (1671) |
+| **S12 Title** | 1715-1800 | none | App icon `public/icons/icon-512.png`, "Hifz Reader", "A calm Quran reader for memorisation." (manifest name and description) on canvas. | Cross-fade t0-12; title in t8-28; hold to t85 | (title) | 34 | none |
+
+Notes:
+
+1. **Continuity**: C1 is one unbroken take for S1 to S3 (555 frames) and C2 one take for S4 to S6 (511 frames). The camera moves across shot boundaries inside a take; there is no cut. Cuts happen only between takes and use the dip: 5 frames to canvas colour, 5 back (light canvas; into and out of S7 use the canvas of the frame being left and entered). The pointer ring fades with the dip.
+2. **Word frame for S10**: after the jump, read the box of `[data-focus]` (or the word in the URL's `v` and `w`). Use `s = 2.4`, `x0 = 112`, and `y0 = clamp(wordCentreY - 225, 0, 270)`. This keeps the page right of centre with the caption column free, like S3.
+3. **Sizes to confirm at capture**: the translation size in the verse list, the inspector body size and the Progress tile labels were not measured as css values. `stepper.boxes()` plus `getComputedStyle` at capture time gives them. If any text the shot depends on lands under 32 output px, raise s for that hold (up to the limits in section 6) and keep the timing. Do not ship a shot whose point is text under 32 px.
+4. **Rest**: every shot ends with at least 30 frames in which the camera is still and nothing new arrives (S1 35, S2 30 on the sheet, S3 46, S4 38, S5 51, S6 32, S7 35, S8 31, S10 33, S11 54, S12 57). S9 has 25 and continues still for the first 14 frames of S10.
+5. **Heatmap "filling"**: the Progress tab is opened by a real click on camera so that whatever entrance the app has is recorded. Whether the heatmap animates in was not observed. Do not add a fill animation in Remotion; if the app has none, the heatmap simply appears, and the cursor travel to today's cell carries the shot.
+6. **Palette shortcut**: the probe used `Control+k`. If the app prints a platform hint in the palette, it will read as the capture machine reports. That is the real app; leave it.
+
+## 9. Proof that the method works
+
+All of this was run against the real build on port 4190 with `video-v2/capture/`.
+
+| Check | Result |
+|---|---|
+| `node video-v2/capture/probe.cjs close -` (3840x2160) | Pass. Start sheet mounts and unmounts under stepped time; taps give level 1, 2, 3 with "Marked", "Marked ×2", "Marked ×3"; 16-frame press sets the range anchor and hint; range click gives "Marked 5 words"; real click on Undo clears it; the capsule leaves after 2.5 s of app time; after a 7 minute advance the summary reads "Mistakes 3 · Duration 7 min · Pages 1"; Ctrl+K, typing "imran", Enter lands on `/?v=3:1`. 594 frames, 0.84 s per frame. |
+| Same flow on phone 390x844@3 with CDP touch | Pass, including touch long-press. Run with the bake-off script that `stepper.cjs` was cleaned up from (same core); the committed `probe.cjs phone` was not re-run after the clean-up. |
+| Sharpness | CDP screenshot with `clip.scale` is pixel-identical to `page.screenshot()` at the same DPR. |
+| Repeatability (two runs, frame hashes; bake-off script, same core) | Events land on identical frames. 21 of 327 desktop frames and 42 of 230 phone frames differ between runs, by at most 1 level out of 255 on under 0.01% of pixels (around the Undo countdown ring). Not visible. It is not bit-exact and the plan does not need it to be. |
+| Every state in the storyboard reached by real clicks | Pass at 1280x720, 1100x620, 1440x810 and 390x844 (stills viewed). |
+| Not captured in a still | The focus pulse after a mistake-row jump (it had ended by the time the still was taken). S10 records it frame by frame; confirm it is visible in the take. |
+
+Framing proofs in `video-v2/styleframe/` are real captures placed by the camera maths above. Only the caption, the ring, the stage colour and the rounded frame are added.
+
+| File | Proves |
+|---|---|
+| `A-loop-x3-16x9.png` | S3 layout: page right of centre, caption in the ambient margin, ring on the x3 word. (Shot at s 2.55 before the status capsule was brought into frame; the final key is `K(2.4,112,270)`.) |
+| `B-tajweed-dark-16x9.png` | S7: page, caption gap, inspector at s 2.11; Tajweed colours in dark with the marks. |
+| `C-both-16x9.png` | S11: 1440 and 390 captures in plain rounded frames. |
+| `D-phone-wide-9x16.png` | V1/V7: phone capture framed, caption above. |
+| `E-phone-close-9x16.png` | V3: full-bleed phone at native scale, capsule and session bar readable. |
+| `F-title-16x9.png` | S12. |
+
+## 10. Take scripts
+
+Write one script per rig on top of `stepper.cjs`. API: `open(profile)`, `go(rig, route, readySelector)`, `beginTake(rig, dir)`, `frame(rig, n)`, `press(rig, selector, {approach, hold, after})`, `moveTo`, `key`, `type`, `wheel`, `advance(rig, ms)` (off camera), `waitReal(rig, selector)` (wait for data or fonts while app time stands still), `boxes(rig, {name: selector})`, `endTake(rig, extra)`. `probe.cjs` is a worked example.
+
+Rules for every take:
+
+- In the tables below "at N" means the press goes down on film frame N; the travel (`approach`) comes before it. Call `frame()` so that each press lands on the storyboard's `t`. `press(sel, {approach: a, hold: h})` uses `a` frames of travel before the press and `h` frames held: a tap is `hold: 3`, the long-press is `hold: 16`.
+- After any click that loads a page or a font set (Start, Enter in the palette, script change, layout change, tab change, mistake row), call `waitReal(rig, '[data-reader-ready="true"]')` or `'[data-screen-ready="true"]'` before the next `frame()`. It costs no film frames.
+- At each press, store `boxes()` for the things on screen (`[data-paper]`, sheets, inspector, popover, capsule) in `endTake` extra. The caption check and `fit()` read them.
+- Capture 15 extra frames at the end of each take as handles.
+- Between takes anything may be done off camera (navigate, reset layout, move the cursor), with real clicks where possible.
+
+**Rig C** (profile C, one browser context for all four takes so the session recorded in C1/C2 is in the data for C3/C4). Seed, then `go('/?p=282')`.
+
+| Take | Film frames | Steps (t in take frames) |
+|---|---|---|
+| C1 | 0-555 | Cursor parked at (1010,560). 150 idle frames. `press(chevron, approach 22)` at 174. `press('[data-start-session-dialog] button:text-is("Start")', approach 18)` at 234. `press('main [data-word-key="17:5:6"]', approach 18)` at 303; again with `approach 0` at 329 and 355. `press('main [data-word-key="17:7:2"]', approach 18, hold 16)` at 407. `press('main [data-word-key="17:7:5"]', approach 16)` at 459. `press('[data-status-line] [data-status-capsule] button', approach 14)` at 509. Frames to 555 + 15. |
+| off camera | | `advance(rig, 7*60000)` |
+| C2 | 555-1066 | `press(role=button[name="Finish"], approach 18)` at 583. `press(role=button[name="Done"], approach 12)` at 651. `key('Control+k')` at 679. `type('imran', gap 5)` from 699. `key('Enter')` at 749, `waitReal` for a `3:` word. `press('[data-icon-toggle] [data-option="verses"]', approach 16)` at 850, `waitReal('[data-verse-key-button="3:2"]')`. `press` a word of 3:2 (`[data-word-key="3:2:2"]`) at 970, expect `[data-word-popover]`. `press('[data-word-popover] button:has-text("Meaning of verse")', approach 10)` at 1006. Frames to 1066 + 15. |
+| off camera | | Escape, layout back to mushaf by a click, cursor parked on the Progress tab. |
+| C3 | 1286-1401 | `press('a:has-text("Progress")', approach 0)` at 1290, `waitReal('[data-screen-ready="true"]')`. Move to the last `[data-day]` whose `aria-label` starts "14 Mar", arriving at 1370; no press. Frames to 1401 + 15. |
+| off camera | | Cursor parked on the Mistakes tab. |
+| C4 | 1401-1715 | `press('a:has-text("Mistakes")', approach 0)` at 1401. `press(role=button[name="Map"], approach 12)` at 1425. Same button again at 1490. `press('[data-chip="recurring"]', approach 14)` at 1520. `press('[data-mistake-row]', approach 14)` at 1560, `waitReal` reader. Log `page.url()`. Idle to 1715 + 15. |
+
+**Rig S** (profile S). Seed, `go('/?p=50')`.
+
+| Take | Film frames | Steps |
+|---|---|---|
+| S1 | 1066-1286 | `press(role=button[name="Reading settings"], approach 16)` at 1088. `press('[data-setting="script"] [data-option="tajweed"]', approach 16)` at 1134, `waitReal` reader. `wheel(600, 12)` from 1166 with the cursor over the inspector. `press('[data-setting="theme"] [data-option="dark"]', approach 10)` at 1188. `wheel(-600, 12)` from 1222. `press('[data-setting="script"] [data-option="indopak"]', approach 12)` at 1246, `waitReal` reader. Frames to 1286 + 15. |
+
+**Rig W** (profile W). Seed, `go` to the URL logged at the end of C4. Take W1: 109 idle frames (the bloom drifts). No pointer.
+
+**Rig P** (profile P, touch). Seed, `go('/?p=282')`. Takes P1 to P3 are in section 11. Take P4 for S11: `go` to the URL logged in C4, 50 idle frames, one touch tap on a word in the middle of the page, 59 more frames.
+
+Measured boxes (css px) to plan against; re-read them at capture time:
+
+- **1280x720**: paper [451,77,377,593]; session bar [916,640,340,56]; status line [451,671,377,40]; tabs Read [473,14,93,36], Progress [565,14,121,36], Mistakes [686,14,121,36]; layout toggle [1122,10,82,44]; Aa [1212,10,44,44]; start sheet [400,86,480,547]; summary [430,86,420,456]; palette [368,179,544,74]; verses frame [320,68,640,520]; popover [541,240,300,184]; ayah inspector [896,72,360,552] with the page at [128,68,640,520]; streak tile [160,125,316,146]; mistake row [484,287,636,64].
+- **Page 282 words at 1280x720** (line top y, 30 high): 17:5:6 at x 707-764, y 436. 17:7:2 at x 709-761 and 17:7:5 at x 571-595, both y 548 (one line, four words 7:2 to 7:5).
+- **1100x620**: with the inspector open paper [198,77,320,494], inspector [716,72,360,452], script control [748,350,296,36], theme control after a 600 px scroll [748,156,296,36]; IndoPak frame [62,68,592,432].
+- **390x844**: paper [12,64,366,652]; status line [12,703,366,40]; idle bar [208,776,170,56]; live bar [12,776,366,56]; tabs Read [16,780,60,48], Progress [76,780,60,48], Mistakes [136,780,60,48]; Aa [334,8,44,44]. Words on page 282: 17:5:6 at x 270-333, y 460; 17:7:2 at x 272-330 and 17:7:5 at x 118-145, y 588. Sheets are bottom sheets.
+
+## 11. Vertical cut 9:16 (840 frames, 28.0 s)
+
+Made only from rig P takes: a real phone-width capture with real touch. Two framings:
+
+- **Framed**: the whole 390x844 screen at s 1.867 in a plain rounded frame 728x1576, radius 72, at (176,268) on canvas `#f7f3ea`, caption centred above it (y 92, width 1080). Styleframe D.
+- **Full-bleed**: s 2.769 (1080/390), showing css y 151 to 844 (`y0 = 151`), so the page, the status capsule, the tab bar and the session bar are all in frame. No caption. Styleframe E.
+
+The move between the two is one eased transform of the same clip; the frame's radius and shadow go to 0 as it reaches the edges.
+
+| Shot | Frames | Take | Real state and touch | Framing | Caption | SFX |
+|---|---|---|---|---|---|---|
+| V1 Mushaf | 0-105 | P1 | Page 282 idle | Framed t0-60, push to full-bleed t60-95 | "The Madani mushaf, line for line." t10-60 | paper-slide (60) |
+| V2 Start | 105-200 | P1 | Tap the chevron on the idle bar at t20: bottom sheet. Tap Start at t65. | Full-bleed | none | paper-move-quick (125), switch-tap (170) |
+| V3 Loop | 200-420 | P1 | Tap 17:5:6 at t20, t44, t68. Long-press 17:7:2 at t100 (16 frames). Tap 17:7:5 at t140. Tap Undo at t180. Rest to t220. | Full-bleed, still | none | switch-tap (220, 244, 268), switch-light (300), pencil-write-short (340), switch-click-quick (380) |
+| V4 Finish | 420-520 | P2 | 7 minute cut. Tap Finish at t16: summary sheet. Tap Done at t84. | Dip, full-bleed | none | paper-move-quick (436), switch-tap (504) |
+| V5 Progress | 520-610 | P3 | Tap the Progress tab at t4: streak 6 days, heatmap. | Dip, full-bleed with `y0` chosen so the title and streak tile are in frame | none | switch-tap (524) |
+| V6 Map | 610-670 | P3 | Tap Mistakes tab at t0, tap Map at t20 | Full-bleed | none | switch-tap (610), switch-click-quick (630) |
+| V7 Jump | 670-760 | P3 | Tap Map off at t6, tap the first mistake row at t30: reader opens on the word, focus pulse | Full-bleed to t40, pull back to framed t40-66, still to t90 | "Tap one. Jump to the word." t56-90 | switch-click-quick (676), paper-page-turn (700) |
+| V8 Title | 760-840 | none | Icon, name, description as S12, stacked for 9:16 | | (title) | none |
+
+Rig P takes: P1 = V1 to V3 (420 frames), then `advance(7 min)`, P2 = V4 (100), P3 = V5 to V7 (240). Touch presses use `press()` exactly as on desktop; `stepper` sends real touch events and the finger "lands" without a travel path, so set `approach: 0`.
+
+## 12. Pointer ring
+
+Drawn in Remotion from `track.json` (`track[f] = [x, y, down]` in css px, plus `events`). Position on screen = camera transform of (x, y) at that frame. It is the only overlay that may cross a page and exists so the viewer can see what is tapped.
+
+- Hollow ring, 44 output px across, stroke 2.5 px, `rgb(31 27 22 / .55)` on light and `rgb(236 232 223 / .6)` on dark. No fill, no arrow, no shadow. It never hides a letter.
+- Press: the ring tightens to 34 px over 3 frames. A second ring spreads 44 to 96 px over 22 frames and fades over 26 (the card's two separate timings).
+- Long-press: an arc in tint sweeps round the ring over the 450 ms threshold (13.5 frames), then the ripple.
+- Mouse takes: visible while moving, fades out after 45 idle frames, fades with dips.
+- Touch takes: fades in 4 frames before a touch and out 12 frames after. No travel path is shown for a finger.
+
+## 13. Captions and the caption check
+
+Eight captions in the main film, each six words or fewer:
+
+| Shot | Caption | Words |
+|---|---|---|
+| S1 | The Madani mushaf, line for line. | 6 |
+| S3 | Tap the word you missed. | 5 |
+| S3 | Long-press to mark a range. | 5 |
+| S5 | Next time, the page remembers. | 5 |
+| S6 | Verse by verse, with meanings. | 5 |
+| S7 | Same marks. Every script. | 4 |
+| S10 | Tap one. Jump to the word. | 6 |
+| S11 | Phone or desktop. Same reader. | 5 |
+
+Placement: over the ambient field only. On reader shots the page is framed right of centre so that x 96 to 566 is free. Caption colour follows the theme of the frame under it; the S7 caption is gone 4 frames before the Dark click, so no caption ever crosses a theme change.
+
+**Check script** (write it, run it in the build, fail on any hit). For every caption and every frame it is visible:
+1. Take the caption's rectangle in output px, grown by 16 px.
+2. Take every protected box live at that frame from the take's recorded `boxes()`: `[data-paper]`, `[data-paper-frame]`, the verses frame, any sheet, the inspector, the popover, the session bar, the status line. Map each through the camera at that frame.
+3. Assert no intersection.
+
+Known tight spots the check must hold: S1 (the page's left edge passes x 600 only near the end of the pull-back, so the caption starts at t100), S6 (caption is on the right and must be out before the push at t92 and long before the inspector at t176), S7 (IndoPak widens the page into the caption gap at t180; the caption is out at t118).
+
+## 14. Sound
+
+- **No music.** The skill's bundled tracks are house and hip-hop; none suits a Quran product, and the brief allows SFX only. No voice, nothing with vocals.
+- **Sparse real-object foley** from `$SKILL/assets/audio/sfx`: `ui/switch-tap`, `ui/switch-light`, `ui/switch-click-quick`, `paper/paper-slide`, `paper/paper-move-quick`, `paper/paper-page-turn`, `text/pencil-write-short`, `text/keyboard`. The synthetic `ui/` tones are not used. v1 already carries copies of six of these in `video/public/audio/` with attribution; reuse them and copy `ATTRIBUTION.md`.
+- One sound per real event, on the frame in the SFX column (that frame is the press, i.e. the audible peak). Compute the start as in sound-design.md: `from = peak frame - file's peak lag - output offset`, with the peak lag measured per file and the output offset measured on a rendered test (about 1.28 frames for AAC at 48 kHz).
+- Levels: taps 0.30, sheets and paper 0.22, page turn 0.28, pencil 0.25 (normalise it first; the file is quiet), keyboard 0.15 and trimmed to the 20 typing frames; if the keyboard file does not trim cleanly use five `switch-tap` at 0.12. Nothing above 0.35. Target about -24 LUFS integrated: this is room tone, not a soundtrack.
+- No sound on camera moves, captions or dips.
+- Ship a silent variant from the same composition with an `sfx: boolean` input prop. Silence is a valid way to watch this film.
+
+## 15. Skill cards used, and deviations
+
+Cards are used for camera and transition grammar on real footage only. Names checked against `gallery/api/library.json` (revision `bdd94be16d60fa8f`); demo TSX read for each.
+
+| Card · style | Source | Used for | Taken from the demo |
+|---|---|---|---|
+| `crane-rise-reveal` | references/shots/opening/, demos CraneRiseReveal.tsx | S1 | 20-frame hold, then one progress value drives scale and aim; ease-out |
+| `cursor-flyover` | references/shots/camera/, demos CursorFlyover.tsx | S8, S10 | Camera and pointer driven from one key table |
+| `input-trigger-moves` · `cursor-performance` | references/shots/interaction/, demos CursorPerformancePunchIn.tsx | Pointer ring | Ripple spread 22 frames and fade 26 frames, timed separately |
+| `transition-travel` · `shared-element-morph` | references/shots/transition/, demos SharedElementMorph.tsx | S11 | Position, size and radius share one progress; 25 frames `bezier(0.4,0,0.2,1)` then a 10-frame settle |
+| `shot-transitions` · `flash-cut` | references/shots/transition/, assets/lib/FlashCut.tsx | Cuts between takes | Dip structure |
+| lib `PageCam`, `ClipCard` | assets/lib/ | All shots | Flat-mode camera; clip wrapper |
+
+Recorded deviations from the skill's defaults, all on purpose:
+
+1. **No constructed cards.** Grid builds, slider demos, re-drawn segmented controls, card deals and the group-photo outro are excluded. They are how v1 failed the user's requirement.
+2. **Energy arc** (`promo-energy-arc`): no brand open and no breathing title cards. The film opens on the product and the only title is the last 85 frames. The low open, single-hero passage (S3) and feature climb are kept.
+3. **No 3D tilt or orbit.** The brief allows it, but rotating the mushaf page resamples the Arabic at an angle and reads as an effect on the text. All moves are flat pan and scale. PageCam's 3D mode is not used.
+4. **Crane rise without its row pulse**: nothing is drawn over the text.
+5. **Shared-element morph overshoot** reduced from 1.03 to 1.015, with no bounce: calmer.
+6. **Flash cut is a dip to the canvas colour**, 10 frames, not a white flash.
+7. **`assets/lib/Caption`** is not used: it is a 22 px mono strip, below the 56 px caption floor.
+8. **ClipCard** is adapted (width and height instead of a square, app tokens instead of the dark card).
+
+## 16. Acceptance
+
+Render stills at film frames 60, 140, 228, 365, 440, 475, 540, 625, 740, 815, 900, 990, 1055, 1150, 1210, 1275, 1380, 1465, 1540, 1610, 1690, 1780 and look at every one. Then run the skill's final review (`references/final-review.md`).
+
+The film passes only if all of these hold:
+
+- Every frame from 0 to 1714 is app footage plus, at most, a caption and the pointer ring. No drawn UI anywhere.
+- The Arabic is never rotated, skewed, blurred, glitched or covered. The caption check passes with zero hits.
+- Each of the nine features in section 7 is visibly performed by the app.
+- Text the viewer is meant to read is at least 32 output px; captions are 56.
+- The camera limit assert passes (nothing outside a capture, nothing above native scale).
+- Every shot has its rest frames; nothing is still moving when the cut comes.
+- Clips and the final render are tagged bt709.
+- Both a sound and a silent render exist for 16:9 and 9:16.
