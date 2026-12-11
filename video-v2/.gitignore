@@ -5,3 +5,6 @@ out/*
 !out/*.mp4
 .cache/
 .remotion/
+# The 16:9 renders (~48 MB each) are too heavy for git; rebuild with scripts/render-all.sh.
+out/hifz-reader-v2.mp4
+out/hifz-reader-v2-silent.mp4
