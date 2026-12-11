@@ -37,22 +37,29 @@ function SessionRow({ s, now, selected, compact }: { s: Row; now: number; select
         // and a title wraps only because it is long (GATE4 round 2, condition 2). The date column fits
         // the longest day ("Wed 28 May": 89 px at subhead, 100 at body; a year moves to the line under
         // it, GATE4 D4); the count column fits "14 mistakes" (86 px). That leaves "Free recitation"
-        // (102 px) and "Morning review" (110 px) one line at 390 and in the 380 px split pane.
+        // (102 px) and "Morning review" (110 px) one line at 390 and in the 380 px split pane. The live
+        // dot sits in the date column, never the title's (FINAL_GATE 2). At 384 px and under the date
+        // moves to a line under the title, so the title keeps room for one line at 320.
         compact
           ? 'grid-cols-[6.5rem_minmax(0,1fr)_5.5rem_auto] gap-x-2.5'
-          : 'grid-cols-[5.75rem_minmax(0,1fr)_5.5rem_auto] gap-x-1.5 md:grid-cols-[8rem_minmax(0,1fr)_5.5rem_auto] md:gap-x-3',
+          : 'grid-cols-[5.75rem_minmax(0,1fr)_5.5rem_auto] gap-x-1.5 md:grid-cols-[8rem_minmax(0,1fr)_5.5rem_auto] md:gap-x-3 max-[384px]:grid-cols-[minmax(0,1fr)_5.5rem_auto] max-[384px]:gap-y-0.5',
         selected && 'bg-fill-tertiary hover:bg-fill-tertiary',
       )}
     >
-      <span className="flex flex-col whitespace-nowrap">
-        <span className="text-subhead text-label md:text-body">{dayLabel(s.startedAt, now)}</span>
-        <span className="text-footnote text-label-secondary tabular-nums">{timeLabel(s.startedAt, now)}</span>
+      <span className={cn('flex flex-col whitespace-nowrap', !compact && 'max-[384px]:col-start-1 max-[384px]:row-start-2 max-[384px]:flex-row max-[384px]:flex-wrap max-[384px]:gap-x-1')}>
+        <span className={cn('inline-flex items-center gap-1 text-subhead text-label md:text-body', !compact && 'max-[384px]:text-footnote max-[384px]:text-label-secondary')}>
+          {live && <span className="size-[7px] shrink-0 rounded-full bg-tint" aria-label="Live" role="img" data-live-dot />}
+          {dayLabel(s.startedAt, now)}
+        </span>
+        <span className="text-footnote text-label-secondary tabular-nums">
+          {!compact && <span className="hidden max-[384px]:inline" aria-hidden>· </span>}
+          {timeLabel(s.startedAt, now)}
+        </span>
       </span>
-      <span className="flex min-w-0 items-center gap-2">
-        {live && <span className="size-2 shrink-0 rounded-full bg-tint" aria-label="Live" role="img" data-live-dot />}
-        <span className={cn('min-w-0 text-subhead break-words', !compact && 'md:text-body', scoped ? 'text-label' : 'text-label-secondary')}>{title}</span>
+      <span className={cn('min-w-0 text-subhead break-words', !compact && 'md:text-body max-[384px]:col-start-1 max-[384px]:row-start-1', scoped ? 'text-label' : 'text-label-secondary')}>
+        {title}
       </span>
-      <span className="flex min-w-0 flex-col items-end text-right tabular-nums" data-count-col>
+      <span className={cn('flex min-w-0 flex-col items-end text-right tabular-nums', !compact && 'max-[384px]:col-start-2 max-[384px]:row-span-2 max-[384px]:row-start-1')} data-count-col>
         <span className="text-subhead text-label-secondary">
           <span className="font-semibold text-label">{s.mistakeCount}</span> {s.mistakeCount === 1 ? 'mistake' : 'mistakes'}
         </span>
@@ -60,7 +67,7 @@ function SessionRow({ s, now, selected, compact }: { s: Row; now: number; select
           {live ? `live · ${formatMinutes(sessionMinutes(s, now))}` : formatMinutes(sessionMinutes(s, now))}
         </span>
       </span>
-      <ChevronRight className="size-4 shrink-0 text-label-tertiary" strokeWidth={2.6} aria-hidden />
+      <ChevronRight className={cn('size-4 shrink-0 text-label-tertiary', !compact && 'max-[384px]:col-start-3 max-[384px]:row-span-2 max-[384px]:row-start-1')} strokeWidth={2.6} aria-hidden />
     </Link>
   );
 }

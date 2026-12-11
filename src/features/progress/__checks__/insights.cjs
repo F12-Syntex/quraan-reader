@@ -469,6 +469,29 @@ const tipText = (page) => page.locator('[data-cell-tip-bubble]').textContent().c
       await ctx.close();
     }
 
+    // FINAL_GATE 2: with a session live, the "In progress" row keeps the same title column as the rest
+    // (its dot sits in the date column) and "Free recitation" stays on one line, at 390 and at 320.
+    for (const width of [390, 320]) {
+      const { ctx, page } = await newPage(browser, width);
+      await seed(page);
+      await page.evaluate(() => window.__hifz.actions.startSession({}));
+      for (const [route, sel] of [['/progress', '[data-recent-session]'], ['/sessions', '[data-session-row]']]) {
+        await open(page, route);
+        await page.waitForSelector(`${sel}[data-live]`);
+        const got = await page.$$eval(sel, (els) => els.map((e) => { const r = e.children[1].getBoundingClientRect(); return { col: `${Math.round(r.left)}-${Math.round(r.right)}`, free: e.children[1].textContent.trim() === 'Free recitation', h: Math.round(r.height), dot: !!e.children[1].querySelector('[data-live-dot], .rounded-full') }; }));
+        const cols = [...new Set(got.map((g) => g.col))];
+        check(cols.length === 1, `${width}: ${route} live row shares the title column (${cols.join(', ')})`);
+        check(got.every((g) => !g.dot), `${width}: ${route} no live dot inside a title column`);
+        const hs = got.filter((g) => g.free).map((g) => g.h);
+        check(hs.length > 0 && Math.max(...hs) <= 24, `${width}: ${route} "Free recitation" on one line (heights ${[...new Set(hs)].join(', ')})`);
+      }
+      await open(page, '/mistakes');
+      await page.waitForSelector('a[data-mistake-row] .font-uthmani');
+      const slips = await page.$$eval('a[data-mistake-row] .font-uthmani', (els) => els.map((e) => { const r = e.getBoundingClientRect(); return { w: Math.round(r.width), right: Math.round(r.right) }; }));
+      check(slips.length > 0 && new Set(slips.map((x) => x.right)).size === 1 && Math.min(...slips.map((x) => x.w)) >= 130, `${width}: mistake Arabic boxes share a right edge and are at least 130 px wide (min ${Math.min(...slips.map((x) => x.w))})`);
+      await ctx.close();
+    }
+
     // ---------------------------------------------------------------- 390px overflow + screenshots
     {
       const { ctx, page } = await newPage(browser, 390);

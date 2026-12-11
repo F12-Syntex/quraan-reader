@@ -52,12 +52,15 @@ export const SessionMistakeRow = memo(function SessionMistakeRow({
       prefetch={false}
       data-mistake-row={w.wordKey}
       data-count={w.count}
-      className="focus-ring-inset flex min-h-16 items-center gap-3 py-2.5 pr-3 pl-4 outline-none transition-colors duration-[var(--dur-fast)] [--row-inset:4.25rem] hover:bg-fill-quaternary active:bg-fill-tertiary"
+      // The Arabic box takes what the fixed badge and verse columns leave (a little more on phones:
+      // FINAL_GATE note). Under 360 px it moves to a line of its own under the verse, still
+      // ending at the same right edge, so it never shrinks to a word per line.
+      className="focus-ring-inset flex min-h-16 items-center gap-2.5 py-2.5 pr-2.5 pl-4 sm:gap-3 sm:pr-3 max-[359px]:grid max-[359px]:grid-cols-[2.5rem_minmax(0,1fr)_auto] max-[359px]:gap-y-1.5 outline-none transition-colors duration-[var(--dur-fast)] [--row-inset:4.125rem] hover:bg-fill-quaternary sm:[--row-inset:4.25rem] active:bg-fill-tertiary"
     >
       <span aria-hidden className="flex w-10 shrink-0">
         <CountBadge count={w.inSession} level={w.level} />
       </span>
-      <span className="flex w-[6.75rem] shrink-0 flex-col sm:w-[10rem]">
+      <span className="flex w-[6.75rem] shrink-0 flex-col sm:w-[10rem] max-[359px]:w-auto">
         <span className="text-body text-label tabular-nums">{w.verseKey}</span>
         <span className="text-footnote text-label-secondary">
           <span className="sr-only">Marked {w.inSession === 1 ? 'once' : `${w.inSession} times`} </span>
@@ -65,7 +68,7 @@ export const SessionMistakeRow = memo(function SessionMistakeRow({
           <span className="sr-only">, {lastSeen(w.lastAt, now)}</span>
         </span>
       </span>
-      <span className="flex min-w-0 flex-1 justify-end">
+      <span className="flex min-w-0 flex-1 justify-end max-[359px]:col-start-2 max-[359px]:row-start-2">
         {status === 'ready' && word !== undefined ? (
           <span
             dir="rtl"
@@ -83,7 +86,7 @@ export const SessionMistakeRow = memo(function SessionMistakeRow({
           <span className="skeleton block h-9 w-32 rounded-[var(--radius-sm)]" aria-hidden="true" />
         )}
       </span>
-      <ChevronRight className="size-4 shrink-0 text-label-tertiary" strokeWidth={2.6} aria-hidden />
+      <ChevronRight className="size-4 shrink-0 text-label-tertiary max-[359px]:col-start-3 max-[359px]:row-span-2 max-[359px]:row-start-1 max-[359px]:self-center" strokeWidth={2.6} aria-hidden />
     </Link>
   );
 });
