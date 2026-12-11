@@ -73,3 +73,41 @@ I checked every shot in `after/INDEX.md` (175, 0 missing): individually where it
 - The Arabic boxes in mistake rows are ragged widths. Align them to a right edge with consistent padding.
 - The folio is faint in dark mode.
 - The phone Sessions title sits tight under the top band (`sessions-empty-390-*`). Add 8 px.
+
+## Round 2
+
+### APPROVED
+
+This is the app now. Every veto from round 1 has landed, and none of the fixes is a patch over the problem. The inspector makes room instead of covering things. The page is a closed sheet of paper, and the ayat scroll inside it with no fade over the text. The popover points at the word it is about. The status line shows one message, and +1 keeps the other Undo reachable. Quran text is never cut. Every changed plan is logged in DESIGN_DECISIONS.md under "Gate 4 round 1 fixes", and I judged against that log.
+
+Two things the fixes introduced still need fixing. They don't stop the gate, but they are **conditions for Phase 5** (below), not polish.
+
+**Coverage.** At full size I opened the per-fix close-ups in `gate4-fixes/R`, `gate4-fixes/M` and `gate4-fixes/I` that matter for each fix. I read all 175 re-shot `after/` screens on contact sheets, and opened four of them at full size: `reader-verses-p50-768-light`, `progress-with-live-session-390-light`, `session-summary-dialog-390-light` and the 1440 inspector states. The typecheck, lint, 78 tests, build, 60-step smoke run and check scripts were run by the lead; I did not rerun them.
+
+### Round 1 fixes
+
+| Fix | Result | Evidence |
+|---|---|---|
+| A1 Settings inspector vs arrow | **Pass.** The page and both arrows slide left and clear the inspector. | `after/settings-sheet-top-1440-*`, `after/settings-backup-section-1440-*` |
+| A2 Palette chips at 390 | **Pass.** The results card is full width and "amma" is whole; only the field row narrows for ✕. | `gate4-fixes/R/jump-palette-empty-390-light/dark` |
+| B1 Ayah inspector vs arrow and pill | **Pass.** It clears both arrows and ends above the pill. At 1100 the arrows hide and the status-line chevrons turn the page (logged). | `gate4-fixes/R/ayah-sheet-mushaf-1440-*`, `ayah-sheet-verses-1440-*`, `ayah-sheet-verses-1100-light` |
+| B2 Square-cut page frame | **Pass.** It is a closed rounded card at every width, and text scrolls out through its rounded edge, with no fade over ayat. | `gate4-fixes/R/reader-verses-p50-*`, `reader-script-indopak-p50-*` (including `scrolled-end`), `after/reader-verses-p50-768-light` |
+| C1 Popover actions and pointer | **Pass.** Two equal capsules sit inside a 300 px card, and the arrow points at the word at 390 and 1440. | `gate4-fixes/M/word-popover-390-*`, `word-popover-1440-*` |
+| C2 Two Undo capsules | **Pass.** One capsule, with +1 bringing the other message forward. Both undos last their full 8 s, and the change is logged. The +1 badge measures about 6.2 (light) and 5.6 (dark). | `gate4-fixes/M/reader-clear-marks-undo-*`, `reader-clear-marks-undo-other-*`, `reader-range-with-kept-undo-*` |
+| D1 Arabic cut with "…" | **Pass.** Arabic wraps between whole words and no ellipsis remains, in Mistakes, session detail and live marks. | `gate4-fixes/I/mistakes-390-*`, `session-detail-390-*`, `gate4-fixes/M/session-live-marks-panel-390-light` |
+| D2 "Juz …" on the 390 map | **Pass.** Juz 1 to Juz 30 are all in full. | `gate4-fixes/I/mistakes-map-page-390-*` |
+| D3 "Al-Huma…" in the surah pane | **Pass.** It reads "Al-Humazah" in full. | `gate4-fixes/I/mistakes-1440-*` |
+| D4 Sessions date "Mon 30 N…" | **Pass.** It reads "Mon 30 Nov" in full. | `gate4-fixes/I/sessions-390-*` |
+| D5 Pages tile cut off | **Pass.** The tile shows a count, with the full list as visible reader links below it (logged). | `gate4-fixes/I/session-detail-*`, `sessions-detail-768-light` |
+
+### Conditions for Phase 5 (required, introduced by the round 1 fixes)
+
+1. **The summary tile reads as a page number.** When a session covers one page, the tile says **"Page" over "1"**, directly above "Read on page **50**". Round 1 showed "Page 50", so a reader now sees "page 1" (`after/session-summary-dialog-390-light/dark.jpg`, `-1440-light/dark.jpg`). **Fix:** in `src/features/memorise/SessionSummaryDialog.tsx:90`, keep the label "Pages" for every count, or show the value as "1 page". Apply the same check to the session detail tile.
+2. **"Free recitation" wraps on some rows and not others.** In the same list the label is one line next to "6 mistakes" but breaks onto two lines next to "10 mistakes". The middle column's width depends on the count beside it. This is the side effect of D4's "titles wrap" fix. It shows in `after/sessions-390-light/dark.jpg`, `after/progress-with-live-session-390-*` (the "In progress" row), and the session list in the 1440 split view (`after/session-detail-1440-*`). **Fix:** in `src/features/sessions/SessionList.tsx` (`SessionRow`) and `src/features/progress/RecentSessions.tsx`, give the trailing count column a fixed width sized for "14 mistakes", so the title column is the same width in every row. A title may still wrap, but only because it is long.
+
+### New polish notes (in addition to round 1's list)
+
+- **390 map, Juz 30:** Juz 30 has more pages than the row has columns, so a short unlabelled row of dots wraps under "Juz 30" (`after/mistakes-map-page-390-*`). Either size the columns for the longest juz, or let the last row read as a continuation with an indent.
+- **No cue that a framed page continues.** With the scrollbar hidden and no fade over ayat, a flowing page whose visible last line ends cleanly (IndoPak 1440, `gate4-fixes/R/reader-script-indopak-p50-1440-dark.jpg`) doesn't show that it scrolls. Add a faint mark outside the text area, such as a small chevron or a soft shadow under the card's inner bottom edge. Never put a fade over ayat.
+- **The page no longer centres under the tab bar** while an inspector is open (logged), and the jump is large at 1440. Make sure the slide is animated, and instant under reduced motion.
+- At 768 the settings inspector still covers the page and pill (round 1 note stands).
