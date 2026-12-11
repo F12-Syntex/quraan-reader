@@ -32,7 +32,7 @@ The faults this answers are in LAYOUT_AUDIT.md. Grey-box wireframes are in `wire
 | 1440x900 | 64 (44 px pills at y 10-54) | 726 (417 wide), y 72-798 | 40 (y 806-846) | none: the pill sits in the right margin | 846 + 16 margin = 862 |
 
 F032 (whole page visible on laptop) keeps its rule: the column height is `100dvh - top band - status
-line - 16`, between the floor of 22 rem and the cap of 34 rem x fontScale. On phones the column is
+line - 16`, between the floor (22 rem; 17 rem from 1024 px wide, per the final-gate amendment) and the cap of 34 rem x fontScale. On phones the column is
 `min(width fit, height fit)` with a floor of 90% of the width fit. In a browser tab the width fit wins
 (F047 is unchanged). In the installed PWA, where the notch and home indicator take 81 px, the height
 fit wins, so the whole page stays visible. Below the floor (small phones, large fontScale) the page

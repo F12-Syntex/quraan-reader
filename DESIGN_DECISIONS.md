@@ -121,7 +121,7 @@
 - Session Pages: the tile shows a count; the full page list sits on a visible line of reader links below the tiles. This changes §3.14, and the summary dialog follows the same pattern. Session titles in lists wrap instead of truncating.
 - PageMapGrid's marker column sizes to its widest label ("Juz 29·30"); `marker` is now a minimum, not the fixed 34/52 in §3.12.
 - Inspector at >=1024: the page column, its margin arrows and the status line slide left into the space beside it. The inspector's max height is 100dvh − 168, so it ends above the pill (§3.4 said −96). When both arrows can't fit beside an open inspector (verses at 1100–1280, mushaf at 1024), they hide and the status-line chevrons turn the page.
-- Flowing pages (verses, word by word, IndoPak, CSS tajweed) sit in a static rounded paper card, and the content scrolls inside it. No fade or mask over ayat. The scrollbar is hidden in framed pages. QPC glyph pages are unchanged.
+- Flowing pages (verses, word by word, IndoPak, CSS tajweed) sit in a static rounded paper card, and the content scrolls inside it. No fade or mask over ayat. The scrollbar is hidden in framed pages. QPC glyph pages get the same card and cue whenever they overflow (final-gate amendment below).
 - Phone palette: the results card is full width; only the field row narrows for the close circle.
 - Word popover: two equal capsules in a 300 px card, plus a visible arrow pointing at the word at every width.
 - Status line: one capsule. The newest message is in front. When the 8 s Clear-marks Undo and another message are both live, a +1 badge brings the other forward (keyboard focus follows), so both undos stay reachable for their full time (F143).
@@ -148,3 +148,9 @@
 - **Keyboard reach:** words stay tab stops, because word marking by keyboard is a baseline feature. A "Skip to page controls" link is added at the start of the reader instead.
 - **Focus return:** every sheet, palette and dialog returns focus to its opener on Esc or close. A dialog with no opener returns focus to the reader's main region, never to BODY.
 - **Commit trailers:** subagent commits carry the trailer of the model that ran them. That is accepted.
+
+## Final gate amendment: glyph page vertical fit
+- From 1024 px wide at fontScale 1, the QPC glyph column's floor drops from 22rem to 17rem (`--glyph-floor`), so the height fit wins and the whole page, rim and folio included, is visible down to 1366x650 and 1024x768.
+- Whether a page is framed now depends on whether it overflows, not on its script. Any glyph page that still has to scroll (375x667, 320x568, fontScale above 1) sits in the closed paper card with the "continues below" cue, the same as IndoPak. No page is ever cut square through Quran text at rest.
+- Glyphs never shrink below a 17rem column (about 17 px text). Below that the page frames and scrolls.
+- scripts/validate-vfit.cjs guards this across 11 viewports for Uthmani and Tajweed, plus the inspector-open case at 1024x768.
