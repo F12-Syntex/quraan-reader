@@ -1,0 +1,3437 @@
+[
+  {
+    "name": "1024x768 closed uthmani mushaf 0.8",
+    "pass": true,
+    "detail": "arrows 256..304 720..768 paper 360,664 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 closed uthmani mushaf 1",
+    "pass": true,
+    "detail": "arrows 226..274 750..798 paper 330,694 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 closed uthmani mushaf 1.3",
+    "pass": true,
+    "detail": "arrows 181..229 795..843 paper 285,739 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 closed uthmani mushaf 1.6",
+    "pass": true,
+    "detail": "arrows 136..184 840..888 paper 240,784 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 closed uthmani verses 0.8",
+    "pass": true,
+    "detail": "arrows 88..136 888..936 paper 192,832 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 closed uthmani verses 1",
+    "pass": true,
+    "detail": "arrows 88..136 888..936 paper 192,832 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 closed uthmani verses 1.3",
+    "pass": true,
+    "detail": "arrows 88..136 888..936 paper 192,832 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 closed uthmani verses 1.6",
+    "pass": true,
+    "detail": "arrows 88..136 888..936 paper 192,832 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 closed uthmani verses+wbw 0.8",
+    "pass": true,
+    "detail": "arrows 88..136 888..936 paper 192,832 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 closed uthmani verses+wbw 1",
+    "pass": true,
+    "detail": "arrows 88..136 888..936 paper 192,832 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 closed uthmani verses+wbw 1.3",
+    "pass": true,
+    "detail": "arrows 88..136 888..936 paper 192,832 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 closed uthmani verses+wbw 1.6",
+    "pass": true,
+    "detail": "arrows 88..136 888..936 paper 192,832 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 closed tajweed mushaf 0.8",
+    "pass": true,
+    "detail": "arrows 256..304 720..768 paper 360,664 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 closed tajweed mushaf 1",
+    "pass": true,
+    "detail": "arrows 226..274 750..798 paper 330,694 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 closed tajweed mushaf 1.3",
+    "pass": true,
+    "detail": "arrows 181..229 795..843 paper 285,739 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 closed tajweed mushaf 1.6",
+    "pass": true,
+    "detail": "arrows 136..184 840..888 paper 240,784 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 closed tajweed verses 0.8",
+    "pass": true,
+    "detail": "arrows 88..136 888..936 paper 192,832 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 closed tajweed verses 1",
+    "pass": true,
+    "detail": "arrows 88..136 888..936 paper 192,832 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 closed tajweed verses 1.3",
+    "pass": true,
+    "detail": "arrows 88..136 888..936 paper 192,832 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 closed tajweed verses 1.6",
+    "pass": true,
+    "detail": "arrows 88..136 888..936 paper 192,832 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 closed tajweed verses+wbw 0.8",
+    "pass": true,
+    "detail": "arrows 88..136 888..936 paper 192,832 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 closed tajweed verses+wbw 1",
+    "pass": true,
+    "detail": "arrows 88..136 888..936 paper 192,832 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 closed tajweed verses+wbw 1.3",
+    "pass": true,
+    "detail": "arrows 88..136 888..936 paper 192,832 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 closed tajweed verses+wbw 1.6",
+    "pass": true,
+    "detail": "arrows 88..136 888..936 paper 192,832 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 closed indopak mushaf 0.8",
+    "pass": true,
+    "detail": "arrows 158..206 818..866 paper 262,762 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 closed indopak mushaf 1",
+    "pass": true,
+    "detail": "arrows 104..152 872..920 paper 208,816 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 closed indopak mushaf 1.3",
+    "pass": true,
+    "detail": "chevrons 126..166 858..898 paper 126,898 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 closed indopak mushaf 1.6",
+    "pass": true,
+    "detail": "chevrons 45..85 939..979 paper 45,979 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 closed indopak verses 0.8",
+    "pass": true,
+    "detail": "arrows 88..136 888..936 paper 192,832 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 closed indopak verses 1",
+    "pass": true,
+    "detail": "arrows 88..136 888..936 paper 192,832 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 closed indopak verses 1.3",
+    "pass": true,
+    "detail": "arrows 88..136 888..936 paper 192,832 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 closed indopak verses 1.6",
+    "pass": true,
+    "detail": "arrows 88..136 888..936 paper 192,832 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 closed indopak verses+wbw 0.8",
+    "pass": true,
+    "detail": "arrows 88..136 888..936 paper 192,832 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 closed indopak verses+wbw 1",
+    "pass": true,
+    "detail": "arrows 88..136 888..936 paper 192,832 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 closed indopak verses+wbw 1.3",
+    "pass": true,
+    "detail": "arrows 88..136 888..936 paper 192,832 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 closed indopak verses+wbw 1.6",
+    "pass": true,
+    "detail": "arrows 88..136 888..936 paper 192,832 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 inspector uthmani mushaf 0.8",
+    "pass": true,
+    "detail": "arrows 72..120 520..568 paper 176,464 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 inspector uthmani mushaf 1",
+    "pass": true,
+    "detail": "chevrons 146..186 454..494 paper 146,494 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 inspector uthmani mushaf 1.3",
+    "pass": true,
+    "detail": "chevrons 101..141 499..539 paper 101,539 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 inspector uthmani mushaf 1.6",
+    "pass": true,
+    "detail": "chevrons 56..96 544..584 paper 56,584 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 inspector uthmani verses 0.8",
+    "pass": true,
+    "detail": "chevrons 24..64 584..624 paper 24,624 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 inspector uthmani verses 1",
+    "pass": true,
+    "detail": "chevrons 24..64 584..624 paper 24,624 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 inspector uthmani verses 1.3",
+    "pass": true,
+    "detail": "chevrons 24..64 584..624 paper 24,624 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 inspector uthmani verses 1.6",
+    "pass": true,
+    "detail": "chevrons 24..64 584..624 paper 24,624 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 inspector uthmani verses+wbw 0.8",
+    "pass": true,
+    "detail": "chevrons 24..64 584..624 paper 24,624 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 inspector uthmani verses+wbw 1",
+    "pass": true,
+    "detail": "chevrons 24..64 584..624 paper 24,624 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 inspector uthmani verses+wbw 1.3",
+    "pass": true,
+    "detail": "chevrons 24..64 584..624 paper 24,624 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 inspector uthmani verses+wbw 1.6",
+    "pass": true,
+    "detail": "chevrons 24..64 584..624 paper 24,624 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 inspector tajweed mushaf 0.8",
+    "pass": true,
+    "detail": "arrows 72..120 520..568 paper 176,464 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 inspector tajweed mushaf 1",
+    "pass": true,
+    "detail": "chevrons 146..186 454..494 paper 146,494 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 inspector tajweed mushaf 1.3",
+    "pass": true,
+    "detail": "chevrons 101..141 499..539 paper 101,539 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 inspector tajweed mushaf 1.6",
+    "pass": true,
+    "detail": "chevrons 56..96 544..584 paper 56,584 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 inspector tajweed verses 0.8",
+    "pass": true,
+    "detail": "chevrons 24..64 584..624 paper 24,624 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 inspector tajweed verses 1",
+    "pass": true,
+    "detail": "chevrons 24..64 584..624 paper 24,624 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 inspector tajweed verses 1.3",
+    "pass": true,
+    "detail": "chevrons 24..64 584..624 paper 24,624 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 inspector tajweed verses 1.6",
+    "pass": true,
+    "detail": "chevrons 24..64 584..624 paper 24,624 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 inspector tajweed verses+wbw 0.8",
+    "pass": true,
+    "detail": "chevrons 24..64 584..624 paper 24,624 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 inspector tajweed verses+wbw 1",
+    "pass": true,
+    "detail": "chevrons 24..64 584..624 paper 24,624 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 inspector tajweed verses+wbw 1.3",
+    "pass": true,
+    "detail": "chevrons 24..64 584..624 paper 24,624 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 inspector tajweed verses+wbw 1.6",
+    "pass": true,
+    "detail": "chevrons 24..64 584..624 paper 24,624 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 inspector indopak mushaf 0.8",
+    "pass": true,
+    "detail": "chevrons 78..118 522..562 paper 78,562 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 inspector indopak mushaf 1",
+    "pass": true,
+    "detail": "chevrons 24..64 576..616 paper 24,616 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 inspector indopak mushaf 1.3",
+    "pass": true,
+    "detail": "chevrons 24..64 584..624 paper 24,624 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 inspector indopak mushaf 1.6",
+    "pass": true,
+    "detail": "chevrons 24..64 584..624 paper 24,624 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 inspector indopak verses 0.8",
+    "pass": true,
+    "detail": "chevrons 24..64 584..624 paper 24,624 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 inspector indopak verses 1",
+    "pass": true,
+    "detail": "chevrons 24..64 584..624 paper 24,624 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 inspector indopak verses 1.3",
+    "pass": true,
+    "detail": "chevrons 24..64 584..624 paper 24,624 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 inspector indopak verses 1.6",
+    "pass": true,
+    "detail": "chevrons 24..64 584..624 paper 24,624 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 inspector indopak verses+wbw 0.8",
+    "pass": true,
+    "detail": "chevrons 24..64 584..624 paper 24,624 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 inspector indopak verses+wbw 1",
+    "pass": true,
+    "detail": "chevrons 24..64 584..624 paper 24,624 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 inspector indopak verses+wbw 1.3",
+    "pass": true,
+    "detail": "chevrons 24..64 584..624 paper 24,624 doc 1024/1024"
+  },
+  {
+    "name": "1024x768 inspector indopak verses+wbw 1.6",
+    "pass": true,
+    "detail": "chevrons 24..64 584..624 paper 24,624 doc 1024/1024"
+  },
+  {
+    "name": "1100x768 closed uthmani mushaf 0.8",
+    "pass": true,
+    "detail": "arrows 278..326 774..822 paper 382,718 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 closed uthmani mushaf 1",
+    "pass": true,
+    "detail": "arrows 264..312 788..836 paper 368,732 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 closed uthmani mushaf 1.3",
+    "pass": true,
+    "detail": "arrows 219..267 833..881 paper 323,777 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 closed uthmani mushaf 1.6",
+    "pass": true,
+    "detail": "arrows 174..222 878..926 paper 278,822 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 closed uthmani verses 0.8",
+    "pass": true,
+    "detail": "arrows 126..174 926..974 paper 230,870 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 closed uthmani verses 1",
+    "pass": true,
+    "detail": "arrows 126..174 926..974 paper 230,870 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 closed uthmani verses 1.3",
+    "pass": true,
+    "detail": "arrows 126..174 926..974 paper 230,870 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 closed uthmani verses 1.6",
+    "pass": true,
+    "detail": "arrows 126..174 926..974 paper 230,870 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 closed uthmani verses+wbw 0.8",
+    "pass": true,
+    "detail": "arrows 126..174 926..974 paper 230,870 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 closed uthmani verses+wbw 1",
+    "pass": true,
+    "detail": "arrows 126..174 926..974 paper 230,870 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 closed uthmani verses+wbw 1.3",
+    "pass": true,
+    "detail": "arrows 126..174 926..974 paper 230,870 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 closed uthmani verses+wbw 1.6",
+    "pass": true,
+    "detail": "arrows 126..174 926..974 paper 230,870 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 closed tajweed mushaf 0.8",
+    "pass": true,
+    "detail": "arrows 278..326 774..822 paper 382,718 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 closed tajweed mushaf 1",
+    "pass": true,
+    "detail": "arrows 264..312 788..836 paper 368,732 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 closed tajweed mushaf 1.3",
+    "pass": true,
+    "detail": "arrows 219..267 833..881 paper 323,777 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 closed tajweed mushaf 1.6",
+    "pass": true,
+    "detail": "arrows 174..222 878..926 paper 278,822 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 closed tajweed verses 0.8",
+    "pass": true,
+    "detail": "arrows 126..174 926..974 paper 230,870 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 closed tajweed verses 1",
+    "pass": true,
+    "detail": "arrows 126..174 926..974 paper 230,870 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 closed tajweed verses 1.3",
+    "pass": true,
+    "detail": "arrows 126..174 926..974 paper 230,870 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 closed tajweed verses 1.6",
+    "pass": true,
+    "detail": "arrows 126..174 926..974 paper 230,870 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 closed tajweed verses+wbw 0.8",
+    "pass": true,
+    "detail": "arrows 126..174 926..974 paper 230,870 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 closed tajweed verses+wbw 1",
+    "pass": true,
+    "detail": "arrows 126..174 926..974 paper 230,870 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 closed tajweed verses+wbw 1.3",
+    "pass": true,
+    "detail": "arrows 126..174 926..974 paper 230,870 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 closed tajweed verses+wbw 1.6",
+    "pass": true,
+    "detail": "arrows 126..174 926..974 paper 230,870 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 closed indopak mushaf 0.8",
+    "pass": true,
+    "detail": "arrows 196..244 856..904 paper 300,800 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 closed indopak mushaf 1",
+    "pass": true,
+    "detail": "arrows 142..190 910..958 paper 246,854 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 closed indopak mushaf 1.3",
+    "pass": true,
+    "detail": "arrows 60..108 992..1040 paper 164,936 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 closed indopak mushaf 1.6",
+    "pass": true,
+    "detail": "chevrons 83..123 977..1017 paper 83,1017 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 closed indopak verses 0.8",
+    "pass": true,
+    "detail": "arrows 126..174 926..974 paper 230,870 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 closed indopak verses 1",
+    "pass": true,
+    "detail": "arrows 126..174 926..974 paper 230,870 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 closed indopak verses 1.3",
+    "pass": true,
+    "detail": "arrows 126..174 926..974 paper 230,870 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 closed indopak verses 1.6",
+    "pass": true,
+    "detail": "arrows 126..174 926..974 paper 230,870 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 closed indopak verses+wbw 0.8",
+    "pass": true,
+    "detail": "arrows 126..174 926..974 paper 230,870 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 closed indopak verses+wbw 1",
+    "pass": true,
+    "detail": "arrows 126..174 926..974 paper 230,870 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 closed indopak verses+wbw 1.3",
+    "pass": true,
+    "detail": "arrows 126..174 926..974 paper 230,870 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 closed indopak verses+wbw 1.6",
+    "pass": true,
+    "detail": "arrows 126..174 926..974 paper 230,870 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 inspector uthmani mushaf 0.8",
+    "pass": true,
+    "detail": "arrows 94..142 574..622 paper 198,518 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 inspector uthmani mushaf 1",
+    "pass": true,
+    "detail": "arrows 80..128 588..636 paper 184,532 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 inspector uthmani mushaf 1.3",
+    "pass": true,
+    "detail": "chevrons 139..179 537..577 paper 139,577 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 inspector uthmani mushaf 1.6",
+    "pass": true,
+    "detail": "chevrons 94..134 582..622 paper 94,622 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 inspector uthmani verses 0.8",
+    "pass": true,
+    "detail": "chevrons 38..78 638..678 paper 38,678 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 inspector uthmani verses 1",
+    "pass": true,
+    "detail": "chevrons 38..78 638..678 paper 38,678 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 inspector uthmani verses 1.3",
+    "pass": true,
+    "detail": "chevrons 38..78 638..678 paper 38,678 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 inspector uthmani verses 1.6",
+    "pass": true,
+    "detail": "chevrons 38..78 638..678 paper 38,678 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 inspector uthmani verses+wbw 0.8",
+    "pass": true,
+    "detail": "chevrons 38..78 638..678 paper 38,678 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 inspector uthmani verses+wbw 1",
+    "pass": true,
+    "detail": "chevrons 38..78 638..678 paper 38,678 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 inspector uthmani verses+wbw 1.3",
+    "pass": true,
+    "detail": "chevrons 38..78 638..678 paper 38,678 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 inspector uthmani verses+wbw 1.6",
+    "pass": true,
+    "detail": "chevrons 38..78 638..678 paper 38,678 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 inspector tajweed mushaf 0.8",
+    "pass": true,
+    "detail": "arrows 94..142 574..622 paper 198,518 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 inspector tajweed mushaf 1",
+    "pass": true,
+    "detail": "arrows 80..128 588..636 paper 184,532 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 inspector tajweed mushaf 1.3",
+    "pass": true,
+    "detail": "chevrons 139..179 537..577 paper 139,577 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 inspector tajweed mushaf 1.6",
+    "pass": true,
+    "detail": "chevrons 94..134 582..622 paper 94,622 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 inspector tajweed verses 0.8",
+    "pass": true,
+    "detail": "chevrons 38..78 638..678 paper 38,678 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 inspector tajweed verses 1",
+    "pass": true,
+    "detail": "chevrons 38..78 638..678 paper 38,678 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 inspector tajweed verses 1.3",
+    "pass": true,
+    "detail": "chevrons 38..78 638..678 paper 38,678 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 inspector tajweed verses 1.6",
+    "pass": true,
+    "detail": "chevrons 38..78 638..678 paper 38,678 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 inspector tajweed verses+wbw 0.8",
+    "pass": true,
+    "detail": "chevrons 38..78 638..678 paper 38,678 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 inspector tajweed verses+wbw 1",
+    "pass": true,
+    "detail": "chevrons 38..78 638..678 paper 38,678 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 inspector tajweed verses+wbw 1.3",
+    "pass": true,
+    "detail": "chevrons 38..78 638..678 paper 38,678 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 inspector tajweed verses+wbw 1.6",
+    "pass": true,
+    "detail": "chevrons 38..78 638..678 paper 38,678 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 inspector indopak mushaf 0.8",
+    "pass": true,
+    "detail": "chevrons 116..156 560..600 paper 116,600 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 inspector indopak mushaf 1",
+    "pass": true,
+    "detail": "chevrons 62..102 614..654 paper 62,654 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 inspector indopak mushaf 1.3",
+    "pass": true,
+    "detail": "chevrons 24..64 660..700 paper 24,700 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 inspector indopak mushaf 1.6",
+    "pass": true,
+    "detail": "chevrons 24..64 660..700 paper 24,700 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 inspector indopak verses 0.8",
+    "pass": true,
+    "detail": "chevrons 38..78 638..678 paper 38,678 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 inspector indopak verses 1",
+    "pass": true,
+    "detail": "chevrons 38..78 638..678 paper 38,678 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 inspector indopak verses 1.3",
+    "pass": true,
+    "detail": "chevrons 38..78 638..678 paper 38,678 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 inspector indopak verses 1.6",
+    "pass": true,
+    "detail": "chevrons 38..78 638..678 paper 38,678 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 inspector indopak verses+wbw 0.8",
+    "pass": true,
+    "detail": "chevrons 38..78 638..678 paper 38,678 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 inspector indopak verses+wbw 1",
+    "pass": true,
+    "detail": "chevrons 38..78 638..678 paper 38,678 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 inspector indopak verses+wbw 1.3",
+    "pass": true,
+    "detail": "chevrons 38..78 638..678 paper 38,678 doc 1100/1100"
+  },
+  {
+    "name": "1100x768 inspector indopak verses+wbw 1.6",
+    "pass": true,
+    "detail": "chevrons 38..78 638..678 paper 38,678 doc 1100/1100"
+  },
+  {
+    "name": "1180x768 closed uthmani mushaf 0.8",
+    "pass": true,
+    "detail": "arrows 318..366 814..862 paper 422,758 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 closed uthmani mushaf 1",
+    "pass": true,
+    "detail": "arrows 284..332 848..896 paper 388,792 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 closed uthmani mushaf 1.3",
+    "pass": true,
+    "detail": "arrows 259..307 873..921 paper 363,817 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 closed uthmani mushaf 1.6",
+    "pass": true,
+    "detail": "arrows 214..262 918..966 paper 318,862 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 closed uthmani verses 0.8",
+    "pass": true,
+    "detail": "arrows 166..214 966..1014 paper 270,910 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 closed uthmani verses 1",
+    "pass": true,
+    "detail": "arrows 166..214 966..1014 paper 270,910 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 closed uthmani verses 1.3",
+    "pass": true,
+    "detail": "arrows 166..214 966..1014 paper 270,910 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 closed uthmani verses 1.6",
+    "pass": true,
+    "detail": "arrows 166..214 966..1014 paper 270,910 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 closed uthmani verses+wbw 0.8",
+    "pass": true,
+    "detail": "arrows 166..214 966..1014 paper 270,910 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 closed uthmani verses+wbw 1",
+    "pass": true,
+    "detail": "arrows 166..214 966..1014 paper 270,910 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 closed uthmani verses+wbw 1.3",
+    "pass": true,
+    "detail": "arrows 166..214 966..1014 paper 270,910 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 closed uthmani verses+wbw 1.6",
+    "pass": true,
+    "detail": "arrows 166..214 966..1014 paper 270,910 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 closed tajweed mushaf 0.8",
+    "pass": true,
+    "detail": "arrows 318..366 814..862 paper 422,758 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 closed tajweed mushaf 1",
+    "pass": true,
+    "detail": "arrows 284..332 848..896 paper 388,792 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 closed tajweed mushaf 1.3",
+    "pass": true,
+    "detail": "arrows 259..307 873..921 paper 363,817 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 closed tajweed mushaf 1.6",
+    "pass": true,
+    "detail": "arrows 214..262 918..966 paper 318,862 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 closed tajweed verses 0.8",
+    "pass": true,
+    "detail": "arrows 166..214 966..1014 paper 270,910 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 closed tajweed verses 1",
+    "pass": true,
+    "detail": "arrows 166..214 966..1014 paper 270,910 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 closed tajweed verses 1.3",
+    "pass": true,
+    "detail": "arrows 166..214 966..1014 paper 270,910 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 closed tajweed verses 1.6",
+    "pass": true,
+    "detail": "arrows 166..214 966..1014 paper 270,910 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 closed tajweed verses+wbw 0.8",
+    "pass": true,
+    "detail": "arrows 166..214 966..1014 paper 270,910 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 closed tajweed verses+wbw 1",
+    "pass": true,
+    "detail": "arrows 166..214 966..1014 paper 270,910 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 closed tajweed verses+wbw 1.3",
+    "pass": true,
+    "detail": "arrows 166..214 966..1014 paper 270,910 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 closed tajweed verses+wbw 1.6",
+    "pass": true,
+    "detail": "arrows 166..214 966..1014 paper 270,910 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 closed indopak mushaf 0.8",
+    "pass": true,
+    "detail": "arrows 236..284 896..944 paper 340,840 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 closed indopak mushaf 1",
+    "pass": true,
+    "detail": "arrows 182..230 950..998 paper 286,894 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 closed indopak mushaf 1.3",
+    "pass": true,
+    "detail": "arrows 100..148 1032..1080 paper 204,976 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 closed indopak mushaf 1.6",
+    "pass": true,
+    "detail": "chevrons 123..163 1017..1057 paper 123,1057 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 closed indopak verses 0.8",
+    "pass": true,
+    "detail": "arrows 166..214 966..1014 paper 270,910 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 closed indopak verses 1",
+    "pass": true,
+    "detail": "arrows 166..214 966..1014 paper 270,910 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 closed indopak verses 1.3",
+    "pass": true,
+    "detail": "arrows 166..214 966..1014 paper 270,910 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 closed indopak verses 1.6",
+    "pass": true,
+    "detail": "arrows 166..214 966..1014 paper 270,910 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 closed indopak verses+wbw 0.8",
+    "pass": true,
+    "detail": "arrows 166..214 966..1014 paper 270,910 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 closed indopak verses+wbw 1",
+    "pass": true,
+    "detail": "arrows 166..214 966..1014 paper 270,910 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 closed indopak verses+wbw 1.3",
+    "pass": true,
+    "detail": "arrows 166..214 966..1014 paper 270,910 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 closed indopak verses+wbw 1.6",
+    "pass": true,
+    "detail": "arrows 166..214 966..1014 paper 270,910 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 inspector uthmani mushaf 0.8",
+    "pass": true,
+    "detail": "arrows 134..182 614..662 paper 238,558 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 inspector uthmani mushaf 1",
+    "pass": true,
+    "detail": "arrows 100..148 648..696 paper 204,592 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 inspector uthmani mushaf 1.3",
+    "pass": true,
+    "detail": "arrows 75..123 673..721 paper 179,617 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 inspector uthmani mushaf 1.6",
+    "pass": true,
+    "detail": "chevrons 134..174 622..662 paper 134,662 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 inspector uthmani verses 0.8",
+    "pass": true,
+    "detail": "chevrons 78..118 678..718 paper 78,718 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 inspector uthmani verses 1",
+    "pass": true,
+    "detail": "chevrons 78..118 678..718 paper 78,718 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 inspector uthmani verses 1.3",
+    "pass": true,
+    "detail": "chevrons 78..118 678..718 paper 78,718 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 inspector uthmani verses 1.6",
+    "pass": true,
+    "detail": "chevrons 78..118 678..718 paper 78,718 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 inspector uthmani verses+wbw 0.8",
+    "pass": true,
+    "detail": "chevrons 78..118 678..718 paper 78,718 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 inspector uthmani verses+wbw 1",
+    "pass": true,
+    "detail": "chevrons 78..118 678..718 paper 78,718 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 inspector uthmani verses+wbw 1.3",
+    "pass": true,
+    "detail": "chevrons 78..118 678..718 paper 78,718 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 inspector uthmani verses+wbw 1.6",
+    "pass": true,
+    "detail": "chevrons 78..118 678..718 paper 78,718 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 inspector tajweed mushaf 0.8",
+    "pass": true,
+    "detail": "arrows 134..182 614..662 paper 238,558 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 inspector tajweed mushaf 1",
+    "pass": true,
+    "detail": "arrows 100..148 648..696 paper 204,592 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 inspector tajweed mushaf 1.3",
+    "pass": true,
+    "detail": "arrows 75..123 673..721 paper 179,617 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 inspector tajweed mushaf 1.6",
+    "pass": true,
+    "detail": "chevrons 134..174 622..662 paper 134,662 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 inspector tajweed verses 0.8",
+    "pass": true,
+    "detail": "chevrons 78..118 678..718 paper 78,718 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 inspector tajweed verses 1",
+    "pass": true,
+    "detail": "chevrons 78..118 678..718 paper 78,718 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 inspector tajweed verses 1.3",
+    "pass": true,
+    "detail": "chevrons 78..118 678..718 paper 78,718 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 inspector tajweed verses 1.6",
+    "pass": true,
+    "detail": "chevrons 78..118 678..718 paper 78,718 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 inspector tajweed verses+wbw 0.8",
+    "pass": true,
+    "detail": "chevrons 78..118 678..718 paper 78,718 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 inspector tajweed verses+wbw 1",
+    "pass": true,
+    "detail": "chevrons 78..118 678..718 paper 78,718 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 inspector tajweed verses+wbw 1.3",
+    "pass": true,
+    "detail": "chevrons 78..118 678..718 paper 78,718 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 inspector tajweed verses+wbw 1.6",
+    "pass": true,
+    "detail": "chevrons 78..118 678..718 paper 78,718 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 inspector indopak mushaf 0.8",
+    "pass": true,
+    "detail": "arrows 52..100 696..744 paper 156,640 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 inspector indopak mushaf 1",
+    "pass": true,
+    "detail": "chevrons 102..142 654..694 paper 102,694 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 inspector indopak mushaf 1.3",
+    "pass": true,
+    "detail": "chevrons 23..63 739..779 paper 23,779 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 inspector indopak mushaf 1.6",
+    "pass": true,
+    "detail": "chevrons 24..64 740..780 paper 24,780 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 inspector indopak verses 0.8",
+    "pass": true,
+    "detail": "chevrons 78..118 678..718 paper 78,718 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 inspector indopak verses 1",
+    "pass": true,
+    "detail": "chevrons 78..118 678..718 paper 78,718 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 inspector indopak verses 1.3",
+    "pass": true,
+    "detail": "chevrons 78..118 678..718 paper 78,718 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 inspector indopak verses 1.6",
+    "pass": true,
+    "detail": "chevrons 78..118 678..718 paper 78,718 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 inspector indopak verses+wbw 0.8",
+    "pass": true,
+    "detail": "chevrons 78..118 678..718 paper 78,718 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 inspector indopak verses+wbw 1",
+    "pass": true,
+    "detail": "chevrons 78..118 678..718 paper 78,718 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 inspector indopak verses+wbw 1.3",
+    "pass": true,
+    "detail": "chevrons 78..118 678..718 paper 78,718 doc 1180/1180"
+  },
+  {
+    "name": "1180x768 inspector indopak verses+wbw 1.6",
+    "pass": true,
+    "detail": "chevrons 78..118 678..718 paper 78,718 doc 1180/1180"
+  },
+  {
+    "name": "1200x768 closed uthmani mushaf 0.8",
+    "pass": true,
+    "detail": "arrows 328..376 824..872 paper 432,768 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 closed uthmani mushaf 1",
+    "pass": true,
+    "detail": "arrows 294..342 858..906 paper 398,802 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 closed uthmani mushaf 1.3",
+    "pass": true,
+    "detail": "arrows 269..317 883..931 paper 373,827 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 closed uthmani mushaf 1.6",
+    "pass": true,
+    "detail": "arrows 224..272 928..976 paper 328,872 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 closed uthmani verses 0.8",
+    "pass": true,
+    "detail": "arrows 176..224 976..1024 paper 280,920 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 closed uthmani verses 1",
+    "pass": true,
+    "detail": "arrows 176..224 976..1024 paper 280,920 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 closed uthmani verses 1.3",
+    "pass": true,
+    "detail": "arrows 176..224 976..1024 paper 280,920 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 closed uthmani verses 1.6",
+    "pass": true,
+    "detail": "arrows 176..224 976..1024 paper 280,920 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 closed uthmani verses+wbw 0.8",
+    "pass": true,
+    "detail": "arrows 176..224 976..1024 paper 280,920 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 closed uthmani verses+wbw 1",
+    "pass": true,
+    "detail": "arrows 176..224 976..1024 paper 280,920 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 closed uthmani verses+wbw 1.3",
+    "pass": true,
+    "detail": "arrows 176..224 976..1024 paper 280,920 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 closed uthmani verses+wbw 1.6",
+    "pass": true,
+    "detail": "arrows 176..224 976..1024 paper 280,920 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 closed tajweed mushaf 0.8",
+    "pass": true,
+    "detail": "arrows 328..376 824..872 paper 432,768 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 closed tajweed mushaf 1",
+    "pass": true,
+    "detail": "arrows 294..342 858..906 paper 398,802 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 closed tajweed mushaf 1.3",
+    "pass": true,
+    "detail": "arrows 269..317 883..931 paper 373,827 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 closed tajweed mushaf 1.6",
+    "pass": true,
+    "detail": "arrows 224..272 928..976 paper 328,872 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 closed tajweed verses 0.8",
+    "pass": true,
+    "detail": "arrows 176..224 976..1024 paper 280,920 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 closed tajweed verses 1",
+    "pass": true,
+    "detail": "arrows 176..224 976..1024 paper 280,920 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 closed tajweed verses 1.3",
+    "pass": true,
+    "detail": "arrows 176..224 976..1024 paper 280,920 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 closed tajweed verses 1.6",
+    "pass": true,
+    "detail": "arrows 176..224 976..1024 paper 280,920 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 closed tajweed verses+wbw 0.8",
+    "pass": true,
+    "detail": "arrows 176..224 976..1024 paper 280,920 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 closed tajweed verses+wbw 1",
+    "pass": true,
+    "detail": "arrows 176..224 976..1024 paper 280,920 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 closed tajweed verses+wbw 1.3",
+    "pass": true,
+    "detail": "arrows 176..224 976..1024 paper 280,920 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 closed tajweed verses+wbw 1.6",
+    "pass": true,
+    "detail": "arrows 176..224 976..1024 paper 280,920 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 closed indopak mushaf 0.8",
+    "pass": true,
+    "detail": "arrows 246..294 906..954 paper 350,850 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 closed indopak mushaf 1",
+    "pass": true,
+    "detail": "arrows 192..240 960..1008 paper 296,904 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 closed indopak mushaf 1.3",
+    "pass": true,
+    "detail": "arrows 110..158 1042..1090 paper 214,986 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 closed indopak mushaf 1.6",
+    "pass": true,
+    "detail": "arrows 29..77 1123..1171 paper 133,1067 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 closed indopak verses 0.8",
+    "pass": true,
+    "detail": "arrows 176..224 976..1024 paper 280,920 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 closed indopak verses 1",
+    "pass": true,
+    "detail": "arrows 176..224 976..1024 paper 280,920 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 closed indopak verses 1.3",
+    "pass": true,
+    "detail": "arrows 176..224 976..1024 paper 280,920 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 closed indopak verses 1.6",
+    "pass": true,
+    "detail": "arrows 176..224 976..1024 paper 280,920 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 closed indopak verses+wbw 0.8",
+    "pass": true,
+    "detail": "arrows 176..224 976..1024 paper 280,920 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 closed indopak verses+wbw 1",
+    "pass": true,
+    "detail": "arrows 176..224 976..1024 paper 280,920 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 closed indopak verses+wbw 1.3",
+    "pass": true,
+    "detail": "arrows 176..224 976..1024 paper 280,920 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 closed indopak verses+wbw 1.6",
+    "pass": true,
+    "detail": "arrows 176..224 976..1024 paper 280,920 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 inspector uthmani mushaf 0.8",
+    "pass": true,
+    "detail": "arrows 144..192 624..672 paper 248,568 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 inspector uthmani mushaf 1",
+    "pass": true,
+    "detail": "arrows 110..158 658..706 paper 214,602 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 inspector uthmani mushaf 1.3",
+    "pass": true,
+    "detail": "arrows 85..133 683..731 paper 189,627 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 inspector uthmani mushaf 1.6",
+    "pass": true,
+    "detail": "chevrons 144..184 632..672 paper 144,672 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 inspector uthmani verses 0.8",
+    "pass": true,
+    "detail": "chevrons 88..128 688..728 paper 88,728 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 inspector uthmani verses 1",
+    "pass": true,
+    "detail": "chevrons 88..128 688..728 paper 88,728 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 inspector uthmani verses 1.3",
+    "pass": true,
+    "detail": "chevrons 88..128 688..728 paper 88,728 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 inspector uthmani verses 1.6",
+    "pass": true,
+    "detail": "chevrons 88..128 688..728 paper 88,728 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 inspector uthmani verses+wbw 0.8",
+    "pass": true,
+    "detail": "chevrons 88..128 688..728 paper 88,728 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 inspector uthmani verses+wbw 1",
+    "pass": true,
+    "detail": "chevrons 88..128 688..728 paper 88,728 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 inspector uthmani verses+wbw 1.3",
+    "pass": true,
+    "detail": "chevrons 88..128 688..728 paper 88,728 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 inspector uthmani verses+wbw 1.6",
+    "pass": true,
+    "detail": "chevrons 88..128 688..728 paper 88,728 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 inspector tajweed mushaf 0.8",
+    "pass": true,
+    "detail": "arrows 144..192 624..672 paper 248,568 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 inspector tajweed mushaf 1",
+    "pass": true,
+    "detail": "arrows 110..158 658..706 paper 214,602 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 inspector tajweed mushaf 1.3",
+    "pass": true,
+    "detail": "arrows 85..133 683..731 paper 189,627 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 inspector tajweed mushaf 1.6",
+    "pass": true,
+    "detail": "chevrons 144..184 632..672 paper 144,672 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 inspector tajweed verses 0.8",
+    "pass": true,
+    "detail": "chevrons 88..128 688..728 paper 88,728 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 inspector tajweed verses 1",
+    "pass": true,
+    "detail": "chevrons 88..128 688..728 paper 88,728 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 inspector tajweed verses 1.3",
+    "pass": true,
+    "detail": "chevrons 88..128 688..728 paper 88,728 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 inspector tajweed verses 1.6",
+    "pass": true,
+    "detail": "chevrons 88..128 688..728 paper 88,728 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 inspector tajweed verses+wbw 0.8",
+    "pass": true,
+    "detail": "chevrons 88..128 688..728 paper 88,728 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 inspector tajweed verses+wbw 1",
+    "pass": true,
+    "detail": "chevrons 88..128 688..728 paper 88,728 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 inspector tajweed verses+wbw 1.3",
+    "pass": true,
+    "detail": "chevrons 88..128 688..728 paper 88,728 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 inspector tajweed verses+wbw 1.6",
+    "pass": true,
+    "detail": "chevrons 88..128 688..728 paper 88,728 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 inspector indopak mushaf 0.8",
+    "pass": true,
+    "detail": "arrows 62..110 706..754 paper 166,650 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 inspector indopak mushaf 1",
+    "pass": true,
+    "detail": "chevrons 112..152 664..704 paper 112,704 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 inspector indopak mushaf 1.3",
+    "pass": true,
+    "detail": "chevrons 30..70 746..786 paper 30,786 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 inspector indopak mushaf 1.6",
+    "pass": true,
+    "detail": "chevrons 24..64 760..800 paper 24,800 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 inspector indopak verses 0.8",
+    "pass": true,
+    "detail": "chevrons 88..128 688..728 paper 88,728 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 inspector indopak verses 1",
+    "pass": true,
+    "detail": "chevrons 88..128 688..728 paper 88,728 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 inspector indopak verses 1.3",
+    "pass": true,
+    "detail": "chevrons 88..128 688..728 paper 88,728 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 inspector indopak verses 1.6",
+    "pass": true,
+    "detail": "chevrons 88..128 688..728 paper 88,728 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 inspector indopak verses+wbw 0.8",
+    "pass": true,
+    "detail": "chevrons 88..128 688..728 paper 88,728 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 inspector indopak verses+wbw 1",
+    "pass": true,
+    "detail": "chevrons 88..128 688..728 paper 88,728 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 inspector indopak verses+wbw 1.3",
+    "pass": true,
+    "detail": "chevrons 88..128 688..728 paper 88,728 doc 1200/1200"
+  },
+  {
+    "name": "1200x768 inspector indopak verses+wbw 1.6",
+    "pass": true,
+    "detail": "chevrons 88..128 688..728 paper 88,728 doc 1200/1200"
+  },
+  {
+    "name": "1279x768 closed uthmani mushaf 0.8",
+    "pass": true,
+    "detail": "arrows 368..416 863..911 paper 472,807 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 closed uthmani mushaf 1",
+    "pass": true,
+    "detail": "arrows 334..382 897..945 paper 438,841 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 closed uthmani mushaf 1.3",
+    "pass": true,
+    "detail": "arrows 283..331 948..996 paper 387,892 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 closed uthmani mushaf 1.6",
+    "pass": true,
+    "detail": "arrows 263..311 968..1016 paper 367,912 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 closed uthmani verses 0.8",
+    "pass": true,
+    "detail": "arrows 216..264 1016..1064 paper 320,960 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 closed uthmani verses 1",
+    "pass": true,
+    "detail": "arrows 216..264 1016..1064 paper 320,960 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 closed uthmani verses 1.3",
+    "pass": true,
+    "detail": "arrows 216..264 1016..1064 paper 320,960 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 closed uthmani verses 1.6",
+    "pass": true,
+    "detail": "arrows 216..264 1016..1064 paper 320,960 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 closed uthmani verses+wbw 0.8",
+    "pass": true,
+    "detail": "arrows 216..264 1016..1064 paper 320,960 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 closed uthmani verses+wbw 1",
+    "pass": true,
+    "detail": "arrows 216..264 1016..1064 paper 320,960 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 closed uthmani verses+wbw 1.3",
+    "pass": true,
+    "detail": "arrows 216..264 1016..1064 paper 320,960 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 closed uthmani verses+wbw 1.6",
+    "pass": true,
+    "detail": "arrows 216..264 1016..1064 paper 320,960 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 closed tajweed mushaf 0.8",
+    "pass": true,
+    "detail": "arrows 368..416 863..911 paper 472,807 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 closed tajweed mushaf 1",
+    "pass": true,
+    "detail": "arrows 334..382 897..945 paper 438,841 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 closed tajweed mushaf 1.3",
+    "pass": true,
+    "detail": "arrows 283..331 948..996 paper 387,892 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 closed tajweed mushaf 1.6",
+    "pass": true,
+    "detail": "arrows 263..311 968..1016 paper 367,912 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 closed tajweed verses 0.8",
+    "pass": true,
+    "detail": "arrows 216..264 1016..1064 paper 320,960 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 closed tajweed verses 1",
+    "pass": true,
+    "detail": "arrows 216..264 1016..1064 paper 320,960 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 closed tajweed verses 1.3",
+    "pass": true,
+    "detail": "arrows 216..264 1016..1064 paper 320,960 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 closed tajweed verses 1.6",
+    "pass": true,
+    "detail": "arrows 216..264 1016..1064 paper 320,960 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 closed tajweed verses+wbw 0.8",
+    "pass": true,
+    "detail": "arrows 216..264 1016..1064 paper 320,960 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 closed tajweed verses+wbw 1",
+    "pass": true,
+    "detail": "arrows 216..264 1016..1064 paper 320,960 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 closed tajweed verses+wbw 1.3",
+    "pass": true,
+    "detail": "arrows 216..264 1016..1064 paper 320,960 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 closed tajweed verses+wbw 1.6",
+    "pass": true,
+    "detail": "arrows 216..264 1016..1064 paper 320,960 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 closed indopak mushaf 0.8",
+    "pass": true,
+    "detail": "arrows 286..334 945..993 paper 390,889 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 closed indopak mushaf 1",
+    "pass": true,
+    "detail": "arrows 232..280 1000..1048 paper 336,944 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 closed indopak mushaf 1.3",
+    "pass": true,
+    "detail": "arrows 150..198 1081..1129 paper 254,1025 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 closed indopak mushaf 1.6",
+    "pass": true,
+    "detail": "arrows 68..116 1163..1211 paper 172,1107 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 closed indopak verses 0.8",
+    "pass": true,
+    "detail": "arrows 216..264 1016..1064 paper 320,960 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 closed indopak verses 1",
+    "pass": true,
+    "detail": "arrows 216..264 1016..1064 paper 320,960 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 closed indopak verses 1.3",
+    "pass": true,
+    "detail": "arrows 216..264 1016..1064 paper 320,960 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 closed indopak verses 1.6",
+    "pass": true,
+    "detail": "arrows 216..264 1016..1064 paper 320,960 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 closed indopak verses+wbw 0.8",
+    "pass": true,
+    "detail": "arrows 216..264 1016..1064 paper 320,960 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 closed indopak verses+wbw 1",
+    "pass": true,
+    "detail": "arrows 216..264 1016..1064 paper 320,960 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 closed indopak verses+wbw 1.3",
+    "pass": true,
+    "detail": "arrows 216..264 1016..1064 paper 320,960 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 closed indopak verses+wbw 1.6",
+    "pass": true,
+    "detail": "arrows 216..264 1016..1064 paper 320,960 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 inspector uthmani mushaf 0.8",
+    "pass": true,
+    "detail": "arrows 184..232 663..711 paper 288,607 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 inspector uthmani mushaf 1",
+    "pass": true,
+    "detail": "arrows 150..198 697..745 paper 254,641 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 inspector uthmani mushaf 1.3",
+    "pass": true,
+    "detail": "arrows 99..147 748..796 paper 203,692 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 inspector uthmani mushaf 1.6",
+    "pass": true,
+    "detail": "arrows 79..127 768..816 paper 183,712 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 inspector uthmani verses 0.8",
+    "pass": true,
+    "detail": "chevrons 128..168 728..768 paper 128,768 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 inspector uthmani verses 1",
+    "pass": true,
+    "detail": "chevrons 128..168 728..768 paper 128,768 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 inspector uthmani verses 1.3",
+    "pass": true,
+    "detail": "chevrons 128..168 728..768 paper 128,768 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 inspector uthmani verses 1.6",
+    "pass": true,
+    "detail": "chevrons 128..168 728..768 paper 128,768 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 inspector uthmani verses+wbw 0.8",
+    "pass": true,
+    "detail": "chevrons 128..168 728..768 paper 128,768 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 inspector uthmani verses+wbw 1",
+    "pass": true,
+    "detail": "chevrons 128..168 728..768 paper 128,768 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 inspector uthmani verses+wbw 1.3",
+    "pass": true,
+    "detail": "chevrons 128..168 728..768 paper 128,768 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 inspector uthmani verses+wbw 1.6",
+    "pass": true,
+    "detail": "chevrons 128..168 728..768 paper 128,768 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 inspector tajweed mushaf 0.8",
+    "pass": true,
+    "detail": "arrows 184..232 663..711 paper 288,607 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 inspector tajweed mushaf 1",
+    "pass": true,
+    "detail": "arrows 150..198 697..745 paper 254,641 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 inspector tajweed mushaf 1.3",
+    "pass": true,
+    "detail": "arrows 99..147 748..796 paper 203,692 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 inspector tajweed mushaf 1.6",
+    "pass": true,
+    "detail": "arrows 79..127 768..816 paper 183,712 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 inspector tajweed verses 0.8",
+    "pass": true,
+    "detail": "chevrons 128..168 728..768 paper 128,768 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 inspector tajweed verses 1",
+    "pass": true,
+    "detail": "chevrons 128..168 728..768 paper 128,768 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 inspector tajweed verses 1.3",
+    "pass": true,
+    "detail": "chevrons 128..168 728..768 paper 128,768 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 inspector tajweed verses 1.6",
+    "pass": true,
+    "detail": "chevrons 128..168 728..768 paper 128,768 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 inspector tajweed verses+wbw 0.8",
+    "pass": true,
+    "detail": "chevrons 128..168 728..768 paper 128,768 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 inspector tajweed verses+wbw 1",
+    "pass": true,
+    "detail": "chevrons 128..168 728..768 paper 128,768 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 inspector tajweed verses+wbw 1.3",
+    "pass": true,
+    "detail": "chevrons 128..168 728..768 paper 128,768 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 inspector tajweed verses+wbw 1.6",
+    "pass": true,
+    "detail": "chevrons 128..168 728..768 paper 128,768 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 inspector indopak mushaf 0.8",
+    "pass": true,
+    "detail": "arrows 102..150 745..793 paper 206,689 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 inspector indopak mushaf 1",
+    "pass": true,
+    "detail": "arrows 48..96 800..848 paper 152,744 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 inspector indopak mushaf 1.3",
+    "pass": true,
+    "detail": "chevrons 70..110 785..825 paper 70,825 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 inspector indopak mushaf 1.6",
+    "pass": true,
+    "detail": "chevrons 24..64 839..879 paper 24,879 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 inspector indopak verses 0.8",
+    "pass": true,
+    "detail": "chevrons 128..168 728..768 paper 128,768 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 inspector indopak verses 1",
+    "pass": true,
+    "detail": "chevrons 128..168 728..768 paper 128,768 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 inspector indopak verses 1.3",
+    "pass": true,
+    "detail": "chevrons 128..168 728..768 paper 128,768 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 inspector indopak verses 1.6",
+    "pass": true,
+    "detail": "chevrons 128..168 728..768 paper 128,768 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 inspector indopak verses+wbw 0.8",
+    "pass": true,
+    "detail": "chevrons 128..168 728..768 paper 128,768 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 inspector indopak verses+wbw 1",
+    "pass": true,
+    "detail": "chevrons 128..168 728..768 paper 128,768 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 inspector indopak verses+wbw 1.3",
+    "pass": true,
+    "detail": "chevrons 128..168 728..768 paper 128,768 doc 1279/1279"
+  },
+  {
+    "name": "1279x768 inspector indopak verses+wbw 1.6",
+    "pass": true,
+    "detail": "chevrons 128..168 728..768 paper 128,768 doc 1279/1279"
+  },
+  {
+    "name": "1280x768 closed uthmani mushaf 0.8",
+    "pass": true,
+    "detail": "arrows 368..416 864..912 paper 472,808 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 closed uthmani mushaf 1",
+    "pass": true,
+    "detail": "arrows 334..382 898..946 paper 438,842 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 closed uthmani mushaf 1.3",
+    "pass": true,
+    "detail": "arrows 284..332 948..996 paper 388,892 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 closed uthmani mushaf 1.6",
+    "pass": true,
+    "detail": "arrows 264..312 968..1016 paper 368,912 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 closed uthmani verses 0.8",
+    "pass": true,
+    "detail": "arrows 216..264 1016..1064 paper 320,960 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 closed uthmani verses 1",
+    "pass": true,
+    "detail": "arrows 216..264 1016..1064 paper 320,960 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 closed uthmani verses 1.3",
+    "pass": true,
+    "detail": "arrows 216..264 1016..1064 paper 320,960 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 closed uthmani verses 1.6",
+    "pass": true,
+    "detail": "arrows 216..264 1016..1064 paper 320,960 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 closed uthmani verses+wbw 0.8",
+    "pass": true,
+    "detail": "arrows 216..264 1016..1064 paper 320,960 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 closed uthmani verses+wbw 1",
+    "pass": true,
+    "detail": "arrows 216..264 1016..1064 paper 320,960 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 closed uthmani verses+wbw 1.3",
+    "pass": true,
+    "detail": "arrows 216..264 1016..1064 paper 320,960 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 closed uthmani verses+wbw 1.6",
+    "pass": true,
+    "detail": "arrows 216..264 1016..1064 paper 320,960 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 closed tajweed mushaf 0.8",
+    "pass": true,
+    "detail": "arrows 368..416 864..912 paper 472,808 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 closed tajweed mushaf 1",
+    "pass": true,
+    "detail": "arrows 334..382 898..946 paper 438,842 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 closed tajweed mushaf 1.3",
+    "pass": true,
+    "detail": "arrows 284..332 948..996 paper 388,892 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 closed tajweed mushaf 1.6",
+    "pass": true,
+    "detail": "arrows 264..312 968..1016 paper 368,912 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 closed tajweed verses 0.8",
+    "pass": true,
+    "detail": "arrows 216..264 1016..1064 paper 320,960 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 closed tajweed verses 1",
+    "pass": true,
+    "detail": "arrows 216..264 1016..1064 paper 320,960 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 closed tajweed verses 1.3",
+    "pass": true,
+    "detail": "arrows 216..264 1016..1064 paper 320,960 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 closed tajweed verses 1.6",
+    "pass": true,
+    "detail": "arrows 216..264 1016..1064 paper 320,960 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 closed tajweed verses+wbw 0.8",
+    "pass": true,
+    "detail": "arrows 216..264 1016..1064 paper 320,960 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 closed tajweed verses+wbw 1",
+    "pass": true,
+    "detail": "arrows 216..264 1016..1064 paper 320,960 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 closed tajweed verses+wbw 1.3",
+    "pass": true,
+    "detail": "arrows 216..264 1016..1064 paper 320,960 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 closed tajweed verses+wbw 1.6",
+    "pass": true,
+    "detail": "arrows 216..264 1016..1064 paper 320,960 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 closed indopak mushaf 0.8",
+    "pass": true,
+    "detail": "arrows 286..334 946..994 paper 390,890 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 closed indopak mushaf 1",
+    "pass": true,
+    "detail": "arrows 232..280 1000..1048 paper 336,944 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 closed indopak mushaf 1.3",
+    "pass": true,
+    "detail": "arrows 150..198 1082..1130 paper 254,1026 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 closed indopak mushaf 1.6",
+    "pass": true,
+    "detail": "arrows 69..117 1163..1211 paper 173,1107 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 closed indopak verses 0.8",
+    "pass": true,
+    "detail": "arrows 216..264 1016..1064 paper 320,960 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 closed indopak verses 1",
+    "pass": true,
+    "detail": "arrows 216..264 1016..1064 paper 320,960 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 closed indopak verses 1.3",
+    "pass": true,
+    "detail": "arrows 216..264 1016..1064 paper 320,960 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 closed indopak verses 1.6",
+    "pass": true,
+    "detail": "arrows 216..264 1016..1064 paper 320,960 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 closed indopak verses+wbw 0.8",
+    "pass": true,
+    "detail": "arrows 216..264 1016..1064 paper 320,960 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 closed indopak verses+wbw 1",
+    "pass": true,
+    "detail": "arrows 216..264 1016..1064 paper 320,960 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 closed indopak verses+wbw 1.3",
+    "pass": true,
+    "detail": "arrows 216..264 1016..1064 paper 320,960 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 closed indopak verses+wbw 1.6",
+    "pass": true,
+    "detail": "arrows 216..264 1016..1064 paper 320,960 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 inspector uthmani mushaf 0.8",
+    "pass": true,
+    "detail": "arrows 184..232 664..712 paper 288,608 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 inspector uthmani mushaf 1",
+    "pass": true,
+    "detail": "arrows 150..198 698..746 paper 254,642 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 inspector uthmani mushaf 1.3",
+    "pass": true,
+    "detail": "arrows 100..148 748..796 paper 204,692 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 inspector uthmani mushaf 1.6",
+    "pass": true,
+    "detail": "arrows 80..128 768..816 paper 184,712 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 inspector uthmani verses 0.8",
+    "pass": true,
+    "detail": "chevrons 128..168 728..768 paper 128,768 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 inspector uthmani verses 1",
+    "pass": true,
+    "detail": "chevrons 128..168 728..768 paper 128,768 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 inspector uthmani verses 1.3",
+    "pass": true,
+    "detail": "chevrons 128..168 728..768 paper 128,768 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 inspector uthmani verses 1.6",
+    "pass": true,
+    "detail": "chevrons 128..168 728..768 paper 128,768 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 inspector uthmani verses+wbw 0.8",
+    "pass": true,
+    "detail": "chevrons 128..168 728..768 paper 128,768 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 inspector uthmani verses+wbw 1",
+    "pass": true,
+    "detail": "chevrons 128..168 728..768 paper 128,768 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 inspector uthmani verses+wbw 1.3",
+    "pass": true,
+    "detail": "chevrons 128..168 728..768 paper 128,768 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 inspector uthmani verses+wbw 1.6",
+    "pass": true,
+    "detail": "chevrons 128..168 728..768 paper 128,768 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 inspector tajweed mushaf 0.8",
+    "pass": true,
+    "detail": "arrows 184..232 664..712 paper 288,608 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 inspector tajweed mushaf 1",
+    "pass": true,
+    "detail": "arrows 150..198 698..746 paper 254,642 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 inspector tajweed mushaf 1.3",
+    "pass": true,
+    "detail": "arrows 100..148 748..796 paper 204,692 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 inspector tajweed mushaf 1.6",
+    "pass": true,
+    "detail": "arrows 80..128 768..816 paper 184,712 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 inspector tajweed verses 0.8",
+    "pass": true,
+    "detail": "chevrons 128..168 728..768 paper 128,768 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 inspector tajweed verses 1",
+    "pass": true,
+    "detail": "chevrons 128..168 728..768 paper 128,768 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 inspector tajweed verses 1.3",
+    "pass": true,
+    "detail": "chevrons 128..168 728..768 paper 128,768 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 inspector tajweed verses 1.6",
+    "pass": true,
+    "detail": "chevrons 128..168 728..768 paper 128,768 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 inspector tajweed verses+wbw 0.8",
+    "pass": true,
+    "detail": "chevrons 128..168 728..768 paper 128,768 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 inspector tajweed verses+wbw 1",
+    "pass": true,
+    "detail": "chevrons 128..168 728..768 paper 128,768 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 inspector tajweed verses+wbw 1.3",
+    "pass": true,
+    "detail": "chevrons 128..168 728..768 paper 128,768 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 inspector tajweed verses+wbw 1.6",
+    "pass": true,
+    "detail": "chevrons 128..168 728..768 paper 128,768 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 inspector indopak mushaf 0.8",
+    "pass": true,
+    "detail": "arrows 102..150 746..794 paper 206,690 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 inspector indopak mushaf 1",
+    "pass": true,
+    "detail": "arrows 48..96 800..848 paper 152,744 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 inspector indopak mushaf 1.3",
+    "pass": true,
+    "detail": "chevrons 70..110 786..826 paper 70,826 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 inspector indopak mushaf 1.6",
+    "pass": true,
+    "detail": "chevrons 24..64 840..880 paper 24,880 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 inspector indopak verses 0.8",
+    "pass": true,
+    "detail": "chevrons 128..168 728..768 paper 128,768 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 inspector indopak verses 1",
+    "pass": true,
+    "detail": "chevrons 128..168 728..768 paper 128,768 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 inspector indopak verses 1.3",
+    "pass": true,
+    "detail": "chevrons 128..168 728..768 paper 128,768 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 inspector indopak verses 1.6",
+    "pass": true,
+    "detail": "chevrons 128..168 728..768 paper 128,768 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 inspector indopak verses+wbw 0.8",
+    "pass": true,
+    "detail": "chevrons 128..168 728..768 paper 128,768 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 inspector indopak verses+wbw 1",
+    "pass": true,
+    "detail": "chevrons 128..168 728..768 paper 128,768 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 inspector indopak verses+wbw 1.3",
+    "pass": true,
+    "detail": "chevrons 128..168 728..768 paper 128,768 doc 1280/1280"
+  },
+  {
+    "name": "1280x768 inspector indopak verses+wbw 1.6",
+    "pass": true,
+    "detail": "chevrons 128..168 728..768 paper 128,768 doc 1280/1280"
+  },
+  {
+    "name": "1366x768 closed uthmani mushaf 0.8",
+    "pass": true,
+    "detail": "arrows 411..459 907..955 paper 515,851 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 closed uthmani mushaf 1",
+    "pass": true,
+    "detail": "arrows 377..425 941..989 paper 481,885 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 closed uthmani mushaf 1.3",
+    "pass": true,
+    "detail": "arrows 327..375 991..1039 paper 431,935 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 closed uthmani mushaf 1.6",
+    "pass": true,
+    "detail": "arrows 307..355 1011..1059 paper 411,955 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 closed uthmani verses 0.8",
+    "pass": true,
+    "detail": "arrows 259..307 1059..1107 paper 363,1003 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 closed uthmani verses 1",
+    "pass": true,
+    "detail": "arrows 259..307 1059..1107 paper 363,1003 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 closed uthmani verses 1.3",
+    "pass": true,
+    "detail": "arrows 259..307 1059..1107 paper 363,1003 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 closed uthmani verses 1.6",
+    "pass": true,
+    "detail": "arrows 259..307 1059..1107 paper 363,1003 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 closed uthmani verses+wbw 0.8",
+    "pass": true,
+    "detail": "arrows 259..307 1059..1107 paper 363,1003 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 closed uthmani verses+wbw 1",
+    "pass": true,
+    "detail": "arrows 259..307 1059..1107 paper 363,1003 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 closed uthmani verses+wbw 1.3",
+    "pass": true,
+    "detail": "arrows 259..307 1059..1107 paper 363,1003 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 closed uthmani verses+wbw 1.6",
+    "pass": true,
+    "detail": "arrows 259..307 1059..1107 paper 363,1003 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 closed tajweed mushaf 0.8",
+    "pass": true,
+    "detail": "arrows 411..459 907..955 paper 515,851 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 closed tajweed mushaf 1",
+    "pass": true,
+    "detail": "arrows 377..425 941..989 paper 481,885 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 closed tajweed mushaf 1.3",
+    "pass": true,
+    "detail": "arrows 327..375 991..1039 paper 431,935 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 closed tajweed mushaf 1.6",
+    "pass": true,
+    "detail": "arrows 307..355 1011..1059 paper 411,955 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 closed tajweed verses 0.8",
+    "pass": true,
+    "detail": "arrows 259..307 1059..1107 paper 363,1003 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 closed tajweed verses 1",
+    "pass": true,
+    "detail": "arrows 259..307 1059..1107 paper 363,1003 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 closed tajweed verses 1.3",
+    "pass": true,
+    "detail": "arrows 259..307 1059..1107 paper 363,1003 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 closed tajweed verses 1.6",
+    "pass": true,
+    "detail": "arrows 259..307 1059..1107 paper 363,1003 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 closed tajweed verses+wbw 0.8",
+    "pass": true,
+    "detail": "arrows 259..307 1059..1107 paper 363,1003 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 closed tajweed verses+wbw 1",
+    "pass": true,
+    "detail": "arrows 259..307 1059..1107 paper 363,1003 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 closed tajweed verses+wbw 1.3",
+    "pass": true,
+    "detail": "arrows 259..307 1059..1107 paper 363,1003 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 closed tajweed verses+wbw 1.6",
+    "pass": true,
+    "detail": "arrows 259..307 1059..1107 paper 363,1003 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 closed indopak mushaf 0.8",
+    "pass": true,
+    "detail": "arrows 329..377 989..1037 paper 433,933 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 closed indopak mushaf 1",
+    "pass": true,
+    "detail": "arrows 275..323 1043..1091 paper 379,987 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 closed indopak mushaf 1.3",
+    "pass": true,
+    "detail": "arrows 193..241 1125..1173 paper 297,1069 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 closed indopak mushaf 1.6",
+    "pass": true,
+    "detail": "arrows 112..160 1206..1254 paper 216,1150 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 closed indopak verses 0.8",
+    "pass": true,
+    "detail": "arrows 259..307 1059..1107 paper 363,1003 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 closed indopak verses 1",
+    "pass": true,
+    "detail": "arrows 259..307 1059..1107 paper 363,1003 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 closed indopak verses 1.3",
+    "pass": true,
+    "detail": "arrows 259..307 1059..1107 paper 363,1003 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 closed indopak verses 1.6",
+    "pass": true,
+    "detail": "arrows 259..307 1059..1107 paper 363,1003 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 closed indopak verses+wbw 0.8",
+    "pass": true,
+    "detail": "arrows 259..307 1059..1107 paper 363,1003 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 closed indopak verses+wbw 1",
+    "pass": true,
+    "detail": "arrows 259..307 1059..1107 paper 363,1003 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 closed indopak verses+wbw 1.3",
+    "pass": true,
+    "detail": "arrows 259..307 1059..1107 paper 363,1003 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 closed indopak verses+wbw 1.6",
+    "pass": true,
+    "detail": "arrows 259..307 1059..1107 paper 363,1003 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 inspector uthmani mushaf 0.8",
+    "pass": true,
+    "detail": "arrows 227..275 707..755 paper 331,651 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 inspector uthmani mushaf 1",
+    "pass": true,
+    "detail": "arrows 193..241 741..789 paper 297,685 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 inspector uthmani mushaf 1.3",
+    "pass": true,
+    "detail": "arrows 143..191 791..839 paper 247,735 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 inspector uthmani mushaf 1.6",
+    "pass": true,
+    "detail": "arrows 92..140 842..890 paper 196,786 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 inspector uthmani verses 0.8",
+    "pass": true,
+    "detail": "arrows 67..115 867..915 paper 171,811 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 inspector uthmani verses 1",
+    "pass": true,
+    "detail": "arrows 67..115 867..915 paper 171,811 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 inspector uthmani verses 1.3",
+    "pass": true,
+    "detail": "arrows 67..115 867..915 paper 171,811 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 inspector uthmani verses 1.6",
+    "pass": true,
+    "detail": "arrows 67..115 867..915 paper 171,811 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 inspector uthmani verses+wbw 0.8",
+    "pass": true,
+    "detail": "arrows 67..115 867..915 paper 171,811 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 inspector uthmani verses+wbw 1",
+    "pass": true,
+    "detail": "arrows 67..115 867..915 paper 171,811 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 inspector uthmani verses+wbw 1.3",
+    "pass": true,
+    "detail": "arrows 67..115 867..915 paper 171,811 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 inspector uthmani verses+wbw 1.6",
+    "pass": true,
+    "detail": "arrows 67..115 867..915 paper 171,811 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 inspector tajweed mushaf 0.8",
+    "pass": true,
+    "detail": "arrows 227..275 707..755 paper 331,651 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 inspector tajweed mushaf 1",
+    "pass": true,
+    "detail": "arrows 193..241 741..789 paper 297,685 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 inspector tajweed mushaf 1.3",
+    "pass": true,
+    "detail": "arrows 143..191 791..839 paper 247,735 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 inspector tajweed mushaf 1.6",
+    "pass": true,
+    "detail": "arrows 92..140 842..890 paper 196,786 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 inspector tajweed verses 0.8",
+    "pass": true,
+    "detail": "arrows 67..115 867..915 paper 171,811 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 inspector tajweed verses 1",
+    "pass": true,
+    "detail": "arrows 67..115 867..915 paper 171,811 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 inspector tajweed verses 1.3",
+    "pass": true,
+    "detail": "arrows 67..115 867..915 paper 171,811 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 inspector tajweed verses 1.6",
+    "pass": true,
+    "detail": "arrows 67..115 867..915 paper 171,811 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 inspector tajweed verses+wbw 0.8",
+    "pass": true,
+    "detail": "arrows 67..115 867..915 paper 171,811 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 inspector tajweed verses+wbw 1",
+    "pass": true,
+    "detail": "arrows 67..115 867..915 paper 171,811 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 inspector tajweed verses+wbw 1.3",
+    "pass": true,
+    "detail": "arrows 67..115 867..915 paper 171,811 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 inspector tajweed verses+wbw 1.6",
+    "pass": true,
+    "detail": "arrows 67..115 867..915 paper 171,811 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 inspector indopak mushaf 0.8",
+    "pass": true,
+    "detail": "arrows 145..193 789..837 paper 249,733 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 inspector indopak mushaf 1",
+    "pass": true,
+    "detail": "arrows 91..139 843..891 paper 195,787 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 inspector indopak mushaf 1.3",
+    "pass": true,
+    "detail": "chevrons 113..153 829..869 paper 113,869 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 inspector indopak mushaf 1.6",
+    "pass": true,
+    "detail": "chevrons 32..72 910..950 paper 32,950 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 inspector indopak verses 0.8",
+    "pass": true,
+    "detail": "arrows 67..115 867..915 paper 171,811 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 inspector indopak verses 1",
+    "pass": true,
+    "detail": "arrows 67..115 867..915 paper 171,811 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 inspector indopak verses 1.3",
+    "pass": true,
+    "detail": "arrows 67..115 867..915 paper 171,811 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 inspector indopak verses 1.6",
+    "pass": true,
+    "detail": "arrows 67..115 867..915 paper 171,811 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 inspector indopak verses+wbw 0.8",
+    "pass": true,
+    "detail": "arrows 67..115 867..915 paper 171,811 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 inspector indopak verses+wbw 1",
+    "pass": true,
+    "detail": "arrows 67..115 867..915 paper 171,811 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 inspector indopak verses+wbw 1.3",
+    "pass": true,
+    "detail": "arrows 67..115 867..915 paper 171,811 doc 1366/1366"
+  },
+  {
+    "name": "1366x768 inspector indopak verses+wbw 1.6",
+    "pass": true,
+    "detail": "arrows 67..115 867..915 paper 171,811 doc 1366/1366"
+  },
+  {
+    "name": "1440x768 closed uthmani mushaf 0.8",
+    "pass": true,
+    "detail": "arrows 448..496 944..992 paper 552,888 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 closed uthmani mushaf 1",
+    "pass": true,
+    "detail": "arrows 414..462 978..1026 paper 518,922 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 closed uthmani mushaf 1.3",
+    "pass": true,
+    "detail": "arrows 364..412 1028..1076 paper 468,972 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 closed uthmani mushaf 1.6",
+    "pass": true,
+    "detail": "arrows 313..361 1079..1127 paper 417,1023 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 closed uthmani verses 0.8",
+    "pass": true,
+    "detail": "arrows 296..344 1096..1144 paper 400,1040 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 closed uthmani verses 1",
+    "pass": true,
+    "detail": "arrows 296..344 1096..1144 paper 400,1040 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 closed uthmani verses 1.3",
+    "pass": true,
+    "detail": "arrows 296..344 1096..1144 paper 400,1040 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 closed uthmani verses 1.6",
+    "pass": true,
+    "detail": "arrows 296..344 1096..1144 paper 400,1040 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 closed uthmani verses+wbw 0.8",
+    "pass": true,
+    "detail": "arrows 296..344 1096..1144 paper 400,1040 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 closed uthmani verses+wbw 1",
+    "pass": true,
+    "detail": "arrows 296..344 1096..1144 paper 400,1040 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 closed uthmani verses+wbw 1.3",
+    "pass": true,
+    "detail": "arrows 296..344 1096..1144 paper 400,1040 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 closed uthmani verses+wbw 1.6",
+    "pass": true,
+    "detail": "arrows 296..344 1096..1144 paper 400,1040 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 closed tajweed mushaf 0.8",
+    "pass": true,
+    "detail": "arrows 448..496 944..992 paper 552,888 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 closed tajweed mushaf 1",
+    "pass": true,
+    "detail": "arrows 414..462 978..1026 paper 518,922 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 closed tajweed mushaf 1.3",
+    "pass": true,
+    "detail": "arrows 364..412 1028..1076 paper 468,972 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 closed tajweed mushaf 1.6",
+    "pass": true,
+    "detail": "arrows 313..361 1079..1127 paper 417,1023 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 closed tajweed verses 0.8",
+    "pass": true,
+    "detail": "arrows 296..344 1096..1144 paper 400,1040 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 closed tajweed verses 1",
+    "pass": true,
+    "detail": "arrows 296..344 1096..1144 paper 400,1040 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 closed tajweed verses 1.3",
+    "pass": true,
+    "detail": "arrows 296..344 1096..1144 paper 400,1040 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 closed tajweed verses 1.6",
+    "pass": true,
+    "detail": "arrows 296..344 1096..1144 paper 400,1040 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 closed tajweed verses+wbw 0.8",
+    "pass": true,
+    "detail": "arrows 296..344 1096..1144 paper 400,1040 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 closed tajweed verses+wbw 1",
+    "pass": true,
+    "detail": "arrows 296..344 1096..1144 paper 400,1040 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 closed tajweed verses+wbw 1.3",
+    "pass": true,
+    "detail": "arrows 296..344 1096..1144 paper 400,1040 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 closed tajweed verses+wbw 1.6",
+    "pass": true,
+    "detail": "arrows 296..344 1096..1144 paper 400,1040 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 closed indopak mushaf 0.8",
+    "pass": true,
+    "detail": "arrows 366..414 1026..1074 paper 470,970 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 closed indopak mushaf 1",
+    "pass": true,
+    "detail": "arrows 312..360 1080..1128 paper 416,1024 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 closed indopak mushaf 1.3",
+    "pass": true,
+    "detail": "arrows 230..278 1162..1210 paper 334,1106 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 closed indopak mushaf 1.6",
+    "pass": true,
+    "detail": "arrows 149..197 1243..1291 paper 253,1187 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 closed indopak verses 0.8",
+    "pass": true,
+    "detail": "arrows 296..344 1096..1144 paper 400,1040 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 closed indopak verses 1",
+    "pass": true,
+    "detail": "arrows 296..344 1096..1144 paper 400,1040 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 closed indopak verses 1.3",
+    "pass": true,
+    "detail": "arrows 296..344 1096..1144 paper 400,1040 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 closed indopak verses 1.6",
+    "pass": true,
+    "detail": "arrows 296..344 1096..1144 paper 400,1040 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 closed indopak verses+wbw 0.8",
+    "pass": true,
+    "detail": "arrows 296..344 1096..1144 paper 400,1040 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 closed indopak verses+wbw 1",
+    "pass": true,
+    "detail": "arrows 296..344 1096..1144 paper 400,1040 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 closed indopak verses+wbw 1.3",
+    "pass": true,
+    "detail": "arrows 296..344 1096..1144 paper 400,1040 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 closed indopak verses+wbw 1.6",
+    "pass": true,
+    "detail": "arrows 296..344 1096..1144 paper 400,1040 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 inspector uthmani mushaf 0.8",
+    "pass": true,
+    "detail": "arrows 456..504 936..984 paper 560,880 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 inspector uthmani mushaf 1",
+    "pass": true,
+    "detail": "arrows 230..278 778..826 paper 334,722 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 inspector uthmani mushaf 1.3",
+    "pass": true,
+    "detail": "arrows 180..228 828..876 paper 284,772 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 inspector uthmani mushaf 1.6",
+    "pass": true,
+    "detail": "arrows 129..177 879..927 paper 233,823 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 inspector uthmani verses 0.8",
+    "pass": true,
+    "detail": "arrows 104..152 904..952 paper 208,848 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 inspector uthmani verses 1",
+    "pass": true,
+    "detail": "arrows 104..152 904..952 paper 208,848 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 inspector uthmani verses 1.3",
+    "pass": true,
+    "detail": "arrows 104..152 904..952 paper 208,848 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 inspector uthmani verses 1.6",
+    "pass": true,
+    "detail": "arrows 104..152 904..952 paper 208,848 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 inspector uthmani verses+wbw 0.8",
+    "pass": true,
+    "detail": "arrows 104..152 904..952 paper 208,848 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 inspector uthmani verses+wbw 1",
+    "pass": true,
+    "detail": "arrows 104..152 904..952 paper 208,848 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 inspector uthmani verses+wbw 1.3",
+    "pass": true,
+    "detail": "arrows 104..152 904..952 paper 208,848 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 inspector uthmani verses+wbw 1.6",
+    "pass": true,
+    "detail": "arrows 104..152 904..952 paper 208,848 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 inspector tajweed mushaf 0.8",
+    "pass": true,
+    "detail": "arrows 456..504 936..984 paper 560,880 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 inspector tajweed mushaf 1",
+    "pass": true,
+    "detail": "arrows 230..278 778..826 paper 334,722 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 inspector tajweed mushaf 1.3",
+    "pass": true,
+    "detail": "arrows 180..228 828..876 paper 284,772 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 inspector tajweed mushaf 1.6",
+    "pass": true,
+    "detail": "arrows 129..177 879..927 paper 233,823 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 inspector tajweed verses 0.8",
+    "pass": true,
+    "detail": "arrows 104..152 904..952 paper 208,848 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 inspector tajweed verses 1",
+    "pass": true,
+    "detail": "arrows 104..152 904..952 paper 208,848 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 inspector tajweed verses 1.3",
+    "pass": true,
+    "detail": "arrows 104..152 904..952 paper 208,848 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 inspector tajweed verses 1.6",
+    "pass": true,
+    "detail": "arrows 104..152 904..952 paper 208,848 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 inspector tajweed verses+wbw 0.8",
+    "pass": true,
+    "detail": "arrows 104..152 904..952 paper 208,848 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 inspector tajweed verses+wbw 1",
+    "pass": true,
+    "detail": "arrows 104..152 904..952 paper 208,848 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 inspector tajweed verses+wbw 1.3",
+    "pass": true,
+    "detail": "arrows 104..152 904..952 paper 208,848 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 inspector tajweed verses+wbw 1.6",
+    "pass": true,
+    "detail": "arrows 104..152 904..952 paper 208,848 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 inspector indopak mushaf 0.8",
+    "pass": true,
+    "detail": "arrows 182..230 826..874 paper 286,770 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 inspector indopak mushaf 1",
+    "pass": true,
+    "detail": "arrows 128..176 880..928 paper 232,824 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 inspector indopak mushaf 1.3",
+    "pass": true,
+    "detail": "arrows 47..95 963..1011 paper 151,907 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 inspector indopak mushaf 1.6",
+    "pass": true,
+    "detail": "chevrons 69..109 947..987 paper 69,987 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 inspector indopak verses 0.8",
+    "pass": true,
+    "detail": "arrows 104..152 904..952 paper 208,848 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 inspector indopak verses 1",
+    "pass": true,
+    "detail": "arrows 104..152 904..952 paper 208,848 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 inspector indopak verses 1.3",
+    "pass": true,
+    "detail": "arrows 104..152 904..952 paper 208,848 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 inspector indopak verses 1.6",
+    "pass": true,
+    "detail": "arrows 104..152 904..952 paper 208,848 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 inspector indopak verses+wbw 0.8",
+    "pass": true,
+    "detail": "arrows 104..152 904..952 paper 208,848 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 inspector indopak verses+wbw 1",
+    "pass": true,
+    "detail": "arrows 104..152 904..952 paper 208,848 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 inspector indopak verses+wbw 1.3",
+    "pass": true,
+    "detail": "arrows 104..152 904..952 paper 208,848 doc 1440/1440"
+  },
+  {
+    "name": "1440x768 inspector indopak verses+wbw 1.6",
+    "pass": true,
+    "detail": "arrows 104..152 904..952 paper 208,848 doc 1440/1440"
+  },
+  {
+    "name": "390x844 closed uthmani mushaf 0.8",
+    "pass": true,
+    "detail": "chevrons 12..52 338..378 paper 47,343 doc 390/390"
+  },
+  {
+    "name": "390x844 closed uthmani mushaf 1",
+    "pass": true,
+    "detail": "chevrons 12..52 338..378 paper 12,378 doc 390/390"
+  },
+  {
+    "name": "390x844 closed uthmani mushaf 1.3",
+    "pass": true,
+    "detail": "chevrons 12..52 338..378 paper 12,378 doc 390/390"
+  },
+  {
+    "name": "390x844 closed uthmani mushaf 1.6",
+    "pass": true,
+    "detail": "chevrons 12..52 338..378 paper 12,378 doc 390/390"
+  },
+  {
+    "name": "390x844 closed uthmani verses 0.8",
+    "pass": true,
+    "detail": "chevrons 12..52 338..378 paper 12,378 doc 390/390"
+  },
+  {
+    "name": "390x844 closed uthmani verses 1",
+    "pass": true,
+    "detail": "chevrons 12..52 338..378 paper 12,378 doc 390/390"
+  },
+  {
+    "name": "390x844 closed uthmani verses 1.3",
+    "pass": true,
+    "detail": "chevrons 12..52 338..378 paper 12,378 doc 390/390"
+  },
+  {
+    "name": "390x844 closed uthmani verses 1.6",
+    "pass": true,
+    "detail": "chevrons 12..52 338..378 paper 12,378 doc 390/390"
+  },
+  {
+    "name": "390x844 closed uthmani verses+wbw 0.8",
+    "pass": true,
+    "detail": "chevrons 12..52 338..378 paper 12,378 doc 390/390"
+  },
+  {
+    "name": "390x844 closed uthmani verses+wbw 1",
+    "pass": true,
+    "detail": "chevrons 12..52 338..378 paper 12,378 doc 390/390"
+  },
+  {
+    "name": "390x844 closed uthmani verses+wbw 1.3",
+    "pass": true,
+    "detail": "chevrons 12..52 338..378 paper 12,378 doc 390/390"
+  },
+  {
+    "name": "390x844 closed uthmani verses+wbw 1.6",
+    "pass": true,
+    "detail": "chevrons 12..52 338..378 paper 12,378 doc 390/390"
+  },
+  {
+    "name": "390x844 closed tajweed mushaf 0.8",
+    "pass": true,
+    "detail": "chevrons 12..52 338..378 paper 47,343 doc 390/390"
+  },
+  {
+    "name": "390x844 closed tajweed mushaf 1",
+    "pass": true,
+    "detail": "chevrons 12..52 338..378 paper 12,378 doc 390/390"
+  },
+  {
+    "name": "390x844 closed tajweed mushaf 1.3",
+    "pass": true,
+    "detail": "chevrons 12..52 338..378 paper 12,378 doc 390/390"
+  },
+  {
+    "name": "390x844 closed tajweed mushaf 1.6",
+    "pass": true,
+    "detail": "chevrons 12..52 338..378 paper 12,378 doc 390/390"
+  },
+  {
+    "name": "390x844 closed tajweed verses 0.8",
+    "pass": true,
+    "detail": "chevrons 12..52 338..378 paper 12,378 doc 390/390"
+  },
+  {
+    "name": "390x844 closed tajweed verses 1",
+    "pass": true,
+    "detail": "chevrons 12..52 338..378 paper 12,378 doc 390/390"
+  },
+  {
+    "name": "390x844 closed tajweed verses 1.3",
+    "pass": true,
+    "detail": "chevrons 12..52 338..378 paper 12,378 doc 390/390"
+  },
+  {
+    "name": "390x844 closed tajweed verses 1.6",
+    "pass": true,
+    "detail": "chevrons 12..52 338..378 paper 12,378 doc 390/390"
+  },
+  {
+    "name": "390x844 closed tajweed verses+wbw 0.8",
+    "pass": true,
+    "detail": "chevrons 12..52 338..378 paper 12,378 doc 390/390"
+  },
+  {
+    "name": "390x844 closed tajweed verses+wbw 1",
+    "pass": true,
+    "detail": "chevrons 12..52 338..378 paper 12,378 doc 390/390"
+  },
+  {
+    "name": "390x844 closed tajweed verses+wbw 1.3",
+    "pass": true,
+    "detail": "chevrons 12..52 338..378 paper 12,378 doc 390/390"
+  },
+  {
+    "name": "390x844 closed tajweed verses+wbw 1.6",
+    "pass": true,
+    "detail": "chevrons 12..52 338..378 paper 12,378 doc 390/390"
+  },
+  {
+    "name": "390x844 closed indopak mushaf 0.8",
+    "pass": true,
+    "detail": "chevrons 12..52 338..378 paper 12,378 doc 390/390"
+  },
+  {
+    "name": "390x844 closed indopak mushaf 1",
+    "pass": true,
+    "detail": "chevrons 12..52 338..378 paper 12,378 doc 390/390"
+  },
+  {
+    "name": "390x844 closed indopak mushaf 1.3",
+    "pass": true,
+    "detail": "chevrons 12..52 338..378 paper 12,378 doc 390/390"
+  },
+  {
+    "name": "390x844 closed indopak mushaf 1.6",
+    "pass": true,
+    "detail": "chevrons 12..52 338..378 paper 12,378 doc 390/390"
+  },
+  {
+    "name": "390x844 closed indopak verses 0.8",
+    "pass": true,
+    "detail": "chevrons 12..52 338..378 paper 12,378 doc 390/390"
+  },
+  {
+    "name": "390x844 closed indopak verses 1",
+    "pass": true,
+    "detail": "chevrons 12..52 338..378 paper 12,378 doc 390/390"
+  },
+  {
+    "name": "390x844 closed indopak verses 1.3",
+    "pass": true,
+    "detail": "chevrons 12..52 338..378 paper 12,378 doc 390/390"
+  },
+  {
+    "name": "390x844 closed indopak verses 1.6",
+    "pass": true,
+    "detail": "chevrons 12..52 338..378 paper 12,378 doc 390/390"
+  },
+  {
+    "name": "390x844 closed indopak verses+wbw 0.8",
+    "pass": true,
+    "detail": "chevrons 12..52 338..378 paper 12,378 doc 390/390"
+  },
+  {
+    "name": "390x844 closed indopak verses+wbw 1",
+    "pass": true,
+    "detail": "chevrons 12..52 338..378 paper 12,378 doc 390/390"
+  },
+  {
+    "name": "390x844 closed indopak verses+wbw 1.3",
+    "pass": true,
+    "detail": "chevrons 12..52 338..378 paper 12,378 doc 390/390"
+  },
+  {
+    "name": "390x844 closed indopak verses+wbw 1.6",
+    "pass": true,
+    "detail": "chevrons 12..52 338..378 paper 12,378 doc 390/390"
+  },
+  {
+    "name": "375x667 closed uthmani mushaf 0.8",
+    "pass": true,
+    "detail": "chevrons 12..52 323..363 paper 59,316 doc 375/375"
+  },
+  {
+    "name": "375x667 closed uthmani mushaf 1",
+    "pass": true,
+    "detail": "chevrons 12..52 323..363 paper 29,346 doc 375/375"
+  },
+  {
+    "name": "375x667 closed uthmani mushaf 1.3",
+    "pass": true,
+    "detail": "chevrons 12..52 323..363 paper 12,363 doc 375/375"
+  },
+  {
+    "name": "375x667 closed uthmani mushaf 1.6",
+    "pass": true,
+    "detail": "chevrons 12..52 323..363 paper 12,363 doc 375/375"
+  },
+  {
+    "name": "375x667 closed uthmani verses 0.8",
+    "pass": true,
+    "detail": "chevrons 12..52 323..363 paper 12,363 doc 375/375"
+  },
+  {
+    "name": "375x667 closed uthmani verses 1",
+    "pass": true,
+    "detail": "chevrons 12..52 323..363 paper 12,363 doc 375/375"
+  },
+  {
+    "name": "375x667 closed uthmani verses 1.3",
+    "pass": true,
+    "detail": "chevrons 12..52 323..363 paper 12,363 doc 375/375"
+  },
+  {
+    "name": "375x667 closed uthmani verses 1.6",
+    "pass": true,
+    "detail": "chevrons 12..52 323..363 paper 12,363 doc 375/375"
+  },
+  {
+    "name": "375x667 closed uthmani verses+wbw 0.8",
+    "pass": true,
+    "detail": "chevrons 12..52 323..363 paper 12,363 doc 375/375"
+  },
+  {
+    "name": "375x667 closed uthmani verses+wbw 1",
+    "pass": true,
+    "detail": "chevrons 12..52 323..363 paper 12,363 doc 375/375"
+  },
+  {
+    "name": "375x667 closed uthmani verses+wbw 1.3",
+    "pass": true,
+    "detail": "chevrons 12..52 323..363 paper 12,363 doc 375/375"
+  },
+  {
+    "name": "375x667 closed uthmani verses+wbw 1.6",
+    "pass": true,
+    "detail": "chevrons 12..52 323..363 paper 12,363 doc 375/375"
+  },
+  {
+    "name": "375x667 closed tajweed mushaf 0.8",
+    "pass": true,
+    "detail": "chevrons 12..52 323..363 paper 59,316 doc 375/375"
+  },
+  {
+    "name": "375x667 closed tajweed mushaf 1",
+    "pass": true,
+    "detail": "chevrons 12..52 323..363 paper 29,346 doc 375/375"
+  },
+  {
+    "name": "375x667 closed tajweed mushaf 1.3",
+    "pass": true,
+    "detail": "chevrons 12..52 323..363 paper 12,363 doc 375/375"
+  },
+  {
+    "name": "375x667 closed tajweed mushaf 1.6",
+    "pass": true,
+    "detail": "chevrons 12..52 323..363 paper 12,363 doc 375/375"
+  },
+  {
+    "name": "375x667 closed tajweed verses 0.8",
+    "pass": true,
+    "detail": "chevrons 12..52 323..363 paper 12,363 doc 375/375"
+  },
+  {
+    "name": "375x667 closed tajweed verses 1",
+    "pass": true,
+    "detail": "chevrons 12..52 323..363 paper 12,363 doc 375/375"
+  },
+  {
+    "name": "375x667 closed tajweed verses 1.3",
+    "pass": true,
+    "detail": "chevrons 12..52 323..363 paper 12,363 doc 375/375"
+  },
+  {
+    "name": "375x667 closed tajweed verses 1.6",
+    "pass": true,
+    "detail": "chevrons 12..52 323..363 paper 12,363 doc 375/375"
+  },
+  {
+    "name": "375x667 closed tajweed verses+wbw 0.8",
+    "pass": true,
+    "detail": "chevrons 12..52 323..363 paper 12,363 doc 375/375"
+  },
+  {
+    "name": "375x667 closed tajweed verses+wbw 1",
+    "pass": true,
+    "detail": "chevrons 12..52 323..363 paper 12,363 doc 375/375"
+  },
+  {
+    "name": "375x667 closed tajweed verses+wbw 1.3",
+    "pass": true,
+    "detail": "chevrons 12..52 323..363 paper 12,363 doc 375/375"
+  },
+  {
+    "name": "375x667 closed tajweed verses+wbw 1.6",
+    "pass": true,
+    "detail": "chevrons 12..52 323..363 paper 12,363 doc 375/375"
+  },
+  {
+    "name": "375x667 closed indopak mushaf 0.8",
+    "pass": true,
+    "detail": "chevrons 12..52 323..363 paper 12,363 doc 375/375"
+  },
+  {
+    "name": "375x667 closed indopak mushaf 1",
+    "pass": true,
+    "detail": "chevrons 12..52 323..363 paper 12,363 doc 375/375"
+  },
+  {
+    "name": "375x667 closed indopak mushaf 1.3",
+    "pass": true,
+    "detail": "chevrons 12..52 323..363 paper 12,363 doc 375/375"
+  },
+  {
+    "name": "375x667 closed indopak mushaf 1.6",
+    "pass": true,
+    "detail": "chevrons 12..52 323..363 paper 12,363 doc 375/375"
+  },
+  {
+    "name": "375x667 closed indopak verses 0.8",
+    "pass": true,
+    "detail": "chevrons 12..52 323..363 paper 12,363 doc 375/375"
+  },
+  {
+    "name": "375x667 closed indopak verses 1",
+    "pass": true,
+    "detail": "chevrons 12..52 323..363 paper 12,363 doc 375/375"
+  },
+  {
+    "name": "375x667 closed indopak verses 1.3",
+    "pass": true,
+    "detail": "chevrons 12..52 323..363 paper 12,363 doc 375/375"
+  },
+  {
+    "name": "375x667 closed indopak verses 1.6",
+    "pass": true,
+    "detail": "chevrons 12..52 323..363 paper 12,363 doc 375/375"
+  },
+  {
+    "name": "375x667 closed indopak verses+wbw 0.8",
+    "pass": true,
+    "detail": "chevrons 12..52 323..363 paper 12,363 doc 375/375"
+  },
+  {
+    "name": "375x667 closed indopak verses+wbw 1",
+    "pass": true,
+    "detail": "chevrons 12..52 323..363 paper 12,363 doc 375/375"
+  },
+  {
+    "name": "375x667 closed indopak verses+wbw 1.3",
+    "pass": true,
+    "detail": "chevrons 12..52 323..363 paper 12,363 doc 375/375"
+  },
+  {
+    "name": "375x667 closed indopak verses+wbw 1.6",
+    "pass": true,
+    "detail": "chevrons 12..52 323..363 paper 12,363 doc 375/375"
+  },
+  {
+    "name": "320x568 closed uthmani mushaf 0.8",
+    "pass": true,
+    "detail": "chevrons 12..52 268..308 paper 51,269 doc 320/320"
+  },
+  {
+    "name": "320x568 closed uthmani mushaf 1",
+    "pass": true,
+    "detail": "chevrons 12..52 268..308 paper 26,294 doc 320/320"
+  },
+  {
+    "name": "320x568 closed uthmani mushaf 1.3",
+    "pass": true,
+    "detail": "chevrons 12..52 268..308 paper 12,308 doc 320/320"
+  },
+  {
+    "name": "320x568 closed uthmani mushaf 1.6",
+    "pass": true,
+    "detail": "chevrons 12..52 268..308 paper 12,308 doc 320/320"
+  },
+  {
+    "name": "320x568 closed uthmani verses 0.8",
+    "pass": true,
+    "detail": "chevrons 12..52 268..308 paper 12,308 doc 320/320"
+  },
+  {
+    "name": "320x568 closed uthmani verses 1",
+    "pass": true,
+    "detail": "chevrons 12..52 268..308 paper 12,308 doc 320/320"
+  },
+  {
+    "name": "320x568 closed uthmani verses 1.3",
+    "pass": true,
+    "detail": "chevrons 12..52 268..308 paper 12,308 doc 320/320"
+  },
+  {
+    "name": "320x568 closed uthmani verses 1.6",
+    "pass": true,
+    "detail": "chevrons 12..52 268..308 paper 12,308 doc 320/320"
+  },
+  {
+    "name": "320x568 closed uthmani verses+wbw 0.8",
+    "pass": true,
+    "detail": "chevrons 12..52 268..308 paper 12,308 doc 320/320"
+  },
+  {
+    "name": "320x568 closed uthmani verses+wbw 1",
+    "pass": true,
+    "detail": "chevrons 12..52 268..308 paper 12,308 doc 320/320"
+  },
+  {
+    "name": "320x568 closed uthmani verses+wbw 1.3",
+    "pass": true,
+    "detail": "chevrons 12..52 268..308 paper 12,308 doc 320/320"
+  },
+  {
+    "name": "320x568 closed uthmani verses+wbw 1.6",
+    "pass": true,
+    "detail": "chevrons 12..52 268..308 paper 12,308 doc 320/320"
+  },
+  {
+    "name": "320x568 closed tajweed mushaf 0.8",
+    "pass": true,
+    "detail": "chevrons 12..52 268..308 paper 51,269 doc 320/320"
+  },
+  {
+    "name": "320x568 closed tajweed mushaf 1",
+    "pass": true,
+    "detail": "chevrons 12..52 268..308 paper 26,294 doc 320/320"
+  },
+  {
+    "name": "320x568 closed tajweed mushaf 1.3",
+    "pass": true,
+    "detail": "chevrons 12..52 268..308 paper 12,308 doc 320/320"
+  },
+  {
+    "name": "320x568 closed tajweed mushaf 1.6",
+    "pass": true,
+    "detail": "chevrons 12..52 268..308 paper 12,308 doc 320/320"
+  },
+  {
+    "name": "320x568 closed tajweed verses 0.8",
+    "pass": true,
+    "detail": "chevrons 12..52 268..308 paper 12,308 doc 320/320"
+  },
+  {
+    "name": "320x568 closed tajweed verses 1",
+    "pass": true,
+    "detail": "chevrons 12..52 268..308 paper 12,308 doc 320/320"
+  },
+  {
+    "name": "320x568 closed tajweed verses 1.3",
+    "pass": true,
+    "detail": "chevrons 12..52 268..308 paper 12,308 doc 320/320"
+  },
+  {
+    "name": "320x568 closed tajweed verses 1.6",
+    "pass": true,
+    "detail": "chevrons 12..52 268..308 paper 12,308 doc 320/320"
+  },
+  {
+    "name": "320x568 closed tajweed verses+wbw 0.8",
+    "pass": true,
+    "detail": "chevrons 12..52 268..308 paper 12,308 doc 320/320"
+  },
+  {
+    "name": "320x568 closed tajweed verses+wbw 1",
+    "pass": true,
+    "detail": "chevrons 12..52 268..308 paper 12,308 doc 320/320"
+  },
+  {
+    "name": "320x568 closed tajweed verses+wbw 1.3",
+    "pass": true,
+    "detail": "chevrons 12..52 268..308 paper 12,308 doc 320/320"
+  },
+  {
+    "name": "320x568 closed tajweed verses+wbw 1.6",
+    "pass": true,
+    "detail": "chevrons 12..52 268..308 paper 12,308 doc 320/320"
+  },
+  {
+    "name": "320x568 closed indopak mushaf 0.8",
+    "pass": true,
+    "detail": "chevrons 12..52 268..308 paper 12,308 doc 320/320"
+  },
+  {
+    "name": "320x568 closed indopak mushaf 1",
+    "pass": true,
+    "detail": "chevrons 12..52 268..308 paper 12,308 doc 320/320"
+  },
+  {
+    "name": "320x568 closed indopak mushaf 1.3",
+    "pass": true,
+    "detail": "chevrons 12..52 268..308 paper 12,308 doc 320/320"
+  },
+  {
+    "name": "320x568 closed indopak mushaf 1.6",
+    "pass": true,
+    "detail": "chevrons 12..52 268..308 paper 12,308 doc 320/320"
+  },
+  {
+    "name": "320x568 closed indopak verses 0.8",
+    "pass": true,
+    "detail": "chevrons 12..52 268..308 paper 12,308 doc 320/320"
+  },
+  {
+    "name": "320x568 closed indopak verses 1",
+    "pass": true,
+    "detail": "chevrons 12..52 268..308 paper 12,308 doc 320/320"
+  },
+  {
+    "name": "320x568 closed indopak verses 1.3",
+    "pass": true,
+    "detail": "chevrons 12..52 268..308 paper 12,308 doc 320/320"
+  },
+  {
+    "name": "320x568 closed indopak verses 1.6",
+    "pass": true,
+    "detail": "chevrons 12..52 268..308 paper 12,308 doc 320/320"
+  },
+  {
+    "name": "320x568 closed indopak verses+wbw 0.8",
+    "pass": true,
+    "detail": "chevrons 12..52 268..308 paper 12,308 doc 320/320"
+  },
+  {
+    "name": "320x568 closed indopak verses+wbw 1",
+    "pass": true,
+    "detail": "chevrons 12..52 268..308 paper 12,308 doc 320/320"
+  },
+  {
+    "name": "320x568 closed indopak verses+wbw 1.3",
+    "pass": true,
+    "detail": "chevrons 12..52 268..308 paper 12,308 doc 320/320"
+  },
+  {
+    "name": "320x568 closed indopak verses+wbw 1.6",
+    "pass": true,
+    "detail": "chevrons 12..52 268..308 paper 12,308 doc 320/320"
+  },
+  {
+    "name": "1024x768 touch indopak mushaf 1.6: at rest",
+    "pass": true,
+    "detail": "{\"x\":0,\"vv\":0,\"doc\":1024,\"vw\":1024,\"page\":\"50\"}"
+  },
+  {
+    "name": "1024x768 touch indopak mushaf 1.6: horizontal wheel",
+    "pass": true,
+    "detail": "{\"x\":0,\"vv\":0,\"doc\":1024,\"vw\":1024,\"page\":\"50\"}"
+  },
+  {
+    "name": "1024x768 touch indopak mushaf 1.6: horizontal swipe",
+    "pass": true,
+    "detail": "{\"x\":0,\"vv\":0,\"doc\":1024,\"vw\":1024,\"page\":\"51\"} (page 50 -> 51)"
+  }
+]

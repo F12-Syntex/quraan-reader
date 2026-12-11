@@ -541,19 +541,19 @@
  "F260": {
   "result": "PASS",
   "evidence": [
-   "session list groups, rows, live row; detail stats + empty session: month headings [\"In progress\",\"Today· 04:19Free recitation0 m\",\"December 20267 sessions\"]; live row present; rows {\"c\":\"0\",\"t\":\"Today 04:19 Free recitation 0 mistakes live · < 1 min\",\"h\":\"/sessions?id=6f4f888d-36ab-4cff-9fba-7718093dc7b0\"}; detail stats duration,mistakes,pages,range; zero-mark session -> \"No mistakes in this session.\""
+   "session list groups, rows, live row; detail stats + empty session: month headings [\"In progress\",\"Today· 06:01Free recitation0 m\",\"December 20267 sessions\"]; live row present; rows {\"c\":\"0\",\"t\":\"Today 06:01 Free recitation 0 mistakes live · < 1 min\",\"h\":\"/sessions?id=1f1ade72-9d1c-4753-843f-d5edc0f2214a\"}; detail stats duration,mistakes,pages,range; zero-mark session -> \"No mistakes in this session.\""
   ]
  },
  "F261": {
   "result": "PASS",
   "evidence": [
-   "session list groups, rows, live row; detail stats + empty session: month headings [\"In progress\",\"Today· 04:19Free recitation0 m\",\"December 20267 sessions\"]; live row present; rows {\"c\":\"0\",\"t\":\"Today 04:19 Free recitation 0 mistakes live · < 1 min\",\"h\":\"/sessions?id=6f4f888d-36ab-4cff-9fba-7718093dc7b0\"}; detail stats duration,mistakes,pages,range; zero-mark session -> \"No mistakes in this session.\""
+   "session list groups, rows, live row; detail stats + empty session: month headings [\"In progress\",\"Today· 06:01Free recitation0 m\",\"December 20267 sessions\"]; live row present; rows {\"c\":\"0\",\"t\":\"Today 06:01 Free recitation 0 mistakes live · < 1 min\",\"h\":\"/sessions?id=1f1ade72-9d1c-4753-843f-d5edc0f2214a\"}; detail stats duration,mistakes,pages,range; zero-mark session -> \"No mistakes in this session.\""
   ]
  },
  "F263": {
   "result": "PASS",
   "evidence": [
-   "session list groups, rows, live row; detail stats + empty session: month headings [\"In progress\",\"Today· 04:19Free recitation0 m\",\"December 20267 sessions\"]; live row present; rows {\"c\":\"0\",\"t\":\"Today 04:19 Free recitation 0 mistakes live · < 1 min\",\"h\":\"/sessions?id=6f4f888d-36ab-4cff-9fba-7718093dc7b0\"}; detail stats duration,mistakes,pages,range; zero-mark session -> \"No mistakes in this session.\""
+   "session list groups, rows, live row; detail stats + empty session: month headings [\"In progress\",\"Today· 06:01Free recitation0 m\",\"December 20267 sessions\"]; live row present; rows {\"c\":\"0\",\"t\":\"Today 06:01 Free recitation 0 mistakes live · < 1 min\",\"h\":\"/sessions?id=1f1ade72-9d1c-4753-843f-d5edc0f2214a\"}; detail stats duration,mistakes,pages,range; zero-mark session -> \"No mistakes in this session.\""
   ]
  },
  "F264": {
@@ -572,6 +572,30 @@
   "result": "PASS",
   "evidence": [
    "reader skip link (\"Skip to page controls\") @1440: skip link is Tab stop #8, visible when focused, Enter moves focus to button \"Next page\""
+  ]
+ },
+ "A11Y-inspector-nonmodal-1024": {
+  "result": "PASS",
+  "evidence": [
+   "settings inspector is a non-modal dialog @1024: page stays live, Esc closes and focus returns to Aa: role=dialog, no aria-modal/inert/pointer-events block, focus enters the inspector, word click opens its popover with the inspector open, Esc closes and focus is on Aa"
+  ]
+ },
+ "A11Y-inspector-nonmodal-1440": {
+  "result": "PASS",
+  "evidence": [
+   "settings inspector is a non-modal dialog @1440: page stays live, Esc closes and focus returns to Aa: role=dialog, no aria-modal/inert/pointer-events block, focus enters the inspector, word click opens its popover with the inspector open, Esc closes and focus is on Aa"
+  ]
+ },
+ "A11Y-inspector-tab-reach-1024": {
+  "result": "FAIL",
+  "evidence": [
+   "FAIL settings inspector (non-modal): Tab can reach the live page behind it @1024: Tab wraps inside the inspector (Radix FocusScope loop); 60 presses never reach the page, only Esc leaves (the dialog is documented as \"no focus trap\") (reproduced on retry)"
+  ]
+ },
+ "A11Y-inspector-tab-reach-1440": {
+  "result": "FAIL",
+  "evidence": [
+   "FAIL settings inspector (non-modal): Tab can reach the live page behind it @1440: Tab wraps inside the inspector (Radix FocusScope loop); 60 presses never reach the page, only Esc leaves (the dialog is documented as \"no focus trap\") (reproduced on retry)"
   ]
  },
  "F224": {
@@ -608,7 +632,7 @@
  "F282": {
   "result": "PASS",
   "evidence": [
-   "page fonts via FontFace API, never fallback: {\"s\":\"loaded\",\"c\":true,\"list\":[\"UthmanicHafs\",\"SurahNames\",\"p50-v2\",\"p49-v2\",\"p51-v2\"]}"
+   "page fonts via FontFace API, never fallback: {\"s\":\"loaded\",\"c\":true,\"list\":[\"UthmanicHafs\",\"SurahNames\",\"p50-v2\",\"p51-v2\",\"p49-v2\"]}"
   ]
  },
  "F284": {
@@ -668,13 +692,13 @@
  "F118": {
   "result": "PASS",
   "evidence": [
-   "finish -> summary dialog: title, stats, View session link, Done: \"Summary of the recitation you just ended. Session finished Free recitation · 11 Dec, 04:20\"; View session -> /sessions?id=353703d6-8db5-4150-b3a5-deebbe1fbf70"
+   "finish -> summary dialog: title, stats, View session link, Done: \"Summary of the recitation you just ended. Session finished Free recitation · 11 Dec, 06:02\"; View session -> /sessions?id=a424143a-0b5d-4a4b-9e22-ce06cbc79383"
   ]
  },
  "F119": {
   "result": "PASS",
   "evidence": [
-   "finish -> summary dialog: title, stats, View session link, Done: \"Summary of the recitation you just ended. Session finished Free recitation · 11 Dec, 04:20\"; View session -> /sessions?id=353703d6-8db5-4150-b3a5-deebbe1fbf70"
+   "finish -> summary dialog: title, stats, View session link, Done: \"Summary of the recitation you just ended. Session finished Free recitation · 11 Dec, 06:02\"; View session -> /sessions?id=a424143a-0b5d-4a4b-9e22-ce06cbc79383"
   ]
  },
  "F120": {

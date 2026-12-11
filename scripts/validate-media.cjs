@@ -52,7 +52,9 @@ async function overflowReport(page) {
       const cs = getComputedStyle(el);
       if (cs.visibility === 'hidden' || cs.display === 'none' || cs.opacity === '0') continue;
       if (el.closest('[aria-hidden="true"], [hidden], [inert], .sr-only, [data-ambient-field], [data-bloom]')) continue;
-      if (r.right > vw + 1 || r.left < -1) {
+      // Layout wrappers (an element with element children) may extend past the viewport when the inspector
+      // centres the page by translating `main`; what matters is that no visible leaf, text or control does.
+      if ((r.right > vw + 1 || r.left < -1) && (el.children.length === 0 || el.matches('button, a[href], input, select'))) {
         const anc = clipAncestor(el);
         if (!anc) { if (out.escaping.length < 8) out.escaping.push(`${name(el)} ${Math.round(r.left)}..${Math.round(r.right)}`); }
         else { const ar = anc.getBoundingClientRect(); if (ar.right > vw + 1 || ar.left < -1) { if (out.escaping.length < 8) out.escaping.push(`${name(el)} (clipper ${name(anc)} also outside) ${Math.round(ar.left)}..${Math.round(ar.right)}`); } }

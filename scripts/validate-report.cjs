@@ -15,6 +15,7 @@ const kb = j('a11y-keyboard.json');
 const media = j('media-results.json');
 const vfit = j('vfit.json');
 const segs = j('segments.json');
+const hfit = j('hfit.json');
 const inv = fs.readFileSync(path.join(root, 'FEATURE_INVENTORY.md'), 'utf8');
 const ids = [...inv.matchAll(/^\| (F\d+) \| (.*?) \|/gm)].map((m) => ({ id: m[1], name: m[2].replace(/`/g, '').slice(0, 90) }));
 
@@ -132,6 +133,7 @@ if (require.main === module) {
   P(`| Keyboard (Tab walk, rings, Esc, palette shortcuts) | ${kb.length - kbFail.length} PASS, ${kbFail.length} FAIL |`);
   P(`| Responsive (320/390/768/1024/1280/1440) | ${resp.length - respFail.length}/${resp.length} PASS; ${respFail.filter((x) => !/showcase/.test(x.name)).length} failure(s) outside /showcase |`);
   P(`| Vertical fit (validate-vfit.cjs: glyph mushaf Uthmani and Tajweed, 1024x768 ... 320x568) | ${cnt(vfit, (x) => x.pass)}/${vfit.length} PASS |`);
+  P(`| Horizontal fit (validate-hfit.cjs: 3 scripts x 3 layouts x fontScale 0.8/1/1.3/1.6 x 8 desktop widths with the inspector closed and open, plus 3 phone widths, plus touch wheel/swipe) | ${cnt(hfit, (x) => x.pass)}/${hfit.length} PASS |`);
   P(`| Segmented controls at 320/390 (validate-segments.cjs) | ${cnt(segs, (x) => x.pass)}/${segs.length} PASS |`);
   P(`| Reduced motion | ${cnt(mo, (x) => x.pass)}/${mo.length} PASS (bloom stopped; only <=120 ms cross-fades run, by decision) |`);
   P(`| Reduced transparency | ${cnt(tr, (x) => x.pass)}/${tr.length} PASS |`);
@@ -207,6 +209,22 @@ if (require.main === module) {
   P('| Check | Result | Detail |');
   P('|---|---|---|');
   for (const x of segs) P(`| ${x.name} | ${x.pass ? 'PASS' : 'FAIL'} | ${String(x.detail).replace(/\|/g, '/').replace(/\n/g, ' ')} |`);
+  P();
+  P('### 5.3 Horizontal fit (validate-hfit.cjs)');
+  P();
+  P('Round 2 of the CEO gate found that IndoPak mushaf at fontScale 1.3 to 1.6 from 1024 to about 1199 wide pushed the margin page-turn arrows off screen and let the whole app scroll sideways. `scripts/validate-hfit.cjs` closes that hole. Matrix: Uthmani, Tajweed and IndoPak x mushaf, verse by verse, verse by verse with word by word x fontScale 0.8, 1, 1.3, 1.6 x widths 1024, 1100, 1180, 1200, 1279, 1280, 1366, 1440 with the settings inspector closed and open, plus 390, 375 and 320 phones. Per state: `scrollWidth <= innerWidth`; the page-turn controls in use (margin arrows, else the status-line chevrons) are fully on screen and are the topmost element at their centre (not covered by the inspector); then on a 1024x768 touch tablet at IndoPak mushaf 1.6 a sideways wheel and a sideways swipe leave scrollX and visualViewport.offsetLeft at 0.');
+  P();
+  const hg = {};
+  for (const x of hfit) { const k = x.name.split(' ').slice(0, 2).join(' '); (hg[k] ||= { n: 0, f: 0 }).n++; if (!x.pass) hg[k].f++; }
+  P('| Viewport and inspector | States | FAIL |');
+  P('|---|---|---|');
+  for (const [k, v] of Object.entries(hg)) P(`| ${k} | ${v.n} | ${v.f} |`);
+  P();
+  P('| Touch tablet check | Result | Detail |');
+  P('|---|---|---|');
+  for (const x of hfit.filter((x) => /touch/.test(x.name))) P(`| ${x.name} | ${x.pass ? 'PASS' : 'FAIL'} | ${String(x.detail).replace(/\|/g, '/')} |`);
+  P();
+  P('Full list: `redesign-screens/validation/hfit.json`. Coverage statement: vertical fit (5.1) is asserted at fontScale 1 for the glyph scripts at 13 viewports; horizontal fit (5.3) is asserted at fontScale 0.8, 1, 1.3 and 1.6 for every script and layout, with the inspector open and closed. Vertical fit at larger font scales is not asserted (the glyph page then scrolls inside its closed card by design); it is covered by the screenshots.');
   P();
   P('## 6. Reduced motion and reduced transparency');
   P();

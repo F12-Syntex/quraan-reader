@@ -565,11 +565,11 @@
    "state": "ayah-sheet",
    "w": 1440,
    "theme": "light",
-   "n": 0,
+   "n": 35,
    "skipped": 35,
-   "occluded": 45,
+   "occluded": 10,
    "fails": 0,
-   "min": null
+   "min": 5.54
   },
   {
    "state": "word-popover",
@@ -635,11 +635,11 @@
    "state": "settings",
    "w": 1440,
    "theme": "light",
-   "n": 0,
+   "n": 80,
    "skipped": 0,
-   "occluded": 80,
+   "occluded": 0,
    "fails": 0,
-   "min": null
+   "min": 5.54
   },
   {
    "state": "palette",
@@ -825,11 +825,11 @@
    "state": "ayah-sheet",
    "w": 1440,
    "theme": "dark",
-   "n": 0,
+   "n": 35,
    "skipped": 35,
-   "occluded": 45,
+   "occluded": 10,
    "fails": 0,
-   "min": null
+   "min": 5.74
   },
   {
    "state": "word-popover",
@@ -895,11 +895,11 @@
    "state": "settings",
    "w": 1440,
    "theme": "dark",
-   "n": 0,
+   "n": 80,
    "skipped": 0,
-   "occluded": 80,
+   "occluded": 0,
    "fails": 0,
-   "min": null
+   "min": 5.74
   },
   {
    "state": "palette",
@@ -4970,54 +4970,6 @@
    "w": 1440,
    "theme": "light",
    "kind": "incomplete",
-   "id": "aria-hidden-focus",
-   "impact": "serious",
-   "help": "ARIA hidden element must not be focusable or contain focusable elements",
-   "nodes": [
-    {
-     "target": "span[data-radix-focus-guard=\"\"][data-aria-hidden=\"true\"][aria-hidden=\"true\"]:nth-child(1)",
-     "html": "<span data-radix-focus-guard=\"\" tabindex=\"0\" data-aria-hidden=\"true\" aria-hidden=\"true\" style=\"outline: none; opacity: 0; position: fixed; p",
-     "msg": "Check that focusable elements are not tabbable in the current state",
-     "glass": false
-    },
-    {
-     "target": ".sticky",
-     "html": "<header data-top-band=\"reader\" data-scroll-edge=\"off\" class=\"sticky top-0 z-40 pt-[env(safe-area-inset-top)] transition-[background-color,bo",
-     "msg": "Check that focusable elements are not tabbable in the current state",
-     "glass": false
-    },
-    {
-     "target": ".focus\\:not-sr-only",
-     "html": "<a href=\"#page-controls\" data-skip-link=\"true\" class=\"glass-thick press fo...\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
-     "msg": "Check that focusable elements are not tabbable in the current state",
-     "glass": true
-    },
-    {
-     "target": "div[data-page-column=\"true\"]",
-     "html": "<div data-page-column=\"true\" class=\"relative flex min-h-...\" data-inspector-shift=\"192\" data-aria-hidden=\"true\" aria-hidden=\"true\" style=\"--",
-     "msg": "Check that focusable elements are not tabbable in the current state",
-     "glass": false
-    },
-    {
-     "target": ".group\\/band",
-     "html": "<div data-reader-band=\"true\" data-dock=\"margin\" class=\"group/band relative ...\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
-     "msg": "Check that focusable elements are not tabbable in the current state",
-     "glass": false
-    },
-    {
-     "target": "span[data-radix-focus-guard=\"\"][data-aria-hidden=\"true\"][aria-hidden=\"true\"]:nth-child(17)",
-     "html": "<span data-radix-focus-guard=\"\" tabindex=\"0\" data-aria-hidden=\"true\" aria-hidden=\"true\" style=\"outline: none; opacity: 0; position: fixed; p",
-     "msg": "Check that focusable elements are not tabbable in the current state",
-     "glass": false
-    }
-   ],
-   "count": 6
-  },
-  {
-   "state": "ayah-sheet",
-   "w": 1440,
-   "theme": "light",
-   "kind": "incomplete",
    "id": "color-contrast",
    "impact": "serious",
    "help": "Elements must meet minimum color contrast ratio thresholds",
@@ -5576,54 +5528,6 @@
     }
    ],
    "count": 153
-  },
-  {
-   "state": "settings",
-   "w": 1440,
-   "theme": "light",
-   "kind": "incomplete",
-   "id": "aria-hidden-focus",
-   "impact": "serious",
-   "help": "ARIA hidden element must not be focusable or contain focusable elements",
-   "nodes": [
-    {
-     "target": "span[data-radix-focus-guard=\"\"][data-aria-hidden=\"true\"][aria-hidden=\"true\"]:nth-child(1)",
-     "html": "<span data-radix-focus-guard=\"\" tabindex=\"0\" data-aria-hidden=\"true\" aria-hidden=\"true\" style=\"outline: none; opacity: 0; position: fixed; p",
-     "msg": "Check that focusable elements are not tabbable in the current state",
-     "glass": false
-    },
-    {
-     "target": "header",
-     "html": "<header data-top-band=\"reader\" data-scroll-edge=\"off\" class=\"sticky top-0 z-40 pt-[env(safe-area-inset-top)] transition-[background-color,bo",
-     "msg": "Check that focusable elements are not tabbable in the current state",
-     "glass": false
-    },
-    {
-     "target": ".focus\\:not-sr-only",
-     "html": "<a href=\"#page-controls\" data-skip-link=\"true\" class=\"glass-thick press fo...\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
-     "msg": "Check that focusable elements are not tabbable in the current state",
-     "glass": true
-    },
-    {
-     "target": "div[data-page-column=\"true\"]",
-     "html": "<div data-page-column=\"true\" class=\"relative flex min-h-...\" data-inspector-shift=\"192\" data-aria-hidden=\"true\" aria-hidden=\"true\" style=\"--",
-     "msg": "Check that focusable elements are not tabbable in the current state",
-     "glass": false
-    },
-    {
-     "target": ".group\\/band",
-     "html": "<div data-reader-band=\"true\" data-dock=\"margin\" class=\"group/band relative ...\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
-     "msg": "Check that focusable elements are not tabbable in the current state",
-     "glass": false
-    },
-    {
-     "target": "span[data-radix-focus-guard=\"\"][data-aria-hidden=\"true\"][aria-hidden=\"true\"]:nth-child(17)",
-     "html": "<span data-radix-focus-guard=\"\" tabindex=\"0\" data-aria-hidden=\"true\" aria-hidden=\"true\" style=\"outline: none; opacity: 0; position: fixed; p",
-     "msg": "Check that focusable elements are not tabbable in the current state",
-     "glass": false
-    }
-   ],
-   "count": 6
   },
   {
    "state": "settings",
@@ -6887,54 +6791,6 @@
    "w": 1440,
    "theme": "dark",
    "kind": "incomplete",
-   "id": "aria-hidden-focus",
-   "impact": "serious",
-   "help": "ARIA hidden element must not be focusable or contain focusable elements",
-   "nodes": [
-    {
-     "target": "span[data-radix-focus-guard=\"\"][data-aria-hidden=\"true\"][aria-hidden=\"true\"]:nth-child(1)",
-     "html": "<span data-radix-focus-guard=\"\" tabindex=\"0\" data-aria-hidden=\"true\" aria-hidden=\"true\" style=\"outline: none; opacity: 0; position: fixed; p",
-     "msg": "Check that focusable elements are not tabbable in the current state",
-     "glass": false
-    },
-    {
-     "target": ".sticky",
-     "html": "<header data-top-band=\"reader\" data-scroll-edge=\"off\" class=\"sticky top-0 z-40 pt-[env(safe-area-inset-top)] transition-[background-color,bo",
-     "msg": "Check that focusable elements are not tabbable in the current state",
-     "glass": false
-    },
-    {
-     "target": ".focus\\:not-sr-only",
-     "html": "<a href=\"#page-controls\" data-skip-link=\"true\" class=\"glass-thick press fo...\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
-     "msg": "Check that focusable elements are not tabbable in the current state",
-     "glass": true
-    },
-    {
-     "target": "div[data-page-column=\"true\"]",
-     "html": "<div data-page-column=\"true\" class=\"relative flex min-h-...\" data-inspector-shift=\"192\" data-aria-hidden=\"true\" aria-hidden=\"true\" style=\"--",
-     "msg": "Check that focusable elements are not tabbable in the current state",
-     "glass": false
-    },
-    {
-     "target": ".group\\/band",
-     "html": "<div data-reader-band=\"true\" data-dock=\"margin\" class=\"group/band relative ...\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
-     "msg": "Check that focusable elements are not tabbable in the current state",
-     "glass": false
-    },
-    {
-     "target": "span[data-radix-focus-guard=\"\"][data-aria-hidden=\"true\"][aria-hidden=\"true\"]:nth-child(17)",
-     "html": "<span data-radix-focus-guard=\"\" tabindex=\"0\" data-aria-hidden=\"true\" aria-hidden=\"true\" style=\"outline: none; opacity: 0; position: fixed; p",
-     "msg": "Check that focusable elements are not tabbable in the current state",
-     "glass": false
-    }
-   ],
-   "count": 6
-  },
-  {
-   "state": "ayah-sheet",
-   "w": 1440,
-   "theme": "dark",
-   "kind": "incomplete",
    "id": "color-contrast",
    "impact": "serious",
    "help": "Elements must meet minimum color contrast ratio thresholds",
@@ -7493,54 +7349,6 @@
     }
    ],
    "count": 153
-  },
-  {
-   "state": "settings",
-   "w": 1440,
-   "theme": "dark",
-   "kind": "incomplete",
-   "id": "aria-hidden-focus",
-   "impact": "serious",
-   "help": "ARIA hidden element must not be focusable or contain focusable elements",
-   "nodes": [
-    {
-     "target": "span[data-radix-focus-guard=\"\"][data-aria-hidden=\"true\"][aria-hidden=\"true\"]:nth-child(1)",
-     "html": "<span data-radix-focus-guard=\"\" tabindex=\"0\" data-aria-hidden=\"true\" aria-hidden=\"true\" style=\"outline: none; opacity: 0; position: fixed; p",
-     "msg": "Check that focusable elements are not tabbable in the current state",
-     "glass": false
-    },
-    {
-     "target": "header",
-     "html": "<header data-top-band=\"reader\" data-scroll-edge=\"off\" class=\"sticky top-0 z-40 pt-[env(safe-area-inset-top)] transition-[background-color,bo",
-     "msg": "Check that focusable elements are not tabbable in the current state",
-     "glass": false
-    },
-    {
-     "target": ".focus\\:not-sr-only",
-     "html": "<a href=\"#page-controls\" data-skip-link=\"true\" class=\"glass-thick press fo...\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
-     "msg": "Check that focusable elements are not tabbable in the current state",
-     "glass": true
-    },
-    {
-     "target": "div[data-page-column=\"true\"]",
-     "html": "<div data-page-column=\"true\" class=\"relative flex min-h-...\" data-inspector-shift=\"192\" data-aria-hidden=\"true\" aria-hidden=\"true\" style=\"--",
-     "msg": "Check that focusable elements are not tabbable in the current state",
-     "glass": false
-    },
-    {
-     "target": ".group\\/band",
-     "html": "<div data-reader-band=\"true\" data-dock=\"margin\" class=\"group/band relative ...\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
-     "msg": "Check that focusable elements are not tabbable in the current state",
-     "glass": false
-    },
-    {
-     "target": "span[data-radix-focus-guard=\"\"][data-aria-hidden=\"true\"][aria-hidden=\"true\"]:nth-child(17)",
-     "html": "<span data-radix-focus-guard=\"\" tabindex=\"0\" data-aria-hidden=\"true\" aria-hidden=\"true\" style=\"outline: none; opacity: 0; position: fixed; p",
-     "msg": "Check that focusable elements are not tabbable in the current state",
-     "glass": false
-    }
-   ],
-   "count": 6
   },
   {
    "state": "settings",

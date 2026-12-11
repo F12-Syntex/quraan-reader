@@ -1010,6 +1010,58 @@ async function main() {
         return `skip link is Tab stop #${n}, visible when focused, Enter moves focus to button "${lands.label}"`;
       }));
 
+  for (const w of [1024, 1440])
+    await T(`A11Y-inspector-nonmodal-${w}`, `settings inspector is a non-modal dialog @${w}: page stays live, Esc closes and focus returns to Aa`, () =>
+      within(D({ width: w, height: 800 }), async (page) => {
+        await openReader(page);
+        const aa = page.locator('[data-settings-trigger]').first();
+        await aa.focus();
+        await page.keyboard.press('Enter');
+        await page.waitForSelector('[data-settings-sheet]', { state: 'visible' });
+        await page.waitForTimeout(600);
+        const st = await page.evaluate(() => {
+          const d = document.querySelector('[data-settings-sheet]');
+          const dl = d.closest('[role=dialog]') || d;
+          const main = document.querySelector('main');
+          return { role: dl.getAttribute('role'), modal: dl.getAttribute('aria-modal'), pe: getComputedStyle(document.body).pointerEvents, bg: !!main.closest('[inert],[aria-hidden=true]'), inside: dl.contains(document.activeElement) };
+        });
+        assert(st.role === 'dialog' && st.modal !== 'true' && st.pe !== 'none' && !st.bg, `not non-modal ${JSON.stringify(st)}`);
+        assert(st.inside, 'focus did not move into the inspector');
+        // the page behind stays live: a word click opens its popover while the inspector stays open
+        const k = await page.$$eval('main [data-word-key]:not([data-end])', (els) => els[4].dataset.wordKey);
+        await page.locator(`main [data-word-key="${k}"]`).first().click();
+        await page.waitForTimeout(400);
+        assert(await page.locator('[data-settings-sheet]').isVisible(), 'inspector closed by a click on the page');
+        assert((await page.locator('[data-word-popover]').count()) === 1, 'word popover did not open beside the inspector');
+        await page.keyboard.press('Escape');
+        await page.waitForTimeout(300);
+        await aa.focus();
+        await page.keyboard.press('Escape');
+        await page.waitForTimeout(400);
+        const closed = !(await page.locator('[data-settings-sheet]').isVisible().catch(() => false));
+        assert(closed, 'Esc did not close the inspector');
+        const ret = await page.evaluate(() => document.activeElement.getAttribute('data-settings-trigger') !== null || document.activeElement.getAttribute('aria-label'));
+        assert(ret, 'focus not on a settings trigger after Esc');
+        return 'role=dialog, no aria-modal/inert/pointer-events block, focus enters the inspector, word click opens its popover with the inspector open, Esc closes and focus is on Aa';
+      }));
+
+  for (const w of [1024, 1440])
+    await T(`A11Y-inspector-tab-reach-${w}`, `settings inspector (non-modal): Tab can reach the live page behind it @${w}`, () =>
+      within(D({ width: w, height: 800 }), async (page) => {
+        await openReader(page);
+        await page.locator('[data-settings-trigger]').first().focus();
+        await page.keyboard.press('Enter');
+        await page.waitForSelector('[data-settings-sheet]', { state: 'visible' });
+        await page.waitForTimeout(600);
+        let left = false, n = 0;
+        for (; n < 60 && !left; n++) {
+          await page.keyboard.press('Tab');
+          left = await page.evaluate(() => !document.activeElement.closest('[role=dialog]') && document.activeElement !== document.body);
+        }
+        assert(left, 'Tab wraps inside the inspector (Radix FocusScope loop); 60 presses never reach the page, only Esc leaves (the dialog is documented as "no focus trap")');
+        return `Tab leaves the inspector after ${n} presses`;
+      }));
+
   await T('F224', 'calendar keyboard Home/End/Up/Down (extra to insights.cjs left-arrow check)', () =>
     within(D(), async (page) => {
       await openScreen(page, '/progress'); await seed(page);

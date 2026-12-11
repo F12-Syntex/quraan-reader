@@ -48,7 +48,7 @@
   {
    "name": "reduce: settings sheet @1440",
    "pass": true,
-   "detail": "1 animations sampled; none >120 ms; 1 cross-fade(s) of 120 ms by design (hifz-fade-in); page-column x [0,-192]"
+   "detail": "2 animations sampled; none >120 ms; 2 cross-fade(s) of 120 ms by design (opacity, translate); page-column x [0,-192]"
   },
   {
    "name": "reduce: start sheet @1440",
@@ -63,7 +63,7 @@
   {
    "name": "reduce: ayah sheet @1440",
    "pass": true,
-   "detail": "2 animations sampled; none >120 ms; 2 cross-fade(s) of 120 ms by design (color, hifz-fade-in); page-column x [0,-192]"
+   "detail": "3 animations sampled; none >120 ms; 3 cross-fade(s) of 120 ms by design (color, opacity, translate); page-column x [0,-192]"
   },
   {
    "name": "reduce: word popover @1440",
@@ -83,7 +83,7 @@
   {
    "name": "control (no preference): settings sheet @1440 animates (>120 ms, sampler works)",
    "pass": true,
-   "detail": "3 e.g. translate 680ms ; translate 680ms ; slideFromRight 500ms"
+   "detail": "4 e.g. translate 680ms ; translate 680ms ; opacity 680ms"
   },
   {
    "name": "reduce: idle /progress has no running animations @1440",

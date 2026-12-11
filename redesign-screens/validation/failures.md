@@ -1,3 +1,11 @@
+### Resolved since final gate round 2 (fix 9aaf6e9, docs 3dcf1ad; validated on HEAD 3dcf1ad)
+
+| Round 2 veto item | Now |
+|---|---|
+| IndoPak mushaf at fontScale 1.3 to 1.6 from 1024 to about 1199 wide: margin arrows off screen and the app scrolls sideways | `validate-hfit.cjs` 687/687 PASS: no sideways scroll and both page-turn controls on screen and topmost at their centre, for every script and layout at fontScale 0.8, 1, 1.3, 1.6, at 1024, 1100, 1180, 1200, 1279, 1280, 1366, 1440 with the inspector closed and open, and at 390, 375, 320; the 1024x768 touch tablet at IndoPak 1.6 stays at scrollX 0 after a sideways wheel and swipe |
+| Hole in the validator: vertical fit asserted at fontScale 1 only, horizontal fit never | closed: section 5.3 and `validate-hfit.cjs`; coverage statement in section 5.3 |
+| Inspector made non-modal | re-checked, see section 4: focus return, Esc, axe and page-live all PASS; one new P2 (Tab loop) below |
+
 ### Resolved since the CEO final gate (FINAL_GATE.md veto; fixes dc16418, 30d9106, adae5ea; validated on HEAD adae5ea)
 
 | Veto item | Now |
@@ -26,12 +34,15 @@
 
 ### Still failing
 
-**None.** P1: 0. P2: 0.
+**P1: 0. P2: 1.**
+
+- **P2 (new in 9aaf6e9): Tab loops inside the non-modal settings inspector.** Files: `src/components/system/Sheet.tsx` (`InspectorSheet`, Radix `Dialog.Content` with `modal={false}` keeps FocusScope `loop`). Repro: at 1024 or 1440 press Aa, then Tab 60 times: focus cycles Uthmani > Mushaf > Text size > ... > Close > Uthmani and never reaches the page. Pointer users can use the page beside it; keyboard users cannot until Esc. Test: `A11Y-inspector-tab-reach-1024/1440` in `parity-results.json`. The ayah inspector (same component) behaves the same way. Esc closes it and returns focus to the trigger, so this is a reach gap and not a trap in the WCAG 2.1.2 sense.
 
 ### Notes (not failures)
 
 - Reduced motion keeps 120 ms opacity cross-fades (`hifz-fade-in`, `hifz-sheet-up`, `hifz-pop`, the vaul scrim); accepted by the coordinator's decision, stricter than "about 10 ms" otherwise.
 - The words are tab stops by design, so without the skip link a keyboard user needs about 150 Tab presses to reach Next page. Shift+Tab, ArrowLeft/Right and the skip link are the routes.
 - The two measured-contrast flags in section 4 are artifacts of the measurement (scrolled-out palette row, words under the translucent filter menu); I did not find a visible text that fails AA.
+- `validate-media.cjs --part responsive` flagged `reader+settings` at 1024, 1280 and 1440 on the first run of this round: wrapper elements (`main[data-overlay]`, `[data-page-column]`, `[data-margin-arrows]`) extend 192 px past the left edge because the inspector centres the page by translating `main`. That is the intended design, and no leaf, text or control is outside (hfit covers the arrows and the page in every state). I narrowed my check to leaf elements and controls (`scripts/validate-media.cjs`); it is 114/114 PASS after that. Recorded here so the change to my own check is visible.
 - Gate scripts were run under `flock /tmp/hifz-build.lock` for the build only.
-- Vertical fit is measured only for the glyph scripts at fontScale 1 (as the veto specified), at the viewports listed in section 5.1. Larger font scales and other routes are covered by the horizontal check and the screenshots, not by an assertion.
+- Coverage: vertical fit (5.1) is asserted for the glyph scripts at fontScale 1 at 13 viewports; horizontal fit (5.3) at fontScale 0.8, 1, 1.3 and 1.6 for every script and layout, with the inspector open and closed. Vertical fit at larger font scales is not asserted (by design the glyph page then scrolls in its closed card); it is covered by screenshots.
