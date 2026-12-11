@@ -122,6 +122,8 @@ if (require.main === module) {
   P();
   P('Verify-only pass. No file under `src/` was edited. Scripts: `scripts/validate-*.cjs`. Raw output: `redesign-screens/validation/*.json`. Re-run with `node scripts/validate-parity.cjs`, `validate-a11y.cjs`, `validate-keyboard.cjs`, `validate-media.cjs --part <responsive|motion|transparency|shots>`, `validate-oldvisuals.cjs`, then `node scripts/validate-report.cjs`.');
   P();
+  P(fs.readFileSync(path.join(V, 'final-confirmation.md'), 'utf8'));
+  P();
   P('## 1. Summary');
   P();
   P('| Gate / check | Result |');

@@ -371,50 +371,50 @@
  "F161": {
   "result": "PASS",
   "evidence": [
-   "palette: \"/\" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 261 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses",
+   "palette: \"/\" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 265 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses",
    "\"/\" typed into the start-sheet label input is not hijacked: typed a/b into label; palette stayed closed"
   ]
  },
  "F162": {
   "result": "PASS",
   "evidence": [
-   "palette: \"/\" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 261 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses"
+   "palette: \"/\" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 265 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses"
   ]
  },
  "F163": {
   "result": "PASS",
   "evidence": [
-   "palette: \"/\" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 261 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses"
+   "palette: \"/\" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 265 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses"
   ]
  },
  "F165": {
   "result": "PASS",
   "evidence": [
-   "palette: \"/\" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 261 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses"
+   "palette: \"/\" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 265 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses"
   ]
  },
  "F166": {
   "result": "PASS",
   "evidence": [
-   "palette: \"/\" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 261 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses"
+   "palette: \"/\" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 265 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses"
   ]
  },
  "F167": {
   "result": "PASS",
   "evidence": [
-   "palette: \"/\" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 261 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses"
+   "palette: \"/\" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 265 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses"
   ]
  },
  "F168": {
   "result": "PASS",
   "evidence": [
-   "palette: \"/\" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 261 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses"
+   "palette: \"/\" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 265 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses"
   ]
  },
  "F169": {
   "result": "PASS",
   "evidence": [
-   "palette: \"/\" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 261 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses"
+   "palette: \"/\" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 265 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses"
   ]
  },
  "A11Y-focus-return-settings": {
@@ -541,19 +541,19 @@
  "F260": {
   "result": "PASS",
   "evidence": [
-   "session list groups, rows, live row; detail stats + empty session: month headings [\"In progress\",\"Today· 06:01Free recitation0 m\",\"December 20267 sessions\"]; live row present; rows {\"c\":\"0\",\"t\":\"Today 06:01 Free recitation 0 mistakes live · < 1 min\",\"h\":\"/sessions?id=1f1ade72-9d1c-4753-843f-d5edc0f2214a\"}; detail stats duration,mistakes,pages,range; zero-mark session -> \"No mistakes in this session.\""
+   "session list groups, rows, live row; detail stats + empty session: month headings [\"In progress\",\"Today· 06:50Free recitation0 m\",\"December 20267 sessions\"]; live row present; rows {\"c\":\"0\",\"t\":\"Today 06:50 Free recitation 0 mistakes live · < 1 min\",\"h\":\"/sessions?id=07c15f16-66d9-40ff-aa01-f190455592dd\"}; detail stats duration,mistakes,pages,range; zero-mark session -> \"No mistakes in this session.\""
   ]
  },
  "F261": {
   "result": "PASS",
   "evidence": [
-   "session list groups, rows, live row; detail stats + empty session: month headings [\"In progress\",\"Today· 06:01Free recitation0 m\",\"December 20267 sessions\"]; live row present; rows {\"c\":\"0\",\"t\":\"Today 06:01 Free recitation 0 mistakes live · < 1 min\",\"h\":\"/sessions?id=1f1ade72-9d1c-4753-843f-d5edc0f2214a\"}; detail stats duration,mistakes,pages,range; zero-mark session -> \"No mistakes in this session.\""
+   "session list groups, rows, live row; detail stats + empty session: month headings [\"In progress\",\"Today· 06:50Free recitation0 m\",\"December 20267 sessions\"]; live row present; rows {\"c\":\"0\",\"t\":\"Today 06:50 Free recitation 0 mistakes live · < 1 min\",\"h\":\"/sessions?id=07c15f16-66d9-40ff-aa01-f190455592dd\"}; detail stats duration,mistakes,pages,range; zero-mark session -> \"No mistakes in this session.\""
   ]
  },
  "F263": {
   "result": "PASS",
   "evidence": [
-   "session list groups, rows, live row; detail stats + empty session: month headings [\"In progress\",\"Today· 06:01Free recitation0 m\",\"December 20267 sessions\"]; live row present; rows {\"c\":\"0\",\"t\":\"Today 06:01 Free recitation 0 mistakes live · < 1 min\",\"h\":\"/sessions?id=1f1ade72-9d1c-4753-843f-d5edc0f2214a\"}; detail stats duration,mistakes,pages,range; zero-mark session -> \"No mistakes in this session.\""
+   "session list groups, rows, live row; detail stats + empty session: month headings [\"In progress\",\"Today· 06:50Free recitation0 m\",\"December 20267 sessions\"]; live row present; rows {\"c\":\"0\",\"t\":\"Today 06:50 Free recitation 0 mistakes live · < 1 min\",\"h\":\"/sessions?id=07c15f16-66d9-40ff-aa01-f190455592dd\"}; detail stats duration,mistakes,pages,range; zero-mark session -> \"No mistakes in this session.\""
   ]
  },
  "F264": {
@@ -587,15 +587,15 @@
   ]
  },
  "A11Y-inspector-tab-reach-1024": {
-  "result": "FAIL",
+  "result": "PASS",
   "evidence": [
-   "FAIL settings inspector (non-modal): Tab can reach the live page behind it @1024: Tab wraps inside the inspector (Radix FocusScope loop); 60 presses never reach the page, only Esc leaves (the dialog is documented as \"no focus trap\") (reproduced on retry)"
+   "settings inspector (non-modal): Tab can reach the live page behind it @1024: Tab leaves the inspector after 11 presses"
   ]
  },
  "A11Y-inspector-tab-reach-1440": {
-  "result": "FAIL",
+  "result": "PASS",
   "evidence": [
-   "FAIL settings inspector (non-modal): Tab can reach the live page behind it @1440: Tab wraps inside the inspector (Radix FocusScope loop); 60 presses never reach the page, only Esc leaves (the dialog is documented as \"no focus trap\") (reproduced on retry)"
+   "settings inspector (non-modal): Tab can reach the live page behind it @1440: Tab leaves the inspector after 11 presses"
   ]
  },
  "F224": {
@@ -632,7 +632,7 @@
  "F282": {
   "result": "PASS",
   "evidence": [
-   "page fonts via FontFace API, never fallback: {\"s\":\"loaded\",\"c\":true,\"list\":[\"UthmanicHafs\",\"SurahNames\",\"p50-v2\",\"p51-v2\",\"p49-v2\"]}"
+   "page fonts via FontFace API, never fallback: {\"s\":\"loaded\",\"c\":true,\"list\":[\"UthmanicHafs\",\"SurahNames\",\"p50-v2\",\"p49-v2\",\"p51-v2\"]}"
   ]
  },
  "F284": {
@@ -692,13 +692,13 @@
  "F118": {
   "result": "PASS",
   "evidence": [
-   "finish -> summary dialog: title, stats, View session link, Done: \"Summary of the recitation you just ended. Session finished Free recitation · 11 Dec, 06:02\"; View session -> /sessions?id=a424143a-0b5d-4a4b-9e22-ce06cbc79383"
+   "finish -> summary dialog: title, stats, View session link, Done: \"Summary of the recitation you just ended. Session finished Free recitation · 11 Dec, 06:51\"; View session -> /sessions?id=13851de9-1e85-4385-bd8d-37dadc07c9eb"
   ]
  },
  "F119": {
   "result": "PASS",
   "evidence": [
-   "finish -> summary dialog: title, stats, View session link, Done: \"Summary of the recitation you just ended. Session finished Free recitation · 11 Dec, 06:02\"; View session -> /sessions?id=a424143a-0b5d-4a4b-9e22-ce06cbc79383"
+   "finish -> summary dialog: title, stats, View session link, Done: \"Summary of the recitation you just ended. Session finished Free recitation · 11 Dec, 06:51\"; View session -> /sessions?id=13851de9-1e85-4385-bd8d-37dadc07c9eb"
   ]
  },
  "F120": {

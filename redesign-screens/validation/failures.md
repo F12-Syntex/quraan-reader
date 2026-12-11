@@ -1,3 +1,9 @@
+### Resolved since round 4 (e8e298f, validated on a7e656f)
+
+| Item | Now |
+|---|---|
+| P2: Tab and Shift+Tab looped inside the non-modal settings inspector | fixed: `A11Y-inspector-tab-reach-1024` and `-1440` PASS (Tab leaves the inspector); Esc returns focus to the opener, keyboard 40/40, `A11Y-inspector-nonmodal-*` PASS |
+
 ### Resolved since final gate round 2 (fix 9aaf6e9, docs 3dcf1ad; validated on HEAD 3dcf1ad)
 
 | Round 2 veto item | Now |
@@ -34,9 +40,7 @@
 
 ### Still failing
 
-**P1: 0. P2: 1.**
-
-- **P2 (new in 9aaf6e9): Tab loops inside the non-modal settings inspector.** Files: `src/components/system/Sheet.tsx` (`InspectorSheet`, Radix `Dialog.Content` with `modal={false}` keeps FocusScope `loop`). Repro: at 1024 or 1440 press Aa, then Tab 60 times: focus cycles Uthmani > Mushaf > Text size > ... > Close > Uthmani and never reaches the page. Pointer users can use the page beside it; keyboard users cannot until Esc. Test: `A11Y-inspector-tab-reach-1024/1440` in `parity-results.json`. The ayah inspector (same component) behaves the same way. Esc closes it and returns focus to the trigger, so this is a reach gap and not a trap in the WCAG 2.1.2 sense.
+**None.** P1: 0. P2: 0. (The round-4 P2, Tab looping inside the non-modal inspector, is fixed in e8e298f: `A11Y-inspector-tab-reach-1024/1440` now PASS.)
 
 ### Notes (not failures)
 

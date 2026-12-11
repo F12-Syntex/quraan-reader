@@ -14,7 +14,7 @@
   ],
   [
    "npm run build",
-   "PASS: static export, 8 pages + postbuild prune; built under flock /tmp/hifz-build.lock at 3dcf1ad"
+   "PASS: static export, 8 pages + postbuild prune; built under flock /tmp/hifz-build.lock at a7e656f"
   ],
   [
    "scripts/smoke.cjs --matrix --seed",
@@ -57,5 +57,5 @@
    "PASS 687/687"
   ]
  ],
- "checks": "Final-state run on HEAD 3dcf1ad (after the CEO final-gate round 2 fix 9aaf6e9) (build under the flock lock, served with `npx serve@14.2.8 out -l 4173`). All checks exit 0. The check files are nearly unchanged since `pre-redesign`; only two assertions were removed or loosened, both logged: the 390 `scrollWidth` assertion in insights.cjs, and `calendarDays > 360` (the calendar follows card width, DESIGN_DECISIONS Phase 5). Feedback assertions use the status-line capsule instead of toasts, as logged."
+ "checks": "Final-state run on HEAD a7e656f (final HEAD; CEO final gate approved) (build under the flock lock, served with `npx serve@14.2.8 out -l 4173`). All checks exit 0. The check files are nearly unchanged since `pre-redesign`; only two assertions were removed or loosened, both logged: the 390 `scrollWidth` assertion in insights.cjs, and `calendarDays > 360` (the calendar follows card width, DESIGN_DECISIONS Phase 5). Feedback assertions use the status-line capsule instead of toasts, as logged."
 }

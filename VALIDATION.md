@@ -2,6 +2,34 @@
 
 Verify-only pass. No file under `src/` was edited. Scripts: `scripts/validate-*.cjs`. Raw output: `redesign-screens/validation/*.json`. Re-run with `node scripts/validate-parity.cjs`, `validate-a11y.cjs`, `validate-keyboard.cjs`, `validate-media.cjs --part <responsive|motion|transparency|shots>`, `validate-oldvisuals.cjs`, then `node scripts/validate-report.cjs`.
 
+## Final confirmation run at a7e656f
+
+Fresh build under `flock /tmp/hifz-build.lock`, served with `npx serve@14.2.8 out -l 4173`, the whole chain run once on final HEAD a7e656f (after the Sheet.tsx change e8e298f: Tab leaves the non-modal inspector, Esc returns focus to the opener from anywhere). No re-shoot. No file under `src/` edited. **No failures.**
+
+| Check | Tally |
+|---|---|
+| typecheck | clean |
+| lint | 0 problems |
+| npm test | 78 passed, 3 files |
+| build | OK, 8 static pages |
+| smoke --matrix --seed | 60/60 |
+| mushaf.cjs | 95 ok, 0 FAIL |
+| verses.cjs | 63 ok, 0 FAIL |
+| insights.cjs | 178 ok, 0 FAIL |
+| settings.cjs | 73 ok, 0 FAIL |
+| memorise.cjs mushaf / verses | 4/4 and 4/4 |
+| validate-parity (full) | 122 keys, 0 FAIL: 161 inventory IDs = 113 PASS, 44 COVERED-BY-CHECK, 4 PASS (static); 9 extra keys all PASS, including `A11Y-inspector-tab-reach-1024/1440` (were FAIL in round 4) and `A11Y-inspector-nonmodal-1024/1440`, both focus-return tests, both skip-link tests, LP2-deeplinks |
+| a11y (axe wcag2a+wcag2aa) | 104 runs, 0 violations; 136 incomplete, all judged false positives; 3 measured-contrast flags, the same 3 artifacts as before (scrolled-out palette row, two words under the open filter menu) |
+| keyboard | 40/40 PASS |
+| media: responsive | 114/114 |
+| media: motion | 18/18 |
+| media: transparency | 72/72 |
+| validate-vfit | 24/24 |
+| validate-segments | 28/28 |
+| validate-hfit | 687/687 |
+| old visuals DOM scan | 22 labels, 0 old |
+
+
 ## 1. Summary
 
 | Gate / check | Result |
@@ -9,7 +37,7 @@ Verify-only pass. No file under `src/` was edited. Scripts: `scripts/validate-*.
 | npm run typecheck | PASS (tsc --noEmit, 0 errors) |
 | npm run lint | PASS (eslint, 0 problems) |
 | npm test | PASS: 3 files, 78 tests passed |
-| npm run build | PASS: static export, 8 pages + postbuild prune; built under flock /tmp/hifz-build.lock at 3dcf1ad |
+| npm run build | PASS: static export, 8 pages + postbuild prune; built under flock /tmp/hifz-build.lock at a7e656f |
 | scripts/smoke.cjs --matrix --seed | PASS 60/60 |
 | mushaf.cjs | PASS: 95 ok lines, 0 FAIL |
 | verses.cjs | PASS: 63 PASS lines, 0 FAIL |
@@ -21,7 +49,7 @@ Verify-only pass. No file under `src/` was edited. Scripts: `scripts/validate-*.
 | scripts/validate-segments.cjs (segmented controls 320/390) | PASS 28/28 |
 | scripts/validate-hfit.cjs (horizontal fit) | PASS 687/687 |
 | Feature parity (161 inventory IDs) | 113 PASS, 44 COVERED-BY-CHECK, 4 PASS (static) |
-| Extra parity tests (deep links, focus return) | 7 PASS, 2 FAIL (A11Y-inspector-tab-reach-1024, A11Y-inspector-tab-reach-1440) |
+| Extra parity tests (deep links, focus return) | 9 PASS, 0 FAIL (none) |
 | axe wcag2a+wcag2aa | 104 runs (26 states x 390/1440 x light/dark): 0 violations; 3 measured-contrast flags, all measurement artifacts (section 4); see section 4 |
 | Keyboard (Tab walk, rings, Esc, palette shortcuts) | 40 PASS, 0 FAIL |
 | Responsive (320/390/768/1024/1280/1440) | 114/114 PASS; 0 failure(s) outside /showcase |
@@ -102,8 +130,8 @@ PASS = verified by `scripts/validate-parity.cjs` in the running app. COVERED-BY-
 | F115 | Long-press suppresses the OS context menu on touch words | PASS | haptic tick on mark; contextmenu suppressed on touch word: vibrate([8]) on mark; contextmenu defaultPrevented |
 | F116 | Keyboard marking: Tab to a word (tabIndex 0), Enter/Space = tap, Shift+Enter/Space = range | PASS | keyboard: Tab focus ring, Enter marks in session, Shift+Enter starts range: word tabindex 0; Enter -> mark; Shift+Enter -> range anchor |
 | F117 | Live marks panel: tap the session bar toggle to list this session's marks per word (Arabic | COVERED-BY-CHECK | memorise.cjs "live list: A ×2; − removes one mark at a time, session stays live"; mushaf.cjs "marks card open" |
-| F118 | Finish: ends the session, clears any range, opens the summary dialog | PASS | finish -> summary dialog: title, stats, View session link, Done: "Summary of the recitation you just ended. Session finished Free recitation · 11 Dec, 06:02"; View session -> /sessions?id=a424143a-0b5d-4a4b-9e22-ce06cbc79383 |
-| F119 | Summary dialog: "Session finished", title and start time, Duration / Mistakes / Pages, "Vi | PASS | finish -> summary dialog: title, stats, View session link, Done: "Summary of the recitation you just ended. Session finished Free recitation · 11 Dec, 06:02"; View session -> /sessions?id=a424143a-0b5d-4a4b-9e22-ce06cbc79383 |
+| F118 | Finish: ends the session, clears any range, opens the summary dialog | PASS | finish -> summary dialog: title, stats, View session link, Done: "Summary of the recitation you just ended. Session finished Free recitation · 11 Dec, 06:51"; View session -> /sessions?id=13851de9-1e85-4385-bd8d-37dadc07c9eb |
+| F119 | Summary dialog: "Session finished", title and start time, Duration / Mistakes / Pages, "Vi | PASS | finish -> summary dialog: title, stats, View session link, Done: "Summary of the recitation you just ended. Session finished Free recitation · 11 Dec, 06:51"; View session -> /sessions?id=13851de9-1e85-4385-bd8d-37dadc07c9eb |
 | F120 | Trivial session (no marks and <30 s): "Nothing was recorded" with Keep / Discard (discard  | PASS | trivial session: "Nothing was recorded", Keep/Discard, discard deletes it: "Nothing was recorded"; Discard removes the session, no marks |
 | F121 | Page tracking: each page viewed during a session is added to session.pages and touches las | PASS | page tracking: pages viewed in a session are stored: session.pages = [50,51] |
 | F122 | Keep-alive: while interacting, session touched about once a minute; tab return/first inter | PASS | idle close shows message "Your session ended after 30 idle minutes.": toast text shown; session ended at lastActiveAt |
@@ -127,15 +155,15 @@ PASS = verified by `scripts/validate-parity.cjs` in the running app. COVERED-BY-
 | F094 | Footer: "Go to verse" (router push /?v=S:A, closes) and "Copy translation" (clipboard "tr\ | COVERED-BY-CHECK | verses.cjs "390/1440: copy puts the translation on the clipboard", "\"Go to verse\" navigates to /?v=3:2", "sheet closes after navigating" |
 | F095 | Esc / outside / drag closes; last verse stays rendered during close animation | PASS | ayah sheet forms 390 drawer vs 1440 inspector, header, body, Esc + focus return: forms 390:phone 768:phone 1024:inspector 1440:inspector; header Juz+Page, Arabic, word rows; Esc closes (focus return: see F095 row) ; Esc closes the ayah sheet: Esc -> [data-ayah-sheet] gone (outside click / drag-dismiss covered by verses.cjs for the open and close paths) |
 | F160 | Ctrl+K / Cmd+K toggles the palette anywhere (also from inputs; vim bindings off so Ctrl+K  | COVERED-BY-CHECK | settings.cjs "Ctrl+K, 2:255, Enter -> /?v=2:255", "Ctrl+K inside the palette closes it"; validate-keyboard Control/Meta+K |
-| F161 | "/" opens it unless typing in input/textarea/select/contentEditable or another dialog is o | PASS | palette: "/" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 261 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses ; "/" typed into the start-sheet label input is not hijacked: typed a/b into label; palette stayed closed |
-| F162 | Header search button and title button open it | PASS | palette: "/" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 261 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses |
-| F163 | Empty query lists: Actions (Start recitation, Toggle theme, Switch layout), Pages (Progres | PASS | palette: "/" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 261 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses |
+| F161 | "/" opens it unless typing in input/textarea/select/contentEditable or another dialog is o | PASS | palette: "/" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 265 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses ; "/" typed into the start-sheet label input is not hijacked: typed a/b into label; palette stayed closed |
+| F162 | Header search button and title button open it | PASS | palette: "/" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 265 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses |
+| F163 | Empty query lists: Actions (Start recitation, Toggle theme, Switch layout), Pages (Progres | PASS | palette: "/" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 265 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses |
 | F164 | Query grammar: 2:255 verse, p50/page 50/pg 50 page, j30/juz 30/para 30 juz, bare number -> | COVERED-BY-CHECK | settings.cjs "kahf -> first item Al-Kahf", "j 30 -> Juz 30 -> /?v=78:1", "50 -> page 50 and Surah 50", "mistakes -> /mistakes"; validate-parity amma / yas / p 12 |
-| F165 | No match shows "Nothing matches “q”." [data-jump-empty] | PASS | palette: "/" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 261 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses |
-| F166 | Arrow keys move selection (loop), Enter runs, Esc closes; Enter always runs the first draw | PASS | palette: "/" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 261 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses |
-| F167 | Actions: Start recitation opens F103 dialog; Toggle theme flips light/dark; Switch layout  | PASS | palette: "/" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 261 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses |
-| F168 | Surah jumps go to the surah's first verse (/?v=N:1), not its first page | PASS | palette: "/" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 261 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses |
-| F169 | Palette placement: top 12vh phone / 18vh desktop dialog, max-w-lg | PASS | palette: "/" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 261 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses |
+| F165 | No match shows "Nothing matches “q”." [data-jump-empty] | PASS | palette: "/" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 265 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses |
+| F166 | Arrow keys move selection (loop), Enter runs, Esc closes; Enter always runs the first draw | PASS | palette: "/" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 265 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses |
+| F167 | Actions: Start recitation opens F103 dialog; Toggle theme flips light/dark; Switch layout  | PASS | palette: "/" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 265 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses |
+| F168 | Surah jumps go to the surah's first verse (/?v=N:1), not its first page | PASS | palette: "/" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 265 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses |
+| F169 | Palette placement: top 12vh phone / 18vh desktop dialog, max-w-lg | PASS | palette: "/" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 265 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses |
 | F180 | Sheet: bottom Drawer <768 px (max 88 dvh), right Sheet >=768; title "Reading settings", "C | PASS | settings sheet forms and controls (390 drawer, 768 sheet, 1024 inspector, 1440): forms 390:phone(374x743) 768:phone(512x792) 1024:inspector(360x732) 1440:inspector(360x732); every control group present; script IndoPak persists; size note on phone; Esc closes (focus return: ok, see A11Y-focus-return-settings) ; changed as logged: DESIGN_DECISIONS Phase 5: inspector form from 1024 px (was 768); title is "Settings", accessible name of the Aa button stays "Reading settings" |
 | F181 | Script segmented: Uthmani / Tajweed / IndoPak (name=script); tajweed note when COLRv1 unsu | PASS | settings sheet forms and controls (390 drawer, 768 sheet, 1024 inspector, 1440): forms 390:phone(374x743) 768:phone(512x792) 1024:inspector(360x732) 1440:inspector(360x732); every control group present; script IndoPak persists; size note on phone; Esc closes (focus return: ok, see A11Y-focus-return-settings) |
 | F182 | Layout segmented: Mushaf / Verse by verse | PASS | settings sheet forms and controls (390 drawer, 768 sheet, 1024 inspector, 1440): forms 390:phone(374x743) 768:phone(512x792) 1024:inspector(360x732) 1440:inspector(360x732); every control group present; script IndoPak persists; size note on phone; Esc closes (focus return: ok, see A11Y-focus-return-settings) |
@@ -175,16 +203,16 @@ PASS = verified by `scripts/validate-parity.cjs` in the running app. COVERED-BY-
 | F245 | Summary line [data-summary][data-words][data-events] "N words · M mistakes"; "Clear filter | PASS | sort change, surah and juz filters, summary line, filtered-empty, Clear filters: Most recent reorders (/?v=3:7&w=29 -> /?v=2:59&w=9); Juz 30 filter 246 -> 35 words in 9 groups; Clear filters resets ; "Nothing matches these filters." with no recent data: Last 7 days with old data -> "Nothing matches these filters." |
 | F246 | Row click jumps to the word in the reader (F004) | COVERED-BY-CHECK | insights.cjs "first row lands on /?v=…&w=… (/?v=3:7&w=29)", "reader shows a [data-focus] element for the word" |
 | F247 | Surah text load failure shows "Could not load the text of this surah. Retry" | PASS | surah text failure shows Retry, recovery: abort surah/3.json -> "Could not load the text of this surah" + Retry; after unroute Retry recovers |
-| F260 | List newest first, grouped by month with counts; active session pinned in "In progress" wi | PASS | session list groups, rows, live row; detail stats + empty session: month headings ["In progress","Today· 06:01Free recitation0 m","December 20267 sessions"]; live row present; rows {"c":"0","t":"Today 06:01 Free recitation 0 mistakes live · < 1 min","h":"/sessions?id=1f1ade72-9d1c-4753-843f-d5edc0f2214a"}; detail stats duration,mistakes,pages,range; zero-mark session -> "No mistakes in this session." |
-| F261 | Row: title (label or range or "Free recitation"), date/time, mistakes count, duration; lin | PASS | session list groups, rows, live row; detail stats + empty session: month headings ["In progress","Today· 06:01Free recitation0 m","December 20267 sessions"]; live row present; rows {"c":"0","t":"Today 06:01 Free recitation 0 mistakes live · < 1 min","h":"/sessions?id=1f1ade72-9d1c-4753-843f-d5edc0f2214a"}; detail stats duration,mistakes,pages,range; zero-mark session -> "No mistakes in this session." |
+| F260 | List newest first, grouped by month with counts; active session pinned in "In progress" wi | PASS | session list groups, rows, live row; detail stats + empty session: month headings ["In progress","Today· 06:50Free recitation0 m","December 20267 sessions"]; live row present; rows {"c":"0","t":"Today 06:50 Free recitation 0 mistakes live · < 1 min","h":"/sessions?id=07c15f16-66d9-40ff-aa01-f190455592dd"}; detail stats duration,mistakes,pages,range; zero-mark session -> "No mistakes in this session." |
+| F261 | Row: title (label or range or "Free recitation"), date/time, mistakes count, duration; lin | PASS | session list groups, rows, live row; detail stats + empty session: month headings ["In progress","Today· 06:50Free recitation0 m","December 20267 sessions"]; live row present; rows {"c":"0","t":"Today 06:50 Free recitation 0 mistakes live · < 1 min","h":"/sessions?id=07c15f16-66d9-40ff-aa01-f190455592dd"}; detail stats duration,mistakes,pages,range; zero-mark session -> "No mistakes in this session." |
 | F262 | Loading skeleton and empty "No sessions yet..." [data-empty] | PASS | loading skeleton (aria-busy) appears before ready on the three screens: aria-busy skeleton observed before ready (seeded data, 6x CPU throttle): /progress:3 /mistakes:0 /sessions:4; /mistakes resolves before first paint so only static evidence: MistakesScreen.tsx:151 aria-busy skeleton |
-| F263 | Detail: back link "Sessions", editable label (F206), stats [data-stat] (duration, mistakes | PASS | session list groups, rows, live row; detail stats + empty session: month headings ["In progress","Today· 06:01Free recitation0 m","December 20267 sessions"]; live row present; rows {"c":"0","t":"Today 06:01 Free recitation 0 mistakes live · < 1 min","h":"/sessions?id=1f1ade72-9d1c-4753-843f-d5edc0f2214a"}; detail stats duration,mistakes,pages,range; zero-mark session -> "No mistakes in this session." |
+| F263 | Detail: back link "Sessions", editable label (F206), stats [data-stat] (duration, mistakes | PASS | session list groups, rows, live row; detail stats + empty session: month headings ["In progress","Today· 06:50Free recitation0 m","December 20267 sessions"]; live row present; rows {"c":"0","t":"Today 06:50 Free recitation 0 mistakes live · < 1 min","h":"/sessions?id=07c15f16-66d9-40ff-aa01-f190455592dd"}; detail stats duration,mistakes,pages,range; zero-mark session -> "No mistakes in this session." |
 | F264 | Detail actions: Continue / Recite again (F208), Delete (F207) | PASS | detail actions: delete lives in the menu (covered by insights.cjs), Recite again present: [data-recite-again] + [data-session-menu] (Delete tucked in menu, logged LAYOUT_PLAN §3.14) |
 | F265 | Detail not found [data-not-found]; surah text retry button | COVERED-BY-CHECK | validate-parity F009 (?id=nope -> [data-not-found] + back link); surah text retry shares SurahGroup code covered by F247 |
 | F266 | Row click jumps to the word (F246) | PASS | session detail mistake row jumps to the word in the reader: row -> /?v=2:3&w=4, [data-focus] pulses |
 | F280 | Light "warm paper" and dark near-black themes; one accent --mistake used only for mistakes | PASS | tokens: --mistake both themes, tint ladder, anchor/focus/s styles: light: --mistake #c8472d; tint tokens ["color-mix(in oklab, #c8472d 14%, transparent)","color-mix(in oklab, #c8472d 24%, transparent)","color-mix(in oklab, #c8472d 32%, transparent)","color-mix(in oklab, #c8472d 40%, transparent)"]; rendered {"1":"rgba(0, 0, 0, 0)","2":"rgba(0, 0, 0, 0)","4":"rgba(0, 0, 0, 0)"} // dark: --mistake #e8674c; tint tokens ["color-mix(in oklab, #e8674c 14%, transparent)","color-mix(in oklab, #e8674c 24%, transparent)","color-mix(in oklab, #e8674c 32%, transparent)","color-mix(in oklab, #e8674c 40%, transparent)"]; rendered {"1":"rgba(0, 0, 0, 0)","2":"rgba(0, 0, 0, 0)","4":"rgba(0, 0, 0, 0)"} ; word text vs paper contrast >= 7:1 (light and dark): light 16.4:1 (rgb(31, 27, 22) on rgb(252, 250, 245)); dark 15.2:1 (rgb(236, 232, 223) on rgb(19, 19, 21)) |
 | F281 | Mistake tint levels [data-m] 14/24/32/40 % alpha; subtle mode = dotted underline; [data-s] | PASS | tokens: --mistake both themes, tint ladder, anchor/focus/s styles: light: --mistake #c8472d; tint tokens ["color-mix(in oklab, #c8472d 14%, transparent)","color-mix(in oklab, #c8472d 24%, transparent)","color-mix(in oklab, #c8472d 32%, transparent)","color-mix(in oklab, #c8472d 40%, transparent)"]; rendered {"1":"rgba(0, 0, 0, 0)","2":"rgba(0, 0, 0, 0)","4":"rgba(0, 0, 0, 0)"} // dark: --mistake #e8674c; tint tokens ["color-mix(in oklab, #e8674c 14%, transparent)","color-mix(in oklab, #e8674c 24%, transparent)","color-mix(in oklab, #e8674c 32%, transparent)","color-mix(in oklab, #e8674c 40%, transparent)"]; rendered {"1":"rgba(0, 0, 0, 0)","2":"rgba(0, 0, 0, 0)","4":"rgba(0, 0, 0, 0)"} |
-| F282 | Fonts: Uthmanic Hafs (font-uthmani), IndoPak, surah-names, per-page QPC V2/V4 loaded with  | PASS | page fonts via FontFace API, never fallback: {"s":"loaded","c":true,"list":["UthmanicHafs","SurahNames","p50-v2","p51-v2","p49-v2"]} |
+| F282 | Fonts: Uthmanic Hafs (font-uthmani), IndoPak, surah-names, per-page QPC V2/V4 loaded with  | PASS | page fonts via FontFace API, never fallback: {"s":"loaded","c":true,"list":["UthmanicHafs","SurahNames","p50-v2","p49-v2","p51-v2"]} |
 | F283 | prefers-reduced-motion respected (animations off) | COVERED-BY-CHECK | validate-media.cjs --part motion: 18/18 (the ambient bloom animations are none under reduce; settings/start/ayah sheets, palette, popover, page turn, capsule only run cross-fades of at most 120 ms; idle /progress has no running animation); was FAIL in the first pass |
 | F284 | Focus-visible rings on header buttons, words, rows, session bar | PASS | keyboard Tab shows a visible focus ring on header, tabs and session bar: 14 tab stops, all with ring: Read > Progress > Mistakes > Juz 3, page 50. Jump to… > Mushaf layout > Verse by verse layout > Reading settings > Skip to page controls > ﱁ > Verse 3:1 > ﱃ > ﱄ > ﱅ > ﱆ |
 | F285 | Touch targets >=40 px (header, nav, session bar 44 px) | PASS | touch targets >= 40 px at 390 (header, tabs, session bar): 8 controls measured, min 40 px |
@@ -209,13 +237,13 @@ PASS = verified by `scripts/validate-parity.cjs` in the running app. COVERED-BY-
 | A11Y-skip-link-1440 | PASS | reader skip link ("Skip to page controls") @1440: skip link is Tab stop #8, visible when focused, Enter moves focus to button "Next page" |
 | A11Y-inspector-nonmodal-1024 | PASS | settings inspector is a non-modal dialog @1024: page stays live, Esc closes and focus returns to Aa: role=dialog, no aria-modal/inert/pointer-events block, focus enters the inspector, word click opens its popover with the inspector open, Esc closes and focus is on Aa |
 | A11Y-inspector-nonmodal-1440 | PASS | settings inspector is a non-modal dialog @1440: page stays live, Esc closes and focus returns to Aa: role=dialog, no aria-modal/inert/pointer-events block, focus enters the inspector, word click opens its popover with the inspector open, Esc closes and focus is on Aa |
-| A11Y-inspector-tab-reach-1024 | FAIL | FAIL settings inspector (non-modal): Tab can reach the live page behind it @1024: Tab wraps inside the inspector (Radix FocusScope loop); 60 presses never reach the page, only Esc leaves (the dialog is documented as "no focus trap") (reproduced on retry) |
-| A11Y-inspector-tab-reach-1440 | FAIL | FAIL settings inspector (non-modal): Tab can reach the live page behind it @1440: Tab wraps inside the inspector (Radix FocusScope loop); 60 presses never reach the page, only Esc leaves (the dialog is documented as "no focus trap") (reproduced on retry) |
+| A11Y-inspector-tab-reach-1024 | PASS | settings inspector (non-modal): Tab can reach the live page behind it @1024: Tab leaves the inspector after 11 presses |
+| A11Y-inspector-tab-reach-1440 | PASS | settings inspector (non-modal): Tab can reach the live page behind it @1440: Tab leaves the inspector after 11 presses |
 | LP2-deeplinks | PASS | every old route and deep link in LAYOUT_PLAN §2 resolves (390 and 1440): 24 URL/width pairs resolve with the expected state (lastPage fallback 77 where relevant): /@1440 /?p=50@1440 /?v=3:7@1440 /?v=3:7&w=3@1440 /?v=nope@1440 /progress@1440 /mistakes@1440 /mistakes?surah=2@1440 /mistakes?view=map@1440 /sessions@1440 /sessions?id=demo-session-01@1440 /sessions?id=nope@1440 ... |
 
 ## 3. Existing checks run against the build
 
-Final-state run on HEAD 3dcf1ad (after the CEO final-gate round 2 fix 9aaf6e9) (build under the flock lock, served with `npx serve@14.2.8 out -l 4173`). All checks exit 0. The check files are nearly unchanged since `pre-redesign`; only two assertions were removed or loosened, both logged: the 390 `scrollWidth` assertion in insights.cjs, and `calendarDays > 360` (the calendar follows card width, DESIGN_DECISIONS Phase 5). Feedback assertions use the status-line capsule instead of toasts, as logged.
+Final-state run on HEAD a7e656f (final HEAD; CEO final gate approved) (build under the flock lock, served with `npx serve@14.2.8 out -l 4173`). All checks exit 0. The check files are nearly unchanged since `pre-redesign`; only two assertions were removed or loosened, both logged: the 390 `scrollWidth` assertion in insights.cjs, and `calendarDays > 360` (the calendar follows card width, DESIGN_DECISIONS Phase 5). Feedback assertions use the status-line capsule instead of toasts, as logged.
 
 ## 4. Accessibility
 
@@ -239,7 +267,7 @@ axe-core (wcag2a, wcag2aa) was injected with `page.addScriptTag` on 26 screens a
 **Settings inspector, now a truly non-modal Radix dialog (9aaf6e9)**: re-checked on 3dcf1ad.
 - axe on the settings state at 1440 (inspector) and 390 (bottom sheet), light and dark: 0 violations; no `aria-hidden` on the page behind it any more (the earlier `aria-hidden-focus` incompletes for settings are gone at 1440).
 - `A11Y-inspector-nonmodal-1024` and `-1440` PASS: `role=dialog`, no `aria-modal`, no inert/aria-hidden/pointer-events lock on the page, focus moves into the inspector on open, a click on a word opens its popover while the inspector stays open, Esc closes it and focus returns to the settings trigger (Aa). The keyboard Esc rows for settings from Aa and from Progress at 390 and 1440 still PASS (40/40).
-- **Finding (P2)**: `A11Y-inspector-tab-reach-1024` and `-1440` FAIL. Tab and Shift+Tab loop inside the inspector (Uthmani > Mushaf > Text size > ... > Close > Uthmani ...); 60 presses never reach the page, so the "live" page beside it (words, chevrons) is reachable by pointer but not by keyboard until Esc. Radix `FocusScope` keeps `loop` on even with `modal={false}`; the code comment in `Sheet.tsx` says "no focus trap". Arrow keys are also reserved while it is open (documented). Fix idea: pass `onFocusOutside`/a custom `loop={false}` wrapper, or let Tab leave from the last control to the page. Esc is the only keyboard exit today.
+- **Finding in round 4, fixed in e8e298f and PASS on a7e656f**: `A11Y-inspector-tab-reach-1024` and `-1440` failed then. Tab and Shift+Tab loop inside the inspector (Uthmani > Mushaf > Text size > ... > Close > Uthmani ...); 60 presses never reach the page, so the "live" page beside it (words, chevrons) is reachable by pointer but not by keyboard until Esc. Radix `FocusScope` keeps `loop` on even with `modal={false}`; the code comment in `Sheet.tsx` says "no focus trap". Arrow keys are also reserved while it is open (documented). Fix idea: pass `onFocusOutside`/a custom `loop={false}` wrapper, or let Tab leave from the last control to the page. Esc is the only keyboard exit today.
 
 
 ### 4.1 axe totals by rule (violations, wcag2a/wcag2aa)
@@ -266,14 +294,14 @@ Measured contrast (pixel method, glass-aware): 1979 elements measured, 960 skipp
 | tab-order | progress @390 | PASS | 8 stops walked; Tab presses to reach each primary action: {"Read":1,"Progress":2,"Mistakes":3,"Settings":5,"See all":8}; first stops: Read > Progress > Mistakes > Jump to surah, verse or page > Settings > Mistakes, 400. Open the Mist > 11 Dec · No activity > See all |
 | tab-order | mistakes @390 | PASS | 8 stops walked; Tab presses to reach each primary action: {"Read":1,"Progress":2,"Mistakes":3,"Settings":5,"All":6,"Map":8}; first stops: Read > Progress > Mistakes > Jump to surah, verse or page > Settings > All > Sort and filter > Map |
 | tab-order | sessions @390 | PASS | 6 stops walked; Tab presses to reach each primary action: {"Read":1,"Progress":2,"Mistakes":3,"Settings":6}; first stops: Read > Progress > Mistakes > Progress > Jump to surah, verse or page > Settings |
-| escape | settings sheet (Aa) @1440 | PASS | closed; focus after Esc: Reading settings (opener); focus entered sheet: true; Tab stayed inside |
+| escape | settings sheet (Aa) @1440 | PASS | closed; focus after Esc: Reading settings (opener); focus entered sheet: true; Tab escaped to Skip to page controls |
 | escape | start sheet (chevron) @1440 | PASS | closed; focus after Esc: Start a recitation of a  (opener); focus entered sheet: true; Tab stayed inside |
 | escape | palette (title button) @1440 | PASS | closed; focus after Esc: Juz 3, page 50. Jump to… (opener); focus entered sheet: true; Tab stayed inside |
-| escape | ayah sheet (verse key) @1440 | PASS | closed; focus after Esc: Verse 3:1: meaning and w (opener); focus entered sheet: true; Tab stayed inside |
+| escape | ayah sheet (verse key) @1440 | PASS | closed; focus after Esc: Verse 3:1: meaning and w (opener); focus entered sheet: true; Tab escaped to ﱃ |
 | escape | word popover (word, Enter) @1440 | PASS | closed; focus after Esc: ﱈ (opener); focus entered sheet: false; Tab stayed inside |
 | escape | live marks card @1440 | PASS | closed; focus after Esc: 0:01·1​Free recitation (opener); focus entered sheet: true; Tab stayed inside |
 | escape | filter popover (Mistakes) @1440 | PASS | closed; focus after Esc: Sort and filter (opener); focus entered sheet: true; Tab stayed inside |
-| escape | settings sheet (Progress) @1440 | PASS | closed; focus after Esc: Settings (opener); focus entered sheet: true; Tab stayed inside |
+| escape | settings sheet (Progress) @1440 | PASS | closed; focus after Esc: Settings (opener); focus entered sheet: true; Tab escaped to Mistakes, 400. Open the Mist |
 | escape | delete dialog (session menu) @1440 | PASS | closed; focus after Esc: More actions (opener); focus entered sheet: true; Tab stayed inside |
 | escape | settings sheet (Aa) @390 | PASS | closed; focus after Esc: Reading settings (opener); focus entered sheet: true; Tab stayed inside |
 | escape | start sheet (chevron) @390 | PASS | closed; focus after Esc: Start a recitation of a  (opener); focus entered sheet: true; Tab stayed inside |
@@ -450,6 +478,12 @@ Compared `git show pre-redesign:src/app/globals.css` with HEAD and `git diff --s
 
 ## 8. Failures (prioritised)
 
+### Resolved since round 4 (e8e298f, validated on a7e656f)
+
+| Item | Now |
+|---|---|
+| P2: Tab and Shift+Tab looped inside the non-modal settings inspector | fixed: `A11Y-inspector-tab-reach-1024` and `-1440` PASS (Tab leaves the inspector); Esc returns focus to the opener, keyboard 40/40, `A11Y-inspector-nonmodal-*` PASS |
+
 ### Resolved since final gate round 2 (fix 9aaf6e9, docs 3dcf1ad; validated on HEAD 3dcf1ad)
 
 | Round 2 veto item | Now |
@@ -486,9 +520,7 @@ Compared `git show pre-redesign:src/app/globals.css` with HEAD and `git diff --s
 
 ### Still failing
 
-**P1: 0. P2: 1.**
-
-- **P2 (new in 9aaf6e9): Tab loops inside the non-modal settings inspector.** Files: `src/components/system/Sheet.tsx` (`InspectorSheet`, Radix `Dialog.Content` with `modal={false}` keeps FocusScope `loop`). Repro: at 1024 or 1440 press Aa, then Tab 60 times: focus cycles Uthmani > Mushaf > Text size > ... > Close > Uthmani and never reaches the page. Pointer users can use the page beside it; keyboard users cannot until Esc. Test: `A11Y-inspector-tab-reach-1024/1440` in `parity-results.json`. The ayah inspector (same component) behaves the same way. Esc closes it and returns focus to the trigger, so this is a reach gap and not a trap in the WCAG 2.1.2 sense.
+**None.** P1: 0. P2: 0. (The round-4 P2, Tab looping inside the non-modal inspector, is fixed in e8e298f: `A11Y-inspector-tab-reach-1024/1440` now PASS.)
 
 ### Notes (not failures)
 
@@ -499,7 +531,3 @@ Compared `git show pre-redesign:src/app/globals.css` with HEAD and `git diff --s
 - Gate scripts were run under `flock /tmp/hifz-build.lock` for the build only.
 - Coverage: vertical fit (5.1) is asserted for the glyph scripts at fontScale 1 at 13 viewports; horizontal fit (5.3) at fontScale 0.8, 1, 1.3 and 1.6 for every script and layout, with the inspector open and closed. Vertical fit at larger font scales is not asserted (by design the glyph page then scrolls in its closed card); it is covered by screenshots.
 
-
-## Postscript (after round 4)
-- The round-4 P2 issue (Tab looped inside the non-modal inspector) is fixed in e8e298f. Tab now leaves the inspector for the page, Shift+Tab returns to the opener, and Esc returns focus to the opener from anywhere. `A11Y-inspector-tab-reach-1024/-1440` 2/2 PASS, validate-keyboard 40/40, and validate-hfit with the inspector open 291/291.
-- CEO final gate round 3: **APPROVED** (redesign-screens/FINAL_GATE.md).

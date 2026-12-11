@@ -63,7 +63,7 @@
   "area": "escape",
   "name": "settings sheet (Aa) @1440",
   "pass": true,
-  "detail": "closed; focus after Esc: Reading settings (opener); focus entered sheet: true; Tab stayed inside"
+  "detail": "closed; focus after Esc: Reading settings (opener); focus entered sheet: true; Tab escaped to Skip to page controls"
  },
  {
   "area": "escape",
@@ -81,7 +81,7 @@
   "area": "escape",
   "name": "ayah sheet (verse key) @1440",
   "pass": true,
-  "detail": "closed; focus after Esc: Verse 3:1: meaning and w (opener); focus entered sheet: true; Tab stayed inside"
+  "detail": "closed; focus after Esc: Verse 3:1: meaning and w (opener); focus entered sheet: true; Tab escaped to ﱃ"
  },
  {
   "area": "escape",
@@ -105,7 +105,7 @@
   "area": "escape",
   "name": "settings sheet (Progress) @1440",
   "pass": true,
-  "detail": "closed; focus after Esc: Settings (opener); focus entered sheet: true; Tab stayed inside"
+  "detail": "closed; focus after Esc: Settings (opener); focus entered sheet: true; Tab escaped to Mistakes, 400. Open the Mist"
  },
  {
   "area": "escape",
