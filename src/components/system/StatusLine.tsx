@@ -56,6 +56,9 @@ export function StatusCapsule({
           onClick={action.onClick}
           className={cn(
             'press focus-ring flex shrink-0 items-center gap-1.5 rounded-full px-2.5 font-semibold text-tint outline-none hover:bg-fill-quaternary',
+            // dark: an opaque tint backing, so the action's contrast no longer depends on what scrolls
+            // behind the glass (Phase 5 validation: "Undo" was 4.31:1 over the brightest backdrop)
+            'dark:bg-[var(--tint-fill-glass)] dark:hover:bg-[var(--tint-fill-glass-hover)]',
             long ? '-my-0.5 h-7 self-center' : 'h-7',
           )}
         >
@@ -130,8 +133,11 @@ export function StatusLine({
           </button>
           <div className="flex h-10 min-w-0 flex-1 items-center justify-center" role="status" aria-live="polite">
             {children ?? (
-              <span className="text-footnote tabular-nums text-label-secondary" aria-label={`Page ${page}`} data-folio>
+              // Arabic-Indic digits, hidden from assistive technology; the page is announced as sr-only
+              // text. An aria-label on a role-less span is not allowed (axe aria-prohibited-attr, A1).
+              <span className="text-footnote tabular-nums text-label-secondary" data-folio>
                 <span aria-hidden>{arabicNumeral(page)}</span>
+                <span className="sr-only">Page {page}</span>
               </span>
             )}
           </div>

@@ -126,9 +126,9 @@ export function JumpPalette(): React.JSX.Element {
     }
   };
 
-  // One row of grammar chips; on a narrow phone the row scrolls sideways instead of wrapping.
+  // Grammar chips; on a narrow phone they wrap onto a second row, so none is cut off (VALIDATION, 320).
   const chips = query.trim() ? undefined : (
-    <div className="-mx-4 flex w-[calc(100%+2rem)] gap-1.5 overflow-x-auto overscroll-x-contain px-4 py-0.5 [scrollbar-width:none]" role="group" aria-label="Examples">
+    <div className="flex flex-wrap gap-1.5 py-0.5" role="group" aria-label="Examples">
       {CHIPS.map((c) => (
         <Chip key={c} data-jump-chip={c} onClick={() => onQuery(c)} aria-label={`Fill the search with ${c}`}>
           {c}

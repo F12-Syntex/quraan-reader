@@ -14,7 +14,7 @@
  *    max 60vh (the live marks sheet, LAYOUT_PLAN §3.5). Words stay tappable; Esc closes it.
  */
 
-import { useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useRef, useSyncExternalStore } from 'react';
 import { X } from 'lucide-react';
 import { Dialog } from 'radix-ui';
 import { Drawer } from 'vaul';
@@ -31,6 +31,43 @@ export function useMediaQuery(query: string): boolean {
     () => window.matchMedia(query).matches,
     () => false,
   );
+}
+
+/**
+ * Focus goes back to whatever opened a surface (DESIGN_DECISIONS: "Sheets take focus ... return it
+ * to the trigger on close"). Our sheets are opened from state, not a Radix `Dialog.Trigger`, so
+ * Radix's own close handler would focus a null trigger and leave focus on <body> (VALIDATION A3).
+ * Spread the result on a Radix/vaul Content: `onOpenAutoFocus` notes the opener before focus moves
+ * in; `onCloseAutoFocus` puts it back, but only when focus would otherwise be lost (on <body>, or
+ * still inside the closing surface), so a surface opened from this one keeps its focus and a page
+ * the reader clicked into while a non-modal sheet was open is left alone. When the opener has left
+ * the DOM (a menu item, a Finish button that unmounts), `fallback` names where focus goes instead.
+ */
+export function useReturnFocus(fallback?: () => HTMLElement | null | undefined): {
+  onOpenAutoFocus(e: Event): void;
+  onCloseAutoFocus(e: Event): void;
+} {
+  const opener = useRef<HTMLElement | null>(null);
+  const fallbackRef = useRef(fallback);
+  useEffect(() => {
+    fallbackRef.current = fallback;
+  });
+  const onOpenAutoFocus = useCallback(() => {
+    const a = document.activeElement;
+    opener.current = a instanceof HTMLElement && a !== document.body ? a : null;
+  }, []);
+  const onCloseAutoFocus = useCallback((e: Event) => {
+    const from = opener.current;
+    opener.current = null;
+    const a = document.activeElement;
+    const surface = e.target instanceof Node ? e.target : null;
+    if (a && a !== document.body && !(surface && surface.contains(a))) return;
+    const to = from?.isConnected ? from : fallbackRef.current?.();
+    if (!to?.isConnected) return;
+    e.preventDefault();
+    to.focus({ preventScroll: true });
+  }, []);
+  return { onOpenAutoFocus, onCloseAutoFocus };
 }
 
 /** `data-*` hooks the check scripts query (e.g. `data-settings-sheet`), set on the dialog element. */
@@ -107,6 +144,8 @@ export interface SheetProps {
   action?: React.ReactNode;
   footer?: React.ReactNode;
   data?: DataAttrs;
+  /** Where focus goes on close when the opener is gone (see `useReturnFocus`). */
+  returnFocus?(): HTMLElement | null | undefined;
   children: React.ReactNode;
   className?: string;
 }
@@ -127,13 +166,15 @@ export function Sheet(props: SheetProps): React.JSX.Element {
 }
 
 
-function PhoneSheet({ open, onOpenChange, title, subtitle, description, snapPoints, action, footer, data, children, className }: SheetProps): React.JSX.Element {
+function PhoneSheet({ open, onOpenChange, title, subtitle, description, snapPoints, action, footer, data, returnFocus, children, className }: SheetProps): React.JSX.Element {
+  const focus = useReturnFocus(returnFocus);
   return (
     <Drawer.Root open={open} onOpenChange={onOpenChange} snapPoints={snapPoints} autoFocus>
       <Drawer.Portal>
         <Drawer.Overlay className="glass-scrim fixed inset-0 z-50" />
         <Drawer.Content
           {...data}
+          {...focus}
           data-sheet-form="phone"
           className={cn(
             'fixed inset-x-2 bottom-[max(0.5rem,env(safe-area-inset-bottom))] z-50 mx-auto flex max-w-lg flex-col outline-none',
@@ -166,12 +207,14 @@ export const INSPECTOR_INSET = 360 + 24;
  * session pill wherever it docks (bottom-right margin, or the centred bottom band), so the pill never
  * peeks out under it (Gate 4, B1). Its body scrolls inside.
  */
-function InspectorSheet({ open, onOpenChange, title, subtitle, description, action, footer, data, children, className }: SheetProps): React.JSX.Element {
+function InspectorSheet({ open, onOpenChange, title, subtitle, description, action, footer, data, returnFocus, children, className }: SheetProps): React.JSX.Element {
+  const focus = useReturnFocus(returnFocus);
   return (
     <Drawer.Root open={open} onOpenChange={onOpenChange} direction="right" modal={false} autoFocus>
       <Drawer.Portal>
         <Drawer.Content
           {...data}
+          {...focus}
           data-sheet-form="inspector"
           className="fixed top-[72px] right-6 z-40 flex max-h-[calc(100dvh-168px)] w-[360px] flex-col outline-none"
         >
@@ -194,13 +237,15 @@ function InspectorSheet({ open, onOpenChange, title, subtitle, description, acti
   );
 }
 
-function CentreSheet({ open, onOpenChange, title, subtitle, description, width = 480, action, footer, data, children, className }: SheetProps): React.JSX.Element {
+function CentreSheet({ open, onOpenChange, title, subtitle, description, width = 480, action, footer, data, returnFocus, children, className }: SheetProps): React.JSX.Element {
+  const focus = useReturnFocus(returnFocus);
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
         <Dialog.Overlay className="glass-scrim fixed inset-0 z-50 data-[state=open]:animate-[hifz-fade-in_var(--dur-base)_var(--ease-out-soft)]" />
         <Dialog.Content
           {...data}
+          {...focus}
           data-sheet-form="centre"
           className="fixed top-[12vh] left-1/2 z-50 flex max-h-[76vh] -translate-x-1/2 flex-col outline-none data-[state=open]:animate-[hifz-pop_var(--dur-base)_var(--ease-out-soft)]"
           style={{ width: `min(${width}px, calc(100vw - 32px))` }}
@@ -225,12 +270,14 @@ function CentreSheet({ open, onOpenChange, title, subtitle, description, width =
 }
 
 /** Non-modal: no scrim, no focus trap, outside taps (marking words) never close it; Esc does. */
-function AnchoredSheet({ open, onOpenChange, title, subtitle, description, action, footer, data, children, className }: SheetProps): React.JSX.Element {
+function AnchoredSheet({ open, onOpenChange, title, subtitle, description, action, footer, data, returnFocus, children, className }: SheetProps): React.JSX.Element {
+  const focus = useReturnFocus(returnFocus);
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange} modal={false}>
       <Dialog.Portal>
         <Dialog.Content
           {...data}
+          {...focus}
           data-sheet-form="anchored"
           onInteractOutside={(e) => e.preventDefault()}
           className="fixed right-6 bottom-[88px] z-40 flex max-h-[60vh] w-[340px] flex-col outline-none data-[state=open]:animate-[hifz-pop_var(--dur-base)_var(--ease-out-soft)]"

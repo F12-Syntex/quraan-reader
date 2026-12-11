@@ -25,7 +25,7 @@ export const glassButtonVariants = cva(
         gray: 'bg-fill-tertiary text-label hover:bg-fill-secondary active:bg-fill',
         glass: 'glass glass-flat text-label hover:bg-[color-mix(in_oklab,var(--glass-regular),var(--label)_6%)]',
         plain: 'text-tint hover:bg-fill-quaternary active:bg-fill-tertiary',
-        destructive: 'bg-[color-mix(in_oklab,var(--mistake)_14%,transparent)] text-mistake-text hover:bg-[color-mix(in_oklab,var(--mistake)_22%,transparent)]',
+        destructive: 'bg-[color-mix(in_oklab,var(--mistake)_14%,transparent)] text-destructive hover:bg-[color-mix(in_oklab,var(--mistake)_22%,transparent)]',
       },
       size: {
         sm: 'h-8 px-3 text-subhead',

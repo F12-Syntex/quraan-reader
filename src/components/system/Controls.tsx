@@ -41,7 +41,8 @@ export function GlassSwitch({ className, ...props }: React.ComponentProps<typeof
   );
 }
 
-export function GlassSlider({ className, ...props }: React.ComponentProps<typeof SliderPrimitive.Root>): React.JSX.Element {
+export function GlassSlider({ className, 'aria-label': label, ...props }: React.ComponentProps<typeof SliderPrimitive.Root>): React.JSX.Element {
+  // The name belongs on the thumb (role="slider"); on the role-less root span it is not allowed.
   return (
     <SliderPrimitive.Root
       data-glass-slider
@@ -54,7 +55,7 @@ export function GlassSlider({ className, ...props }: React.ComponentProps<typeof
       {(props.value ?? props.defaultValue ?? [0]).map((_, i) => (
         <SliderPrimitive.Thumb
           key={i}
-          aria-label={props['aria-label']}
+          aria-label={label}
           className={cn(
             'block size-7 rounded-full bg-white shadow-[0_0.5px_4px_rgb(0_0_0/0.12),0_6px_13px_rgb(0_0_0/0.12)] outline-none focus-ring',
             'transition-[scale] duration-[var(--dur-fast)] ease-[var(--ease-standard)] active:scale-110',

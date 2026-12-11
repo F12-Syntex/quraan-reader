@@ -268,7 +268,9 @@
   --muted-foreground: var(--label-secondary);
   --accent: #ece5d6;
   --accent-foreground: var(--label);
-  --destructive: var(--mistake-text);
+  /* destructive button text: a step darker than --mistake-text, since it sits on a 14% red fill over
+     glass (Phase 5 validation: "Discard" was 4.03:1 at worst) */
+  --destructive: #963218;
   --border: var(--separator-opaque);
   --input: #e0d8c7;
   --ring: var(--focus);
@@ -298,7 +300,7 @@
   --surface: #1a1a1d;
   --surface-elevated: #232327;
   --label: #ece8df;
-  --label-secondary: #a9a498;
+  --label-secondary: #b8b3a7; /* Phase 5 validation: was #a9a498, 4.03:1 at worst over bright glass */
   --label-tertiary: #7d786f;
   --label-quaternary: #4c4943;
   --fill: rgb(235 228 214 / 0.2);
@@ -836,10 +838,12 @@ main[data-layout] {
 .ambient-field[data-paused] .ambient-bloom {
   animation-play-state: paused;
 }
+/* Static under reduced motion. The selectors out-rank `.ambient-bloom[data-bloom="a"]` (which sets
+   animation-name), so the drift really stops (F283; a bare `.ambient-bloom` lost on specificity). */
 @media (prefers-reduced-motion: reduce) {
-  .ambient-bloom { animation: none; }
+  .ambient-field .ambient-bloom[data-bloom] { animation: none; }
 }
-[data-motion="reduce"] .ambient-bloom { animation: none; }
+[data-motion="reduce"] .ambient-bloom[data-bloom] { animation: none; }
 
 @keyframes hifz-drift-a {
   from { transform: translate3d(0, 0, 0) scale(1); }
@@ -874,6 +878,11 @@ main[data-layout] {
   [data-vaul-drawer][data-state="closed"] {
     animation-name: hifz-fade-out !important;
     animation-duration: 120ms !important;
+  }
+  /* the scrim: a 500 ms fadeIn keyframe, or an opacity transition on sheets with snap points */
+  [data-vaul-overlay] {
+    animation-duration: 120ms !important;
+    transition-duration: 120ms !important;
   }
 }
 

@@ -16,7 +16,7 @@ import { Command } from 'cmdk';
 import { Dialog as D } from 'radix-ui';
 import { Search, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { useMediaQuery, type DataAttrs } from './Sheet';
+import { useMediaQuery, useReturnFocus, type DataAttrs } from './Sheet';
 import { Kbd } from './Stats';
 
 export function GlassPalette({
@@ -47,6 +47,8 @@ export function GlassPalette({
   children: React.ReactNode;
 }): React.JSX.Element {
   const desktop = useMediaQuery('(min-width: 768px)');
+  // Esc or ✕ puts focus back on the title capsule, search control or whatever opened it (A3).
+  const focus = useReturnFocus();
 
   const field = (
     <div className="flex h-12 items-center gap-2 px-4">
@@ -73,6 +75,7 @@ export function GlassPalette({
       <D.Portal>
         <D.Overlay className="glass-scrim fixed inset-0 z-50 data-[state=open]:animate-[hifz-fade-in_var(--dur-fast)_var(--ease-out-soft)]" />
         <D.Content
+          {...focus}
           data-palette={desktop ? 'desktop' : 'phone'}
           aria-describedby={undefined}
           className={cn(
@@ -98,7 +101,7 @@ export function GlassPalette({
             {desktop ? (
               <>
                 {field}
-                {chips && <div className="flex flex-wrap gap-1.5 px-4 pb-2">{chips}</div>}
+                {chips && <div className="px-4 pb-2">{chips}</div>}
                 <div className="h-px bg-separator" aria-hidden />
                 {list}
                 <div className="flex items-center gap-3 border-t-[0.5px] border-separator px-4 py-2 text-caption-1 text-label-secondary" aria-hidden>
@@ -126,7 +129,7 @@ export function GlassPalette({
                 <div className="glass-thick corner-continuous flex min-w-0 flex-col-reverse overflow-hidden rounded-[var(--radius-3xl)] pt-2 [--glass-elevation:var(--elev-modal)]">
                   {chips && (
                     <>
-                      <div className="flex gap-1.5 px-4 py-2">{chips}</div>
+                      <div className="px-4 py-2">{chips}</div>
                       <div className="h-px bg-separator" aria-hidden />
                     </>
                   )}

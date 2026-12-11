@@ -49,7 +49,8 @@ export function PhoneTabBar({ className }: { className?: string }): React.JSX.El
   const active = useActiveSession();
   if (wide) return null;
   if (route === '/' && active) return null;
-  return <TabBar form="phone" items={TABS} value={tabOf(route)} className={cn('w-[11.75rem] shrink-0', className)} />;
+  // 188 wide, but it gives way on a narrow row (under 364 px) so the session pill keeps its word
+  return <TabBar form="phone" items={TABS} value={tabOf(route)} className={cn('w-[11.75rem] shrink', className)} />;
 }
 
 /** The top-centre tab pill (tablet and desktop). */

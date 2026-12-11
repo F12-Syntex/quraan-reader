@@ -337,44 +337,34 @@ const LABEL: Record<Variant, string> = {
 export function ButtonsSection(): React.JSX.Element {
   return (
     <div className="flex flex-col gap-4">
-      <Card className="overflow-x-auto">
-        <table className="w-full border-separate border-spacing-x-3 border-spacing-y-2">
-          <thead>
-            <tr>
-              <th className="text-left text-caption-1 font-normal text-label-secondary">variant</th>
+      {/* one row per variant; the states wrap at narrow widths instead of scrolling sideways */}
+      <Card className="flex flex-col gap-4">
+        {VARIANTS.map((v) => (
+          <div key={v} className="flex flex-col gap-2" data-button-variant={v}>
+            <p className="font-mono text-caption-1 text-label">{v}</p>
+            <div className="flex flex-wrap gap-x-3 gap-y-2">
               {STATES.map((s) => (
-                <th key={s} className="text-left text-caption-1 font-normal text-label-secondary">
-                  {s}
-                </th>
+                <div key={s} className="flex flex-col items-start gap-1">
+                  <span className="text-caption-1 text-label-secondary">{s}</span>
+                  <GlassButton
+                    variant={v}
+                    size="md"
+                    disabled={s === 'disabled'}
+                    loading={s === 'busy'}
+                    tabIndex={-1}
+                    className={cn(
+                      (s === 'hover' || s === 'pressed') && FORCED_HOVER[v],
+                      s === 'pressed' && 'scale-[0.96]',
+                      s === 'focus' && 'outline-2 outline-offset-2 outline-focus outline-solid',
+                    )}
+                  >
+                    {LABEL[v]}
+                  </GlassButton>
+                </div>
               ))}
-            </tr>
-          </thead>
-          <tbody>
-            {VARIANTS.map((v) => (
-              <tr key={v}>
-                <td className="font-mono text-caption-1 text-label">{v}</td>
-                {STATES.map((s) => (
-                  <td key={s}>
-                    <GlassButton
-                      variant={v}
-                      size="md"
-                      disabled={s === 'disabled'}
-                      loading={s === 'busy'}
-                      tabIndex={-1}
-                      className={cn(
-                        (s === 'hover' || s === 'pressed') && FORCED_HOVER[v],
-                        s === 'pressed' && 'scale-[0.96]',
-                        s === 'focus' && 'outline-2 outline-offset-2 outline-focus outline-solid',
-                      )}
-                    >
-                      {LABEL[v]}
-                    </GlassButton>
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
+            </div>
+          </div>
+        ))}
       </Card>
       <Card className="flex flex-wrap items-center gap-3">
         <GlassButton variant="filled" size="sm">
@@ -528,7 +518,7 @@ export function NavigationSection(): React.JSX.Element {
             </GlassButton>
           </div>
         </div>
-        <TabBar form="desktop" items={TABS} value={tabD} onSelect={setTabD} className="absolute top-[4.25rem] left-1/2 w-max -translate-x-1/2 sm:hidden" />
+        <TabBar form="desktop" items={TABS} value={tabD} onSelect={setTabD} className="absolute top-[4.25rem] left-1/2 w-max -translate-x-1/2 max-[379px]:scale-[0.8] sm:hidden" />
         <p className="absolute top-[7.25rem] left-4 text-caption-1 text-label-secondary sm:top-auto sm:bottom-4">Tablet and desktop · top-centre pill, icon + label inline</p>
         <div className="absolute right-4 bottom-4 w-[300px] max-w-[60%]">
           <SessionPill state="live" elapsed={754} count={5} scope="Ali 'Imran" />

@@ -66,7 +66,7 @@ export const TextField = forwardRef<
     <div className={cn('flex flex-col gap-1.5', className)}>
       <label htmlFor={fieldId} className="px-1 text-footnote font-semibold text-label-secondary">
         {label}
-        {optional && <span className="ml-1 font-normal text-label-tertiary">(optional)</span>}
+        {optional && <span className="ml-1 font-normal text-label-secondary">(optional)</span>}
       </label>
       <div className={shell}>
         <input

@@ -19,6 +19,7 @@ import { cn } from '@/lib/utils';
 import { INSPECTOR_INSET } from '@/components/system/Sheet';
 import { ContinuesCue } from './ContinuesCue';
 import { ARROW_GAP, ARROW_STRIP, MarginArrows, PageNav } from './PageNav';
+import { SkipToControls } from './SkipToControls';
 
 const FOCUS_WAIT_MS = 4000;
 const FOCUS_PULSE_MS = 1600;
@@ -298,6 +299,7 @@ export function ReaderScreen(): React.JSX.Element {
         } as React.CSSProperties
       }
     >
+      <SkipToControls />
       {/* desktop: centre the page and its status line in the space between the bands */}
       {mushaf && <div aria-hidden className="hidden min-h-0 shrink lg:block lg:flex-1" />}
       <div
@@ -357,11 +359,14 @@ export function ReaderScreen(): React.JSX.Element {
         className={cn(
           'group/band relative z-30 flex w-full shrink-0 items-center gap-2 px-3 pt-2 pb-[max(12px,env(safe-area-inset-bottom))]',
           'md:justify-center md:px-8 md:pt-4 md:pb-4 lg:pt-2',
+          // under 360 (a 320 phone) the tab bar gives way so the pill keeps its "Start" word inside
+          // the viewport: icon-only tabs (names stay as sr-only text), 44 px each
+          'max-[359px]:[&_[data-tab-bar]_a>span]:sr-only max-[359px]:[&_[data-tab-bar]_a]:min-w-11',
           'lg:data-[dock=margin]:absolute lg:data-[dock=margin]:right-6 lg:data-[dock=margin]:bottom-6 lg:data-[dock=margin]:w-auto lg:data-[dock=margin]:p-0',
         )}
       >
         <PhoneTabBar />
-        <div className="flex min-w-0 flex-1 md:w-[360px] md:flex-none lg:group-data-[dock=margin]/band:w-[340px]">
+        <div className="flex min-w-36 flex-1 md:w-[360px] md:flex-none lg:group-data-[dock=margin]/band:w-[340px]">
           <SessionBar />
         </div>
       </div>
