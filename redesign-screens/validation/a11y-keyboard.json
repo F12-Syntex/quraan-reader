@@ -3,13 +3,13 @@
   "area": "tab-order",
   "name": "reader @1440",
   "pass": true,
-  "detail": "155 stops walked; Tab presses to reach each primary action: {\"Read\":1,\"Progress\":2,\"Mistakes\":3,\"Juz 3\":4,\"Reading settings\":7,\"Next page\":152,\"Previous page\":153,\"Start recitation\":154,\"Start a recitation\":155} | MORE THAN 40 TABS: Next page=152, Previous page=153, Start recitation=154, Start a recitation=155; first stops: Read > Progress > Mistakes > Juz 3, page 50. Jump to… > Mushaf layout > Verse by verse layout > Reading settings > ﱁ > Verse 3:1 > ﱃ"
+  "detail": "156 stops walked; Tab presses to reach each primary action: {\"Read\":1,\"Progress\":2,\"Mistakes\":3,\"Juz 3\":4,\"Reading settings\":7,\"Next page\":153,\"Previous page\":154,\"Start recitation\":155,\"Start a recitation\":156} | MORE THAN 40 TABS: Next page=153, Previous page=154, Start recitation=155, Start a recitation=156; first stops: Read > Progress > Mistakes > Juz 3, page 50. Jump to… > Mushaf layout > Verse by verse layout > Reading settings > Skip to page controls > ﱁ > Verse 3:1"
  },
  {
   "area": "tab-order",
   "name": "reader-verses @1440",
   "pass": true,
-  "detail": "163 stops walked; Tab presses to reach each primary action: {\"Read\":1,\"Progress\":2,\"Mistakes\":3,\"Reading settings\":7,\"3:\":9,\"Start recitation\":163} | MORE THAN 40 TABS: Start recitation=163; first stops: Read > Progress > Mistakes > Juz 3, page 50. Jump to… > Mushaf layout > Verse by verse layout > Reading settings > ﱁ > Verse 3:1 > Verse 3:1: meaning and words"
+  "detail": "164 stops walked; Tab presses to reach each primary action: {\"Read\":1,\"Progress\":2,\"Mistakes\":3,\"Reading settings\":7,\"3:\":10,\"Start recitation\":164} | MORE THAN 40 TABS: Start recitation=164; first stops: Read > Progress > Mistakes > Juz 3, page 50. Jump to… > Mushaf layout > Verse by verse layout > Reading settings > Skip to page controls > ﱁ > Verse 3:1"
  },
  {
   "area": "tab-order",
@@ -33,13 +33,13 @@
   "area": "tab-order",
   "name": "reader @390",
   "pass": true,
-  "detail": "154 stops walked; Tab presses to reach each primary action: {\"Juz 3\":1,\"Read\":3,\"Reading settings\":3,\"Next page\":148,\"Previous page\":149,\"Progress\":151,\"Mistakes\":152,\"Start recitation\":153,\"Start a recitation\":154} | MORE THAN 40 TABS: Next page=148, Previous page=149, Progress=151, Mistakes=152, Start recitation=153, Start a recitation=154; first stops: Juz 3, page 50. Jump to… > Switch to verse by verse > Reading settings > ﱁ > Verse 3:1 > ﱃ > ﱄ > ﱅ > ﱆ > ﱇ"
+  "detail": "155 stops walked; Tab presses to reach each primary action: {\"Juz 3\":1,\"Read\":3,\"Reading settings\":3,\"Next page\":149,\"Previous page\":150,\"Progress\":152,\"Mistakes\":153,\"Start recitation\":154,\"Start a recitation\":155} | MORE THAN 40 TABS: Next page=149, Previous page=150, Progress=152, Mistakes=153, Start recitation=154, Start a recitation=155; first stops: Juz 3, page 50. Jump to… > Switch to verse by verse > Reading settings > Skip to page controls > ﱁ > Verse 3:1 > ﱃ > ﱄ > ﱅ > ﱆ"
  },
  {
   "area": "tab-order",
   "name": "reader-verses @390",
   "pass": true,
-  "detail": "162 stops walked; Tab presses to reach each primary action: {\"Read\":3,\"Reading settings\":3,\"3:\":5,\"Progress\":160,\"Mistakes\":161,\"Start recitation\":162} | MORE THAN 40 TABS: Progress=160, Mistakes=161, Start recitation=162; first stops: Juz 3, page 50. Jump to… > Switch to mushaf > Reading settings > ﱁ > Verse 3:1 > Verse 3:1: meaning and words > ﱃ > ﱄ > ﱅ > ﱆ"
+  "detail": "163 stops walked; Tab presses to reach each primary action: {\"Read\":3,\"Reading settings\":3,\"3:\":6,\"Progress\":161,\"Mistakes\":162,\"Start recitation\":163} | MORE THAN 40 TABS: Progress=161, Mistakes=162, Start recitation=163; first stops: Juz 3, page 50. Jump to… > Switch to mushaf > Reading settings > Skip to page controls > ﱁ > Verse 3:1 > Verse 3:1: meaning and words > ﱃ > ﱄ > ﱅ"
  },
  {
   "area": "tab-order",
@@ -62,26 +62,26 @@
  {
   "area": "escape",
   "name": "settings sheet (Aa) @1440",
-  "pass": false,
-  "detail": "closed; focus after Esc: BODY (NOT the opener); focus entered sheet: true; Tab stayed inside"
+  "pass": true,
+  "detail": "closed; focus after Esc: Reading settings (opener); focus entered sheet: true; Tab stayed inside"
  },
  {
   "area": "escape",
   "name": "start sheet (chevron) @1440",
-  "pass": false,
-  "detail": "closed; focus after Esc: BODY (NOT the opener); focus entered sheet: true; Tab stayed inside"
+  "pass": true,
+  "detail": "closed; focus after Esc: Start a recitation of a  (opener); focus entered sheet: true; Tab stayed inside"
  },
  {
   "area": "escape",
   "name": "palette (title button) @1440",
-  "pass": false,
-  "detail": "closed; focus after Esc: BODY (NOT the opener); focus entered sheet: true; Tab stayed inside"
+  "pass": true,
+  "detail": "closed; focus after Esc: Juz 3, page 50. Jump to… (opener); focus entered sheet: true; Tab stayed inside"
  },
  {
   "area": "escape",
   "name": "ayah sheet (verse key) @1440",
-  "pass": false,
-  "detail": "closed; focus after Esc: BODY (NOT the opener); focus entered sheet: true; Tab stayed inside"
+  "pass": true,
+  "detail": "closed; focus after Esc: Verse 3:1: meaning and w (opener); focus entered sheet: true; Tab stayed inside"
  },
  {
   "area": "escape",
@@ -92,8 +92,8 @@
  {
   "area": "escape",
   "name": "live marks card @1440",
-  "pass": false,
-  "detail": "closed; focus after Esc: BODY (NOT the opener); focus entered sheet: true; Tab stayed inside"
+  "pass": true,
+  "detail": "closed; focus after Esc: 0:01·1​Free recitation (opener); focus entered sheet: true; Tab stayed inside"
  },
  {
   "area": "escape",
@@ -104,8 +104,8 @@
  {
   "area": "escape",
   "name": "settings sheet (Progress) @1440",
-  "pass": false,
-  "detail": "closed; focus after Esc: BODY (NOT the opener); focus entered sheet: true; Tab stayed inside"
+  "pass": true,
+  "detail": "closed; focus after Esc: Settings (opener); focus entered sheet: true; Tab stayed inside"
  },
  {
   "area": "escape",
@@ -116,26 +116,26 @@
  {
   "area": "escape",
   "name": "settings sheet (Aa) @390",
-  "pass": false,
-  "detail": "closed; focus after Esc: BODY (NOT the opener); focus entered sheet: true; Tab stayed inside"
+  "pass": true,
+  "detail": "closed; focus after Esc: Reading settings (opener); focus entered sheet: true; Tab stayed inside"
  },
  {
   "area": "escape",
   "name": "start sheet (chevron) @390",
-  "pass": false,
-  "detail": "closed; focus after Esc: BODY (NOT the opener); focus entered sheet: true; Tab stayed inside"
+  "pass": true,
+  "detail": "closed; focus after Esc: Start a recitation of a  (opener); focus entered sheet: true; Tab stayed inside"
  },
  {
   "area": "escape",
   "name": "palette (title button) @390",
-  "pass": false,
-  "detail": "closed; focus after Esc: BODY (NOT the opener); focus entered sheet: true; Tab stayed inside"
+  "pass": true,
+  "detail": "closed; focus after Esc: Juz 3, page 50. Jump to… (opener); focus entered sheet: true; Tab stayed inside"
  },
  {
   "area": "escape",
   "name": "ayah sheet (verse key) @390",
-  "pass": false,
-  "detail": "closed; focus after Esc: BODY (NOT the opener); focus entered sheet: true; Tab stayed inside"
+  "pass": true,
+  "detail": "closed; focus after Esc: Verse 3:1: meaning and w (opener); focus entered sheet: true; Tab stayed inside"
  },
  {
   "area": "escape",
@@ -146,8 +146,8 @@
  {
   "area": "escape",
   "name": "live marks card @390",
-  "pass": false,
-  "detail": "closed; focus after Esc: BODY (NOT the opener); focus entered sheet: true; Tab stayed inside"
+  "pass": true,
+  "detail": "closed; focus after Esc: 0:02·1​Free recitation (opener); focus entered sheet: true; Tab stayed inside"
  },
  {
   "area": "escape",
@@ -158,8 +158,8 @@
  {
   "area": "escape",
   "name": "settings sheet (Progress) @390",
-  "pass": false,
-  "detail": "closed; focus after Esc: BODY (NOT the opener); focus entered sheet: true; Tab stayed inside"
+  "pass": true,
+  "detail": "closed; focus after Esc: Settings (opener); focus entered sheet: true; Tab stayed inside"
  },
  {
   "area": "escape",
@@ -170,14 +170,14 @@
  {
   "area": "escape",
   "name": "session summary @1440",
-  "pass": false,
-  "detail": "closed; focus entered dialog true; focus after Esc: BODY"
+  "pass": true,
+  "detail": "closed; focus entered dialog true; focus after Esc: Start recitation"
  },
  {
   "area": "escape",
   "name": "session summary @390",
-  "pass": false,
-  "detail": "closed; focus entered dialog true; focus after Esc: BODY"
+  "pass": true,
+  "detail": "closed; focus entered dialog true; focus after Esc: Start recitation"
  },
  {
   "area": "palette-shortcuts",

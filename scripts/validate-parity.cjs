@@ -319,8 +319,11 @@ async function main() {
   await T(['F033', 'F036', 'F039', 'F048'], 'folio, qpc mode, rtl containers, slots', () =>
     within(D(), async (page) => {
       await openReader(page);
-      const folio = (await page.locator('[aria-label="Page 50"]').first().textContent()).trim();
-      assert(folio === '٥٠', `folio "${folio}"`);
+      const fo = await page.locator('[data-folio]').first().evaluate((el) => ({
+        digit: (el.querySelector('[aria-hidden="true"]')?.textContent || '').trim(),
+        sr: (el.querySelector('.sr-only')?.textContent || '').trim(),
+      }));
+      assert(fo.digit === '٥٠' && /^Page 50$/.test(fo.sr), `folio ${JSON.stringify(fo)} (expects aria-hidden digit + sr-only "Page 50")`);
       assert((await page.locator('[data-render-mode="qpc"]').count()) > 0, 'render-mode qpc');
       const rtl = await page.$$eval('[data-word-key]', (els) => els.every((e) => e.closest('[dir=rtl]')));
       assert(rtl, 'word not inside dir=rtl');
@@ -982,10 +985,30 @@ async function main() {
     within(D(), async (page) => {
       await openScreen(page, '/sessions'); await seed(page);
       await page.goto(BASE + '/sessions?id=demo-session-45'); await page.waitForSelector('[data-session-detail]');
+      await page.waitForSelector('[data-recite-again], [data-continue-session]');
       assert((await page.locator('[data-recite-again]').count()) === 1, 'recite again');
       assert((await page.locator('[data-session-menu]').count()) > 0, 'menu');
       return '[data-recite-again] + [data-session-menu] (Delete tucked in menu, logged LAYOUT_PLAN §3.14)';
     }));
+
+  for (const [wname, opts] of [['390', M()], ['1440', D()]])
+    await T(`A11Y-skip-link-${wname}`, `reader skip link ("Skip to page controls") @${wname}`, () =>
+      within(opts, async (page) => {
+        await openReader(page);
+        let n = 0, found = false;
+        for (; n < 14 && !found; n++) {
+          await page.keyboard.press('Tab');
+          found = await page.evaluate(() => document.activeElement?.hasAttribute('data-skip-link'));
+        }
+        assert(found, 'skip link is not within the first 14 Tab stops');
+        const box = await page.evaluate(() => { const r = document.activeElement.getBoundingClientRect(); return { w: r.width, h: r.height, x: r.x, y: r.y }; });
+        assert(box.w > 40 && box.h > 30 && box.y >= 0 && box.x >= 0, `skip link not visible when focused ${JSON.stringify(box)}`);
+        await page.keyboard.press('Enter');
+        await page.waitForTimeout(200);
+        const lands = await page.evaluate(() => { const a = document.activeElement; return { tag: a.tagName, label: a.getAttribute('aria-label') || a.textContent.trim().slice(0, 30), word: a.hasAttribute('data-word-key') }; });
+        assert(lands.tag === 'BUTTON' && !lands.word, `Enter lands on ${JSON.stringify(lands)}`);
+        return `skip link is Tab stop #${n}, visible when focused, Enter moves focus to button "${lands.label}"`;
+      }));
 
   await T('F224', 'calendar keyboard Home/End/Up/Down (extra to insights.cjs left-arrow check)', () =>
     within(D(), async (page) => {

@@ -231,9 +231,9 @@
   ]
  },
  "A11Y-focus-return-ayah": {
-  "result": "FAIL",
+  "result": "PASS",
   "evidence": [
-   "FAIL Esc closes ayah sheet AND focus returns to the opener (verse-key button): sheet closes on Esc but focus lands on 390:BODY, 768:BODY, 1024:BODY, 1440:BODY instead of the verse-key button (DESIGN_DECISIONS \"Sheets take focus ... returns to the trigger on close\") (reproduced on retry)"
+   "Esc closes ayah sheet AND focus returns to the opener (verse-key button): focus returns at every width"
   ]
  },
  "F093": {
@@ -418,51 +418,51 @@
   ]
  },
  "A11Y-focus-return-settings": {
-  "result": "FAIL",
+  "result": "PASS",
   "evidence": [
-   "settings sheet closes on Esc but focus lands on 390:BODY, 768:BODY, 1024:BODY, 1440:BODY instead of the Aa trigger"
+   "focus returns to Aa at every width"
   ]
  },
  "F180": {
   "result": "PASS",
   "evidence": [
-   "settings sheet forms and controls (390 drawer, 768 sheet, 1024 inspector, 1440): forms 390:phone(374x743) 768:phone(512x792) 1024:inspector(360x732) 1440:inspector(360x732); every control group present; script IndoPak persists; size note on phone; Esc closes (focus return: FAILS 390:BODY,768:BODY,1024:BODY,1440:BODY, see A11Y-focus-return-settings)"
+   "settings sheet forms and controls (390 drawer, 768 sheet, 1024 inspector, 1440): forms 390:phone(374x743) 768:phone(512x792) 1024:inspector(360x732) 1440:inspector(360x732); every control group present; script IndoPak persists; size note on phone; Esc closes (focus return: ok, see A11Y-focus-return-settings)"
   ]
  },
  "F181": {
   "result": "PASS",
   "evidence": [
-   "settings sheet forms and controls (390 drawer, 768 sheet, 1024 inspector, 1440): forms 390:phone(374x743) 768:phone(512x792) 1024:inspector(360x732) 1440:inspector(360x732); every control group present; script IndoPak persists; size note on phone; Esc closes (focus return: FAILS 390:BODY,768:BODY,1024:BODY,1440:BODY, see A11Y-focus-return-settings)"
+   "settings sheet forms and controls (390 drawer, 768 sheet, 1024 inspector, 1440): forms 390:phone(374x743) 768:phone(512x792) 1024:inspector(360x732) 1440:inspector(360x732); every control group present; script IndoPak persists; size note on phone; Esc closes (focus return: ok, see A11Y-focus-return-settings)"
   ]
  },
  "F182": {
   "result": "PASS",
   "evidence": [
-   "settings sheet forms and controls (390 drawer, 768 sheet, 1024 inspector, 1440): forms 390:phone(374x743) 768:phone(512x792) 1024:inspector(360x732) 1440:inspector(360x732); every control group present; script IndoPak persists; size note on phone; Esc closes (focus return: FAILS 390:BODY,768:BODY,1024:BODY,1440:BODY, see A11Y-focus-return-settings)"
+   "settings sheet forms and controls (390 drawer, 768 sheet, 1024 inspector, 1440): forms 390:phone(374x743) 768:phone(512x792) 1024:inspector(360x732) 1440:inspector(360x732); every control group present; script IndoPak persists; size note on phone; Esc closes (focus return: ok, see A11Y-focus-return-settings)"
   ]
  },
  "F183": {
   "result": "PASS",
   "evidence": [
-   "settings sheet forms and controls (390 drawer, 768 sheet, 1024 inspector, 1440): forms 390:phone(374x743) 768:phone(512x792) 1024:inspector(360x732) 1440:inspector(360x732); every control group present; script IndoPak persists; size note on phone; Esc closes (focus return: FAILS 390:BODY,768:BODY,1024:BODY,1440:BODY, see A11Y-focus-return-settings)"
+   "settings sheet forms and controls (390 drawer, 768 sheet, 1024 inspector, 1440): forms 390:phone(374x743) 768:phone(512x792) 1024:inspector(360x732) 1440:inspector(360x732); every control group present; script IndoPak persists; size note on phone; Esc closes (focus return: ok, see A11Y-focus-return-settings)"
   ]
  },
  "F184": {
   "result": "PASS",
   "evidence": [
-   "settings sheet forms and controls (390 drawer, 768 sheet, 1024 inspector, 1440): forms 390:phone(374x743) 768:phone(512x792) 1024:inspector(360x732) 1440:inspector(360x732); every control group present; script IndoPak persists; size note on phone; Esc closes (focus return: FAILS 390:BODY,768:BODY,1024:BODY,1440:BODY, see A11Y-focus-return-settings)"
+   "settings sheet forms and controls (390 drawer, 768 sheet, 1024 inspector, 1440): forms 390:phone(374x743) 768:phone(512x792) 1024:inspector(360x732) 1440:inspector(360x732); every control group present; script IndoPak persists; size note on phone; Esc closes (focus return: ok, see A11Y-focus-return-settings)"
   ]
  },
  "F185": {
   "result": "PASS",
   "evidence": [
-   "settings sheet forms and controls (390 drawer, 768 sheet, 1024 inspector, 1440): forms 390:phone(374x743) 768:phone(512x792) 1024:inspector(360x732) 1440:inspector(360x732); every control group present; script IndoPak persists; size note on phone; Esc closes (focus return: FAILS 390:BODY,768:BODY,1024:BODY,1440:BODY, see A11Y-focus-return-settings)"
+   "settings sheet forms and controls (390 drawer, 768 sheet, 1024 inspector, 1440): forms 390:phone(374x743) 768:phone(512x792) 1024:inspector(360x732) 1440:inspector(360x732); every control group present; script IndoPak persists; size note on phone; Esc closes (focus return: ok, see A11Y-focus-return-settings)"
   ]
  },
  "F186": {
   "result": "PASS",
   "evidence": [
-   "settings sheet forms and controls (390 drawer, 768 sheet, 1024 inspector, 1440): forms 390:phone(374x743) 768:phone(512x792) 1024:inspector(360x732) 1440:inspector(360x732); every control group present; script IndoPak persists; size note on phone; Esc closes (focus return: FAILS 390:BODY,768:BODY,1024:BODY,1440:BODY, see A11Y-focus-return-settings)"
+   "settings sheet forms and controls (390 drawer, 768 sheet, 1024 inspector, 1440): forms 390:phone(374x743) 768:phone(512x792) 1024:inspector(360x732) 1440:inspector(360x732); every control group present; script IndoPak persists; size note on phone; Esc closes (focus return: ok, see A11Y-focus-return-settings)"
   ]
  },
  "F187": {
@@ -541,25 +541,37 @@
  "F260": {
   "result": "PASS",
   "evidence": [
-   "session list groups, rows, live row; detail stats + empty session: month headings [\"In progress\",\"Today02:19Free recitation0 mis\",\"December 20267 sessions\"]; live row present; rows {\"c\":\"0\",\"t\":\"Today 02:19 Free recitation 0 mistakes live · < 1 min\",\"h\":\"/sessions?id=8c9f1565-a4aa-481a-bcd5-ffa65309fb7e\"}; detail stats duration,mistakes,pages,range; zero-mark session -> \"No mistakes in this session.\""
+   "session list groups, rows, live row; detail stats + empty session: month headings [\"In progress\",\"Today03:23Free recitation0 mis\",\"December 20267 sessions\"]; live row present; rows {\"c\":\"0\",\"t\":\"Today 03:23 Free recitation 0 mistakes live · < 1 min\",\"h\":\"/sessions?id=8875bc86-8b57-4b71-af8c-8a325a6071d9\"}; detail stats duration,mistakes,pages,range; zero-mark session -> \"No mistakes in this session.\""
   ]
  },
  "F261": {
   "result": "PASS",
   "evidence": [
-   "session list groups, rows, live row; detail stats + empty session: month headings [\"In progress\",\"Today02:19Free recitation0 mis\",\"December 20267 sessions\"]; live row present; rows {\"c\":\"0\",\"t\":\"Today 02:19 Free recitation 0 mistakes live · < 1 min\",\"h\":\"/sessions?id=8c9f1565-a4aa-481a-bcd5-ffa65309fb7e\"}; detail stats duration,mistakes,pages,range; zero-mark session -> \"No mistakes in this session.\""
+   "session list groups, rows, live row; detail stats + empty session: month headings [\"In progress\",\"Today03:23Free recitation0 mis\",\"December 20267 sessions\"]; live row present; rows {\"c\":\"0\",\"t\":\"Today 03:23 Free recitation 0 mistakes live · < 1 min\",\"h\":\"/sessions?id=8875bc86-8b57-4b71-af8c-8a325a6071d9\"}; detail stats duration,mistakes,pages,range; zero-mark session -> \"No mistakes in this session.\""
   ]
  },
  "F263": {
   "result": "PASS",
   "evidence": [
-   "session list groups, rows, live row; detail stats + empty session: month headings [\"In progress\",\"Today02:19Free recitation0 mis\",\"December 20267 sessions\"]; live row present; rows {\"c\":\"0\",\"t\":\"Today 02:19 Free recitation 0 mistakes live · < 1 min\",\"h\":\"/sessions?id=8c9f1565-a4aa-481a-bcd5-ffa65309fb7e\"}; detail stats duration,mistakes,pages,range; zero-mark session -> \"No mistakes in this session.\""
+   "session list groups, rows, live row; detail stats + empty session: month headings [\"In progress\",\"Today03:23Free recitation0 mis\",\"December 20267 sessions\"]; live row present; rows {\"c\":\"0\",\"t\":\"Today 03:23 Free recitation 0 mistakes live · < 1 min\",\"h\":\"/sessions?id=8875bc86-8b57-4b71-af8c-8a325a6071d9\"}; detail stats duration,mistakes,pages,range; zero-mark session -> \"No mistakes in this session.\""
   ]
  },
  "F264": {
   "result": "PASS",
   "evidence": [
    "detail actions: delete lives in the menu (covered by insights.cjs), Recite again present: [data-recite-again] + [data-session-menu] (Delete tucked in menu, logged LAYOUT_PLAN §3.14)"
+  ]
+ },
+ "A11Y-skip-link-390": {
+  "result": "PASS",
+  "evidence": [
+   "reader skip link (\"Skip to page controls\") @390: skip link is Tab stop #4, visible when focused, Enter moves focus to button \"Next page\""
+  ]
+ },
+ "A11Y-skip-link-1440": {
+  "result": "PASS",
+  "evidence": [
+   "reader skip link (\"Skip to page controls\") @1440: skip link is Tab stop #8, visible when focused, Enter moves focus to button \"Next page\""
   ]
  },
  "F224": {
@@ -596,13 +608,13 @@
  "F282": {
   "result": "PASS",
   "evidence": [
-   "page fonts via FontFace API, never fallback: {\"s\":\"loaded\",\"c\":true,\"list\":[\"UthmanicHafs\",\"SurahNames\",\"p50-v2\",\"p49-v2\",\"p51-v2\"]}"
+   "page fonts via FontFace API, never fallback: {\"s\":\"loaded\",\"c\":true,\"list\":[\"UthmanicHafs\",\"SurahNames\",\"p49-v2\",\"p50-v2\",\"p51-v2\"]}"
   ]
  },
  "F284": {
   "result": "PASS",
   "evidence": [
-   "keyboard Tab shows a visible focus ring on header, tabs and session bar: 14 tab stops, all with ring: Read > Progress > Mistakes > Juz 3, page 50. Jump to… > Mushaf layout > Verse by verse layout > Reading settings > ﱁ > Verse 3:1 > ﱃ > ﱄ > ﱅ > ﱆ > ﱇ"
+   "keyboard Tab shows a visible focus ring on header, tabs and session bar: 14 tab stops, all with ring: Read > Progress > Mistakes > Juz 3, page 50. Jump to… > Mushaf layout > Verse by verse layout > Reading settings > Skip to page controls > ﱁ > Verse 3:1 > ﱃ > ﱄ > ﱅ > ﱆ"
   ]
  },
  "F285": {
@@ -656,13 +668,13 @@
  "F118": {
   "result": "PASS",
   "evidence": [
-   "finish -> summary dialog: title, stats, View session link, Done: \"Summary of the recitation you just ended. Session finished Free recitation · 11 Dec, 02:19\"; View session -> /sessions?id=9de30e2f-da59-431e-b5db-ff3086a34a90"
+   "finish -> summary dialog: title, stats, View session link, Done: \"Summary of the recitation you just ended. Session finished Free recitation · 11 Dec, 03:23\"; View session -> /sessions?id=72d147b5-2c55-4c3e-a1b6-5c55f89f1752"
   ]
  },
  "F119": {
   "result": "PASS",
   "evidence": [
-   "finish -> summary dialog: title, stats, View session link, Done: \"Summary of the recitation you just ended. Session finished Free recitation · 11 Dec, 02:19\"; View session -> /sessions?id=9de30e2f-da59-431e-b5db-ff3086a34a90"
+   "finish -> summary dialog: title, stats, View session link, Done: \"Summary of the recitation you just ended. Session finished Free recitation · 11 Dec, 03:23\"; View session -> /sessions?id=72d147b5-2c55-4c3e-a1b6-5c55f89f1752"
   ]
  },
  "F120": {

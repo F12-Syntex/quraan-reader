@@ -88,8 +88,8 @@
    "n": 13,
    "skipped": 0,
    "occluded": 4,
-   "fails": 1,
-   "min": 3.64
+   "fails": 0,
+   "min": 4.89
   },
   {
    "state": "summary",
@@ -108,8 +108,8 @@
    "n": 4,
    "skipped": 0,
    "occluded": 4,
-   "fails": 1,
-   "min": 4.03
+   "fails": 0,
+   "min": 4.77
   },
   {
    "state": "settings",
@@ -125,11 +125,11 @@
    "state": "palette",
    "w": 390,
    "theme": "light",
-   "n": 19,
+   "n": 20,
    "skipped": 0,
-   "occluded": 10,
-   "fails": 0,
-   "min": 5.29
+   "occluded": 11,
+   "fails": 1,
+   "min": 2.11
   },
   {
    "state": "palette-query",
@@ -175,11 +175,11 @@
    "state": "mistakes-filter",
    "w": 390,
    "theme": "light",
-   "n": 0,
+   "n": 6,
    "skipped": 64,
-   "occluded": 16,
+   "occluded": 10,
    "fails": 0,
-   "min": null
+   "min": 3.8
   },
   {
    "state": "mistakes-map",
@@ -249,7 +249,7 @@
    "skipped": 5,
    "occluded": 10,
    "fails": 0,
-   "min": 4.74
+   "min": 5.6
   },
   {
    "state": "reader-error",
@@ -269,7 +269,7 @@
    "skipped": 0,
    "occluded": 0,
    "fails": 0,
-   "min": 6.69
+   "min": 7.95
   },
   {
    "state": "reader-mushaf-marked",
@@ -279,7 +279,7 @@
    "skipped": 0,
    "occluded": 0,
    "fails": 0,
-   "min": 6.69
+   "min": 7.95
   },
   {
    "state": "reader-verses",
@@ -289,7 +289,7 @@
    "skipped": 68,
    "occluded": 10,
    "fails": 0,
-   "min": 6.63
+   "min": 7.87
   },
   {
    "state": "reader-indopak",
@@ -299,7 +299,7 @@
    "skipped": 4,
    "occluded": 0,
    "fails": 0,
-   "min": 6.69
+   "min": 7.95
   },
   {
    "state": "ayah-sheet",
@@ -309,7 +309,7 @@
    "skipped": 0,
    "occluded": 22,
    "fails": 0,
-   "min": 5.51
+   "min": 6.48
   },
   {
    "state": "word-popover",
@@ -319,17 +319,17 @@
    "skipped": 0,
    "occluded": 6,
    "fails": 0,
-   "min": 4.57
+   "min": 5.43
   },
   {
    "state": "live-session",
    "w": 390,
    "theme": "dark",
-   "n": 9,
+   "n": 8,
    "skipped": 0,
    "occluded": 1,
-   "fails": 1,
-   "min": 4.31
+   "fails": 0,
+   "min": 6.11
   },
   {
    "state": "live-marks",
@@ -339,7 +339,7 @@
    "skipped": 0,
    "occluded": 8,
    "fails": 0,
-   "min": 6.39
+   "min": 7.57
   },
   {
    "state": "start-sheet",
@@ -348,8 +348,8 @@
    "n": 13,
    "skipped": 0,
    "occluded": 4,
-   "fails": 3,
-   "min": 3.96
+   "fails": 0,
+   "min": 4.79
   },
   {
    "state": "summary",
@@ -357,9 +357,9 @@
    "theme": "dark",
    "n": 7,
    "skipped": 0,
-   "occluded": 7,
+   "occluded": 6,
    "fails": 0,
-   "min": 5.22
+   "min": 5.39
   },
   {
    "state": "summary-trivial",
@@ -379,17 +379,17 @@
    "skipped": 0,
    "occluded": 6,
    "fails": 0,
-   "min": 6.13
+   "min": 7.29
   },
   {
    "state": "palette",
    "w": 390,
    "theme": "dark",
-   "n": 19,
+   "n": 20,
    "skipped": 0,
-   "occluded": 10,
-   "fails": 1,
-   "min": 4.49
+   "occluded": 11,
+   "fails": 0,
+   "min": 4.64
   },
   {
    "state": "palette-query",
@@ -399,7 +399,7 @@
    "skipped": 0,
    "occluded": 5,
    "fails": 0,
-   "min": 5.14
+   "min": 6.11
   },
   {
    "state": "progress",
@@ -409,7 +409,7 @@
    "skipped": 4,
    "occluded": 0,
    "fails": 0,
-   "min": 6.99
+   "min": 8.3
   },
   {
    "state": "progress-empty",
@@ -435,11 +435,11 @@
    "state": "mistakes-filter",
    "w": 390,
    "theme": "dark",
-   "n": 0,
+   "n": 6,
    "skipped": 64,
-   "occluded": 16,
+   "occluded": 10,
    "fails": 0,
-   "min": null
+   "min": 4.23
   },
   {
    "state": "mistakes-map",
@@ -519,7 +519,7 @@
    "skipped": 0,
    "occluded": 0,
    "fails": 0,
-   "min": 6.69
+   "min": 7.95
   },
   {
    "state": "reader-mushaf",
@@ -695,11 +695,11 @@
    "state": "mistakes-filter",
    "w": 1440,
    "theme": "light",
-   "n": 0,
+   "n": 52,
    "skipped": 7,
-   "occluded": 73,
-   "fails": 0,
-   "min": null
+   "occluded": 21,
+   "fails": 2,
+   "min": 2.55
   },
   {
    "state": "mistakes-map",
@@ -789,7 +789,7 @@
    "skipped": 0,
    "occluded": 0,
    "fails": 0,
-   "min": 4.83
+   "min": 5.74
   },
   {
    "state": "reader-mushaf-marked",
@@ -799,7 +799,7 @@
    "skipped": 0,
    "occluded": 0,
    "fails": 0,
-   "min": 4.83
+   "min": 5.74
   },
   {
    "state": "reader-verses",
@@ -809,7 +809,7 @@
    "skipped": 29,
    "occluded": 8,
    "fails": 0,
-   "min": 4.83
+   "min": 5.74
   },
   {
    "state": "reader-indopak",
@@ -819,7 +819,7 @@
    "skipped": 10,
    "occluded": 0,
    "fails": 0,
-   "min": 4.83
+   "min": 5.74
   },
   {
    "state": "ayah-sheet",
@@ -839,7 +839,7 @@
    "skipped": 0,
    "occluded": 36,
    "fails": 0,
-   "min": 4.83
+   "min": 5.74
   },
   {
    "state": "live-session",
@@ -849,7 +849,7 @@
    "skipped": 0,
    "occluded": 0,
    "fails": 0,
-   "min": 4.83
+   "min": 5.74
   },
   {
    "state": "live-marks",
@@ -859,7 +859,7 @@
    "skipped": 0,
    "occluded": 0,
    "fails": 0,
-   "min": 4.83
+   "min": 5.74
   },
   {
    "state": "start-sheet",
@@ -929,7 +929,7 @@
    "skipped": 0,
    "occluded": 0,
    "fails": 0,
-   "min": 4.91
+   "min": 5.84
   },
   {
    "state": "progress-empty",
@@ -939,7 +939,7 @@
    "skipped": 0,
    "occluded": 0,
    "fails": 0,
-   "min": 4.91
+   "min": 5.84
   },
   {
    "state": "mistakes-words",
@@ -955,11 +955,11 @@
    "state": "mistakes-filter",
    "w": 1440,
    "theme": "dark",
-   "n": 0,
+   "n": 52,
    "skipped": 7,
-   "occluded": 73,
+   "occluded": 21,
    "fails": 0,
-   "min": null
+   "min": 3.62
   },
   {
    "state": "mistakes-map",
@@ -969,7 +969,7 @@
    "skipped": 0,
    "occluded": 0,
    "fails": 0,
-   "min": 4.91
+   "min": 5.84
   },
   {
    "state": "mistakes-empty",
@@ -979,7 +979,7 @@
    "skipped": 0,
    "occluded": 0,
    "fails": 0,
-   "min": 4.91
+   "min": 5.84
   },
   {
    "state": "sessions-list",
@@ -989,7 +989,7 @@
    "skipped": 15,
    "occluded": 0,
    "fails": 0,
-   "min": 4.91
+   "min": 5.84
   },
   {
    "state": "session-detail",
@@ -999,7 +999,7 @@
    "skipped": 53,
    "occluded": 0,
    "fails": 0,
-   "min": 4.91
+   "min": 5.84
   },
   {
    "state": "session-not-found",
@@ -1009,7 +1009,7 @@
    "skipped": 0,
    "occluded": 0,
    "fails": 0,
-   "min": 4.91
+   "min": 5.84
   },
   {
    "state": "sessions-empty",
@@ -1019,7 +1019,7 @@
    "skipped": 0,
    "occluded": 0,
    "fails": 0,
-   "min": 4.91
+   "min": 5.84
   },
   {
    "state": "delete-dialog",
@@ -1029,7 +1029,7 @@
    "skipped": 26,
    "occluded": 51,
    "fails": 0,
-   "min": 6.38
+   "min": 7.59
   },
   {
    "state": "reader-error",
@@ -1039,7 +1039,7 @@
    "skipped": 0,
    "occluded": 0,
    "fails": 0,
-   "min": 4.83
+   "min": 5.74
   }
  ],
  "findings": [
@@ -1047,24 +1047,6 @@
    "state": "reader-mushaf",
    "w": 390,
    "theme": "light",
-   "kind": "violations",
-   "id": "aria-prohibited-attr",
-   "impact": "serious",
-   "help": "Elements must only use permitted ARIA attributes",
-   "nodes": [
-    {
-     "target": "span[aria-label=\"Page 50\"]",
-     "html": "<span class=\"text-footnote tabular-nums text-label-secondary\" aria-label=\"Page 50\" data-folio=\"true\"><span aria-hidden=\"true\">٥٠</span></spa",
-     "msg": "aria-label attribute cannot be used on \"span\" elements with no valid role attribute.",
-     "glass": false
-    }
-   ],
-   "count": 1
-  },
-  {
-   "state": "reader-mushaf",
-   "w": 390,
-   "theme": "light",
    "kind": "incomplete",
    "id": "color-contrast",
    "impact": "serious",
@@ -1104,24 +1086,6 @@
     }
    ],
    "count": 4
-  },
-  {
-   "state": "reader-mushaf-marked",
-   "w": 390,
-   "theme": "light",
-   "kind": "violations",
-   "id": "aria-prohibited-attr",
-   "impact": "serious",
-   "help": "Elements must only use permitted ARIA attributes",
-   "nodes": [
-    {
-     "target": "span[aria-label=\"Page 50\"]",
-     "html": "<span class=\"text-footnote tabular-nums text-label-secondary\" aria-label=\"Page 50\" data-folio=\"true\"><span aria-hidden=\"true\">٥٠</span></spa",
-     "msg": "aria-label attribute cannot be used on \"span\" elements with no valid role attribute.",
-     "glass": false
-    }
-   ],
-   "count": 1
   },
   {
    "state": "reader-mushaf-marked",
@@ -1187,24 +1151,6 @@
    "state": "reader-verses",
    "w": 390,
    "theme": "light",
-   "kind": "violations",
-   "id": "aria-prohibited-attr",
-   "impact": "serious",
-   "help": "Elements must only use permitted ARIA attributes",
-   "nodes": [
-    {
-     "target": "span[aria-label=\"Page 50\"]",
-     "html": "<span class=\"text-footnote tabular-nums text-label-secondary\" aria-label=\"Page 50\" data-folio=\"true\"><span aria-hidden=\"true\">٥٠</span></spa",
-     "msg": "aria-label attribute cannot be used on \"span\" elements with no valid role attribute.",
-     "glass": false
-    }
-   ],
-   "count": 1
-  },
-  {
-   "state": "reader-verses",
-   "w": 390,
-   "theme": "light",
    "kind": "incomplete",
    "id": "color-contrast",
    "impact": "serious",
@@ -1260,24 +1206,6 @@
     }
    ],
    "count": 271
-  },
-  {
-   "state": "reader-indopak",
-   "w": 390,
-   "theme": "light",
-   "kind": "violations",
-   "id": "aria-prohibited-attr",
-   "impact": "serious",
-   "help": "Elements must only use permitted ARIA attributes",
-   "nodes": [
-    {
-     "target": "span[aria-label=\"Page 50\"]",
-     "html": "<span class=\"text-footnote tabular-nums text-label-secondary\" aria-label=\"Page 50\" data-folio=\"true\"><span aria-hidden=\"true\">٥٠</span></spa",
-     "msg": "aria-label attribute cannot be used on \"span\" elements with no valid role attribute.",
-     "glass": false
-    }
-   ],
-   "count": 1
   },
   {
    "state": "reader-indopak",
@@ -1343,24 +1271,6 @@
    "state": "ayah-sheet",
    "w": 390,
    "theme": "light",
-   "kind": "violations",
-   "id": "aria-prohibited-attr",
-   "impact": "serious",
-   "help": "Elements must only use permitted ARIA attributes",
-   "nodes": [
-    {
-     "target": "span[aria-label=\"Page 50\"]",
-     "html": "<span class=\"text-footnote tabular-nums text-label-secondary\" aria-label=\"Page 50\" data-folio=\"true\"><span aria-hidden=\"true\">٥٠</span></spa",
-     "msg": "aria-label attribute cannot be used on \"span\" elements with no valid role attribute.",
-     "glass": false
-    }
-   ],
-   "count": 1
-  },
-  {
-   "state": "ayah-sheet",
-   "w": 390,
-   "theme": "light",
    "kind": "incomplete",
    "id": "aria-hidden-focus",
    "impact": "serious",
@@ -1379,6 +1289,12 @@
      "glass": false
     },
     {
+     "target": ".focus\\:not-sr-only",
+     "html": "<a href=\"#page-controls\" data-skip-link=\"true\" class=\"glass-thick press fo...\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
+     "msg": "Check that focusable elements are not tabbable in the current state",
+     "glass": true
+    },
+    {
      "target": "div[data-page-column=\"true\"]",
      "html": "<div data-page-column=\"true\" class=\"relative flex min-h-0 flex-col [container-type:inline-size] flex-1 transition-[translate] duration-[var(",
      "msg": "Check that focusable elements are not tabbable in the current state",
@@ -1395,15 +1311,9 @@
      "html": "<button type=\"button\" aria-label=\"Previous page\" class=\"press focus-ring flex size-10 shrink-0 items-center justify-center rounded-full text",
      "msg": "Check that focusable elements are not tabbable in the current state",
      "glass": false
-    },
-    {
-     "target": ".group\\/band",
-     "html": "<div data-reader-band=\"true\" data-dock=\"band\" class=\"group/band relative ...\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
-     "msg": "Check that focusable elements are not tabbable in the current state",
-     "glass": false
     }
    ],
-   "count": 7
+   "count": 8
   },
   {
    "state": "ayah-sheet",
@@ -1464,24 +1374,6 @@
     }
    ],
    "count": 29
-  },
-  {
-   "state": "word-popover",
-   "w": 390,
-   "theme": "light",
-   "kind": "violations",
-   "id": "aria-prohibited-attr",
-   "impact": "serious",
-   "help": "Elements must only use permitted ARIA attributes",
-   "nodes": [
-    {
-     "target": "span[aria-label=\"Page 50\"]",
-     "html": "<span class=\"text-footnote tabular-nums text-label-secondary\" aria-label=\"Page 50\" data-folio=\"true\"><span aria-hidden=\"true\">٥٠</span></spa",
-     "msg": "aria-label attribute cannot be used on \"span\" elements with no valid role attribute.",
-     "glass": false
-    }
-   ],
-   "count": 1
   },
   {
    "state": "word-popover",
@@ -1607,24 +1499,6 @@
    "state": "live-marks",
    "w": 390,
    "theme": "light",
-   "kind": "violations",
-   "id": "aria-prohibited-attr",
-   "impact": "serious",
-   "help": "Elements must only use permitted ARIA attributes",
-   "nodes": [
-    {
-     "target": "span[aria-label=\"Page 50\"]",
-     "html": "<span class=\"text-footnote tabular-nums text-label-secondary\" aria-label=\"Page 50\" data-folio=\"true\"><span aria-hidden=\"true\">٥٠</span></spa",
-     "msg": "aria-label attribute cannot be used on \"span\" elements with no valid role attribute.",
-     "glass": false
-    }
-   ],
-   "count": 1
-  },
-  {
-   "state": "live-marks",
-   "w": 390,
-   "theme": "light",
    "kind": "incomplete",
    "id": "aria-hidden-focus",
    "impact": "serious",
@@ -1643,6 +1517,12 @@
      "glass": false
     },
     {
+     "target": "a",
+     "html": "<a href=\"#page-controls\" data-skip-link=\"true\" class=\"glass-thick press fo...\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
+     "msg": "Check that focusable elements are not tabbable in the current state",
+     "glass": true
+    },
+    {
      "target": "div[data-page-column=\"true\"]",
      "html": "<div data-page-column=\"true\" class=\"relative flex min-h-0 flex-col [container-type:inline-size] shrink transition-[translate] duration-[var(",
      "msg": "Check that focusable elements are not tabbable in the current state",
@@ -1659,15 +1539,9 @@
      "html": "<button type=\"button\" aria-label=\"Previous page\" class=\"press focus-ring flex size-10 shrink-0 items-center justify-center rounded-full text",
      "msg": "Check that focusable elements are not tabbable in the current state",
      "glass": false
-    },
-    {
-     "target": ".group\\/band",
-     "html": "<div data-reader-band=\"true\" data-dock=\"band\" class=\"group/band relative ...\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
-     "msg": "Check that focusable elements are not tabbable in the current state",
-     "glass": false
     }
    ],
-   "count": 7
+   "count": 8
   },
   {
    "state": "live-marks",
@@ -1733,64 +1607,6 @@
    "state": "start-sheet",
    "w": 390,
    "theme": "light",
-   "kind": "contrast-measured",
-   "id": "color-contrast",
-   "impact": "serious",
-   "help": "measured on rendered pixels with the element text hidden",
-   "count": 1,
-   "nodes": [
-    {
-     "target": ".font-normal",
-     "html": "<span class=\"ml-1 font-normal text-label-tertiary\">(optional)</span>",
-     "msg": "measured worst 3.64:1 (median 3.64) < 4.5:1 for \"(optional)\" 13px",
-     "ratio": 3.64,
-     "expected": 4.5,
-     "glass": null,
-     "fg": "rgb(133, 125, 111)",
-     "bg": "sampled"
-    }
-   ]
-  },
-  {
-   "state": "start-sheet",
-   "w": 390,
-   "theme": "light",
-   "kind": "violations",
-   "id": "aria-prohibited-attr",
-   "impact": "serious",
-   "help": "Elements must only use permitted ARIA attributes",
-   "nodes": [
-    {
-     "target": "span[aria-label=\"Page 50\"]",
-     "html": "<span class=\"text-footnote tabular-nums text-label-secondary\" aria-label=\"Page 50\" data-folio=\"true\"><span aria-hidden=\"true\">٥٠</span></spa",
-     "msg": "aria-label attribute cannot be used on \"span\" elements with no valid role attribute.",
-     "glass": false
-    }
-   ],
-   "count": 1
-  },
-  {
-   "state": "start-sheet",
-   "w": 390,
-   "theme": "light",
-   "kind": "violations",
-   "id": "scrollable-region-focusable",
-   "impact": "serious",
-   "help": "Scrollable region must have keyboard access",
-   "nodes": [
-    {
-     "target": "#_r_g_-list",
-     "html": "<div id=\"_r_g_-list\" role=\"listbox\" aria-label=\"Surahs\" tabindex=\"-1\" class=\"focus-ring-inset max-h-[min(36dvh,17rem)] overflow-y-auto overs",
-     "msg": "Element should have focusable content",
-     "glass": true
-    }
-   ],
-   "count": 1
-  },
-  {
-   "state": "start-sheet",
-   "w": 390,
-   "theme": "light",
    "kind": "incomplete",
    "id": "aria-hidden-focus",
    "impact": "serious",
@@ -1809,6 +1625,12 @@
      "glass": false
     },
     {
+     "target": ".focus\\:not-sr-only",
+     "html": "<a href=\"#page-controls\" data-skip-link=\"true\" class=\"glass-thick press fo...\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
+     "msg": "Check that focusable elements are not tabbable in the current state",
+     "glass": true
+    },
+    {
      "target": "div[data-page-column=\"true\"]",
      "html": "<div data-page-column=\"true\" class=\"relative flex min-h-0 flex-col [container-type:inline-size] shrink transition-[translate] duration-[var(",
      "msg": "Check that focusable elements are not tabbable in the current state",
@@ -1825,15 +1647,9 @@
      "html": "<button type=\"button\" aria-label=\"Previous page\" class=\"press focus-ring flex size-10 shrink-0 items-center justify-center rounded-full text",
      "msg": "Check that focusable elements are not tabbable in the current state",
      "glass": false
-    },
-    {
-     "target": ".group\\/band",
-     "html": "<div data-reader-band=\"true\" data-dock=\"band\" class=\"group/band relative ...\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
-     "msg": "Check that focusable elements are not tabbable in the current state",
-     "glass": false
     }
    ],
-   "count": 7
+   "count": 8
   },
   {
    "state": "start-sheet",
@@ -1917,6 +1733,12 @@
      "glass": false
     },
     {
+     "target": ".focus\\:not-sr-only",
+     "html": "<a href=\"#page-controls\" data-skip-link=\"true\" class=\"glass-thick press fo...\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
+     "msg": "Check that focusable elements are not tabbable in the current state",
+     "glass": true
+    },
+    {
      "target": "div[data-page-column=\"true\"]",
      "html": "<div data-page-column=\"true\" class=\"relative flex min-h-0 flex-col [container-type:inline-size] shrink transition-[translate] duration-[var(",
      "msg": "Check that focusable elements are not tabbable in the current state",
@@ -1929,19 +1751,13 @@
      "glass": false
     },
     {
-     "target": ".size-10.hover\\:bg-fill-quaternary[aria-label=\"Previous page\"]",
-     "html": "<button type=\"button\" aria-label=\"Previous page\" class=\"press focus-ring flex size-10 shrink-0 items-center justify-center rounded-full text",
-     "msg": "Check that focusable elements are not tabbable in the current state",
-     "glass": false
-    },
-    {
-     "target": ".group\\/band",
-     "html": "<div data-reader-band=\"true\" data-dock=\"band\" class=\"group/band relative ...\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
+     "target": ".h-10.flex-1.min-w-0",
+     "html": "<div class=\"flex h-10 min-w-0 flex-1 items-center justify-center\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
      "msg": "Check that focusable elements are not tabbable in the current state",
      "glass": false
     }
    ],
-   "count": 7
+   "count": 9
   },
   {
    "state": "summary",
@@ -2007,46 +1823,6 @@
    "state": "summary-trivial",
    "w": 390,
    "theme": "light",
-   "kind": "contrast-measured",
-   "id": "color-contrast",
-   "impact": "serious",
-   "help": "measured on rendered pixels with the element text hidden",
-   "count": 1,
-   "nodes": [
-    {
-     "target": ".bg-\\[color-mix\\(in_oklab\\,var\\(--mistake\\)_14\\%\\,transparent\\)\\]",
-     "html": "<button type=\"button\" data-variant=\"destructive\" class=\"inline-flex shrink-0 items-center justify-center gap-1",
-     "msg": "measured worst 4.03:1 (median 4.72) < 4.5:1 for \"Discard\" 17px",
-     "ratio": 4.03,
-     "expected": 4.5,
-     "glass": null,
-     "fg": "rgb(168, 57, 31)",
-     "bg": "sampled"
-    }
-   ]
-  },
-  {
-   "state": "summary-trivial",
-   "w": 390,
-   "theme": "light",
-   "kind": "violations",
-   "id": "aria-prohibited-attr",
-   "impact": "serious",
-   "help": "Elements must only use permitted ARIA attributes",
-   "nodes": [
-    {
-     "target": "span[aria-label=\"Page 50\"]",
-     "html": "<span class=\"text-footnote tabular-nums text-label-secondary\" aria-label=\"Page 50\" data-folio=\"true\"><span aria-hidden=\"true\">٥٠</span></spa",
-     "msg": "aria-label attribute cannot be used on \"span\" elements with no valid role attribute.",
-     "glass": false
-    }
-   ],
-   "count": 1
-  },
-  {
-   "state": "summary-trivial",
-   "w": 390,
-   "theme": "light",
    "kind": "incomplete",
    "id": "aria-hidden-focus",
    "impact": "serious",
@@ -2065,6 +1841,12 @@
      "glass": false
     },
     {
+     "target": ".focus\\:not-sr-only",
+     "html": "<a href=\"#page-controls\" data-skip-link=\"true\" class=\"glass-thick press fo...\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
+     "msg": "Check that focusable elements are not tabbable in the current state",
+     "glass": true
+    },
+    {
      "target": "div[data-page-column=\"true\"]",
      "html": "<div data-page-column=\"true\" class=\"relative flex min-h-0 flex-col [container-type:inline-size] shrink transition-[translate] duration-[var(",
      "msg": "Check that focusable elements are not tabbable in the current state",
@@ -2081,15 +1863,9 @@
      "html": "<button type=\"button\" aria-label=\"Previous page\" class=\"press focus-ring flex size-10 shrink-0 items-center justify-center rounded-full text",
      "msg": "Check that focusable elements are not tabbable in the current state",
      "glass": false
-    },
-    {
-     "target": ".group\\/band",
-     "html": "<div data-reader-band=\"true\" data-dock=\"band\" class=\"group/band relative ...\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
-     "msg": "Check that focusable elements are not tabbable in the current state",
-     "glass": false
     }
    ],
-   "count": 7
+   "count": 8
   },
   {
    "state": "summary-trivial",
@@ -2155,24 +1931,6 @@
    "state": "settings",
    "w": 390,
    "theme": "light",
-   "kind": "violations",
-   "id": "aria-prohibited-attr",
-   "impact": "serious",
-   "help": "Elements must only use permitted ARIA attributes",
-   "nodes": [
-    {
-     "target": "span[aria-label=\"Page 50\"]",
-     "html": "<span class=\"text-footnote tabular-nums text-label-secondary\" aria-label=\"Page 50\" data-folio=\"true\"><span aria-hidden=\"true\">٥٠</span></spa",
-     "msg": "aria-label attribute cannot be used on \"span\" elements with no valid role attribute.",
-     "glass": false
-    }
-   ],
-   "count": 1
-  },
-  {
-   "state": "settings",
-   "w": 390,
-   "theme": "light",
    "kind": "incomplete",
    "id": "aria-hidden-focus",
    "impact": "serious",
@@ -2191,6 +1949,12 @@
      "glass": false
     },
     {
+     "target": ".focus\\:not-sr-only",
+     "html": "<a href=\"#page-controls\" data-skip-link=\"true\" class=\"glass-thick press fo...\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
+     "msg": "Check that focusable elements are not tabbable in the current state",
+     "glass": true
+    },
+    {
      "target": "div[data-page-column=\"true\"]",
      "html": "<div data-page-column=\"true\" class=\"relative flex min-h-0 flex-col [container-type:inline-size] shrink transition-[translate] duration-[var(",
      "msg": "Check that focusable elements are not tabbable in the current state",
@@ -2207,33 +1971,9 @@
      "html": "<button type=\"button\" aria-label=\"Previous page\" class=\"press focus-ring flex size-10 shrink-0 items-center justify-center rounded-full text",
      "msg": "Check that focusable elements are not tabbable in the current state",
      "glass": false
-    },
-    {
-     "target": ".group\\/band",
-     "html": "<div data-reader-band=\"true\" data-dock=\"band\" class=\"group/band relative ...\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
-     "msg": "Check that focusable elements are not tabbable in the current state",
-     "glass": false
     }
    ],
-   "count": 7
-  },
-  {
-   "state": "settings",
-   "w": 390,
-   "theme": "light",
-   "kind": "incomplete",
-   "id": "aria-prohibited-attr",
-   "impact": "serious",
-   "help": "Elements must only use permitted ARIA attributes",
-   "nodes": [
-    {
-     "target": ".touch-none",
-     "html": "<span dir=\"ltr\" data-orientation=\"horizontal\" data-glass-slider=\"true\" class=\"relative flex h-11 w-full touch-none items-center select-none ",
-     "msg": "aria-label attribute is not well supported on \"span\" elements with no valid role attribute.",
-     "glass": true
-    }
-   ],
-   "count": 1
+   "count": 8
   },
   {
    "state": "settings",
@@ -2299,19 +2039,23 @@
    "state": "palette",
    "w": 390,
    "theme": "light",
-   "kind": "violations",
-   "id": "aria-prohibited-attr",
+   "kind": "contrast-measured",
+   "id": "color-contrast",
    "impact": "serious",
-   "help": "Elements must only use permitted ARIA attributes",
+   "help": "measured on rendered pixels with the element text hidden",
+   "count": 1,
    "nodes": [
     {
-     "target": "span[aria-label=\"Page 50\"]",
-     "html": "<span class=\"text-footnote tabular-nums text-label-secondary\" aria-label=\"Page 50\" data-folio=\"true\"><span aria-hidden=\"true\">٥٠</span></spa",
-     "msg": "aria-label attribute cannot be used on \"span\" elements with no valid role attribute.",
-     "glass": false
+     "target": "#radix-_r_10_ > .min-w-0.flex-1.truncate > .block > .text-footnote.block.truncate",
+     "html": "<span class=\"block truncate text-footnote text-label-secondary\">Family of Imran · p. 50</span>",
+     "msg": "measured worst 2.11:1 (median 5.95) < 4.5:1 for \"Family of Imran · p. 50\" 13px",
+     "ratio": 2.11,
+     "expected": 4.5,
+     "glass": null,
+     "fg": "rgb(95, 88, 77)",
+     "bg": "sampled"
     }
-   ],
-   "count": 1
+   ]
   },
   {
    "state": "palette",
@@ -2335,6 +2079,12 @@
      "glass": false
     },
     {
+     "target": ".focus\\:not-sr-only",
+     "html": "<a href=\"#page-controls\" data-skip-link=\"true\" class=\"glass-thick press fo...\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
+     "msg": "Check that focusable elements are not tabbable in the current state",
+     "glass": true
+    },
+    {
      "target": "div[data-page-column=\"true\"]",
      "html": "<div data-page-column=\"true\" class=\"relative flex min-h-0 flex-col [container-type:inline-size] shrink transition-[translate] duration-[var(",
      "msg": "Check that focusable elements are not tabbable in the current state",
@@ -2351,15 +2101,9 @@
      "html": "<button type=\"button\" aria-label=\"Previous page\" class=\"press focus-ring flex size-10 shrink-0 items-center justify-center rounded-full text",
      "msg": "Check that focusable elements are not tabbable in the current state",
      "glass": false
-    },
-    {
-     "target": ".group\\/band",
-     "html": "<div data-reader-band=\"true\" data-dock=\"band\" class=\"group/band relative ...\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
-     "msg": "Check that focusable elements are not tabbable in the current state",
-     "glass": false
     }
    ],
-   "count": 7
+   "count": 8
   },
   {
    "state": "palette",
@@ -2419,25 +2163,7 @@
      "glass": true
     }
    ],
-   "count": 29
-  },
-  {
-   "state": "palette-query",
-   "w": 390,
-   "theme": "light",
-   "kind": "violations",
-   "id": "aria-prohibited-attr",
-   "impact": "serious",
-   "help": "Elements must only use permitted ARIA attributes",
-   "nodes": [
-    {
-     "target": "span[aria-label=\"Page 50\"]",
-     "html": "<span class=\"text-footnote tabular-nums text-label-secondary\" aria-label=\"Page 50\" data-folio=\"true\"><span aria-hidden=\"true\">٥٠</span></spa",
-     "msg": "aria-label attribute cannot be used on \"span\" elements with no valid role attribute.",
-     "glass": false
-    }
-   ],
-   "count": 1
+   "count": 31
   },
   {
    "state": "palette-query",
@@ -2461,6 +2187,12 @@
      "glass": false
     },
     {
+     "target": ".focus\\:not-sr-only",
+     "html": "<a href=\"#page-controls\" data-skip-link=\"true\" class=\"glass-thick press fo...\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
+     "msg": "Check that focusable elements are not tabbable in the current state",
+     "glass": true
+    },
+    {
      "target": "div[data-page-column=\"true\"]",
      "html": "<div data-page-column=\"true\" class=\"relative flex min-h-0 flex-col [container-type:inline-size] shrink transition-[translate] duration-[var(",
      "msg": "Check that focusable elements are not tabbable in the current state",
@@ -2477,15 +2209,9 @@
      "html": "<button type=\"button\" aria-label=\"Previous page\" class=\"press focus-ring flex size-10 shrink-0 items-center justify-center rounded-full text",
      "msg": "Check that focusable elements are not tabbable in the current state",
      "glass": false
-    },
-    {
-     "target": ".group\\/band",
-     "html": "<div data-reader-band=\"true\" data-dock=\"band\" class=\"group/band relative ...\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
-     "msg": "Check that focusable elements are not tabbable in the current state",
-     "glass": false
     }
    ],
-   "count": 7
+   "count": 8
   },
   {
    "state": "palette-query",
@@ -2686,72 +2412,6 @@
     }
    ],
    "count": 261
-  },
-  {
-   "state": "mistakes-filter",
-   "w": 390,
-   "theme": "light",
-   "kind": "violations",
-   "id": "aria-hidden-focus",
-   "impact": "serious",
-   "help": "ARIA hidden element must not be focusable or contain focusable elements",
-   "nodes": [
-    {
-     "target": ".pointer-events-none",
-     "html": "<div data-bottom-row=\"tabs\" class=\"pointer-events-none fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 flex items-cen",
-     "msg": "Focusable content should have tabindex=\"-1\", be removed from the DOM, or not be hidden with aria-hidden",
-     "glass": false
-    },
-    {
-     "target": ".mx-auto",
-     "html": "<div data-tab-column=\"true\" class=\"mx-auto w-full md:px-8 lg:max-w-[1008px] lg:px-6 pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-16\" da",
-     "msg": "Focusable content should be disabled, be removed from the DOM, or not be hidden with aria-hidden",
-     "glass": false
-    }
-   ],
-   "count": 2
-  },
-  {
-   "state": "mistakes-filter",
-   "w": 390,
-   "theme": "light",
-   "kind": "incomplete",
-   "id": "aria-hidden-focus",
-   "impact": "serious",
-   "help": "ARIA hidden element must not be focusable or contain focusable elements",
-   "nodes": [
-    {
-     "target": "span[data-radix-focus-guard=\"\"][data-aria-hidden=\"true\"][aria-hidden=\"true\"]:nth-child(1)",
-     "html": "<span data-radix-focus-guard=\"\" tabindex=\"0\" data-aria-hidden=\"true\" aria-hidden=\"true\" style=\"outline: none; opacity: 0; position: fixed; p",
-     "msg": "Check if the focusable elements immediately move the focus indicator",
-     "glass": false
-    },
-    {
-     "target": "span[data-radix-focus-guard=\"\"][data-aria-hidden=\"true\"][aria-hidden=\"true\"]:nth-child(17)",
-     "html": "<span data-radix-focus-guard=\"\" tabindex=\"0\" data-aria-hidden=\"true\" aria-hidden=\"true\" style=\"outline: none; opacity: 0; position: fixed; p",
-     "msg": "Check if the focusable elements immediately move the focus indicator",
-     "glass": false
-    }
-   ],
-   "count": 2
-  },
-  {
-   "state": "mistakes-filter",
-   "w": 390,
-   "theme": "light",
-   "kind": "incomplete",
-   "id": "bypass",
-   "impact": "serious",
-   "help": "Page must have means to bypass repeated blocks",
-   "nodes": [
-    {
-     "target": "html",
-     "html": "<html lang=\"en\" class=\"light\" style=\"color-scheme: light;\">",
-     "msg": "No valid skip link found",
-     "glass": false
-    }
-   ],
-   "count": 1
   },
   {
    "state": "mistakes-filter",
@@ -3195,24 +2855,6 @@
    "state": "reader-error",
    "w": 390,
    "theme": "light",
-   "kind": "violations",
-   "id": "aria-prohibited-attr",
-   "impact": "serious",
-   "help": "Elements must only use permitted ARIA attributes",
-   "nodes": [
-    {
-     "target": "span[aria-label=\"Page 77\"]",
-     "html": "<span class=\"text-footnote tabular-nums text-label-secondary\" aria-label=\"Page 77\" data-folio=\"true\"><span aria-hidden=\"true\">٧٧</span></spa",
-     "msg": "aria-label attribute cannot be used on \"span\" elements with no valid role attribute.",
-     "glass": false
-    }
-   ],
-   "count": 1
-  },
-  {
-   "state": "reader-error",
-   "w": 390,
-   "theme": "light",
    "kind": "incomplete",
    "id": "color-contrast",
    "impact": "serious",
@@ -3257,24 +2899,6 @@
    "state": "reader-mushaf",
    "w": 390,
    "theme": "dark",
-   "kind": "violations",
-   "id": "aria-prohibited-attr",
-   "impact": "serious",
-   "help": "Elements must only use permitted ARIA attributes",
-   "nodes": [
-    {
-     "target": "span[aria-label=\"Page 50\"]",
-     "html": "<span class=\"text-footnote tabular-nums text-label-secondary\" aria-label=\"Page 50\" data-folio=\"true\"><span aria-hidden=\"true\">٥٠</span></spa",
-     "msg": "aria-label attribute cannot be used on \"span\" elements with no valid role attribute.",
-     "glass": false
-    }
-   ],
-   "count": 1
-  },
-  {
-   "state": "reader-mushaf",
-   "w": 390,
-   "theme": "dark",
    "kind": "incomplete",
    "id": "color-contrast",
    "impact": "serious",
@@ -3314,24 +2938,6 @@
     }
    ],
    "count": 4
-  },
-  {
-   "state": "reader-mushaf-marked",
-   "w": 390,
-   "theme": "dark",
-   "kind": "violations",
-   "id": "aria-prohibited-attr",
-   "impact": "serious",
-   "help": "Elements must only use permitted ARIA attributes",
-   "nodes": [
-    {
-     "target": "span[aria-label=\"Page 50\"]",
-     "html": "<span class=\"text-footnote tabular-nums text-label-secondary\" aria-label=\"Page 50\" data-folio=\"true\"><span aria-hidden=\"true\">٥٠</span></spa",
-     "msg": "aria-label attribute cannot be used on \"span\" elements with no valid role attribute.",
-     "glass": false
-    }
-   ],
-   "count": 1
   },
   {
    "state": "reader-mushaf-marked",
@@ -3397,24 +3003,6 @@
    "state": "reader-verses",
    "w": 390,
    "theme": "dark",
-   "kind": "violations",
-   "id": "aria-prohibited-attr",
-   "impact": "serious",
-   "help": "Elements must only use permitted ARIA attributes",
-   "nodes": [
-    {
-     "target": "span[aria-label=\"Page 50\"]",
-     "html": "<span class=\"text-footnote tabular-nums text-label-secondary\" aria-label=\"Page 50\" data-folio=\"true\"><span aria-hidden=\"true\">٥٠</span></spa",
-     "msg": "aria-label attribute cannot be used on \"span\" elements with no valid role attribute.",
-     "glass": false
-    }
-   ],
-   "count": 1
-  },
-  {
-   "state": "reader-verses",
-   "w": 390,
-   "theme": "dark",
    "kind": "incomplete",
    "id": "color-contrast",
    "impact": "serious",
@@ -3470,24 +3058,6 @@
     }
    ],
    "count": 271
-  },
-  {
-   "state": "reader-indopak",
-   "w": 390,
-   "theme": "dark",
-   "kind": "violations",
-   "id": "aria-prohibited-attr",
-   "impact": "serious",
-   "help": "Elements must only use permitted ARIA attributes",
-   "nodes": [
-    {
-     "target": "span[aria-label=\"Page 50\"]",
-     "html": "<span class=\"text-footnote tabular-nums text-label-secondary\" aria-label=\"Page 50\" data-folio=\"true\"><span aria-hidden=\"true\">٥٠</span></spa",
-     "msg": "aria-label attribute cannot be used on \"span\" elements with no valid role attribute.",
-     "glass": false
-    }
-   ],
-   "count": 1
   },
   {
    "state": "reader-indopak",
@@ -3553,24 +3123,6 @@
    "state": "ayah-sheet",
    "w": 390,
    "theme": "dark",
-   "kind": "violations",
-   "id": "aria-prohibited-attr",
-   "impact": "serious",
-   "help": "Elements must only use permitted ARIA attributes",
-   "nodes": [
-    {
-     "target": "span[aria-label=\"Page 50\"]",
-     "html": "<span class=\"text-footnote tabular-nums text-label-secondary\" aria-label=\"Page 50\" data-folio=\"true\"><span aria-hidden=\"true\">٥٠</span></spa",
-     "msg": "aria-label attribute cannot be used on \"span\" elements with no valid role attribute.",
-     "glass": false
-    }
-   ],
-   "count": 1
-  },
-  {
-   "state": "ayah-sheet",
-   "w": 390,
-   "theme": "dark",
    "kind": "incomplete",
    "id": "aria-hidden-focus",
    "impact": "serious",
@@ -3589,6 +3141,12 @@
      "glass": false
     },
     {
+     "target": ".focus\\:not-sr-only",
+     "html": "<a href=\"#page-controls\" data-skip-link=\"true\" class=\"glass-thick press fo...\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
+     "msg": "Check that focusable elements are not tabbable in the current state",
+     "glass": true
+    },
+    {
      "target": "div[data-page-column=\"true\"]",
      "html": "<div data-page-column=\"true\" class=\"relative flex min-h-0 flex-col [container-type:inline-size] flex-1 transition-[translate] duration-[var(",
      "msg": "Check that focusable elements are not tabbable in the current state",
@@ -3605,15 +3163,9 @@
      "html": "<button type=\"button\" aria-label=\"Previous page\" class=\"press focus-ring flex size-10 shrink-0 items-center justify-center rounded-full text",
      "msg": "Check that focusable elements are not tabbable in the current state",
      "glass": false
-    },
-    {
-     "target": ".group\\/band",
-     "html": "<div data-reader-band=\"true\" data-dock=\"band\" class=\"group/band relative ...\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
-     "msg": "Check that focusable elements are not tabbable in the current state",
-     "glass": false
     }
    ],
-   "count": 7
+   "count": 8
   },
   {
    "state": "ayah-sheet",
@@ -3679,24 +3231,6 @@
    "state": "word-popover",
    "w": 390,
    "theme": "dark",
-   "kind": "violations",
-   "id": "aria-prohibited-attr",
-   "impact": "serious",
-   "help": "Elements must only use permitted ARIA attributes",
-   "nodes": [
-    {
-     "target": "span[aria-label=\"Page 50\"]",
-     "html": "<span class=\"text-footnote tabular-nums text-label-secondary\" aria-label=\"Page 50\" data-folio=\"true\"><span aria-hidden=\"true\">٥٠</span></spa",
-     "msg": "aria-label attribute cannot be used on \"span\" elements with no valid role attribute.",
-     "glass": false
-    }
-   ],
-   "count": 1
-  },
-  {
-   "state": "word-popover",
-   "w": 390,
-   "theme": "dark",
    "kind": "incomplete",
    "id": "color-contrast",
    "impact": "serious",
@@ -3757,28 +3291,6 @@
    "state": "live-session",
    "w": 390,
    "theme": "dark",
-   "kind": "contrast-measured",
-   "id": "color-contrast",
-   "impact": "serious",
-   "help": "measured on rendered pixels with the element text hidden",
-   "count": 1,
-   "nodes": [
-    {
-     "target": ".h-7",
-     "html": "<button type=\"button\" class=\"press focus-ring flex h-7 shrink-0 items-center gap-1.5 rounded-full px-2.5 font-",
-     "msg": "measured worst 4.31:1 (median 7.32) < 4.5:1 for \"Undo\" 15px",
-     "ratio": 4.31,
-     "expected": 4.5,
-     "glass": null,
-     "fg": "rgb(130, 168, 255)",
-     "bg": "sampled"
-    }
-   ]
-  },
-  {
-   "state": "live-session",
-   "w": 390,
-   "theme": "dark",
    "kind": "incomplete",
    "id": "color-contrast",
    "impact": "serious",
@@ -3817,41 +3329,23 @@
      "glass": true
     },
     {
-     "target": ".h-7",
-     "html": "<button type=\"button\" class=\"press focus-ring flex h-7 shrink-0 items-center gap-1.5 rounded-full px-2.5 font-semibold text-tint outline-non",
-     "msg": "Element's background color could not be determined due to a background gradient",
-     "ratio": 0,
-     "expected": "4.5:1",
-     "glass": true
-    },
-    {
      "target": ".after\\:invisible > .col-start-1.row-start-1",
      "html": "<span class=\"col-start-1 row-start-1\">0:01</span>",
      "msg": "Element's background color could not be determined due to a background gradient",
      "ratio": 0,
      "expected": "4.5:1",
      "glass": true
-    }
-   ],
-   "count": 10
-  },
-  {
-   "state": "live-marks",
-   "w": 390,
-   "theme": "dark",
-   "kind": "violations",
-   "id": "aria-prohibited-attr",
-   "impact": "serious",
-   "help": "Elements must only use permitted ARIA attributes",
-   "nodes": [
+    },
     {
-     "target": "span[aria-label=\"Page 50\"]",
-     "html": "<span class=\"text-footnote tabular-nums text-label-secondary\" aria-label=\"Page 50\" data-folio=\"true\"><span aria-hidden=\"true\">٥٠</span></spa",
-     "msg": "aria-label attribute cannot be used on \"span\" elements with no valid role attribute.",
-     "glass": false
+     "target": ".text-label-tertiary",
+     "html": "<span aria-hidden=\"true\" class=\"text-label-tertiary\">·</span>",
+     "msg": "Element content is too short to determine if it is actual text content",
+     "ratio": 0,
+     "expected": "4.5:1",
+     "glass": true
     }
    ],
-   "count": 1
+   "count": 9
   },
   {
    "state": "live-marks",
@@ -3875,6 +3369,12 @@
      "glass": false
     },
     {
+     "target": "a",
+     "html": "<a href=\"#page-controls\" data-skip-link=\"true\" class=\"glass-thick press fo...\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
+     "msg": "Check that focusable elements are not tabbable in the current state",
+     "glass": true
+    },
+    {
      "target": "div[data-page-column=\"true\"]",
      "html": "<div data-page-column=\"true\" class=\"relative flex min-h-0 flex-col [container-type:inline-size] shrink transition-[translate] duration-[var(",
      "msg": "Check that focusable elements are not tabbable in the current state",
@@ -3891,15 +3391,9 @@
      "html": "<button type=\"button\" aria-label=\"Previous page\" class=\"press focus-ring flex size-10 shrink-0 items-center justify-center rounded-full text",
      "msg": "Check that focusable elements are not tabbable in the current state",
      "glass": false
-    },
-    {
-     "target": ".group\\/band",
-     "html": "<div data-reader-band=\"true\" data-dock=\"band\" class=\"group/band relative ...\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
-     "msg": "Check that focusable elements are not tabbable in the current state",
-     "glass": false
     }
    ],
-   "count": 7
+   "count": 8
   },
   {
    "state": "live-marks",
@@ -3965,108 +3459,6 @@
    "state": "start-sheet",
    "w": 390,
    "theme": "dark",
-   "kind": "contrast-measured",
-   "id": "color-contrast",
-   "impact": "serious",
-   "help": "measured on rendered pixels with the element text hidden",
-   "count": 1,
-   "nodes": [
-    {
-     "target": "#_r_g_-tab-pages",
-     "html": "<button type=\"button\" role=\"tab\" aria-selected=\"false\" aria-controls=\"_r_g_-panel-pages\" id=\"_r_g_-tab-pages\" ",
-     "msg": "measured worst 4.03:1 (median 4.56) < 4.5:1 for \"Pages\" 15px",
-     "ratio": 4.03,
-     "expected": 4.5,
-     "glass": null,
-     "fg": "rgb(169, 164, 152)",
-     "bg": "sampled"
-    }
-   ]
-  },
-  {
-   "state": "start-sheet",
-   "w": 390,
-   "theme": "dark",
-   "kind": "contrast-measured",
-   "id": "color-contrast",
-   "impact": "serious",
-   "help": "measured on rendered pixels with the element text hidden",
-   "count": 1,
-   "nodes": [
-    {
-     "target": "#_r_g_-tab-juz",
-     "html": "<button type=\"button\" role=\"tab\" aria-selected=\"false\" aria-controls=\"_r_g_-panel-juz\" id=\"_r_g_-tab-juz\" data",
-     "msg": "measured worst 4.15:1 (median 4.56) < 4.5:1 for \"Juz\" 15px",
-     "ratio": 4.15,
-     "expected": 4.5,
-     "glass": null,
-     "fg": "rgb(169, 164, 152)",
-     "bg": "sampled"
-    }
-   ]
-  },
-  {
-   "state": "start-sheet",
-   "w": 390,
-   "theme": "dark",
-   "kind": "contrast-measured",
-   "id": "color-contrast",
-   "impact": "serious",
-   "help": "measured on rendered pixels with the element text hidden",
-   "count": 1,
-   "nodes": [
-    {
-     "target": ".font-normal",
-     "html": "<span class=\"ml-1 font-normal text-label-tertiary\">(optional)</span>",
-     "msg": "measured worst 3.96:1 (median 3.96) < 4.5:1 for \"(optional)\" 13px",
-     "ratio": 3.96,
-     "expected": 4.5,
-     "glass": null,
-     "fg": "rgb(125, 120, 111)",
-     "bg": "sampled"
-    }
-   ]
-  },
-  {
-   "state": "start-sheet",
-   "w": 390,
-   "theme": "dark",
-   "kind": "violations",
-   "id": "aria-prohibited-attr",
-   "impact": "serious",
-   "help": "Elements must only use permitted ARIA attributes",
-   "nodes": [
-    {
-     "target": "span[aria-label=\"Page 50\"]",
-     "html": "<span class=\"text-footnote tabular-nums text-label-secondary\" aria-label=\"Page 50\" data-folio=\"true\"><span aria-hidden=\"true\">٥٠</span></spa",
-     "msg": "aria-label attribute cannot be used on \"span\" elements with no valid role attribute.",
-     "glass": false
-    }
-   ],
-   "count": 1
-  },
-  {
-   "state": "start-sheet",
-   "w": 390,
-   "theme": "dark",
-   "kind": "violations",
-   "id": "scrollable-region-focusable",
-   "impact": "serious",
-   "help": "Scrollable region must have keyboard access",
-   "nodes": [
-    {
-     "target": "#_r_g_-list",
-     "html": "<div id=\"_r_g_-list\" role=\"listbox\" aria-label=\"Surahs\" tabindex=\"-1\" class=\"focus-ring-inset max-h-[min(36dvh,17rem)] overflow-y-auto overs",
-     "msg": "Element should have focusable content",
-     "glass": true
-    }
-   ],
-   "count": 1
-  },
-  {
-   "state": "start-sheet",
-   "w": 390,
-   "theme": "dark",
    "kind": "incomplete",
    "id": "aria-hidden-focus",
    "impact": "serious",
@@ -4085,6 +3477,12 @@
      "glass": false
     },
     {
+     "target": ".focus\\:not-sr-only",
+     "html": "<a href=\"#page-controls\" data-skip-link=\"true\" class=\"glass-thick press fo...\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
+     "msg": "Check that focusable elements are not tabbable in the current state",
+     "glass": true
+    },
+    {
      "target": "div[data-page-column=\"true\"]",
      "html": "<div data-page-column=\"true\" class=\"relative flex min-h-0 flex-col [container-type:inline-size] shrink transition-[translate] duration-[var(",
      "msg": "Check that focusable elements are not tabbable in the current state",
@@ -4101,15 +3499,9 @@
      "html": "<button type=\"button\" aria-label=\"Previous page\" class=\"press focus-ring flex size-10 shrink-0 items-center justify-center rounded-full text",
      "msg": "Check that focusable elements are not tabbable in the current state",
      "glass": false
-    },
-    {
-     "target": ".group\\/band",
-     "html": "<div data-reader-band=\"true\" data-dock=\"band\" class=\"group/band relative ...\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
-     "msg": "Check that focusable elements are not tabbable in the current state",
-     "glass": false
     }
    ],
-   "count": 7
+   "count": 8
   },
   {
    "state": "start-sheet",
@@ -4193,6 +3585,12 @@
      "glass": false
     },
     {
+     "target": ".focus\\:not-sr-only",
+     "html": "<a href=\"#page-controls\" data-skip-link=\"true\" class=\"glass-thick press fo...\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
+     "msg": "Check that focusable elements are not tabbable in the current state",
+     "glass": true
+    },
+    {
      "target": "div[data-page-column=\"true\"]",
      "html": "<div data-page-column=\"true\" class=\"relative flex min-h-0 flex-col [container-type:inline-size] shrink transition-[translate] duration-[var(",
      "msg": "Check that focusable elements are not tabbable in the current state",
@@ -4205,19 +3603,13 @@
      "glass": false
     },
     {
-     "target": ".size-10.hover\\:bg-fill-quaternary[aria-label=\"Previous page\"]",
-     "html": "<button type=\"button\" aria-label=\"Previous page\" class=\"press focus-ring flex size-10 shrink-0 items-center justify-center rounded-full text",
-     "msg": "Check that focusable elements are not tabbable in the current state",
-     "glass": false
-    },
-    {
-     "target": ".group\\/band",
-     "html": "<div data-reader-band=\"true\" data-dock=\"band\" class=\"group/band relative ...\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
+     "target": ".h-10.flex-1.min-w-0",
+     "html": "<div class=\"flex h-10 min-w-0 flex-1 items-center justify-center\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
      "msg": "Check that focusable elements are not tabbable in the current state",
      "glass": false
     }
    ],
-   "count": 7
+   "count": 9
   },
   {
    "state": "summary",
@@ -4261,41 +3653,23 @@
      "glass": true
     },
     {
-     "target": ".h-7",
-     "html": "<button type=\"button\" class=\"press focus-ring flex h-7 shrink-0 items-center gap-1.5 rounded-full px-2.5 font-semibold text-tint outline-non",
-     "msg": "Element's background color could not be determined due to a background gradient",
-     "ratio": 0,
-     "expected": "4.5:1",
-     "glass": true
-    },
-    {
      "target": "a[href$=\"progress\"] > .text-\\[0\\.625rem\\].leading-3.font-semibold",
      "html": "<span class=\"text-[0.625rem] leading-3 font-semibold\">Progress</span>",
      "msg": "Element's background color could not be determined due to a background gradient",
      "ratio": 0,
      "expected": "4.5:1",
      "glass": true
-    }
-   ],
-   "count": 14
-  },
-  {
-   "state": "summary-trivial",
-   "w": 390,
-   "theme": "dark",
-   "kind": "violations",
-   "id": "aria-prohibited-attr",
-   "impact": "serious",
-   "help": "Elements must only use permitted ARIA attributes",
-   "nodes": [
+    },
     {
-     "target": "span[aria-label=\"Page 50\"]",
-     "html": "<span class=\"text-footnote tabular-nums text-label-secondary\" aria-label=\"Page 50\" data-folio=\"true\"><span aria-hidden=\"true\">٥٠</span></spa",
-     "msg": "aria-label attribute cannot be used on \"span\" elements with no valid role attribute.",
-     "glass": false
+     "target": "a[href$=\"mistakes\"] > .text-\\[0\\.625rem\\].leading-3.font-semibold",
+     "html": "<span class=\"text-[0.625rem] leading-3 font-semibold\">Mistakes</span>",
+     "msg": "Element's background color could not be determined due to a background gradient",
+     "ratio": 0,
+     "expected": "4.5:1",
+     "glass": true
     }
    ],
-   "count": 1
+   "count": 13
   },
   {
    "state": "summary-trivial",
@@ -4319,6 +3693,12 @@
      "glass": false
     },
     {
+     "target": ".focus\\:not-sr-only",
+     "html": "<a href=\"#page-controls\" data-skip-link=\"true\" class=\"glass-thick press fo...\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
+     "msg": "Check that focusable elements are not tabbable in the current state",
+     "glass": true
+    },
+    {
      "target": "div[data-page-column=\"true\"]",
      "html": "<div data-page-column=\"true\" class=\"relative flex min-h-0 flex-col [container-type:inline-size] shrink transition-[translate] duration-[var(",
      "msg": "Check that focusable elements are not tabbable in the current state",
@@ -4335,15 +3715,9 @@
      "html": "<button type=\"button\" aria-label=\"Previous page\" class=\"press focus-ring flex size-10 shrink-0 items-center justify-center rounded-full text",
      "msg": "Check that focusable elements are not tabbable in the current state",
      "glass": false
-    },
-    {
-     "target": ".group\\/band",
-     "html": "<div data-reader-band=\"true\" data-dock=\"band\" class=\"group/band relative ...\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
-     "msg": "Check that focusable elements are not tabbable in the current state",
-     "glass": false
     }
    ],
-   "count": 7
+   "count": 8
   },
   {
    "state": "summary-trivial",
@@ -4409,24 +3783,6 @@
    "state": "settings",
    "w": 390,
    "theme": "dark",
-   "kind": "violations",
-   "id": "aria-prohibited-attr",
-   "impact": "serious",
-   "help": "Elements must only use permitted ARIA attributes",
-   "nodes": [
-    {
-     "target": "span[aria-label=\"Page 50\"]",
-     "html": "<span class=\"text-footnote tabular-nums text-label-secondary\" aria-label=\"Page 50\" data-folio=\"true\"><span aria-hidden=\"true\">٥٠</span></spa",
-     "msg": "aria-label attribute cannot be used on \"span\" elements with no valid role attribute.",
-     "glass": false
-    }
-   ],
-   "count": 1
-  },
-  {
-   "state": "settings",
-   "w": 390,
-   "theme": "dark",
    "kind": "incomplete",
    "id": "aria-hidden-focus",
    "impact": "serious",
@@ -4445,6 +3801,12 @@
      "glass": false
     },
     {
+     "target": ".focus\\:not-sr-only",
+     "html": "<a href=\"#page-controls\" data-skip-link=\"true\" class=\"glass-thick press fo...\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
+     "msg": "Check that focusable elements are not tabbable in the current state",
+     "glass": true
+    },
+    {
      "target": "div[data-page-column=\"true\"]",
      "html": "<div data-page-column=\"true\" class=\"relative flex min-h-0 flex-col [container-type:inline-size] shrink transition-[translate] duration-[var(",
      "msg": "Check that focusable elements are not tabbable in the current state",
@@ -4461,33 +3823,9 @@
      "html": "<button type=\"button\" aria-label=\"Previous page\" class=\"press focus-ring flex size-10 shrink-0 items-center justify-center rounded-full text",
      "msg": "Check that focusable elements are not tabbable in the current state",
      "glass": false
-    },
-    {
-     "target": ".group\\/band",
-     "html": "<div data-reader-band=\"true\" data-dock=\"band\" class=\"group/band relative ...\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
-     "msg": "Check that focusable elements are not tabbable in the current state",
-     "glass": false
     }
    ],
-   "count": 7
-  },
-  {
-   "state": "settings",
-   "w": 390,
-   "theme": "dark",
-   "kind": "incomplete",
-   "id": "aria-prohibited-attr",
-   "impact": "serious",
-   "help": "Elements must only use permitted ARIA attributes",
-   "nodes": [
-    {
-     "target": ".touch-none",
-     "html": "<span dir=\"ltr\" data-orientation=\"horizontal\" data-glass-slider=\"true\" class=\"relative flex h-11 w-full touch-none items-center select-none ",
-     "msg": "aria-label attribute is not well supported on \"span\" elements with no valid role attribute.",
-     "glass": true
-    }
-   ],
-   "count": 1
+   "count": 8
   },
   {
    "state": "settings",
@@ -4553,46 +3891,6 @@
    "state": "palette",
    "w": 390,
    "theme": "dark",
-   "kind": "contrast-measured",
-   "id": "color-contrast",
-   "impact": "serious",
-   "help": "measured on rendered pixels with the element text hidden",
-   "count": 1,
-   "nodes": [
-    {
-     "target": "#radix-_r_k_ > .min-w-0.flex-1.truncate > .block > .text-footnote.block.truncate",
-     "html": "<span class=\"block truncate text-footnote text-label-secondary\">Choose a surah, pages or juz</span>",
-     "msg": "measured worst 4.49:1 (median 4.49) < 4.5:1 for \"Choose a surah, pages or juz\" 13px",
-     "ratio": 4.49,
-     "expected": 4.5,
-     "glass": null,
-     "fg": "rgb(169, 164, 152)",
-     "bg": "sampled"
-    }
-   ]
-  },
-  {
-   "state": "palette",
-   "w": 390,
-   "theme": "dark",
-   "kind": "violations",
-   "id": "aria-prohibited-attr",
-   "impact": "serious",
-   "help": "Elements must only use permitted ARIA attributes",
-   "nodes": [
-    {
-     "target": "span[aria-label=\"Page 50\"]",
-     "html": "<span class=\"text-footnote tabular-nums text-label-secondary\" aria-label=\"Page 50\" data-folio=\"true\"><span aria-hidden=\"true\">٥٠</span></spa",
-     "msg": "aria-label attribute cannot be used on \"span\" elements with no valid role attribute.",
-     "glass": false
-    }
-   ],
-   "count": 1
-  },
-  {
-   "state": "palette",
-   "w": 390,
-   "theme": "dark",
    "kind": "incomplete",
    "id": "aria-hidden-focus",
    "impact": "serious",
@@ -4611,6 +3909,12 @@
      "glass": false
     },
     {
+     "target": ".focus\\:not-sr-only",
+     "html": "<a href=\"#page-controls\" data-skip-link=\"true\" class=\"glass-thick press fo...\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
+     "msg": "Check that focusable elements are not tabbable in the current state",
+     "glass": true
+    },
+    {
      "target": "div[data-page-column=\"true\"]",
      "html": "<div data-page-column=\"true\" class=\"relative flex min-h-0 flex-col [container-type:inline-size] shrink transition-[translate] duration-[var(",
      "msg": "Check that focusable elements are not tabbable in the current state",
@@ -4627,15 +3931,9 @@
      "html": "<button type=\"button\" aria-label=\"Previous page\" class=\"press focus-ring flex size-10 shrink-0 items-center justify-center rounded-full text",
      "msg": "Check that focusable elements are not tabbable in the current state",
      "glass": false
-    },
-    {
-     "target": ".group\\/band",
-     "html": "<div data-reader-band=\"true\" data-dock=\"band\" class=\"group/band relative ...\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
-     "msg": "Check that focusable elements are not tabbable in the current state",
-     "glass": false
     }
    ],
-   "count": 7
+   "count": 8
   },
   {
    "state": "palette",
@@ -4695,25 +3993,7 @@
      "glass": true
     }
    ],
-   "count": 29
-  },
-  {
-   "state": "palette-query",
-   "w": 390,
-   "theme": "dark",
-   "kind": "violations",
-   "id": "aria-prohibited-attr",
-   "impact": "serious",
-   "help": "Elements must only use permitted ARIA attributes",
-   "nodes": [
-    {
-     "target": "span[aria-label=\"Page 50\"]",
-     "html": "<span class=\"text-footnote tabular-nums text-label-secondary\" aria-label=\"Page 50\" data-folio=\"true\"><span aria-hidden=\"true\">٥٠</span></spa",
-     "msg": "aria-label attribute cannot be used on \"span\" elements with no valid role attribute.",
-     "glass": false
-    }
-   ],
-   "count": 1
+   "count": 31
   },
   {
    "state": "palette-query",
@@ -4737,6 +4017,12 @@
      "glass": false
     },
     {
+     "target": ".focus\\:not-sr-only",
+     "html": "<a href=\"#page-controls\" data-skip-link=\"true\" class=\"glass-thick press fo...\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
+     "msg": "Check that focusable elements are not tabbable in the current state",
+     "glass": true
+    },
+    {
      "target": "div[data-page-column=\"true\"]",
      "html": "<div data-page-column=\"true\" class=\"relative flex min-h-0 flex-col [container-type:inline-size] shrink transition-[translate] duration-[var(",
      "msg": "Check that focusable elements are not tabbable in the current state",
@@ -4753,15 +4039,9 @@
      "html": "<button type=\"button\" aria-label=\"Previous page\" class=\"press focus-ring flex size-10 shrink-0 items-center justify-center rounded-full text",
      "msg": "Check that focusable elements are not tabbable in the current state",
      "glass": false
-    },
-    {
-     "target": ".group\\/band",
-     "html": "<div data-reader-band=\"true\" data-dock=\"band\" class=\"group/band relative ...\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
-     "msg": "Check that focusable elements are not tabbable in the current state",
-     "glass": false
     }
    ],
-   "count": 7
+   "count": 8
   },
   {
    "state": "palette-query",
@@ -4962,72 +4242,6 @@
     }
    ],
    "count": 261
-  },
-  {
-   "state": "mistakes-filter",
-   "w": 390,
-   "theme": "dark",
-   "kind": "violations",
-   "id": "aria-hidden-focus",
-   "impact": "serious",
-   "help": "ARIA hidden element must not be focusable or contain focusable elements",
-   "nodes": [
-    {
-     "target": ".pointer-events-none",
-     "html": "<div data-bottom-row=\"tabs\" class=\"pointer-events-none fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 flex items-cen",
-     "msg": "Focusable content should have tabindex=\"-1\", be removed from the DOM, or not be hidden with aria-hidden",
-     "glass": false
-    },
-    {
-     "target": ".mx-auto",
-     "html": "<div data-tab-column=\"true\" class=\"mx-auto w-full md:px-8 lg:max-w-[1008px] lg:px-6 pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-16\" da",
-     "msg": "Focusable content should be disabled, be removed from the DOM, or not be hidden with aria-hidden",
-     "glass": false
-    }
-   ],
-   "count": 2
-  },
-  {
-   "state": "mistakes-filter",
-   "w": 390,
-   "theme": "dark",
-   "kind": "incomplete",
-   "id": "aria-hidden-focus",
-   "impact": "serious",
-   "help": "ARIA hidden element must not be focusable or contain focusable elements",
-   "nodes": [
-    {
-     "target": "span[data-radix-focus-guard=\"\"][data-aria-hidden=\"true\"][aria-hidden=\"true\"]:nth-child(1)",
-     "html": "<span data-radix-focus-guard=\"\" tabindex=\"0\" data-aria-hidden=\"true\" aria-hidden=\"true\" style=\"outline: none; opacity: 0; position: fixed; p",
-     "msg": "Check if the focusable elements immediately move the focus indicator",
-     "glass": false
-    },
-    {
-     "target": "span[data-radix-focus-guard=\"\"][data-aria-hidden=\"true\"][aria-hidden=\"true\"]:nth-child(17)",
-     "html": "<span data-radix-focus-guard=\"\" tabindex=\"0\" data-aria-hidden=\"true\" aria-hidden=\"true\" style=\"outline: none; opacity: 0; position: fixed; p",
-     "msg": "Check if the focusable elements immediately move the focus indicator",
-     "glass": false
-    }
-   ],
-   "count": 2
-  },
-  {
-   "state": "mistakes-filter",
-   "w": 390,
-   "theme": "dark",
-   "kind": "incomplete",
-   "id": "bypass",
-   "impact": "serious",
-   "help": "Page must have means to bypass repeated blocks",
-   "nodes": [
-    {
-     "target": "html",
-     "html": "<html lang=\"en\" class=\"dark\" style=\"color-scheme: dark;\">",
-     "msg": "No valid skip link found",
-     "glass": false
-    }
-   ],
-   "count": 1
   },
   {
    "state": "mistakes-filter",
@@ -5471,24 +4685,6 @@
    "state": "reader-error",
    "w": 390,
    "theme": "dark",
-   "kind": "violations",
-   "id": "aria-prohibited-attr",
-   "impact": "serious",
-   "help": "Elements must only use permitted ARIA attributes",
-   "nodes": [
-    {
-     "target": "span[aria-label=\"Page 77\"]",
-     "html": "<span class=\"text-footnote tabular-nums text-label-secondary\" aria-label=\"Page 77\" data-folio=\"true\"><span aria-hidden=\"true\">٧٧</span></spa",
-     "msg": "aria-label attribute cannot be used on \"span\" elements with no valid role attribute.",
-     "glass": false
-    }
-   ],
-   "count": 1
-  },
-  {
-   "state": "reader-error",
-   "w": 390,
-   "theme": "dark",
    "kind": "incomplete",
    "id": "color-contrast",
    "impact": "serious",
@@ -5533,24 +4729,6 @@
    "state": "reader-mushaf",
    "w": 1440,
    "theme": "light",
-   "kind": "violations",
-   "id": "aria-prohibited-attr",
-   "impact": "serious",
-   "help": "Elements must only use permitted ARIA attributes",
-   "nodes": [
-    {
-     "target": "span[aria-label=\"Page 50\"]",
-     "html": "<span class=\"text-footnote tabular-nums text-label-secondary\" aria-label=\"Page 50\" data-folio=\"true\"><span aria-hidden=\"true\">٥٠</span></spa",
-     "msg": "aria-label attribute cannot be used on \"span\" elements with no valid role attribute.",
-     "glass": false
-    }
-   ],
-   "count": 1
-  },
-  {
-   "state": "reader-mushaf",
-   "w": 1440,
-   "theme": "light",
    "kind": "incomplete",
    "id": "color-contrast",
    "impact": "serious",
@@ -5611,24 +4789,6 @@
    "state": "reader-mushaf-marked",
    "w": 1440,
    "theme": "light",
-   "kind": "violations",
-   "id": "aria-prohibited-attr",
-   "impact": "serious",
-   "help": "Elements must only use permitted ARIA attributes",
-   "nodes": [
-    {
-     "target": "span[aria-label=\"Page 50\"]",
-     "html": "<span class=\"text-footnote tabular-nums text-label-secondary\" aria-label=\"Page 50\" data-folio=\"true\"><span aria-hidden=\"true\">٥٠</span></spa",
-     "msg": "aria-label attribute cannot be used on \"span\" elements with no valid role attribute.",
-     "glass": false
-    }
-   ],
-   "count": 1
-  },
-  {
-   "state": "reader-mushaf-marked",
-   "w": 1440,
-   "theme": "light",
    "kind": "incomplete",
    "id": "color-contrast",
    "impact": "serious",
@@ -5684,24 +4844,6 @@
     }
    ],
    "count": 149
-  },
-  {
-   "state": "reader-verses",
-   "w": 1440,
-   "theme": "light",
-   "kind": "violations",
-   "id": "aria-prohibited-attr",
-   "impact": "serious",
-   "help": "Elements must only use permitted ARIA attributes",
-   "nodes": [
-    {
-     "target": "span[aria-label=\"Page 50\"]",
-     "html": "<span class=\"text-footnote tabular-nums text-label-secondary\" aria-label=\"Page 50\" data-folio=\"true\"><span aria-hidden=\"true\">٥٠</span></spa",
-     "msg": "aria-label attribute cannot be used on \"span\" elements with no valid role attribute.",
-     "glass": false
-    }
-   ],
-   "count": 1
   },
   {
    "state": "reader-verses",
@@ -5767,24 +4909,6 @@
    "state": "reader-indopak",
    "w": 1440,
    "theme": "light",
-   "kind": "violations",
-   "id": "aria-prohibited-attr",
-   "impact": "serious",
-   "help": "Elements must only use permitted ARIA attributes",
-   "nodes": [
-    {
-     "target": "span[aria-label=\"Page 50\"]",
-     "html": "<span class=\"text-footnote tabular-nums text-label-secondary\" aria-label=\"Page 50\" data-folio=\"true\"><span aria-hidden=\"true\">٥٠</span></spa",
-     "msg": "aria-label attribute cannot be used on \"span\" elements with no valid role attribute.",
-     "glass": false
-    }
-   ],
-   "count": 1
-  },
-  {
-   "state": "reader-indopak",
-   "w": 1440,
-   "theme": "light",
    "kind": "incomplete",
    "id": "color-contrast",
    "impact": "serious",
@@ -5845,24 +4969,6 @@
    "state": "ayah-sheet",
    "w": 1440,
    "theme": "light",
-   "kind": "violations",
-   "id": "aria-prohibited-attr",
-   "impact": "serious",
-   "help": "Elements must only use permitted ARIA attributes",
-   "nodes": [
-    {
-     "target": "span[aria-label=\"Page 50\"]",
-     "html": "<span class=\"text-footnote tabular-nums text-label-secondary\" aria-label=\"Page 50\" data-folio=\"true\"><span aria-hidden=\"true\">٥٠</span></spa",
-     "msg": "aria-label attribute cannot be used on \"span\" elements with no valid role attribute.",
-     "glass": false
-    }
-   ],
-   "count": 1
-  },
-  {
-   "state": "ayah-sheet",
-   "w": 1440,
-   "theme": "light",
    "kind": "incomplete",
    "id": "aria-hidden-focus",
    "impact": "serious",
@@ -5879,6 +4985,12 @@
      "html": "<header data-top-band=\"reader\" data-scroll-edge=\"off\" class=\"sticky top-0 z-40 pt-[env(safe-area-inset-top)] transition-[background-color,bo",
      "msg": "Check that focusable elements are not tabbable in the current state",
      "glass": false
+    },
+    {
+     "target": ".focus\\:not-sr-only",
+     "html": "<a href=\"#page-controls\" data-skip-link=\"true\" class=\"glass-thick press fo...\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
+     "msg": "Check that focusable elements are not tabbable in the current state",
+     "glass": true
     },
     {
      "target": "div[data-page-column=\"true\"]",
@@ -5899,7 +5011,7 @@
      "glass": false
     }
    ],
-   "count": 5
+   "count": 6
   },
   {
    "state": "ayah-sheet",
@@ -5960,24 +5072,6 @@
     }
    ],
    "count": 178
-  },
-  {
-   "state": "word-popover",
-   "w": 1440,
-   "theme": "light",
-   "kind": "violations",
-   "id": "aria-prohibited-attr",
-   "impact": "serious",
-   "help": "Elements must only use permitted ARIA attributes",
-   "nodes": [
-    {
-     "target": "span[aria-label=\"Page 50\"]",
-     "html": "<span class=\"text-footnote tabular-nums text-label-secondary\" aria-label=\"Page 50\" data-folio=\"true\"><span aria-hidden=\"true\">٥٠</span></spa",
-     "msg": "aria-label attribute cannot be used on \"span\" elements with no valid role attribute.",
-     "glass": false
-    }
-   ],
-   "count": 1
   },
   {
    "state": "word-popover",
@@ -6103,24 +5197,6 @@
    "state": "live-marks",
    "w": 1440,
    "theme": "light",
-   "kind": "violations",
-   "id": "aria-prohibited-attr",
-   "impact": "serious",
-   "help": "Elements must only use permitted ARIA attributes",
-   "nodes": [
-    {
-     "target": "span[aria-label=\"Page 50\"]",
-     "html": "<span class=\"text-footnote tabular-nums text-label-secondary\" aria-label=\"Page 50\" data-folio=\"true\"><span aria-hidden=\"true\">٥٠</span></spa",
-     "msg": "aria-label attribute cannot be used on \"span\" elements with no valid role attribute.",
-     "glass": false
-    }
-   ],
-   "count": 1
-  },
-  {
-   "state": "live-marks",
-   "w": 1440,
-   "theme": "light",
    "kind": "incomplete",
    "id": "color-contrast",
    "impact": "serious",
@@ -6181,42 +5257,6 @@
    "state": "start-sheet",
    "w": 1440,
    "theme": "light",
-   "kind": "violations",
-   "id": "aria-prohibited-attr",
-   "impact": "serious",
-   "help": "Elements must only use permitted ARIA attributes",
-   "nodes": [
-    {
-     "target": "span[aria-label=\"Page 50\"]",
-     "html": "<span class=\"text-footnote tabular-nums text-label-secondary\" aria-label=\"Page 50\" data-folio=\"true\"><span aria-hidden=\"true\">٥٠</span></spa",
-     "msg": "aria-label attribute cannot be used on \"span\" elements with no valid role attribute.",
-     "glass": false
-    }
-   ],
-   "count": 1
-  },
-  {
-   "state": "start-sheet",
-   "w": 1440,
-   "theme": "light",
-   "kind": "violations",
-   "id": "scrollable-region-focusable",
-   "impact": "serious",
-   "help": "Scrollable region must have keyboard access",
-   "nodes": [
-    {
-     "target": "#_r_g_-list",
-     "html": "<div id=\"_r_g_-list\" role=\"listbox\" aria-label=\"Surahs\" tabindex=\"-1\" class=\"focus-ring-inset max-h-[min(36dvh,17rem)] overflow-y-auto overs",
-     "msg": "Element should have focusable content",
-     "glass": true
-    }
-   ],
-   "count": 1
-  },
-  {
-   "state": "start-sheet",
-   "w": 1440,
-   "theme": "light",
    "kind": "incomplete",
    "id": "aria-hidden-focus",
    "impact": "serious",
@@ -6233,6 +5273,12 @@
      "html": "<header data-top-band=\"reader\" data-scroll-edge=\"off\" class=\"sticky top-0 z-40 pt-[env(safe-area-inset-top)] transition-[background-color,bo",
      "msg": "Check that focusable elements are not tabbable in the current state",
      "glass": false
+    },
+    {
+     "target": ".focus\\:not-sr-only",
+     "html": "<a href=\"#page-controls\" data-skip-link=\"true\" class=\"glass-thick press fo...\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
+     "msg": "Check that focusable elements are not tabbable in the current state",
+     "glass": true
     },
     {
      "target": "div[data-page-column=\"true\"]",
@@ -6253,7 +5299,7 @@
      "glass": false
     }
    ],
-   "count": 5
+   "count": 6
   },
   {
    "state": "start-sheet",
@@ -6337,8 +5383,20 @@
      "glass": false
     },
     {
+     "target": ".focus\\:not-sr-only",
+     "html": "<a href=\"#page-controls\" data-skip-link=\"true\" class=\"glass-thick press fo...\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
+     "msg": "Check that focusable elements are not tabbable in the current state",
+     "glass": true
+    },
+    {
      "target": "div[data-page-column=\"true\"]",
      "html": "<div data-page-column=\"true\" class=\"relative flex min-h-0 flex-col [container-type:inline-size] shrink transition-[translate] duration-[var(",
+     "msg": "Check that focusable elements are not tabbable in the current state",
+     "glass": false
+    },
+    {
+     "target": ".h-10.flex-1.min-w-0",
+     "html": "<div class=\"flex h-10 min-w-0 flex-1 items-center justify-center\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
      "msg": "Check that focusable elements are not tabbable in the current state",
      "glass": false
     },
@@ -6347,15 +5405,9 @@
      "html": "<div data-reader-band=\"true\" data-dock=\"margin\" class=\"group/band relative ...\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
      "msg": "Check that focusable elements are not tabbable in the current state",
      "glass": false
-    },
-    {
-     "target": "span[data-radix-focus-guard=\"\"][data-aria-hidden=\"true\"][aria-hidden=\"true\"]:nth-child(18)",
-     "html": "<span data-radix-focus-guard=\"\" tabindex=\"0\" data-aria-hidden=\"true\" aria-hidden=\"true\" style=\"outline: none; opacity: 0; position: fixed; p",
-     "msg": "Check that focusable elements are not tabbable in the current state",
-     "glass": false
     }
    ],
-   "count": 5
+   "count": 7
   },
   {
    "state": "summary",
@@ -6421,24 +5473,6 @@
    "state": "summary-trivial",
    "w": 1440,
    "theme": "light",
-   "kind": "violations",
-   "id": "aria-prohibited-attr",
-   "impact": "serious",
-   "help": "Elements must only use permitted ARIA attributes",
-   "nodes": [
-    {
-     "target": "span[aria-label=\"Page 50\"]",
-     "html": "<span class=\"text-footnote tabular-nums text-label-secondary\" aria-label=\"Page 50\" data-folio=\"true\"><span aria-hidden=\"true\">٥٠</span></spa",
-     "msg": "aria-label attribute cannot be used on \"span\" elements with no valid role attribute.",
-     "glass": false
-    }
-   ],
-   "count": 1
-  },
-  {
-   "state": "summary-trivial",
-   "w": 1440,
-   "theme": "light",
    "kind": "incomplete",
    "id": "aria-hidden-focus",
    "impact": "serious",
@@ -6455,6 +5489,12 @@
      "html": "<header data-top-band=\"reader\" data-scroll-edge=\"off\" class=\"sticky top-0 z-40 pt-[env(safe-area-inset-top)] transition-[background-color,bo",
      "msg": "Check that focusable elements are not tabbable in the current state",
      "glass": false
+    },
+    {
+     "target": ".focus\\:not-sr-only",
+     "html": "<a href=\"#page-controls\" data-skip-link=\"true\" class=\"glass-thick press fo...\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
+     "msg": "Check that focusable elements are not tabbable in the current state",
+     "glass": true
     },
     {
      "target": "div[data-page-column=\"true\"]",
@@ -6475,7 +5515,7 @@
      "glass": false
     }
    ],
-   "count": 5
+   "count": 6
   },
   {
    "state": "summary-trivial",
@@ -6541,24 +5581,6 @@
    "state": "settings",
    "w": 1440,
    "theme": "light",
-   "kind": "violations",
-   "id": "aria-prohibited-attr",
-   "impact": "serious",
-   "help": "Elements must only use permitted ARIA attributes",
-   "nodes": [
-    {
-     "target": "span[aria-label=\"Page 50\"]",
-     "html": "<span class=\"text-footnote tabular-nums text-label-secondary\" aria-label=\"Page 50\" data-folio=\"true\"><span aria-hidden=\"true\">٥٠</span></spa",
-     "msg": "aria-label attribute cannot be used on \"span\" elements with no valid role attribute.",
-     "glass": false
-    }
-   ],
-   "count": 1
-  },
-  {
-   "state": "settings",
-   "w": 1440,
-   "theme": "light",
    "kind": "incomplete",
    "id": "aria-hidden-focus",
    "impact": "serious",
@@ -6575,6 +5597,12 @@
      "html": "<header data-top-band=\"reader\" data-scroll-edge=\"off\" class=\"sticky top-0 z-40 pt-[env(safe-area-inset-top)] transition-[background-color,bo",
      "msg": "Check that focusable elements are not tabbable in the current state",
      "glass": false
+    },
+    {
+     "target": ".focus\\:not-sr-only",
+     "html": "<a href=\"#page-controls\" data-skip-link=\"true\" class=\"glass-thick press fo...\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
+     "msg": "Check that focusable elements are not tabbable in the current state",
+     "glass": true
     },
     {
      "target": "div[data-page-column=\"true\"]",
@@ -6595,25 +5623,7 @@
      "glass": false
     }
    ],
-   "count": 5
-  },
-  {
-   "state": "settings",
-   "w": 1440,
-   "theme": "light",
-   "kind": "incomplete",
-   "id": "aria-prohibited-attr",
-   "impact": "serious",
-   "help": "Elements must only use permitted ARIA attributes",
-   "nodes": [
-    {
-     "target": ".touch-none",
-     "html": "<span dir=\"ltr\" data-orientation=\"horizontal\" data-glass-slider=\"true\" class=\"relative flex h-11 w-full touch-none items-center select-none ",
-     "msg": "aria-label attribute is not well supported on \"span\" elements with no valid role attribute.",
-     "glass": true
-    }
-   ],
-   "count": 1
+   "count": 6
   },
   {
    "state": "settings",
@@ -6679,24 +5689,6 @@
    "state": "palette",
    "w": 1440,
    "theme": "light",
-   "kind": "violations",
-   "id": "aria-prohibited-attr",
-   "impact": "serious",
-   "help": "Elements must only use permitted ARIA attributes",
-   "nodes": [
-    {
-     "target": "span[aria-label=\"Page 50\"]",
-     "html": "<span class=\"text-footnote tabular-nums text-label-secondary\" aria-label=\"Page 50\" data-folio=\"true\"><span aria-hidden=\"true\">٥٠</span></spa",
-     "msg": "aria-label attribute cannot be used on \"span\" elements with no valid role attribute.",
-     "glass": false
-    }
-   ],
-   "count": 1
-  },
-  {
-   "state": "palette",
-   "w": 1440,
-   "theme": "light",
    "kind": "incomplete",
    "id": "aria-hidden-focus",
    "impact": "serious",
@@ -6713,6 +5705,12 @@
      "html": "<header data-top-band=\"reader\" data-scroll-edge=\"off\" class=\"sticky top-0 z-40 pt-[env(safe-area-inset-top)] transition-[background-color,bo",
      "msg": "Check that focusable elements are not tabbable in the current state",
      "glass": false
+    },
+    {
+     "target": ".focus\\:not-sr-only",
+     "html": "<a href=\"#page-controls\" data-skip-link=\"true\" class=\"glass-thick press fo...\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
+     "msg": "Check that focusable elements are not tabbable in the current state",
+     "glass": true
     },
     {
      "target": "div[data-page-column=\"true\"]",
@@ -6733,7 +5731,7 @@
      "glass": false
     }
    ],
-   "count": 5
+   "count": 6
   },
   {
    "state": "palette",
@@ -6799,24 +5797,6 @@
    "state": "palette-query",
    "w": 1440,
    "theme": "light",
-   "kind": "violations",
-   "id": "aria-prohibited-attr",
-   "impact": "serious",
-   "help": "Elements must only use permitted ARIA attributes",
-   "nodes": [
-    {
-     "target": "span[aria-label=\"Page 50\"]",
-     "html": "<span class=\"text-footnote tabular-nums text-label-secondary\" aria-label=\"Page 50\" data-folio=\"true\"><span aria-hidden=\"true\">٥٠</span></spa",
-     "msg": "aria-label attribute cannot be used on \"span\" elements with no valid role attribute.",
-     "glass": false
-    }
-   ],
-   "count": 1
-  },
-  {
-   "state": "palette-query",
-   "w": 1440,
-   "theme": "light",
    "kind": "incomplete",
    "id": "aria-hidden-focus",
    "impact": "serious",
@@ -6833,6 +5813,12 @@
      "html": "<header data-top-band=\"reader\" data-scroll-edge=\"off\" class=\"sticky top-0 z-40 pt-[env(safe-area-inset-top)] transition-[background-color,bo",
      "msg": "Check that focusable elements are not tabbable in the current state",
      "glass": false
+    },
+    {
+     "target": ".focus\\:not-sr-only",
+     "html": "<a href=\"#page-controls\" data-skip-link=\"true\" class=\"glass-thick press fo...\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
+     "msg": "Check that focusable elements are not tabbable in the current state",
+     "glass": true
     },
     {
      "target": "div[data-page-column=\"true\"]",
@@ -6853,7 +5839,7 @@
      "glass": false
     }
    ],
-   "count": 5
+   "count": 6
   },
   {
    "state": "palette-query",
@@ -7079,67 +6065,45 @@
    "state": "mistakes-filter",
    "w": 1440,
    "theme": "light",
-   "kind": "violations",
-   "id": "aria-hidden-focus",
+   "kind": "contrast-measured",
+   "id": "color-contrast",
    "impact": "serious",
-   "help": "ARIA hidden element must not be focusable or contain focusable elements",
+   "help": "measured on rendered pixels with the element text hidden",
+   "count": 1,
    "nodes": [
     {
-     "target": ".top-0",
-     "html": "<header data-top-band=\"tabs\" data-scroll-edge=\"off\" class=\"sticky top-0 z-40 pt-[env(safe-area-inset-top)] transition-[background-color,box-",
-     "msg": "Focusable content should be disabled, be removed from the DOM, or not be hidden with aria-hidden",
-     "glass": false
-    },
-    {
-     "target": ".mx-auto",
-     "html": "<div data-tab-column=\"true\" class=\"mx-auto w-full md:px-8 lg:max-w-[1008px] lg:px-6 pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-16\" da",
-     "msg": "Focusable content should be disabled, be removed from the DOM, or not be hidden with aria-hidden",
-     "glass": false
+     "target": "a[data-mistake-row=\"3:3:2\"] > .justify-end.flex-1.min-w-0 > .max-w-full.px-2\\.5.py-0\\.5 > .text-label-tertiary:nth-child(1)",
+     "html": "<span class=\"text-label-tertiary\">نَزَّلَ </span>",
+     "msg": "measured worst 2.76:1 (median 3.21) < 3:1 for \"نَزَّلَ\" 26.4px",
+     "ratio": 2.76,
+     "expected": 3,
+     "glass": null,
+     "fg": "rgb(133, 125, 111)",
+     "bg": "sampled"
     }
-   ],
-   "count": 2
+   ]
   },
   {
    "state": "mistakes-filter",
    "w": 1440,
    "theme": "light",
-   "kind": "incomplete",
-   "id": "aria-hidden-focus",
+   "kind": "contrast-measured",
+   "id": "color-contrast",
    "impact": "serious",
-   "help": "ARIA hidden element must not be focusable or contain focusable elements",
+   "help": "measured on rendered pixels with the element text hidden",
+   "count": 1,
    "nodes": [
     {
-     "target": "span[data-radix-focus-guard=\"\"][data-aria-hidden=\"true\"][aria-hidden=\"true\"]:nth-child(1)",
-     "html": "<span data-radix-focus-guard=\"\" tabindex=\"0\" data-aria-hidden=\"true\" aria-hidden=\"true\" style=\"outline: none; opacity: 0; position: fixed; p",
-     "msg": "Check if the focusable elements immediately move the focus indicator",
-     "glass": false
-    },
-    {
-     "target": "span[data-radix-focus-guard=\"\"][data-aria-hidden=\"true\"][aria-hidden=\"true\"]:nth-child(17)",
-     "html": "<span data-radix-focus-guard=\"\" tabindex=\"0\" data-aria-hidden=\"true\" aria-hidden=\"true\" style=\"outline: none; opacity: 0; position: fixed; p",
-     "msg": "Check if the focusable elements immediately move the focus indicator",
-     "glass": false
+     "target": "a[data-mistake-row=\"3:3:2\"] > .justify-end.flex-1.min-w-0 > .max-w-full.px-2\\.5.py-0\\.5 > .text-label-tertiary:nth-child(3)",
+     "html": "<span class=\"text-label-tertiary\"> ٱلۡكِتَـٰبَ</span>",
+     "msg": "measured worst 2.55:1 (median 3) < 3:1 for \"ٱلۡكِتَـٰبَ\" 26.4px",
+     "ratio": 2.55,
+     "expected": 3,
+     "glass": null,
+     "fg": "rgb(133, 125, 111)",
+     "bg": "sampled"
     }
-   ],
-   "count": 2
-  },
-  {
-   "state": "mistakes-filter",
-   "w": 1440,
-   "theme": "light",
-   "kind": "incomplete",
-   "id": "bypass",
-   "impact": "serious",
-   "help": "Page must have means to bypass repeated blocks",
-   "nodes": [
-    {
-     "target": "html",
-     "html": "<html lang=\"en\" class=\"light\" style=\"color-scheme: light;\">",
-     "msg": "No valid skip link found",
-     "glass": false
-    }
-   ],
-   "count": 1
+   ]
   },
   {
    "state": "mistakes-filter",
@@ -7617,24 +6581,6 @@
     }
    ],
    "count": 82
-  },
-  {
-   "state": "reader-error",
-   "w": 1440,
-   "theme": "light",
-   "kind": "violations",
-   "id": "aria-prohibited-attr",
-   "impact": "serious",
-   "help": "Elements must only use permitted ARIA attributes",
-   "nodes": [
-    {
-     "target": "span[aria-label=\"Page 77\"]",
-     "html": "<span class=\"text-footnote tabular-nums text-label-secondary\" aria-label=\"Page 77\" data-folio=\"true\"><span aria-hidden=\"true\">٧٧</span></spa",
-     "msg": "aria-label attribute cannot be used on \"span\" elements with no valid role attribute.",
-     "glass": false
-    }
-   ],
-   "count": 1
   },
   {
    "state": "reader-error",
@@ -7700,24 +6646,6 @@
    "state": "reader-mushaf",
    "w": 1440,
    "theme": "dark",
-   "kind": "violations",
-   "id": "aria-prohibited-attr",
-   "impact": "serious",
-   "help": "Elements must only use permitted ARIA attributes",
-   "nodes": [
-    {
-     "target": "span[aria-label=\"Page 50\"]",
-     "html": "<span class=\"text-footnote tabular-nums text-label-secondary\" aria-label=\"Page 50\" data-folio=\"true\"><span aria-hidden=\"true\">٥٠</span></spa",
-     "msg": "aria-label attribute cannot be used on \"span\" elements with no valid role attribute.",
-     "glass": false
-    }
-   ],
-   "count": 1
-  },
-  {
-   "state": "reader-mushaf",
-   "w": 1440,
-   "theme": "dark",
    "kind": "incomplete",
    "id": "color-contrast",
    "impact": "serious",
@@ -7778,24 +6706,6 @@
    "state": "reader-mushaf-marked",
    "w": 1440,
    "theme": "dark",
-   "kind": "violations",
-   "id": "aria-prohibited-attr",
-   "impact": "serious",
-   "help": "Elements must only use permitted ARIA attributes",
-   "nodes": [
-    {
-     "target": "span[aria-label=\"Page 50\"]",
-     "html": "<span class=\"text-footnote tabular-nums text-label-secondary\" aria-label=\"Page 50\" data-folio=\"true\"><span aria-hidden=\"true\">٥٠</span></spa",
-     "msg": "aria-label attribute cannot be used on \"span\" elements with no valid role attribute.",
-     "glass": false
-    }
-   ],
-   "count": 1
-  },
-  {
-   "state": "reader-mushaf-marked",
-   "w": 1440,
-   "theme": "dark",
    "kind": "incomplete",
    "id": "color-contrast",
    "impact": "serious",
@@ -7851,24 +6761,6 @@
     }
    ],
    "count": 149
-  },
-  {
-   "state": "reader-verses",
-   "w": 1440,
-   "theme": "dark",
-   "kind": "violations",
-   "id": "aria-prohibited-attr",
-   "impact": "serious",
-   "help": "Elements must only use permitted ARIA attributes",
-   "nodes": [
-    {
-     "target": "span[aria-label=\"Page 50\"]",
-     "html": "<span class=\"text-footnote tabular-nums text-label-secondary\" aria-label=\"Page 50\" data-folio=\"true\"><span aria-hidden=\"true\">٥٠</span></spa",
-     "msg": "aria-label attribute cannot be used on \"span\" elements with no valid role attribute.",
-     "glass": false
-    }
-   ],
-   "count": 1
   },
   {
    "state": "reader-verses",
@@ -7934,24 +6826,6 @@
    "state": "reader-indopak",
    "w": 1440,
    "theme": "dark",
-   "kind": "violations",
-   "id": "aria-prohibited-attr",
-   "impact": "serious",
-   "help": "Elements must only use permitted ARIA attributes",
-   "nodes": [
-    {
-     "target": "span[aria-label=\"Page 50\"]",
-     "html": "<span class=\"text-footnote tabular-nums text-label-secondary\" aria-label=\"Page 50\" data-folio=\"true\"><span aria-hidden=\"true\">٥٠</span></spa",
-     "msg": "aria-label attribute cannot be used on \"span\" elements with no valid role attribute.",
-     "glass": false
-    }
-   ],
-   "count": 1
-  },
-  {
-   "state": "reader-indopak",
-   "w": 1440,
-   "theme": "dark",
    "kind": "incomplete",
    "id": "color-contrast",
    "impact": "serious",
@@ -8012,24 +6886,6 @@
    "state": "ayah-sheet",
    "w": 1440,
    "theme": "dark",
-   "kind": "violations",
-   "id": "aria-prohibited-attr",
-   "impact": "serious",
-   "help": "Elements must only use permitted ARIA attributes",
-   "nodes": [
-    {
-     "target": "span[aria-label=\"Page 50\"]",
-     "html": "<span class=\"text-footnote tabular-nums text-label-secondary\" aria-label=\"Page 50\" data-folio=\"true\"><span aria-hidden=\"true\">٥٠</span></spa",
-     "msg": "aria-label attribute cannot be used on \"span\" elements with no valid role attribute.",
-     "glass": false
-    }
-   ],
-   "count": 1
-  },
-  {
-   "state": "ayah-sheet",
-   "w": 1440,
-   "theme": "dark",
    "kind": "incomplete",
    "id": "aria-hidden-focus",
    "impact": "serious",
@@ -8046,6 +6902,12 @@
      "html": "<header data-top-band=\"reader\" data-scroll-edge=\"off\" class=\"sticky top-0 z-40 pt-[env(safe-area-inset-top)] transition-[background-color,bo",
      "msg": "Check that focusable elements are not tabbable in the current state",
      "glass": false
+    },
+    {
+     "target": ".focus\\:not-sr-only",
+     "html": "<a href=\"#page-controls\" data-skip-link=\"true\" class=\"glass-thick press fo...\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
+     "msg": "Check that focusable elements are not tabbable in the current state",
+     "glass": true
     },
     {
      "target": "div[data-page-column=\"true\"]",
@@ -8066,7 +6928,7 @@
      "glass": false
     }
    ],
-   "count": 5
+   "count": 6
   },
   {
    "state": "ayah-sheet",
@@ -8127,24 +6989,6 @@
     }
    ],
    "count": 178
-  },
-  {
-   "state": "word-popover",
-   "w": 1440,
-   "theme": "dark",
-   "kind": "violations",
-   "id": "aria-prohibited-attr",
-   "impact": "serious",
-   "help": "Elements must only use permitted ARIA attributes",
-   "nodes": [
-    {
-     "target": "span[aria-label=\"Page 50\"]",
-     "html": "<span class=\"text-footnote tabular-nums text-label-secondary\" aria-label=\"Page 50\" data-folio=\"true\"><span aria-hidden=\"true\">٥٠</span></spa",
-     "msg": "aria-label attribute cannot be used on \"span\" elements with no valid role attribute.",
-     "glass": false
-    }
-   ],
-   "count": 1
   },
   {
    "state": "word-popover",
@@ -8264,25 +7108,7 @@
      "glass": false
     }
    ],
-   "count": 156
-  },
-  {
-   "state": "live-marks",
-   "w": 1440,
-   "theme": "dark",
-   "kind": "violations",
-   "id": "aria-prohibited-attr",
-   "impact": "serious",
-   "help": "Elements must only use permitted ARIA attributes",
-   "nodes": [
-    {
-     "target": "span[aria-label=\"Page 50\"]",
-     "html": "<span class=\"text-footnote tabular-nums text-label-secondary\" aria-label=\"Page 50\" data-folio=\"true\"><span aria-hidden=\"true\">٥٠</span></spa",
-     "msg": "aria-label attribute cannot be used on \"span\" elements with no valid role attribute.",
-     "glass": false
-    }
-   ],
-   "count": 1
+   "count": 155
   },
   {
    "state": "live-marks",
@@ -8348,42 +7174,6 @@
    "state": "start-sheet",
    "w": 1440,
    "theme": "dark",
-   "kind": "violations",
-   "id": "aria-prohibited-attr",
-   "impact": "serious",
-   "help": "Elements must only use permitted ARIA attributes",
-   "nodes": [
-    {
-     "target": "span[aria-label=\"Page 50\"]",
-     "html": "<span class=\"text-footnote tabular-nums text-label-secondary\" aria-label=\"Page 50\" data-folio=\"true\"><span aria-hidden=\"true\">٥٠</span></spa",
-     "msg": "aria-label attribute cannot be used on \"span\" elements with no valid role attribute.",
-     "glass": false
-    }
-   ],
-   "count": 1
-  },
-  {
-   "state": "start-sheet",
-   "w": 1440,
-   "theme": "dark",
-   "kind": "violations",
-   "id": "scrollable-region-focusable",
-   "impact": "serious",
-   "help": "Scrollable region must have keyboard access",
-   "nodes": [
-    {
-     "target": "#_r_g_-list",
-     "html": "<div id=\"_r_g_-list\" role=\"listbox\" aria-label=\"Surahs\" tabindex=\"-1\" class=\"focus-ring-inset max-h-[min(36dvh,17rem)] overflow-y-auto overs",
-     "msg": "Element should have focusable content",
-     "glass": true
-    }
-   ],
-   "count": 1
-  },
-  {
-   "state": "start-sheet",
-   "w": 1440,
-   "theme": "dark",
    "kind": "incomplete",
    "id": "aria-hidden-focus",
    "impact": "serious",
@@ -8400,6 +7190,12 @@
      "html": "<header data-top-band=\"reader\" data-scroll-edge=\"off\" class=\"sticky top-0 z-40 pt-[env(safe-area-inset-top)] transition-[background-color,bo",
      "msg": "Check that focusable elements are not tabbable in the current state",
      "glass": false
+    },
+    {
+     "target": ".focus\\:not-sr-only",
+     "html": "<a href=\"#page-controls\" data-skip-link=\"true\" class=\"glass-thick press fo...\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
+     "msg": "Check that focusable elements are not tabbable in the current state",
+     "glass": true
     },
     {
      "target": "div[data-page-column=\"true\"]",
@@ -8420,7 +7216,7 @@
      "glass": false
     }
    ],
-   "count": 5
+   "count": 6
   },
   {
    "state": "start-sheet",
@@ -8504,8 +7300,20 @@
      "glass": false
     },
     {
+     "target": ".focus\\:not-sr-only",
+     "html": "<a href=\"#page-controls\" data-skip-link=\"true\" class=\"glass-thick press fo...\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
+     "msg": "Check that focusable elements are not tabbable in the current state",
+     "glass": true
+    },
+    {
      "target": "div[data-page-column=\"true\"]",
      "html": "<div data-page-column=\"true\" class=\"relative flex min-h-0 flex-col [container-type:inline-size] shrink transition-[translate] duration-[var(",
+     "msg": "Check that focusable elements are not tabbable in the current state",
+     "glass": false
+    },
+    {
+     "target": ".h-10.flex-1.min-w-0",
+     "html": "<div class=\"flex h-10 min-w-0 flex-1 items-center justify-center\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
      "msg": "Check that focusable elements are not tabbable in the current state",
      "glass": false
     },
@@ -8514,15 +7322,9 @@
      "html": "<div data-reader-band=\"true\" data-dock=\"margin\" class=\"group/band relative ...\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
      "msg": "Check that focusable elements are not tabbable in the current state",
      "glass": false
-    },
-    {
-     "target": "span[data-radix-focus-guard=\"\"][data-aria-hidden=\"true\"][aria-hidden=\"true\"]:nth-child(18)",
-     "html": "<span data-radix-focus-guard=\"\" tabindex=\"0\" data-aria-hidden=\"true\" aria-hidden=\"true\" style=\"outline: none; opacity: 0; position: fixed; p",
-     "msg": "Check that focusable elements are not tabbable in the current state",
-     "glass": false
     }
    ],
-   "count": 5
+   "count": 7
   },
   {
    "state": "summary",
@@ -8582,25 +7384,7 @@
      "glass": false
     }
    ],
-   "count": 158
-  },
-  {
-   "state": "summary-trivial",
-   "w": 1440,
-   "theme": "dark",
-   "kind": "violations",
-   "id": "aria-prohibited-attr",
-   "impact": "serious",
-   "help": "Elements must only use permitted ARIA attributes",
-   "nodes": [
-    {
-     "target": "span[aria-label=\"Page 50\"]",
-     "html": "<span class=\"text-footnote tabular-nums text-label-secondary\" aria-label=\"Page 50\" data-folio=\"true\"><span aria-hidden=\"true\">٥٠</span></spa",
-     "msg": "aria-label attribute cannot be used on \"span\" elements with no valid role attribute.",
-     "glass": false
-    }
-   ],
-   "count": 1
+   "count": 157
   },
   {
    "state": "summary-trivial",
@@ -8624,6 +7408,12 @@
      "glass": false
     },
     {
+     "target": ".focus\\:not-sr-only",
+     "html": "<a href=\"#page-controls\" data-skip-link=\"true\" class=\"glass-thick press fo...\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
+     "msg": "Check that focusable elements are not tabbable in the current state",
+     "glass": true
+    },
+    {
      "target": "div[data-page-column=\"true\"]",
      "html": "<div data-page-column=\"true\" class=\"relative flex min-h-0 flex-col [container-type:inline-size] shrink transition-[translate] duration-[var(",
      "msg": "Check that focusable elements are not tabbable in the current state",
@@ -8642,7 +7432,7 @@
      "glass": false
     }
    ],
-   "count": 5
+   "count": 6
   },
   {
    "state": "summary-trivial",
@@ -8708,24 +7498,6 @@
    "state": "settings",
    "w": 1440,
    "theme": "dark",
-   "kind": "violations",
-   "id": "aria-prohibited-attr",
-   "impact": "serious",
-   "help": "Elements must only use permitted ARIA attributes",
-   "nodes": [
-    {
-     "target": "span[aria-label=\"Page 50\"]",
-     "html": "<span class=\"text-footnote tabular-nums text-label-secondary\" aria-label=\"Page 50\" data-folio=\"true\"><span aria-hidden=\"true\">٥٠</span></spa",
-     "msg": "aria-label attribute cannot be used on \"span\" elements with no valid role attribute.",
-     "glass": false
-    }
-   ],
-   "count": 1
-  },
-  {
-   "state": "settings",
-   "w": 1440,
-   "theme": "dark",
    "kind": "incomplete",
    "id": "aria-hidden-focus",
    "impact": "serious",
@@ -8742,6 +7514,12 @@
      "html": "<header data-top-band=\"reader\" data-scroll-edge=\"off\" class=\"sticky top-0 z-40 pt-[env(safe-area-inset-top)] transition-[background-color,bo",
      "msg": "Check that focusable elements are not tabbable in the current state",
      "glass": false
+    },
+    {
+     "target": ".focus\\:not-sr-only",
+     "html": "<a href=\"#page-controls\" data-skip-link=\"true\" class=\"glass-thick press fo...\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
+     "msg": "Check that focusable elements are not tabbable in the current state",
+     "glass": true
     },
     {
      "target": "div[data-page-column=\"true\"]",
@@ -8762,25 +7540,7 @@
      "glass": false
     }
    ],
-   "count": 5
-  },
-  {
-   "state": "settings",
-   "w": 1440,
-   "theme": "dark",
-   "kind": "incomplete",
-   "id": "aria-prohibited-attr",
-   "impact": "serious",
-   "help": "Elements must only use permitted ARIA attributes",
-   "nodes": [
-    {
-     "target": ".touch-none",
-     "html": "<span dir=\"ltr\" data-orientation=\"horizontal\" data-glass-slider=\"true\" class=\"relative flex h-11 w-full touch-none items-center select-none ",
-     "msg": "aria-label attribute is not well supported on \"span\" elements with no valid role attribute.",
-     "glass": true
-    }
-   ],
-   "count": 1
+   "count": 6
   },
   {
    "state": "settings",
@@ -8846,24 +7606,6 @@
    "state": "palette",
    "w": 1440,
    "theme": "dark",
-   "kind": "violations",
-   "id": "aria-prohibited-attr",
-   "impact": "serious",
-   "help": "Elements must only use permitted ARIA attributes",
-   "nodes": [
-    {
-     "target": "span[aria-label=\"Page 50\"]",
-     "html": "<span class=\"text-footnote tabular-nums text-label-secondary\" aria-label=\"Page 50\" data-folio=\"true\"><span aria-hidden=\"true\">٥٠</span></spa",
-     "msg": "aria-label attribute cannot be used on \"span\" elements with no valid role attribute.",
-     "glass": false
-    }
-   ],
-   "count": 1
-  },
-  {
-   "state": "palette",
-   "w": 1440,
-   "theme": "dark",
    "kind": "incomplete",
    "id": "aria-hidden-focus",
    "impact": "serious",
@@ -8880,6 +7622,12 @@
      "html": "<header data-top-band=\"reader\" data-scroll-edge=\"off\" class=\"sticky top-0 z-40 pt-[env(safe-area-inset-top)] transition-[background-color,bo",
      "msg": "Check that focusable elements are not tabbable in the current state",
      "glass": false
+    },
+    {
+     "target": ".focus\\:not-sr-only",
+     "html": "<a href=\"#page-controls\" data-skip-link=\"true\" class=\"glass-thick press fo...\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
+     "msg": "Check that focusable elements are not tabbable in the current state",
+     "glass": true
     },
     {
      "target": "div[data-page-column=\"true\"]",
@@ -8900,7 +7648,7 @@
      "glass": false
     }
    ],
-   "count": 5
+   "count": 6
   },
   {
    "state": "palette",
@@ -8966,24 +7714,6 @@
    "state": "palette-query",
    "w": 1440,
    "theme": "dark",
-   "kind": "violations",
-   "id": "aria-prohibited-attr",
-   "impact": "serious",
-   "help": "Elements must only use permitted ARIA attributes",
-   "nodes": [
-    {
-     "target": "span[aria-label=\"Page 50\"]",
-     "html": "<span class=\"text-footnote tabular-nums text-label-secondary\" aria-label=\"Page 50\" data-folio=\"true\"><span aria-hidden=\"true\">٥٠</span></spa",
-     "msg": "aria-label attribute cannot be used on \"span\" elements with no valid role attribute.",
-     "glass": false
-    }
-   ],
-   "count": 1
-  },
-  {
-   "state": "palette-query",
-   "w": 1440,
-   "theme": "dark",
    "kind": "incomplete",
    "id": "aria-hidden-focus",
    "impact": "serious",
@@ -9000,6 +7730,12 @@
      "html": "<header data-top-band=\"reader\" data-scroll-edge=\"off\" class=\"sticky top-0 z-40 pt-[env(safe-area-inset-top)] transition-[background-color,bo",
      "msg": "Check that focusable elements are not tabbable in the current state",
      "glass": false
+    },
+    {
+     "target": ".focus\\:not-sr-only",
+     "html": "<a href=\"#page-controls\" data-skip-link=\"true\" class=\"glass-thick press fo...\" data-aria-hidden=\"true\" aria-hidden=\"true\">",
+     "msg": "Check that focusable elements are not tabbable in the current state",
+     "glass": true
     },
     {
      "target": "div[data-page-column=\"true\"]",
@@ -9020,7 +7756,7 @@
      "glass": false
     }
    ],
-   "count": 5
+   "count": 6
   },
   {
    "state": "palette-query",
@@ -9241,72 +7977,6 @@
     }
    ],
    "count": 573
-  },
-  {
-   "state": "mistakes-filter",
-   "w": 1440,
-   "theme": "dark",
-   "kind": "violations",
-   "id": "aria-hidden-focus",
-   "impact": "serious",
-   "help": "ARIA hidden element must not be focusable or contain focusable elements",
-   "nodes": [
-    {
-     "target": ".top-0",
-     "html": "<header data-top-band=\"tabs\" data-scroll-edge=\"off\" class=\"sticky top-0 z-40 pt-[env(safe-area-inset-top)] transition-[background-color,box-",
-     "msg": "Focusable content should be disabled, be removed from the DOM, or not be hidden with aria-hidden",
-     "glass": false
-    },
-    {
-     "target": ".mx-auto",
-     "html": "<div data-tab-column=\"true\" class=\"mx-auto w-full md:px-8 lg:max-w-[1008px] lg:px-6 pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-16\" da",
-     "msg": "Focusable content should be disabled, be removed from the DOM, or not be hidden with aria-hidden",
-     "glass": false
-    }
-   ],
-   "count": 2
-  },
-  {
-   "state": "mistakes-filter",
-   "w": 1440,
-   "theme": "dark",
-   "kind": "incomplete",
-   "id": "aria-hidden-focus",
-   "impact": "serious",
-   "help": "ARIA hidden element must not be focusable or contain focusable elements",
-   "nodes": [
-    {
-     "target": "span[data-radix-focus-guard=\"\"][data-aria-hidden=\"true\"][aria-hidden=\"true\"]:nth-child(1)",
-     "html": "<span data-radix-focus-guard=\"\" tabindex=\"0\" data-aria-hidden=\"true\" aria-hidden=\"true\" style=\"outline: none; opacity: 0; position: fixed; p",
-     "msg": "Check if the focusable elements immediately move the focus indicator",
-     "glass": false
-    },
-    {
-     "target": "span[data-radix-focus-guard=\"\"][data-aria-hidden=\"true\"][aria-hidden=\"true\"]:nth-child(17)",
-     "html": "<span data-radix-focus-guard=\"\" tabindex=\"0\" data-aria-hidden=\"true\" aria-hidden=\"true\" style=\"outline: none; opacity: 0; position: fixed; p",
-     "msg": "Check if the focusable elements immediately move the focus indicator",
-     "glass": false
-    }
-   ],
-   "count": 2
-  },
-  {
-   "state": "mistakes-filter",
-   "w": 1440,
-   "theme": "dark",
-   "kind": "incomplete",
-   "id": "bypass",
-   "impact": "serious",
-   "help": "Page must have means to bypass repeated blocks",
-   "nodes": [
-    {
-     "target": "html",
-     "html": "<html lang=\"en\" class=\"dark\" style=\"color-scheme: dark;\">",
-     "msg": "No valid skip link found",
-     "glass": false
-    }
-   ],
-   "count": 1
   },
   {
    "state": "mistakes-filter",
@@ -9784,24 +8454,6 @@
     }
    ],
    "count": 82
-  },
-  {
-   "state": "reader-error",
-   "w": 1440,
-   "theme": "dark",
-   "kind": "violations",
-   "id": "aria-prohibited-attr",
-   "impact": "serious",
-   "help": "Elements must only use permitted ARIA attributes",
-   "nodes": [
-    {
-     "target": "span[aria-label=\"Page 77\"]",
-     "html": "<span class=\"text-footnote tabular-nums text-label-secondary\" aria-label=\"Page 77\" data-folio=\"true\"><span aria-hidden=\"true\">٧٧</span></spa",
-     "msg": "aria-label attribute cannot be used on \"span\" elements with no valid role attribute.",
-     "glass": false
-    }
-   ],
-   "count": 1
   },
   {
    "state": "reader-error",
