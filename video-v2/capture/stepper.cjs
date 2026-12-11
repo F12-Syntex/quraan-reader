@@ -41,7 +41,7 @@ async function open({ w, h, dpr, touch = false, theme = 'light', settings = {}, 
   await page.clock.install({ time: new Date(FIXED_NOW.getTime() - 600000) });
   await page.clock.pauseAt(new Date(FIXED_NOW.getTime() - 599000));
   const cdp = await ctx.newCDPSession(page);
-  return { browser, ctx, page, cdp, base, w, h, dpr, touch, frame: 0, out: null, track: [], events: [], hashes: [], ptr: { x: -100, y: -100, down: false }, t0: FIXED_NOW.getTime() };
+  return { browser, ctx, page, cdp, base, w, h, dpr, touch, frame: 0, out: null, track: [], events: [], hashes: [], ptr: { x: -100, y: -100, down: false }, t0: FIXED_NOW.getTime(), perFrame: [], onFrame: null, noShots: false };
 }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -103,20 +103,27 @@ async function go(rig, route, readySel, { lead = 2000 } = {}) {
 /** Start writing frames for a take. Frame numbers restart at 0. */
 function beginTake(rig, dir) {
   if (dir) { fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true }); }
-  rig.out = dir; rig.frame = 0; rig.track = []; rig.events = []; rig.hashes = [];
+  rig.out = dir; rig.frame = 0; rig.track = []; rig.events = []; rig.hashes = []; rig.perFrame = [];
 }
 function endTake(rig, extra = {}) {
-  if (rig.out) fs.writeFileSync(path.join(rig.out, 'track.json'), JSON.stringify({ fps: FPS, w: rig.w, h: rig.h, dpr: rig.dpr, touch: rig.touch, frames: rig.frame, track: rig.track, events: rig.events, hashes: rig.hashes, ...extra }));
+  if (rig.out) fs.writeFileSync(path.join(rig.out, 'track.json'), JSON.stringify({ fps: FPS, w: rig.w, h: rig.h, dpr: rig.dpr, touch: rig.touch, frames: rig.frame, track: rig.track, events: rig.events, hashes: rig.hashes, perFrame: rig.perFrame, ...extra }));
 }
 
 /** Capture n frames. Each one: settle, screenshot, record the pointer, move app time on by 1/30 s. */
 async function frame(rig, n = 1) {
   for (let i = 0; i < n; i++) {
     await quiesce(rig);
-    const { data } = await rig.cdp.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false, optimizeForSpeed: true, clip: { x: 0, y: 0, width: rig.w, height: rig.h, scale: rig.dpr } });
-    const buf = Buffer.from(data, 'base64');
-    if (rig.out) fs.writeFileSync(path.join(rig.out, String(rig.frame).padStart(5, '0') + '.png'), buf);
-    rig.hashes.push(crypto.createHash('md5').update(buf).digest('hex'));
+    // Optional per-frame probe (live protected boxes, theme), recorded next to the pointer track.
+    if (rig.onFrame) rig.perFrame.push(await rig.onFrame(rig));
+    if (rig.noShots) {
+      // Replay without pictures (resuming a rig whose earlier takes are already encoded): same input, same app time.
+      rig.hashes.push('-');
+    } else {
+      const { data } = await rig.cdp.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false, optimizeForSpeed: true, clip: { x: 0, y: 0, width: rig.w, height: rig.h, scale: rig.dpr } });
+      const buf = Buffer.from(data, 'base64');
+      if (rig.out) fs.writeFileSync(path.join(rig.out, String(rig.frame).padStart(5, '0') + '.png'), buf);
+      rig.hashes.push(crypto.createHash('md5').update(buf).digest('hex'));
+    }
     rig.track.push([Math.round(rig.ptr.x * 10) / 10, Math.round(rig.ptr.y * 10) / 10, rig.ptr.down ? 1 : 0]);
     rig.frame++;
     await advance(rig, DT);

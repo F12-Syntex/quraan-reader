@@ -1,0 +1,24 @@
+{
+  "name": "hifz-reader-film-v2",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "capture:proxy": "node capture/takes.mts C --proxy && node capture/takes.mts S --proxy && node capture/takes.mts W --proxy && node capture/takes.mts P --proxy",
+    "capture": "node capture/takes.mts C && node capture/takes.mts S && node capture/takes.mts W && node capture/takes.mts P",
+    "clips": "node scripts/link-clips.mjs",
+    "check": "../node_modules/.bin/tsx scripts/check.ts",
+    "render": "sh scripts/render-all.sh",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.484",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "remotion": "4.0.484"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.17",
+    "typescript": "6.0.3"
+  }
+}
