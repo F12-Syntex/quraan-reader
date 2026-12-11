@@ -139,3 +139,4 @@
 - Finish lives only on the pill at >=768 (the live marks card doesn't repeat it). This reverses a Gate 3 line.
 - The calendar's cell size and week count follow the card width.
 - Session Pages tiles always read "Pages"; session rows have fixed date and count columns.
+- At >=768, once the large title scrolls away, the band shows a compact title at its leading edge (after the back capsule), as in iPadOS 18 where the top tab bar holds the centre. The screen's actions move into the band's trailing area as icon-only circles. Below 1024 the tab pill goes icon-only while the band is compact, and long custom session labels may truncate in the band; they are never Quran text. Under reduced motion the hand-off is an instant cut.
