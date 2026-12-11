@@ -4,7 +4,8 @@
  * Structure adapted from the 21st.dev "Segmented Control" by Halaska Studio
  * (https://21st.dev/@halaska-studio/components/segmented-control, MIT License, (c) Halaska):
  * a radiogroup whose thumb slides to the measured position of the checked segment, with roving
- * focus on the arrow keys. Rewritten typed, on our tokens, with a spring and equal-width segments.
+ * focus on the arrow keys. Rewritten typed, on our tokens, with a spring and equal-width segments
+ * (under 360 px a segment takes its label's width when that would not fit its share).
  *
  * Two semantics, one look (Gate 3, point 2): `radio` (a setting's value: script, theme, unit) and
  * `tabs` (a control that swaps a panel: the start sheet's Surah / Pages / Juz, which the check
@@ -103,7 +104,9 @@ export function SegmentedControl<T extends string>({
       onKeyDown={onKeyDown}
       data-segmented
       className={cn(
-        'relative grid auto-cols-fr grid-flow-col rounded-full bg-fill-tertiary p-[3px]',
+        // equal segments; under 360 px (a 320 phone) a label that would not fit its share keeps its
+        // own width, never overlapping or clipped, and the others share what is left
+        'relative grid auto-cols-fr grid-flow-col rounded-full bg-fill-tertiary p-[3px] max-[359px]:auto-cols-[minmax(max-content,1fr)]',
         size === 'md' ? 'h-9' : 'h-8',
         className,
       )}
@@ -141,7 +144,8 @@ export function SegmentedControl<T extends string>({
             className={cn(
               'relative z-10 flex min-w-0 items-center justify-center gap-1.5 rounded-full font-semibold whitespace-nowrap focus-ring-inset outline-none',
               'transition-colors duration-[var(--dur-fast)]',
-              size === 'md' ? 'px-3 text-subhead' : 'px-2 text-footnote',
+              // under 360 px (a 320 phone) labels tighten a step so three fit beside the filters
+              size === 'md' ? 'px-3 text-subhead max-[359px]:px-2 max-[359px]:text-footnote' : 'px-2 text-footnote max-[359px]:px-1.5',
               checked ? 'text-label' : 'text-label-secondary hover:text-label',
             )}
           >
