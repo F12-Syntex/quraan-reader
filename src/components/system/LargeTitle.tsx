@@ -115,7 +115,8 @@ export function LargeTitleHeader({
         </p>
         <div className="flex min-w-0 items-center justify-end gap-2">{actions}</div>
       </div>
-      <div className="px-4 pt-1 pb-3">
+      {/* 12 px of air under the compact bar (GATE4: the phone title sat tight under the band) */}
+      <div className="px-4 pt-3 pb-3">
         <div ref={titleRef}>{titleSlot ?? <h1 className="text-large-title text-label">{title}</h1>}</div>
         {subtitle && <p className="mt-0.5 text-subhead text-label-secondary">{subtitle}</p>}
       </div>
@@ -175,7 +176,7 @@ export function EditableTitle({
           }}
           className={cn(
             'absolute inset-0 size-full min-w-0 rounded-[var(--radius-md)] bg-transparent px-1.5 text-large-title text-label outline-none',
-            'placeholder:text-label-tertiary hover:bg-fill-quaternary focus-visible:bg-fill-quaternary focus-visible:shadow-[0_0_0_2px_var(--focus)]',
+            'placeholder:text-label-secondary hover:bg-fill-quaternary focus-visible:bg-fill-quaternary focus-visible:shadow-[0_0_0_2px_var(--focus)]',
           )}
           {...rest}
         />

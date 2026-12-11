@@ -108,7 +108,17 @@ export function StatusLine({
   const chevron =
     'press focus-ring flex size-10 shrink-0 items-center justify-center rounded-full text-label-secondary outline-none hover:bg-fill-quaternary hover:text-label disabled:opacity-40';
   return (
-    <div data-status-line className={cn('flex min-h-10 items-start justify-between gap-1', className)}>
+    <div
+      data-status-line
+      className={cn(
+        'flex min-h-10 items-start justify-between gap-1',
+        // the folio, wherever it is rendered (here, or by the reader's status line): 15 px medium
+        // Arabic-Indic digits, and the primary label in dark, where 13 px regular read as faint
+        // over the ambient field (GATE4)
+        '[&_[data-folio]]:text-subhead [&_[data-folio]]:font-medium dark:[&_[data-folio]]:text-label',
+        className,
+      )}
+    >
       {long ? (
         <div className="w-full" role="status" aria-live="polite">
           {children}

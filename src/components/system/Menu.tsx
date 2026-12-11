@@ -71,7 +71,7 @@ export function MenuContent({
 }
 
 export function MenuLabel({ className, ...props }: React.ComponentProps<typeof M.Label>): React.JSX.Element {
-  return <M.Label className={cn('px-3 pt-2 pb-1 text-footnote font-semibold tracking-[0.06em] text-label-secondary uppercase', className)} {...props} />;
+  return <M.Label className={cn('px-3 pt-2 pb-1 text-footnote text-label-secondary', className)} {...props} />;
 }
 
 export function MenuSeparator({ className, ...props }: React.ComponentProps<typeof M.Separator>): React.JSX.Element {

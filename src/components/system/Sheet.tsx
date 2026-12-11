@@ -7,8 +7,8 @@
  * in the stack) on our thick glass. `SheetSurface` is the shared skin; `Sheet` picks the form:
  *
  *  - phone (< 768 px), every sheet: the inset bottom sheet (vaul), modal, optional detents;
- *  - `desktop="inspector"`: a 360 px right panel under the top band (settings, ayah sheet),
- *    non-modal so the page stays live;
+ *  - `desktop="inspector"` (default): from 1024 px a 360 px right panel under the top band
+ *    (settings, ayah sheet), non-modal so the page stays live; below 1024 the bottom sheet;
  *  - `desktop="centre"`: a centred card (start sheet 480, summary 420), modal, scrim behind;
  *  - `desktop="anchored"`: a non-modal card in the right margin above the session pill, 340 wide,
  *    max 60vh (the live marks sheet, LAYOUT_PLAN §3.5). Words stay tappable; Esc closes it.
@@ -97,7 +97,7 @@ export interface SheetProps {
   subtitle?: React.ReactNode;
   /** Accessible description (visually hidden), e.g. "Changes apply as you make them." */
   description?: string;
-  /** The form from 768 px up. Phones always get the bottom sheet. */
+  /** The form from 768 px up (`inspector` from 1024 only). Phones always get the bottom sheet. */
   desktop?: 'inspector' | 'centre' | 'anchored';
   /** Centre card width in px. */
   width?: number;
@@ -111,13 +111,21 @@ export interface SheetProps {
   className?: string;
 }
 
+/** Narrowest viewport with the inspector form; below it an inspector sheet is the bottom sheet. */
+export const INSPECTOR_MIN = 1024;
+
 export function Sheet(props: SheetProps): React.JSX.Element {
   const wide = useMediaQuery('(min-width: 768px)');
+  const desktop = useMediaQuery(`(min-width: ${INSPECTOR_MIN}px)`);
   if (!wide) return <PhoneSheet {...props} />;
   if (props.desktop === 'centre') return <CentreSheet {...props} />;
   if (props.desktop === 'anchored') return <AnchoredSheet {...props} />;
+  // Below 1024 the page has no room to slide out from under a 360 px inspector, which would cover
+  // the paper and the session pill (GATE4, `settings-sheet-768`): tablets get the bottom sheet.
+  if (!desktop) return <PhoneSheet {...props} />;
   return <InspectorSheet {...props} />;
 }
+
 
 function PhoneSheet({ open, onOpenChange, title, subtitle, description, snapPoints, action, footer, data, children, className }: SheetProps): React.JSX.Element {
   return (

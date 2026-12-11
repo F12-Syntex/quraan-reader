@@ -2,7 +2,7 @@
 
 /*
  * The settings sheet's body (LAYOUT_PLAN §3.8): a live preview card, then inset grouped cards with
- * caps headers and footnotes: Reading, Verse by verse, Past mistakes, Appearance, Data. Every
+ * sentence-case group headers (SectionHeader `group`) and footnotes: Reading, Verse by verse, Past mistakes, Appearance, Data. Every
  * control writes straight to the persisted settings store (F187), so there is no Save.
  *
  * Hooks the checks use are kept: `[data-setting="<key>"]` around each control with
@@ -138,8 +138,10 @@ export function SettingsPanel(): React.JSX.Element {
   // The glyph mushaf (Uthmani, colour Tajweed) is fitted to the column, and on a phone the column
   // is the screen width: a larger size has nowhere to go there.
   const glyphMushaf = layout === 'mushaf' && (script === 'uthmani' || (script === 'tajweed' && colr));
-  // Phones stack each segmented control under its label; the 360 px inspector keeps short ones inline.
-  const stack = narrow;
+  // One row pattern for every segmented control, in every form (GATE4: Script inline beside a
+  // stacked Layout read as two rules): the label above, the control full width under it. "Verse by
+  // verse" does not fit an inline half of the 360 px inspector, so stacked is the pattern that holds
+  // everywhere. The Size slider stays inline: a different kind of control.
 
   const sizeNote =
     glyphMushaf && narrow ? (
@@ -154,9 +156,9 @@ export function SettingsPanel(): React.JSX.Element {
       <PreviewCard script={script} fontScale={fontScale} overlay={mistakeOverlay} />
 
       <ListSection header="Reading" data-section="reading" aria-label="Reading" footer={sizeNote}>
-        <ControlRow label="Script" labelId={`${ids}-script`} stacked={stack}>
+        <ControlRow label="Script" labelId={`${ids}-script`} stacked>
           <div data-setting="script">
-            <SegmentedControl aria-label="Script" value={script} options={SCRIPTS} onValueChange={(v) => set('script', v)} size={stack ? 'md' : 'sm'} />
+            <SegmentedControl aria-label="Script" value={script} options={SCRIPTS} onValueChange={(v) => set('script', v)} />
           </div>
           {script === 'tajweed' && !colr && (
             <p className="mt-2 text-footnote text-label-secondary" data-tajweed-note>
@@ -218,9 +220,9 @@ export function SettingsPanel(): React.JSX.Element {
       </ListSection>
 
       <ListSection header="Appearance" data-section="appearance" aria-label="Appearance">
-        <ControlRow label="Theme" labelId={`${ids}-theme`} stacked={stack}>
+        <ControlRow label="Theme" labelId={`${ids}-theme`} stacked>
           <div data-setting="theme">
-            <SegmentedControl aria-label="Theme" value={themeValue} options={THEMES} onValueChange={(v) => setTheme(v)} size={stack ? 'md' : 'sm'} />
+            <SegmentedControl aria-label="Theme" value={themeValue} options={THEMES} onValueChange={(v) => setTheme(v)} />
           </div>
         </ControlRow>
       </ListSection>

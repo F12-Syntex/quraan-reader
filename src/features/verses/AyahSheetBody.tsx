@@ -12,6 +12,7 @@ import { readerHref } from '@/lib/nav';
 import { usePage } from '@/lib/quran/data';
 import { pageOfVerse, parseVerseKey, TOTAL_PAGES } from '@/lib/quran/meta';
 import type { VerseKey, Word } from '@/lib/quran/types';
+import { SectionHeader } from '@/components/system/SectionHeader';
 import { cn } from '@/lib/utils';
 import { VerseError } from './VerseError';
 import { uthmanicText } from './verse-words';
@@ -54,8 +55,9 @@ function Bars({ rows, align = 'end' }: { rows: number[]; align?: 'start' | 'end'
   );
 }
 
+/** A grouped-list header (the app-wide `group` level: footnote, secondary, sentence case). */
 function SectionLabel({ children }: { children: React.ReactNode }): React.JSX.Element {
-  return <h3 className="px-4 pb-1.5 text-footnote font-semibold tracking-[0.06em] text-label-secondary uppercase">{children}</h3>;
+  return <SectionHeader level="group">{children}</SectionHeader>;
 }
 
 /**

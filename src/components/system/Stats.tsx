@@ -88,7 +88,9 @@ export function CountBadge({ count, level, className }: { count: number; level?:
   return (
     <span
       data-count-badge
-      data-m={lv}
+      // `data-level`, not `data-m`: the reader overlay's global `[data-m]` rule would repaint the
+      // badge's fill and radius
+      data-level={lv}
       className={cn(
         'inline-flex h-6 min-w-9 shrink-0 items-center justify-center rounded-full px-2 text-footnote font-semibold text-label tabular-nums',
         lv === 1 && 'bg-mistake-1',

@@ -47,6 +47,7 @@ export function ReaderTopBand(): React.JSX.Element {
   const setSetting = useSettings((s) => s.set);
   const setJumpOpen = useUi((s) => s.setJumpOpen);
   const wide = useMediaQuery('(min-width: 768px)');
+  const desktop = useMediaQuery('(min-width: 1024px)');
   const edge = useShellScrollEdge(true);
 
   return (
@@ -54,11 +55,15 @@ export function ReaderTopBand(): React.JSX.Element {
       <div
         className={cn(
           'grid items-center gap-2',
-          wide ? 'h-16 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] px-6' : 'h-[60px] grid-cols-[minmax(0,1fr)_auto] px-3',
+          // under 1024 the side columns size to their content and the tab pill centres in what is
+          // left (as on the tab band), so "Juz 3 · Page 50 ⌄" never runs under the pill at 768
+          wide
+            ? cn('h-16 px-6', desktop ? 'grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]' : 'grid-cols-[auto_minmax(0,1fr)_auto]')
+            : 'h-[60px] grid-cols-[minmax(0,1fr)_auto] px-3',
         )}
       >
         {/* The tab nav comes first in DOM order (§3.1 content order); the grid places it centre. */}
-        {wide && <DesktopTabBar className="col-start-2 row-start-1" />}
+        {wide && <DesktopTabBar className="col-start-2 row-start-1 justify-self-center" />}
         <div className="col-start-1 row-start-1 flex min-w-0 justify-start">
           <TitleCapsule
             surah={surahsOfPage(page)[0]}

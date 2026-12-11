@@ -17,6 +17,7 @@ import { useSettings } from '@/lib/store/settings';
 import { useUi } from '@/lib/store/ui';
 import { cn } from '@/lib/utils';
 import { INSPECTOR_INSET } from '@/components/system/Sheet';
+import { ContinuesCue } from './ContinuesCue';
 import { ARROW_GAP, ARROW_STRIP, MarginArrows, PageNav } from './PageNav';
 
 const FOCUS_WAIT_MS = 4000;
@@ -270,7 +271,9 @@ export function ReaderScreen(): React.JSX.Element {
   // the closed, scrolling paper card (B2); glyph pages are exact and keep their own paper
   const framed = !(mushaf && glyph);
   const shifted: React.CSSProperties | undefined = shift ? { translate: `${-shift}px 0` } : undefined;
-  const slide = 'transition-[translate] duration-[var(--dur-base)] ease-[var(--ease-out-soft)] motion-reduce:transition-none';
+  // the inspector slide moves the page, so it uses the system spring (smooth: no bounce on paper),
+  // paired with its own settle time; instant under reduced motion (DESIGN_SYSTEM §6)
+  const slide = 'transition-[translate] duration-[var(--dur-spring-smooth)] ease-[var(--ease-spring-smooth)] motion-reduce:transition-none';
 
   return (
     <div
@@ -336,6 +339,7 @@ export function ReaderScreen(): React.JSX.Element {
             <WordInteractionLayer>{mushaf ? <MushafView page={page} /> : <VerseView page={page} />}</WordInteractionLayer>
           </ActiveSessionWords>
         </main>
+        <ContinuesCue enabled={framed} gap={!mushaf} page={page} layout={`${layout}-${script}`} />
         <MarginArrows page={page} onPrev={prev} onNext={next} hidden={arrowsHidden} />
       </div>
       <PageNav

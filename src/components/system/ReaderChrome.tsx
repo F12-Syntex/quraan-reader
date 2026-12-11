@@ -4,7 +4,8 @@
  * The reader's top band parts (LAYOUT_PLAN §1.2), promoted from showcase markup at Gate 3.
  *
  * TitleCapsule (F022, F024): the surah name glyph, "Juz N", " · Page N" in verse layout only (the
- * mushaf prints its folio under the page), and the ⌘K hint from `lg`. It opens the jump palette.
+ * mushaf prints its folio under the page), the ⌘K hint from `lg`, and a small ⌄ (the wireframe's
+ * affordance) at every width. It opens the jump palette.
  * Keeps the current accessible name ("Juz 3, page 50. Jump to…") and `data-header-title`.
  *
  * IconToggleGroup (F023): from `sm`, two icon buttons with `aria-pressed` ("Mushaf layout",
@@ -12,7 +13,7 @@
  * verse by verse"). A pair of toggle buttons, not a radiogroup: the checks press them by name.
  */
 
-import type { LucideIcon } from 'lucide-react';
+import { ChevronDown, type LucideIcon } from 'lucide-react';
 import { SurahName } from '@/components/quran/SurahName';
 import { cn } from '@/lib/utils';
 import { Kbd } from './Stats';
@@ -54,6 +55,8 @@ export function TitleCapsule({
         {showPage && ` · Page ${page}`}
       </span>
       {shortcut && <Kbd className="hidden lg:inline-flex">⌘K</Kbd>}
+      {/* the wireframe's ⌄: says "this opens something" (the jump palette), at every width */}
+      <ChevronDown data-title-chevron className="-ml-1 size-3.5 shrink-0 text-label-secondary" strokeWidth={2.6} aria-hidden />
     </button>
   );
 }
