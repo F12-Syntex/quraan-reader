@@ -10,8 +10,8 @@ import { ACTS, SHOTS, VACTS, VSHOTS, type SfxName } from './timeline';
 export const OUTPUT_AUDIO_OFFSET_F = 1.28;
 
 type File = { src: string; lag: number; volume: number; dur: number };
-// Levels: DESIGN §14 levels scaled by 7/6 so the loudest cue sits at the 0.35 cap (the sparse track measured
-// -28 LUFS at the planned levels; the cap wins over the -24 LUFS target).
+// Levels: DESIGN §14 levels scaled by 7/6 so the loudest cue sits at the 0.35 cap. The sparse track is then
+// about -27 LUFS; scripts/loudness.sh applies one fixed gain after the render (about -21 LUFS, true peak <= -1.5 dBTP).
 // Peak lag in frames, measured with scripts/measure-sfx.py (48 kHz mono decode, highest sample).
 // The pencil is a sustained scratch: its onset (0.2 f) goes on the press, not its peak.
 export const FILES: Record<Exclude<SfxName, 'keyboard'> | 'key-a' | 'key-b', File> = {
