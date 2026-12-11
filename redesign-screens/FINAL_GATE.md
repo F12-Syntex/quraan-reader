@@ -203,3 +203,75 @@ Screens (scratchpad, not committed):
 
 - At 1024x768 with settings open, IndoPak's paper sits 16 px from the left edge (`scratchpad gate4ceo/r2/sweep-indopak-mushaf-1024-f1-settings.png`). It's correct, but tight. Consider a 24 px minimum.
 - The continues chevron under a framed glyph page on phones is very quiet against the paper-coloured background (`after/reader-uthmani-mushaf-p50-375x667-light.jpg`). It's legible, but could use one step more contrast.
+
+---
+
+# Round 3 (HEAD e8e298f)
+
+## APPROVED
+
+Ship it. It's one product now. The glass recedes and the page leads, at every width, at every text size, in every script. Nothing covers, crops or slides the Quran text. Every rule I set at Gate 1 holds, and every veto I issued since is closed with evidence I reproduced myself, not evidence I was handed.
+
+## What I verified (own build of e8e298f, served on :4180, now stopped)
+
+**Round-2 fix: met.** I re-ran my 133-case horizontal sweep:
+- IndoPak mushaf at 1024, 1100, 1180, 1200, 1240, 1279, 1280, 1366 and 1440 wide, fontScale 0.8 to 1.6
+- settings or ayah inspector open
+- with a live session running
+- glyph mushaf at 1.4 and 1.6
+
+I also re-ran the 50-case verse-by-verse sweep: all three scripts, with and without word by word, at 1.6, 320 to 1440 wide.
+
+**0 failures in either sweep.**
+- At 1024 and 1.6, the margin arrows step aside and the status-line chevrons take over: `scrollWidth` is 1024 and both controls are on screen.
+- From 1200 wide the arrows come back, fully inside the viewport (29-77 and 1123-1171 at 1200).
+- A real CDP touch swipe at 1024x768 and 1.6 turns the page with `scrollX` 0 and `visualViewport.offsetLeft` 0 (it was 83 in round 2).
+- `after/reader-indopak-f1.6-after-swipe-touch-p50-1024x768-light.jpg` and `-rest-touch-` match what I saw live.
+
+**Round-1 fixes still hold.** I re-ran the 78-case vertical sweep: 13 viewports × three scripts × fontScale 1 and 1.5. **0 failures.** The glyph page fits whole on tablets and laptops, and sits in a closed card with the cue on small phones and at large text.
+
+**Non-modal inspector (new in this round): right.** I checked it at 1440x900 mushaf and 1024x768 verses, with mouse and keyboard.
+- **Opening it:**
+  - It's `role=dialog`, not `aria-modal`, labelled "Settings".
+  - Focus lands on Close.
+  - ArrowLeft doesn't turn the page while it's open.
+- **Keyboard:**
+  - After 10 stops, Tab leaves it to "Skip to page controls" and then the words.
+  - Shift+Tab from its first control returns to the opener.
+  - Esc from the page closes it and returns focus to "Reading settings".
+- **Mouse:**
+  - With the inspector open, a click on a word opens the word popover. Esc closes only the popover and leaves the inspector open.
+  - The Next page chevron turns the page (50 → 51) with the inspector staying open.
+  - The mouse wheel scrolls the verse column (0 → 300).
+  - Picking Tajweed applies live.
+- **Ayah inspector (IndoPak, verses with word by word, 1.6):** Tab goes Close, verse, Go to verse, Copy translation, and on to the next verse's words. Esc returns focus to "Verse 3:2: meaning and words". `scrollWidth` equals the viewport at 1440 and 1024.
+- **Below 1024:** the sheet stays a modal bottom sheet, with focus trapped, which is correct. Esc closes it from the slider, a switch and a segment at 390, 768 and 1440 (9 of 9), and from 14 tab positions at 768 and 390.
+  - One early 768 run left the sheet open after Esc. I couldn't reproduce it in 23 later tries, so I treat it as a timing artifact of my script.
+
+**Live walkthroughs:** 1024x768 light with reduced transparency, 390x844 dark, and 1440x900 dark.
+- page turn
+- mark, then undo (400 → 401 → 400)
+- palette to 2:255
+- all three scripts
+- session through Finish, summary and View session
+- focus return
+- **zero page or console errors**
+
+**Polish notes from round 2: met.**
+- Beside the inspector, the page now has 24 px of air: paper 24-624 against the inspector at 640 (`after/reader-indopak-inspector-open-p50-1024x768-light.jpg`, `after/reader-verses-inspector-open-p50-1024x768-light.jpg`).
+- The continues cue is in label-secondary. It's present under the rim with the inspector open and closed (measured at 1024 and 1440).
+
+**After-shots:** 214, with the 8 new ones viewed full size. No regressions against the 206 I reviewed last round.
+
+## What makes it right
+
+- **The page is the product.** One glass layer of chrome: a title capsule, a tab bar, a pill. The paper page always sits whole or in a closed card, and it never shrinks the text the reader chose.
+- **One rule everywhere.** When there's no room, the same fallback steps in: arrows give way to chevrons, an inspector moves the page instead of covering it, a phone gets a sheet.
+- **The memorise loop is the primary action, and it's unbroken.** Start, mark, undo, finish, summary, session. Every step is one gesture, with focus always where you left it.
+- **The insights read like Apple Health, not a dashboard.** No truncation, sentence-case headers, the heat ramp readable in both themes, real empty states.
+- **Dark mode, reduced transparency and reduced motion are first-class,** not afterthoughts.
+
+## Non-blocking notes (for after ship)
+
+- In verse layout with the inspector open, the last visible Arabic line meets the card's rounded rim (`scratchpad gate4ceo/r3/cue-1024-true.png`). That's the approved closed-card behaviour, with the cue present. A few px more bottom padding inside the card would let the last line end cleanly more often.
+- The 390 Mistakes list still wraps longer ayat (3:51, 3:3) onto two lines. It's fine; keep an eye on it if the Arabic box grows.
