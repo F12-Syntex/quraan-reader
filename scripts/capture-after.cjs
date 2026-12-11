@@ -26,12 +26,13 @@ const SIZE = {
   // short viewports (FINAL_GATE: vertical fit); keys are "WxH"
   '1024x768': { width: 1024, height: 768 }, '1366x650': { width: 1366, height: 650 },
   '375x667': { width: 375, height: 667 }, '320x568': { width: 320, height: 568 },
+  '1100x800': { width: 1100, height: 800 }, '1180x820': { width: 1180, height: 820 },
 };
 const isTouch = (w) => w === 390 || w === '375x667' || w === '320x568';
 const results = []; // { file, name, w, theme, ok, note }
 
 async function ctxFor(browser, w, theme, extra = {}) {
-  const touch = isTouch(w);
+  const touch = extra.touch !== undefined ? extra.touch : isTouch(w);
   return browser.newContext({
     viewport: SIZE[w],
     colorScheme: theme,
@@ -407,6 +408,47 @@ async function runShort(browser) {
   await ctx.close();
 }
 
+// ---------------------------------------------------------------------------------- horizontal fit (round 2)
+async function runHfit(browser) {
+  const theme = 'light';
+  const big = { script: 'indopak', layout: 'mushaf', fontScale: 1.6 };
+  for (const w of ['1024x768', '1100x800', '1180x820']) {
+    CUR = { w, theme };
+    console.log(`== ${w} ${theme} (indopak 1.6)`);
+    const ctx = await ctxFor(browser, w, theme);
+    await seed(ctx, theme);
+    await state(ctx, 'reader-indopak-f1.6-p50', async (pg) => { await openReader(pg); await shot(pg, 'reader-indopak-f1.6-p50', 'IndoPak mushaf at fontScale 1.6: margin arrows on screen, no sideways scroll'); }, big);
+    await ctx.close();
+  }
+  // 1024x768 on a touch tablet: at rest, then after a horizontal swipe (the app must not pan)
+  CUR = { w: '1024x768', theme };
+  console.log('== 1024x768 touch (indopak 1.6 rest + swipe)');
+  const tctx = await ctxFor(browser, '1024x768', theme, { touch: true });
+  await seed(tctx, theme);
+  await state(tctx, 'reader-indopak-f1.6-rest-touch-p50', async (pg) => { await openReader(pg); await shot(pg, 'reader-indopak-f1.6-rest-touch-p50', 'touch tablet, at rest'); }, big);
+  await state(tctx, 'reader-indopak-f1.6-after-swipe-touch-p50', async (pg) => {
+    await openReader(pg);
+    const cdp = await tctx.newCDPSession(pg);
+    const t = (type, x) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y: 400 }] });
+    await t('touchStart', 300);
+    for (let x = 320; x <= 760; x += 40) await t('touchMove', x);
+    await t('touchEnd', 760);
+    await pg.waitForTimeout(900);
+    const pan = await pg.evaluate(() => ({ x: scrollX, vv: Math.round(visualViewport.offsetLeft), doc: document.scrollingElement.scrollWidth, vw: innerWidth }));
+    if (pan.x !== 0 || pan.vv !== 0 || pan.doc > pan.vw) throw new Error(`app panned sideways ${JSON.stringify(pan)}`);
+    await shot(pg, 'reader-indopak-f1.6-after-swipe-touch-p50', `after a horizontal swipe: ${JSON.stringify(pan)}`);
+  }, big);
+  await tctx.close();
+  // settings inspector open at 1024x768: IndoPak mushaf, and verse view
+  CUR = { w: '1024x768', theme };
+  console.log('== 1024x768 inspector open');
+  const ictx = await ctxFor(browser, '1024x768', theme);
+  await seed(ictx, theme);
+  await state(ictx, 'reader-indopak-inspector-open-p50', async (pg) => { await openReader(pg); await openSettings(pg); await shot(pg, 'reader-indopak-inspector-open-p50', 'settings inspector open over IndoPak mushaf'); }, { script: 'indopak', layout: 'mushaf', fontScale: 1 });
+  await state(ictx, 'reader-verses-inspector-open-p50', async (pg) => { await openReader(pg); await openSettings(pg); await shot(pg, 'reader-verses-inspector-open-p50', 'settings inspector open over the verse view'); }, { layout: 'verses' });
+  await ictx.close();
+}
+
 // ---------------------------------------------------------------------------------- reduced media
 async function runReduced(browser) {
   CUR = { w: 1440, theme: 'light' };
@@ -510,6 +552,7 @@ function writeIndex() {
     await run768(browser);
     await runReduced(browser);
     await runShort(browser);
+    await runHfit(browser);
   } finally {
     await browser.close();
   }

@@ -2,7 +2,7 @@
 
 Captured by `scripts/capture-after.cjs` from the production build (`npm run build`, preview on :4173) with `window.__hifz.seedDemo()` data. Playwright Chromium, deviceScaleFactor 1, JPEG quality 82. Phone 390x844 touch, tablet 768x1024, desktop 1440x900. Naming `<screen>-<state>-<width>-<theme>.jpg`; baseline files are PNG with the same base names. Baseline = `redesign-screens/baseline`, wireframes = `redesign-screens/wireframes` (390 and 1440 only).
 
-206 shots, 0 missing.
+213 shots, 0 missing.
 
 | baseline file | wireframe file | after file | note |
 |---|---|---|---|
@@ -212,3 +212,10 @@ Captured by `scripts/capture-after.cjs` from the production build (`npm run buil
 | (new) |  | `sessions-320x568-light.jpg` |  |
 | (new) |  | `progress-320x568-light.jpg` |  |
 | (new) |  | `progress-with-live-session-320x568-light.jpg` | live (In progress) row at 320x568 |
+| (new) |  | `reader-indopak-f1.6-p50-1024x768-light.jpg` | IndoPak mushaf at fontScale 1.6: margin arrows on screen, no sideways scroll |
+| (new) |  | `reader-indopak-f1.6-p50-1100x800-light.jpg` | IndoPak mushaf at fontScale 1.6: margin arrows on screen, no sideways scroll |
+| (new) |  | `reader-indopak-f1.6-p50-1180x820-light.jpg` | IndoPak mushaf at fontScale 1.6: margin arrows on screen, no sideways scroll |
+| (new) |  | `reader-indopak-f1.6-rest-touch-p50-1024x768-light.jpg` | touch tablet, at rest |
+| (new) |  | `reader-indopak-f1.6-after-swipe-touch-p50-1024x768-light.jpg` | after a horizontal swipe: {"x":0,"vv":0,"doc":1024,"vw":1024} |
+| (new) |  | `reader-indopak-inspector-open-p50-1024x768-light.jpg` | settings inspector open over IndoPak mushaf |
+| (new) |  | `reader-verses-inspector-open-p50-1024x768-light.jpg` | settings inspector open over the verse view |
