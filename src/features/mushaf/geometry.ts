@@ -12,8 +12,12 @@
  *  - width fit: the reader width (`100cqw` of `main`, scrollbar excluded) less gutters and padding;
  *  - height fit: a 15-row page is about 1.81-1.85 x its column tall (widest line 15.4-16 em, row
  *    1.9 em), so 0.54 x the free height always fits, whatever the page;
- *  - floor: 22 rem, but never above 90 % of the width fit, so a short phone keeps a readable page
- *    and scrolls inside `main` instead of shrinking it further;
+ *  - floor (`--glyph-floor`): 22 rem, but never above 90 % of the width fit, so a short phone keeps
+ *    a readable page and scrolls inside `main` instead of shrinking it further. From 1024 px the
+ *    reader root lowers it to 17 rem (FINAL_GATE fix 1, LAYOUT_PLAN §0.1 amended): the height fit
+ *    wins on tablets in landscape and short laptops (1024x768 to 1366x650), so the whole page, its
+ *    rim and the folio show. Under the floor the page scrolls inside the closed paper card with the
+ *    continues cue (ReaderScreen), never square-cut;
  *  - fontScale multiplies the fitted size; the width fit still caps it (phones are width-limited,
  *    F047).
  */
@@ -28,7 +32,7 @@ export const WIDTH_FIT = '(100cqw - 2 * (var(--page-gutter) + var(--page-pad-x))
 
 /** The glyph column for a given bottom band height expression. */
 export function glyphColumn(band = 'var(--band-b, 0px)'): string {
-  return `min(${WIDTH_FIT}, clamp(min(22rem, ${WIDTH_FIT} * 0.9), ${heightFit(band)}, 34rem) * var(--mushaf-scale, 1))`;
+  return `min(${WIDTH_FIT}, clamp(min(var(--glyph-floor, 22rem), ${WIDTH_FIT} * 0.9), ${heightFit(band)}, 34rem) * var(--mushaf-scale, 1))`;
 }
 
 /** Flowing scripts (IndoPak, CSS tajweed) have no exact page height: width only. */

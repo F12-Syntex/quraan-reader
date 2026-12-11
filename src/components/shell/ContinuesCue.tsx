@@ -1,12 +1,13 @@
 'use client';
 
 /*
- * "The page goes on" (GATE4 round 2 polish). A framed, flowing page (verses, word by word, IndoPak,
- * CSS tajweed) scrolls inside its closed paper card with no scrollbar and no fade, so a page whose
- * last visible line ends cleanly gave no sign that more follows. This is that sign: a small, quiet
+ * "The page goes on" (GATE4 round 2 polish). A framed page (verses, word by word, IndoPak, CSS
+ * tajweed, and a glyph page that overflows) scrolls inside its closed paper card with no scrollbar
+ * and no fade, so a page whose last visible line ends cleanly gave no sign that more follows. This is that sign: a small, quiet
  * chevron hanging just below the card's bottom rim, outside the card and so never over ayat. It
  * shows only while the page has more below; it fades out at the end, and is absent on a page that
- * fits and on the exact glyph pages (which never scroll inside a card).
+ * fits. Exact glyph pages get it too whenever they have to scroll (a small phone, fontScale above 1):
+ * ReaderScreen frames them by overflow, not by script (FINAL_GATE fix 1).
  *
  * It sits in the 2 to 9 px under the rim. Verse layouts have a 12 px gap there (`--frame-b`); flowing
  * mushaf pages have none, so the cue overlaps the top of the status row, clear of the folio (which

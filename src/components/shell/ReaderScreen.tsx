@@ -176,6 +176,33 @@ const INSPECTOR_AIR = 16;
  * turn falls back to the status-line chevrons, and the page alone moves out from under the glass as
  * far as it can. Measured from the paper frame, so it follows the script, layout and font scale.
  */
+/**
+ * Whether the page overflows its scrollport (`main`). A glyph page is drawn exact and normally fits;
+ * where it cannot (a small phone under the floor, fontScale above 1, a very short window) it scrolls,
+ * and then it gets the closed paper card and the continues cue like a flowing page (FINAL_GATE fix 1).
+ * Framing changes no sizes, so the answer cannot flip-flop. Re-armed per page, layout and mode.
+ */
+function useOverflows(enabled: boolean, key: string): boolean {
+  const [over, setOver] = useState(false);
+  useEffect(() => {
+    const main = getMain();
+    if (!enabled || !main) return;
+    const read = () => setOver(main.scrollHeight - main.clientHeight > 1);
+    const ro = new ResizeObserver(read);
+    ro.observe(main);
+    const content = main.firstElementChild;
+    if (content) ro.observe(content);
+    // fonts, data and the fitted glyph size land inside the content without resizing `main`
+    const mo = new MutationObserver(read);
+    mo.observe(main, { subtree: true, attributes: true, attributeFilter: ['data-reader-ready', 'style'] });
+    return () => {
+      ro.disconnect();
+      mo.disconnect();
+    };
+  }, [enabled, key]);
+  return enabled && over;
+}
+
 function useInspectorShift(
   root: React.RefObject<HTMLDivElement | null>,
   frame: React.RefObject<HTMLDivElement | null>,
@@ -232,7 +259,8 @@ function useInspectorShift(
  * card is a static frame behind `main`, and `main` (still the scroll container) is clipped to the
  * card (its rounded rectangle on phones, its top and bottom edges from 768), so text leaves through
  * the card's clean edge instead of a square cut. No fade: nothing is drawn over ayat (LAYOUT_PLAN
- * §0, rule 1). The exact QPC / COLR glyph pages keep their own paper.
+ * §0, rule 1). The exact QPC / COLR glyph pages keep their own paper while they fit, and take the
+ * same card and cue when they have to scroll (FINAL_GATE fix 1).
  */
 export function ReaderScreen(): React.JSX.Element {
   const location = useReaderLocation();
@@ -269,8 +297,10 @@ export function ReaderScreen(): React.JSX.Element {
   const glyph = mode === 'qpc' || mode === 'tajweed-colr';
   const paper = mushaf ? paperWidth(glyph ? glyphColumn() : FLOW_COLUMN) : VERSE_PAPER;
   const dockedPaper = mushaf ? paperWidth(glyph ? glyphColumn('var(--band-margin)') : FLOW_COLUMN) : VERSE_PAPER;
-  // the closed, scrolling paper card (B2); glyph pages are exact and keep their own paper
-  const framed = !(mushaf && glyph);
+  // the closed, scrolling paper card (B2). Flowing pages always scroll inside it; exact glyph pages
+  // keep their own paper while they fit, and take the card (and the cue) only when they overflow.
+  const glyphOverflows = useOverflows(mushaf && glyph, `${page}-${mode}-${fontScale}`);
+  const framed = !(mushaf && glyph) || glyphOverflows;
   const shifted: React.CSSProperties | undefined = shift ? { translate: `${-shift}px 0` } : undefined;
   // the inspector slide moves the page, so it uses the system spring (smooth: no bounce on paper),
   // paired with its own settle time; instant under reduced motion (DESIGN_SYSTEM §6)
@@ -286,6 +316,8 @@ export function ReaderScreen(): React.JSX.Element {
         // page geometry per breakpoint (geometry.ts): gutter, paper padding, gap under the band, bottom band
         '[--band-margin:8px] [--page-gutter:12px] [--page-pad-x:8px] [--page-pad-y:8px] [--page-top:4px] [--status-h:40px] [--verse-max:100%]',
         '[--band-b:calc(64px+max(12px,env(safe-area-inset-bottom)))]',
+        // the glyph column's floor (geometry.ts): from 1024 the height fit wins down to 17 rem
+        'lg:[--glyph-floor:17rem]',
         'md:[--band-b:88px] md:[--page-gutter:32px] md:[--page-pad-x:24px] md:[--page-pad-y:14px] md:[--page-top:8px] md:[--verse-max:600px]',
         'lg:[--band-b:80px] lg:[--page-gutter:24px] lg:[--page-pad-x:32px] lg:[--page-pad-y:12px] lg:[--page-top:4px] lg:[--verse-max:640px]',
         'lg:data-[dock=margin]:[--band-b:var(--band-margin)]',
@@ -338,7 +370,7 @@ export function ReaderScreen(): React.JSX.Element {
           )}
         >
           <ActiveSessionWords>
-            <WordInteractionLayer>{mushaf ? <MushafView page={page} /> : <VerseView page={page} />}</WordInteractionLayer>
+            <WordInteractionLayer>{mushaf ? <MushafView page={page} framed={framed} /> : <VerseView page={page} />}</WordInteractionLayer>
           </ActiveSessionWords>
         </main>
         <ContinuesCue enabled={framed} gap={!mushaf} page={page} layout={`${layout}-${script}`} />

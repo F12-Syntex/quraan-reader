@@ -20,10 +20,11 @@ const GLYPH_COLUMN = glyphColumn();
  * draw the exact 15-line page; IndoPak and CSS tajweed flow the same words as justified text.
  * Nothing is shown in the page's glyphs until its font is ready: a skeleton of the page's own line
  * slots stands in, and font errors show a retry inside the same frame, never a fallback font.
- * The folio lives in the status line under the page (F033). Glyph pages draw their own paper;
- * flowing pages sit in ReaderScreen's paper card, which clips them when they scroll (Gate 4, B2).
+ * The folio lives in the status line under the page (F033). A glyph page that fits draws its own
+ * paper; flowing pages, and a glyph page that has to scroll, sit in ReaderScreen's paper card, which
+ * clips them as they scroll (Gate 4, B2; FINAL_GATE fix 1).
  */
-export function MushafView({ page }: { page: number }): React.JSX.Element {
+export function MushafView({ page, framed = false }: { page: number; framed?: boolean }): React.JSX.Element {
   const mode = useRenderMode();
   const { data, error, retry } = usePage(page);
   const font = usePageFont(page, mode);
@@ -63,9 +64,9 @@ export function MushafView({ page }: { page: number }): React.JSX.Element {
         data-paper="mushaf"
         className={cn(
           'relative shrink-0 px-[var(--page-pad-x)] py-[var(--page-pad-y)]',
-          // glyph pages are exact and carry their own paper; flowing scripts scroll inside
-          // ReaderScreen's static paper card (Gate 4, B2), closing with bottom padding
-          glyph ? 'paper corner-continuous rounded-[var(--radius-2xl)]' : 'isolate pb-10',
+          // a glyph page that fits carries its own paper; flowing scripts, and a glyph page that has
+          // to scroll, sit in ReaderScreen's static paper card (Gate 4, B2; FINAL_GATE fix 1)
+          glyph ? (framed ? 'isolate' : 'paper corner-continuous rounded-[var(--radius-2xl)]') : 'isolate pb-10',
         )}
         style={{ width: paperWidth('var(--mushaf-col)') }}
       >
