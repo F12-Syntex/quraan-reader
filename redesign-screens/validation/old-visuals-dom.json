@@ -1,0 +1,136 @@
+[
+ {
+  "label": "reader@390",
+  "slots": {
+   "surah": 1,
+   "basmala": 1
+  },
+  "old": []
+ },
+ {
+  "label": "settings@390",
+  "slots": {
+   "surah": 1,
+   "basmala": 1
+  },
+  "old": []
+ },
+ {
+  "label": "start-sheet@390",
+  "slots": {
+   "surah": 1,
+   "basmala": 1
+  },
+  "old": []
+ },
+ {
+  "label": "palette@390",
+  "slots": {
+   "surah": 1,
+   "basmala": 1
+  },
+  "old": []
+ },
+ {
+  "label": "/progress@390",
+  "slots": {},
+  "old": []
+ },
+ {
+  "label": "/mistakes@390",
+  "slots": {},
+  "old": []
+ },
+ {
+  "label": "/mistakes?view=map@390",
+  "slots": {},
+  "old": []
+ },
+ {
+  "label": "/sessions@390",
+  "slots": {},
+  "old": []
+ },
+ {
+  "label": "/sessions?id=demo-session-01@390",
+  "slots": {},
+  "old": []
+ },
+ {
+  "label": "/sessions?id=nope@390",
+  "slots": {},
+  "old": []
+ },
+ {
+  "label": "reader-error@390",
+  "slots": {},
+  "old": []
+ },
+ {
+  "label": "reader@1440",
+  "slots": {
+   "surah": 1,
+   "basmala": 1
+  },
+  "old": []
+ },
+ {
+  "label": "settings@1440",
+  "slots": {
+   "surah": 1,
+   "basmala": 1
+  },
+  "old": []
+ },
+ {
+  "label": "start-sheet@1440",
+  "slots": {
+   "surah": 1,
+   "basmala": 1
+  },
+  "old": []
+ },
+ {
+  "label": "palette@1440",
+  "slots": {
+   "surah": 1,
+   "basmala": 1
+  },
+  "old": []
+ },
+ {
+  "label": "/progress@1440",
+  "slots": {},
+  "old": []
+ },
+ {
+  "label": "/mistakes@1440",
+  "slots": {},
+  "old": []
+ },
+ {
+  "label": "/mistakes?view=map@1440",
+  "slots": {},
+  "old": []
+ },
+ {
+  "label": "/sessions@1440",
+  "slots": {},
+  "old": []
+ },
+ {
+  "label": "/sessions?id=demo-session-01@1440",
+  "slots": {},
+  "old": []
+ },
+ {
+  "label": "/sessions?id=nope@1440",
+  "slots": {},
+  "old": []
+ },
+ {
+  "label": "reader-error@1440",
+  "slots": {},
+  "old": []
+ }
+]

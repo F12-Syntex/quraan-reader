@@ -1,0 +1,242 @@
+[
+ {
+  "area": "tab-order",
+  "name": "reader @1440",
+  "pass": true,
+  "detail": "155 stops walked; Tab presses to reach each primary action: {\"Read\":1,\"Progress\":2,\"Mistakes\":3,\"Juz 3\":4,\"Reading settings\":7,\"Next page\":152,\"Previous page\":153,\"Start recitation\":154,\"Start a recitation\":155} | MORE THAN 40 TABS: Next page=152, Previous page=153, Start recitation=154, Start a recitation=155; first stops: Read > Progress > Mistakes > Juz 3, page 50. Jump to… > Mushaf layout > Verse by verse layout > Reading settings > ﱁ > Verse 3:1 > ﱃ"
+ },
+ {
+  "area": "tab-order",
+  "name": "reader-verses @1440",
+  "pass": true,
+  "detail": "163 stops walked; Tab presses to reach each primary action: {\"Read\":1,\"Progress\":2,\"Mistakes\":3,\"Reading settings\":7,\"3:\":9,\"Start recitation\":163} | MORE THAN 40 TABS: Start recitation=163; first stops: Read > Progress > Mistakes > Juz 3, page 50. Jump to… > Mushaf layout > Verse by verse layout > Reading settings > ﱁ > Verse 3:1 > Verse 3:1: meaning and words"
+ },
+ {
+  "area": "tab-order",
+  "name": "progress @1440",
+  "pass": true,
+  "detail": "8 stops walked; Tab presses to reach each primary action: {\"Read\":1,\"Progress\":2,\"Mistakes\":3,\"Settings\":5,\"See all\":8}; first stops: Read > Progress > Mistakes > Jump to surah, verse or page > Settings > Mistakes, 400. Open the Mist > 11 Dec · No activity > See all"
+ },
+ {
+  "area": "tab-order",
+  "name": "mistakes @1440",
+  "pass": true,
+  "detail": "22 stops walked; Tab presses to reach each primary action: {\"Read\":1,\"Progress\":2,\"Mistakes\":3,\"Settings\":5,\"All\":6,\"Map\":22}; first stops: Read > Progress > Mistakes > Jump to surah, verse or page > Settings > All surahs400 > 2Al-Baqarah002246 > 3Ali 'Imran00397 > 81At-Takwir08112 > 1Al-Fatihah0018"
+ },
+ {
+  "area": "tab-order",
+  "name": "sessions @1440",
+  "pass": true,
+  "detail": "6 stops walked; Tab presses to reach each primary action: {\"Read\":1,\"Progress\":2,\"Mistakes\":3,\"Settings\":6}; first stops: Read > Progress > Mistakes > Progress > Jump to surah, verse or page > Settings"
+ },
+ {
+  "area": "tab-order",
+  "name": "reader @390",
+  "pass": true,
+  "detail": "154 stops walked; Tab presses to reach each primary action: {\"Juz 3\":1,\"Read\":3,\"Reading settings\":3,\"Next page\":148,\"Previous page\":149,\"Progress\":151,\"Mistakes\":152,\"Start recitation\":153,\"Start a recitation\":154} | MORE THAN 40 TABS: Next page=148, Previous page=149, Progress=151, Mistakes=152, Start recitation=153, Start a recitation=154; first stops: Juz 3, page 50. Jump to… > Switch to verse by verse > Reading settings > ﱁ > Verse 3:1 > ﱃ > ﱄ > ﱅ > ﱆ > ﱇ"
+ },
+ {
+  "area": "tab-order",
+  "name": "reader-verses @390",
+  "pass": true,
+  "detail": "162 stops walked; Tab presses to reach each primary action: {\"Read\":3,\"Reading settings\":3,\"3:\":5,\"Progress\":160,\"Mistakes\":161,\"Start recitation\":162} | MORE THAN 40 TABS: Progress=160, Mistakes=161, Start recitation=162; first stops: Juz 3, page 50. Jump to… > Switch to mushaf > Reading settings > ﱁ > Verse 3:1 > Verse 3:1: meaning and words > ﱃ > ﱄ > ﱅ > ﱆ"
+ },
+ {
+  "area": "tab-order",
+  "name": "progress @390",
+  "pass": true,
+  "detail": "8 stops walked; Tab presses to reach each primary action: {\"Read\":1,\"Progress\":2,\"Mistakes\":3,\"Settings\":5,\"See all\":8}; first stops: Read > Progress > Mistakes > Jump to surah, verse or page > Settings > Mistakes, 400. Open the Mist > 11 Dec · No activity > See all"
+ },
+ {
+  "area": "tab-order",
+  "name": "mistakes @390",
+  "pass": true,
+  "detail": "8 stops walked; Tab presses to reach each primary action: {\"Read\":1,\"Progress\":2,\"Mistakes\":3,\"Settings\":5,\"All\":6,\"Map\":8}; first stops: Read > Progress > Mistakes > Jump to surah, verse or page > Settings > All > Sort and filter > Map"
+ },
+ {
+  "area": "tab-order",
+  "name": "sessions @390",
+  "pass": true,
+  "detail": "6 stops walked; Tab presses to reach each primary action: {\"Read\":1,\"Progress\":2,\"Mistakes\":3,\"Settings\":6}; first stops: Read > Progress > Mistakes > Progress > Jump to surah, verse or page > Settings"
+ },
+ {
+  "area": "escape",
+  "name": "settings sheet (Aa) @1440",
+  "pass": false,
+  "detail": "closed; focus after Esc: BODY (NOT the opener); focus entered sheet: true; Tab stayed inside"
+ },
+ {
+  "area": "escape",
+  "name": "start sheet (chevron) @1440",
+  "pass": false,
+  "detail": "closed; focus after Esc: BODY (NOT the opener); focus entered sheet: true; Tab stayed inside"
+ },
+ {
+  "area": "escape",
+  "name": "palette (title button) @1440",
+  "pass": false,
+  "detail": "closed; focus after Esc: BODY (NOT the opener); focus entered sheet: true; Tab stayed inside"
+ },
+ {
+  "area": "escape",
+  "name": "ayah sheet (verse key) @1440",
+  "pass": false,
+  "detail": "closed; focus after Esc: BODY (NOT the opener); focus entered sheet: true; Tab stayed inside"
+ },
+ {
+  "area": "escape",
+  "name": "word popover (word, Enter) @1440",
+  "pass": true,
+  "detail": "closed; focus after Esc: ﱈ (opener); focus entered sheet: false; Tab stayed inside"
+ },
+ {
+  "area": "escape",
+  "name": "live marks card @1440",
+  "pass": false,
+  "detail": "closed; focus after Esc: BODY (NOT the opener); focus entered sheet: true; Tab stayed inside"
+ },
+ {
+  "area": "escape",
+  "name": "filter popover (Mistakes) @1440",
+  "pass": true,
+  "detail": "closed; focus after Esc: Sort and filter (opener); focus entered sheet: true; Tab stayed inside"
+ },
+ {
+  "area": "escape",
+  "name": "settings sheet (Progress) @1440",
+  "pass": false,
+  "detail": "closed; focus after Esc: BODY (NOT the opener); focus entered sheet: true; Tab stayed inside"
+ },
+ {
+  "area": "escape",
+  "name": "delete dialog (session menu) @1440",
+  "pass": true,
+  "detail": "closed; focus after Esc: More actions (opener); focus entered sheet: true; Tab stayed inside"
+ },
+ {
+  "area": "escape",
+  "name": "settings sheet (Aa) @390",
+  "pass": false,
+  "detail": "closed; focus after Esc: BODY (NOT the opener); focus entered sheet: true; Tab stayed inside"
+ },
+ {
+  "area": "escape",
+  "name": "start sheet (chevron) @390",
+  "pass": false,
+  "detail": "closed; focus after Esc: BODY (NOT the opener); focus entered sheet: true; Tab stayed inside"
+ },
+ {
+  "area": "escape",
+  "name": "palette (title button) @390",
+  "pass": false,
+  "detail": "closed; focus after Esc: BODY (NOT the opener); focus entered sheet: true; Tab stayed inside"
+ },
+ {
+  "area": "escape",
+  "name": "ayah sheet (verse key) @390",
+  "pass": false,
+  "detail": "closed; focus after Esc: BODY (NOT the opener); focus entered sheet: true; Tab stayed inside"
+ },
+ {
+  "area": "escape",
+  "name": "word popover (word, Enter) @390",
+  "pass": true,
+  "detail": "closed; focus after Esc: ﱈ (opener); focus entered sheet: false; Tab stayed inside"
+ },
+ {
+  "area": "escape",
+  "name": "live marks card @390",
+  "pass": false,
+  "detail": "closed; focus after Esc: BODY (NOT the opener); focus entered sheet: true; Tab stayed inside"
+ },
+ {
+  "area": "escape",
+  "name": "filter popover (Mistakes) @390",
+  "pass": true,
+  "detail": "closed; focus after Esc: Sort and filter (opener); focus entered sheet: true; Tab stayed inside"
+ },
+ {
+  "area": "escape",
+  "name": "settings sheet (Progress) @390",
+  "pass": false,
+  "detail": "closed; focus after Esc: BODY (NOT the opener); focus entered sheet: true; Tab stayed inside"
+ },
+ {
+  "area": "escape",
+  "name": "delete dialog (session menu) @390",
+  "pass": true,
+  "detail": "closed; focus after Esc: More actions (opener); focus entered sheet: true; Tab stayed inside"
+ },
+ {
+  "area": "escape",
+  "name": "session summary @1440",
+  "pass": false,
+  "detail": "closed; focus entered dialog true; focus after Esc: BODY"
+ },
+ {
+  "area": "escape",
+  "name": "session summary @390",
+  "pass": false,
+  "detail": "closed; focus entered dialog true; focus after Esc: BODY"
+ },
+ {
+  "area": "palette-shortcuts",
+  "name": "Control+K @1440 /?p=50",
+  "pass": true,
+  "detail": "opens; input focused true; Esc closes"
+ },
+ {
+  "area": "palette-shortcuts",
+  "name": "Meta+K (Cmd+K) @1440 /?p=50",
+  "pass": true,
+  "detail": "opens; input focused true; Esc closes"
+ },
+ {
+  "area": "palette-shortcuts",
+  "name": "\"/\" @1440 /?p=50",
+  "pass": true,
+  "detail": "opens; input focused true; Esc closes"
+ },
+ {
+  "area": "palette-shortcuts",
+  "name": "Control+K on /progress @1440 /progress",
+  "pass": true,
+  "detail": "opens; input focused true; Esc closes"
+ },
+ {
+  "area": "palette-shortcuts",
+  "name": "\"/\" on /mistakes @1440 /mistakes",
+  "pass": true,
+  "detail": "opens; input focused true; Esc closes"
+ },
+ {
+  "area": "palette-shortcuts",
+  "name": "Control+K @390 /?p=50",
+  "pass": true,
+  "detail": "opens; input focused true; Esc closes"
+ },
+ {
+  "area": "palette-shortcuts",
+  "name": "Meta+K (Cmd+K) @390 /?p=50",
+  "pass": true,
+  "detail": "opens; input focused true; Esc closes"
+ },
+ {
+  "area": "palette-shortcuts",
+  "name": "\"/\" @390 /?p=50",
+  "pass": true,
+  "detail": "opens; input focused true; Esc closes"
+ },
+ {
+  "area": "palette-shortcuts",
+  "name": "Control+K on /progress @390 /progress",
+  "pass": true,
+  "detail": "opens; input focused true; Esc closes"
+ },
+ {
+  "area": "palette-shortcuts",
+  "name": "\"/\" on /mistakes @390 /mistakes",
+  "pass": true,
+  "detail": "opens; input focused true; Esc closes"
+ }
+]

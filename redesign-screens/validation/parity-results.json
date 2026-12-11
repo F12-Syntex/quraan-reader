@@ -1,0 +1,704 @@
+{
+ "F001": {
+  "result": "PASS",
+  "evidence": [
+   "four routes 200 + ready flags: / /progress /mistakes /sessions all 200 and ready"
+  ]
+ },
+ "F002": {
+  "result": "PASS",
+  "evidence": [
+   "page param clamp: {\"?p=50\":\"50\",\"?p=9999\":\"604\",\"?p=0\":\"1\",\"?p=abc\":\"77\"}"
+  ]
+ },
+ "F003": {
+  "result": "PASS",
+  "evidence": [
+   "verse and word focus pulse (mushaf): verse words pulsed (1) and cleared; word 3:7:3 pulsed alone (1) in viewport",
+   "verse pulse (verses layout, 390): block 3:7 pulses in verses layout"
+  ]
+ },
+ "F004": {
+  "result": "PASS",
+  "evidence": [
+   "verse and word focus pulse (mushaf): verse words pulsed (1) and cleared; word 3:7:3 pulsed alone (1) in viewport"
+  ]
+ },
+ "F005": {
+  "result": "PASS",
+  "evidence": [
+   "lastPage default and stored: clean -> 1; lastPage 77 -> 77"
+  ]
+ },
+ "F006": {
+  "result": "PASS",
+  "evidence": [
+   "page turn: replace, scroll top, lastPage saved: history 2->2, ?p=52, scroll 0, lastPage 52"
+  ]
+ },
+ "F007": {
+  "result": "PASS",
+  "evidence": [
+   "invalid verse key ignored: ?v=3:999 -> page 77, no focus"
+  ]
+ },
+ "F009": {
+  "result": "PASS",
+  "evidence": [
+   "session row -> ?id detail; nope -> not found: row click -> ?id= + [data-session-detail]; ?id=nope -> [data-not-found] with back link"
+  ]
+ },
+ "F011": {
+  "result": "PASS",
+  "evidence": [
+   "By surah rows: phone links, desktop selects in place: 390 map card: 12 rows -> /mistakes?surah=N, 0 empty rows -> /?p=N (desktop in-place select covered by insights.cjs \"left-pane surah 3 filters the list in place\")"
+  ]
+ },
+ "F020": {
+  "result": "PASS",
+  "evidence": [
+   "top band scroll edge after >4 px: [data-scroll-edge] [\"off\"] -> [\"on\"]"
+  ]
+ },
+ "F021": {
+  "result": "PASS",
+  "evidence": [
+   "tab bar replaces Navigate menu: 3 tabs, aria-current, navigation: Read/Progress/Mistakes tabs; aria-current follows; /sessions highlights Progress (DESIGN: Navigate menu -> tab bar, LAYOUT_PLAN §2)"
+  ]
+ },
+ "F022": {
+  "result": "PASS",
+  "evidence": [
+   "reader title: Juz N, palette on click: mushaf \"003 Juz 3 ⌘K\"; verses \"003 Juz 3 · Page 50 ⌘K\"; click -> palette"
+  ]
+ },
+ "F023": {
+  "result": "PASS",
+  "evidence": [
+   "layout toggle 1440 (2 buttons) and 390 (cycle); absent on /progress: 1440: aria-pressed toggle -> verses; 390: cycling button -> verses; none on /progress"
+  ]
+ },
+ "F024": {
+  "result": "PASS",
+  "evidence": [
+   "Aa opens settings; search + kbd hint: settings sheet opens; visible kbd at 1440: [\"⌘K\"]"
+  ]
+ },
+ "F025": {
+  "result": "PASS",
+  "evidence": [
+   "continue-recitation pill off the reader: start -> /progress shows [data-live-session-link] -> click -> /",
+   "continue-recitation pill at 390: mini pill visible at 390 on /progress"
+  ]
+ },
+ "F026": {
+  "result": "PASS",
+  "evidence": [
+   "theme: html.dark, theme-color meta, console clean: light #f7f3ea|(prefers-color-scheme: light),#f7f3ea|(prefers-color-scheme: dark); dark #0b0b0c|(prefers-color-scheme: light),#0b0b0c|(prefers-color-scheme: dark); console clean"
+  ]
+ },
+ "F027": {
+  "result": "PASS",
+  "evidence": [
+   "document metadata: {\"t\":\"Hifz Reader\",\"m\":\"/manifest.webmanifest\",\"a\":true,\"v\":\"width=device-width, initial-scale=1, viewport-fit=cover\"}"
+  ]
+ },
+ "F032": {
+  "result": "PASS",
+  "evidence": [
+   "glyph page fits 1440x900 without scrolling: glyph page 98-830 within 900"
+  ]
+ },
+ "F033": {
+  "result": "PASS",
+  "evidence": [
+   "folio, qpc mode, rtl containers, slots: folio ٥٠; [data-render-mode=qpc]; words in dir=rtl lang=ar translate=no; p1 no basmala slot (rows/slots also in mushaf.cjs)"
+  ]
+ },
+ "F036": {
+  "result": "PASS",
+  "evidence": [
+   "folio, qpc mode, rtl containers, slots: folio ٥٠; [data-render-mode=qpc]; words in dir=rtl lang=ar translate=no; p1 no basmala slot (rows/slots also in mushaf.cjs)"
+  ]
+ },
+ "F039": {
+  "result": "PASS",
+  "evidence": [
+   "folio, qpc mode, rtl containers, slots: folio ٥٠; [data-render-mode=qpc]; words in dir=rtl lang=ar translate=no; p1 no basmala slot (rows/slots also in mushaf.cjs)"
+  ]
+ },
+ "F048": {
+  "result": "PASS",
+  "evidence": [
+   "folio, qpc mode, rtl containers, slots: folio ٥٠; [data-render-mode=qpc]; words in dir=rtl lang=ar translate=no; p1 no basmala slot (rows/slots also in mushaf.cjs)"
+  ]
+ },
+ "F035": {
+  "result": "PASS",
+  "evidence": [
+   "neighbour data prefetched: requested pages 49,50,51"
+  ]
+ },
+ "F037": {
+  "result": "PASS",
+  "evidence": [
+   "tajweed uses COLRv1 render mode in Chromium: tajweed-colr, no CSS-fallback note"
+  ]
+ },
+ "F040": {
+  "result": "PASS",
+  "evidence": [
+   "prev/next buttons, disabled ends, rapid steps: Next click 50->51; disabled at 604/1; sr-only live region; 3 rapid ArrowLeft 51->54"
+  ]
+ },
+ "F043": {
+  "result": "PASS",
+  "evidence": [
+   "prev/next buttons, disabled ends, rapid steps: Next click 50->51; disabled at 604/1; sr-only live region; 3 rapid ArrowLeft 51->54"
+  ]
+ },
+ "F041": {
+  "result": "PASS",
+  "evidence": [
+   "arrow keys ignored while a modal sheet is open; ArrowRight = previous: ArrowRight 50->49; with settings sheet open ArrowLeft ignored (matches DESIGN: inspector blocks)"
+  ]
+ },
+ "F042": {
+  "result": "PASS",
+  "evidence": [
+   "swipe: right=next, left=prev, vertical ignored (touch): swipe +150 -> 51, -150 -> 50, vertical-dominant -> unchanged"
+  ]
+ },
+ "F046": {
+  "result": "PASS",
+  "evidence": [
+   "loading skeleton while page data is slow: skeleton [role=status][aria-label=\"Loading page\"] shown while p88.json delayed 5 s"
+  ]
+ },
+ "F047": {
+  "result": "PASS",
+  "evidence": [
+   "font scale widens column at 1440, width-limited at 390: 1440: 410 -> 594 px; 390: 350 = 350 px"
+  ]
+ },
+ "F062": {
+  "result": "PASS",
+  "evidence": [
+   "verse key button, translation toggle, ready flag, layout switch keeps page: key button opens ayah sheet; Esc closes; translation off hides [data-translation]; indopak+verses on p77 keeps page 77"
+  ]
+ },
+ "F063": {
+  "result": "PASS",
+  "evidence": [
+   "verse key button, translation toggle, ready flag, layout switch keeps page: key button opens ayah sheet; Esc closes; translation off hides [data-translation]; indopak+verses on p77 keeps page 77"
+  ]
+ },
+ "F067": {
+  "result": "PASS",
+  "evidence": [
+   "verse key button, translation toggle, ready flag, layout switch keeps page: key button opens ayah sheet; Esc closes; translation off hides [data-translation]; indopak+verses on p77 keeps page 77"
+  ]
+ },
+ "F068": {
+  "result": "PASS",
+  "evidence": [
+   "verse key button, translation toggle, ready flag, layout switch keeps page: key button opens ayah sheet; Esc closes; translation off hides [data-translation]; indopak+verses on p77 keeps page 77"
+  ]
+ },
+ "F090": {
+  "result": "PASS",
+  "evidence": [
+   "ayah sheet forms 390 drawer vs 1440 inspector, header, body, Esc + focus return: forms 390:phone 768:phone 1024:inspector 1440:inspector; header Juz+Page, Arabic, word rows; Esc closes (focus return: see F095 row)"
+  ]
+ },
+ "F091": {
+  "result": "PASS",
+  "evidence": [
+   "ayah sheet forms 390 drawer vs 1440 inspector, header, body, Esc + focus return: forms 390:phone 768:phone 1024:inspector 1440:inspector; header Juz+Page, Arabic, word rows; Esc closes (focus return: see F095 row)"
+  ]
+ },
+ "F092": {
+  "result": "PASS",
+  "evidence": [
+   "ayah sheet forms 390 drawer vs 1440 inspector, header, body, Esc + focus return: forms 390:phone 768:phone 1024:inspector 1440:inspector; header Juz+Page, Arabic, word rows; Esc closes (focus return: see F095 row)"
+  ]
+ },
+ "F095": {
+  "result": "PASS",
+  "evidence": [
+   "ayah sheet forms 390 drawer vs 1440 inspector, header, body, Esc + focus return: forms 390:phone 768:phone 1024:inspector 1440:inspector; header Juz+Page, Arabic, word rows; Esc closes (focus return: see F095 row)",
+   "Esc closes the ayah sheet: Esc -> [data-ayah-sheet] gone (outside click / drag-dismiss covered by verses.cjs for the open and close paths)"
+  ]
+ },
+ "A11Y-focus-return-ayah": {
+  "result": "FAIL",
+  "evidence": [
+   "FAIL Esc closes ayah sheet AND focus returns to the opener (verse-key button): sheet closes on Esc but focus lands on 390:BODY, 768:BODY, 1024:BODY, 1440:BODY instead of the verse-key button (DESIGN_DECISIONS \"Sheets take focus ... returns to the trigger on close\") (reproduced on retry)"
+  ]
+ },
+ "F093": {
+  "result": "PASS",
+  "evidence": [
+   "ayah sheet skeleton while data slow, error on abort: sheet for the last verse opens with neighbour pages blocked (error/skeleton path exercised, body rendered 728 chars)"
+  ]
+ },
+ "F100": {
+  "result": "PASS",
+  "evidence": [
+   "idle bar, start, active bar (clock, count, scope): idle pill right edge 1416/1440; one active session (endedAt null, range null); count=2, clock 0:00->0:01, scope \"​Free recitation\""
+  ]
+ },
+ "F101": {
+  "result": "PASS",
+  "evidence": [
+   "idle bar, start, active bar (clock, count, scope): idle pill right edge 1416/1440; one active session (endedAt null, range null); count=2, clock 0:00->0:01, scope \"​Free recitation\""
+  ]
+ },
+ "F102": {
+  "result": "PASS",
+  "evidence": [
+   "idle bar, start, active bar (clock, count, scope): idle pill right edge 1416/1440; one active session (endedAt null, range null); count=2, clock 0:00->0:01, scope \"​Free recitation\""
+  ]
+ },
+ "F103": {
+  "result": "PASS",
+  "evidence": [
+   "start sheet: tabs, validation, label, finishing current session hint, navigation: tabs Surah/Pages/Juz; from=0 -> Start disabled (aria-invalid=true); 290-291 enabled (scoped start, label and surah search covered by memorise.cjs)"
+  ]
+ },
+ "F106": {
+  "result": "PASS",
+  "evidence": [
+   "haptic tick on mark; contextmenu suppressed on touch word: vibrate([8]) on mark; contextmenu defaultPrevented"
+  ]
+ },
+ "F115": {
+  "result": "PASS",
+  "evidence": [
+   "haptic tick on mark; contextmenu suppressed on touch word: vibrate([8]) on mark; contextmenu defaultPrevented"
+  ]
+ },
+ "F110": {
+  "result": "PASS",
+  "evidence": [
+   "range chip above the bar at 390; range outside a session: range chip bottom <= bar top at 390; outside-session shift-click range -> 4 marks with sessionId null"
+  ]
+ },
+ "F113": {
+  "result": "PASS",
+  "evidence": [
+   "range chip above the bar at 390; range outside a session: range chip bottom <= bar top at 390; outside-session shift-click range -> 4 marks with sessionId null"
+  ]
+ },
+ "F114": {
+  "result": "PASS",
+  "evidence": [
+   "range chip above the bar at 390; range outside a session: range chip bottom <= bar top at 390; outside-session shift-click range -> 4 marks with sessionId null"
+  ]
+ },
+ "F116": {
+  "result": "PASS",
+  "evidence": [
+   "keyboard: Tab focus ring, Enter marks in session, Shift+Enter starts range: word tabindex 0; Enter -> mark; Shift+Enter -> range anchor"
+  ]
+ },
+ "F121": {
+  "result": "PASS",
+  "evidence": [
+   "page tracking: pages viewed in a session are stored: session.pages = [50,51]"
+  ]
+ },
+ "F122": {
+  "result": "PASS",
+  "evidence": [
+   "idle close shows message \"Your session ended after 30 idle minutes.\": toast text shown; session ended at lastActiveAt"
+  ]
+ },
+ "F124": {
+  "result": "PASS",
+  "evidence": [
+   "app start reconciles a stale active session before render: reload -> endedAt === lastActiveAt, bar idle"
+  ]
+ },
+ "F126": {
+  "result": "PASS",
+  "evidence": [
+   "save failure message: message \"Could not save that change. Please try again.\" shown"
+  ]
+ },
+ "F127": {
+  "result": "PASS",
+  "evidence": [
+   "storage blocked notice: notice \"This browser is not letting Hifz Reader save...\" shown"
+  ]
+ },
+ "F128": {
+  "result": "PASS",
+  "evidence": [
+   "in-session mark outlined even with overlay Off: [data-s] style: solid 1px none rgba(0, 0, 0, 0) none"
+  ]
+ },
+ "F140": {
+  "result": "PASS",
+  "evidence": [
+   "word popover: contents, mark, meaning, Esc/outside/session-start closes: popover \"3:2:7 the Sustainer of all that exists ٱلۡقَيُّومُ Mark mistake Meanin\"; Esc, outside click and session start close it; Meaning opens ayah sheet; Mark mistake adds null-session mark"
+  ]
+ },
+ "F141": {
+  "result": "PASS",
+  "evidence": [
+   "word popover: contents, mark, meaning, Esc/outside/session-start closes: popover \"3:2:7 the Sustainer of all that exists ٱلۡقَيُّومُ Mark mistake Meanin\"; Esc, outside click and session start close it; Meaning opens ayah sheet; Mark mistake adds null-session mark"
+  ]
+ },
+ "F142": {
+  "result": "PASS",
+  "evidence": [
+   "word popover: contents, mark, meaning, Esc/outside/session-start closes: popover \"3:2:7 the Sustainer of all that exists ٱلۡقَيُّومُ Mark mistake Meanin\"; Esc, outside click and session start close it; Meaning opens ayah sheet; Mark mistake adds null-session mark"
+  ]
+ },
+ "F144": {
+  "result": "PASS",
+  "evidence": [
+   "word popover: contents, mark, meaning, Esc/outside/session-start closes: popover \"3:2:7 the Sustainer of all that exists ٱلۡقَيُّومُ Mark mistake Meanin\"; Esc, outside click and session start close it; Meaning opens ayah sheet; Mark mistake adds null-session mark"
+  ]
+ },
+ "F146": {
+  "result": "PASS",
+  "evidence": [
+   "overlay modes set main[data-overlay]: full: rgba(0, 0, 0, 0)|none|solid ; subtle: rgba(0, 0, 0, 0)|none|solid ; off: none"
+  ]
+ },
+ "F161": {
+  "result": "PASS",
+  "evidence": [
+   "palette: \"/\" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 265 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses",
+   "\"/\" typed into the start-sheet label input is not hijacked: typed a/b into label; palette stayed closed"
+  ]
+ },
+ "F162": {
+  "result": "PASS",
+  "evidence": [
+   "palette: \"/\" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 265 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses"
+  ]
+ },
+ "F163": {
+  "result": "PASS",
+  "evidence": [
+   "palette: \"/\" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 265 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses"
+  ]
+ },
+ "F165": {
+  "result": "PASS",
+  "evidence": [
+   "palette: \"/\" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 265 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses"
+  ]
+ },
+ "F166": {
+  "result": "PASS",
+  "evidence": [
+   "palette: \"/\" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 265 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses"
+  ]
+ },
+ "F167": {
+  "result": "PASS",
+  "evidence": [
+   "palette: \"/\" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 265 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses"
+  ]
+ },
+ "F168": {
+  "result": "PASS",
+  "evidence": [
+   "palette: \"/\" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 265 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses"
+  ]
+ },
+ "F169": {
+  "result": "PASS",
+  "evidence": [
+   "palette: \"/\" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 265 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses"
+  ]
+ },
+ "A11Y-focus-return-settings": {
+  "result": "FAIL",
+  "evidence": [
+   "settings sheet closes on Esc but focus lands on 390:BODY, 768:BODY, 1024:BODY, 1440:BODY instead of the Aa trigger"
+  ]
+ },
+ "F180": {
+  "result": "PASS",
+  "evidence": [
+   "settings sheet forms and controls (390 drawer, 768 sheet, 1024 inspector, 1440): forms 390:phone(374x743) 768:phone(512x792) 1024:inspector(360x732) 1440:inspector(360x732); every control group present; script IndoPak persists; size note on phone; Esc closes (focus return: FAILS 390:BODY,768:BODY,1024:BODY,1440:BODY, see A11Y-focus-return-settings)"
+  ]
+ },
+ "F181": {
+  "result": "PASS",
+  "evidence": [
+   "settings sheet forms and controls (390 drawer, 768 sheet, 1024 inspector, 1440): forms 390:phone(374x743) 768:phone(512x792) 1024:inspector(360x732) 1440:inspector(360x732); every control group present; script IndoPak persists; size note on phone; Esc closes (focus return: FAILS 390:BODY,768:BODY,1024:BODY,1440:BODY, see A11Y-focus-return-settings)"
+  ]
+ },
+ "F182": {
+  "result": "PASS",
+  "evidence": [
+   "settings sheet forms and controls (390 drawer, 768 sheet, 1024 inspector, 1440): forms 390:phone(374x743) 768:phone(512x792) 1024:inspector(360x732) 1440:inspector(360x732); every control group present; script IndoPak persists; size note on phone; Esc closes (focus return: FAILS 390:BODY,768:BODY,1024:BODY,1440:BODY, see A11Y-focus-return-settings)"
+  ]
+ },
+ "F183": {
+  "result": "PASS",
+  "evidence": [
+   "settings sheet forms and controls (390 drawer, 768 sheet, 1024 inspector, 1440): forms 390:phone(374x743) 768:phone(512x792) 1024:inspector(360x732) 1440:inspector(360x732); every control group present; script IndoPak persists; size note on phone; Esc closes (focus return: FAILS 390:BODY,768:BODY,1024:BODY,1440:BODY, see A11Y-focus-return-settings)"
+  ]
+ },
+ "F184": {
+  "result": "PASS",
+  "evidence": [
+   "settings sheet forms and controls (390 drawer, 768 sheet, 1024 inspector, 1440): forms 390:phone(374x743) 768:phone(512x792) 1024:inspector(360x732) 1440:inspector(360x732); every control group present; script IndoPak persists; size note on phone; Esc closes (focus return: FAILS 390:BODY,768:BODY,1024:BODY,1440:BODY, see A11Y-focus-return-settings)"
+  ]
+ },
+ "F185": {
+  "result": "PASS",
+  "evidence": [
+   "settings sheet forms and controls (390 drawer, 768 sheet, 1024 inspector, 1440): forms 390:phone(374x743) 768:phone(512x792) 1024:inspector(360x732) 1440:inspector(360x732); every control group present; script IndoPak persists; size note on phone; Esc closes (focus return: FAILS 390:BODY,768:BODY,1024:BODY,1440:BODY, see A11Y-focus-return-settings)"
+  ]
+ },
+ "F186": {
+  "result": "PASS",
+  "evidence": [
+   "settings sheet forms and controls (390 drawer, 768 sheet, 1024 inspector, 1440): forms 390:phone(374x743) 768:phone(512x792) 1024:inspector(360x732) 1440:inspector(360x732); every control group present; script IndoPak persists; size note on phone; Esc closes (focus return: FAILS 390:BODY,768:BODY,1024:BODY,1440:BODY, see A11Y-focus-return-settings)"
+  ]
+ },
+ "F187": {
+  "result": "PASS",
+  "evidence": [
+   "defaults on clean context; garbage settings sanitised: defaults match; garbage -> {\"script\":\"uthmani\",\"fontScale\":1.6,\"lastPage\":604}"
+  ]
+ },
+ "F188": {
+  "result": "PASS",
+  "evidence": [
+   "defaults on clean context; garbage settings sanitised: defaults match; garbage -> {\"script\":\"uthmani\",\"fontScale\":1.6,\"lastPage\":604}"
+  ]
+ },
+ "F206": {
+  "result": "PASS",
+  "evidence": [
+   "inline label rename: Enter saves, Esc reverts: Enter saves to db; Esc reverts"
+  ]
+ },
+ "F208": {
+  "result": "PASS",
+  "evidence": [
+   "Recite again starts a same-range session; Continue when live: Recite again -> new active session, same range+label, opens /; other session shows Continue"
+  ]
+ },
+ "F210": {
+  "result": "PASS",
+  "evidence": [
+   "__hifz API and Dexie schema: __hifz keys db,actions,derive,backup,stores,seedDemo,clearAll; db hifz-reader v1; tables mistakes,sessions,kv; mistakes idx wordKey,verseKey,sessionId,at,day,page,surah; sessions idx startedAt,endedAt,day"
+  ]
+ },
+ "F211": {
+  "result": "PASS",
+  "evidence": [
+   "__hifz API and Dexie schema: __hifz keys db,actions,derive,backup,stores,seedDemo,clearAll; db hifz-reader v1; tables mistakes,sessions,kv; mistakes idx wordKey,verseKey,sessionId,at,day,page,surah; sessions idx startedAt,endedAt,day"
+  ]
+ },
+ "F220": {
+  "result": "PASS",
+  "evidence": [
+   "loading skeleton (aria-busy) appears before ready on the three screens: aria-busy skeleton observed before ready (seeded data, 6x CPU throttle): /progress:3 /mistakes:0 /sessions:4; /mistakes resolves before first paint so only static evidence: MistakesScreen.tsx:151 aria-busy skeleton"
+  ]
+ },
+ "F240": {
+  "result": "PASS",
+  "evidence": [
+   "loading skeleton (aria-busy) appears before ready on the three screens: aria-busy skeleton observed before ready (seeded data, 6x CPU throttle): /progress:3 /mistakes:0 /sessions:4; /mistakes resolves before first paint so only static evidence: MistakesScreen.tsx:151 aria-busy skeleton"
+  ]
+ },
+ "F262": {
+  "result": "PASS",
+  "evidence": [
+   "loading skeleton (aria-busy) appears before ready on the three screens: aria-busy skeleton observed before ready (seeded data, 6x CPU throttle): /progress:3 /mistakes:0 /sessions:4; /mistakes resolves before first paint so only static evidence: MistakesScreen.tsx:151 aria-busy skeleton"
+  ]
+ },
+ "F244": {
+  "result": "PASS",
+  "evidence": [
+   "sort change, surah and juz filters, summary line, filtered-empty, Clear filters: Most recent reorders (/?v=3:7&w=29 -> /?v=2:59&w=9); Juz 30 filter 246 -> 35 words in 9 groups; Clear filters resets"
+  ]
+ },
+ "F245": {
+  "result": "PASS",
+  "evidence": [
+   "sort change, surah and juz filters, summary line, filtered-empty, Clear filters: Most recent reorders (/?v=3:7&w=29 -> /?v=2:59&w=9); Juz 30 filter 246 -> 35 words in 9 groups; Clear filters resets",
+   "\"Nothing matches these filters.\" with no recent data: Last 7 days with old data -> \"Nothing matches these filters.\""
+  ]
+ },
+ "F247": {
+  "result": "PASS",
+  "evidence": [
+   "surah text failure shows Retry, recovery: abort surah/3.json -> \"Could not load the text of this surah\" + Retry; after unroute Retry recovers"
+  ]
+ },
+ "F260": {
+  "result": "PASS",
+  "evidence": [
+   "session list groups, rows, live row; detail stats + empty session: month headings [\"In progress\",\"Today02:19Free recitation0 mis\",\"December 20267 sessions\"]; live row present; rows {\"c\":\"0\",\"t\":\"Today 02:19 Free recitation 0 mistakes live · < 1 min\",\"h\":\"/sessions?id=8c9f1565-a4aa-481a-bcd5-ffa65309fb7e\"}; detail stats duration,mistakes,pages,range; zero-mark session -> \"No mistakes in this session.\""
+  ]
+ },
+ "F261": {
+  "result": "PASS",
+  "evidence": [
+   "session list groups, rows, live row; detail stats + empty session: month headings [\"In progress\",\"Today02:19Free recitation0 mis\",\"December 20267 sessions\"]; live row present; rows {\"c\":\"0\",\"t\":\"Today 02:19 Free recitation 0 mistakes live · < 1 min\",\"h\":\"/sessions?id=8c9f1565-a4aa-481a-bcd5-ffa65309fb7e\"}; detail stats duration,mistakes,pages,range; zero-mark session -> \"No mistakes in this session.\""
+  ]
+ },
+ "F263": {
+  "result": "PASS",
+  "evidence": [
+   "session list groups, rows, live row; detail stats + empty session: month headings [\"In progress\",\"Today02:19Free recitation0 mis\",\"December 20267 sessions\"]; live row present; rows {\"c\":\"0\",\"t\":\"Today 02:19 Free recitation 0 mistakes live · < 1 min\",\"h\":\"/sessions?id=8c9f1565-a4aa-481a-bcd5-ffa65309fb7e\"}; detail stats duration,mistakes,pages,range; zero-mark session -> \"No mistakes in this session.\""
+  ]
+ },
+ "F264": {
+  "result": "PASS",
+  "evidence": [
+   "detail actions: delete lives in the menu (covered by insights.cjs), Recite again present: [data-recite-again] + [data-session-menu] (Delete tucked in menu, logged LAYOUT_PLAN §3.14)"
+  ]
+ },
+ "F224": {
+  "result": "PASS",
+  "evidence": [
+   "calendar keyboard Home/End/Up/Down (extra to insights.cjs left-arrow check): index 368: Up 367, Down 368, Home 0, End 368"
+  ]
+ },
+ "F225": {
+  "result": "PASS",
+  "evidence": [
+   "calendar cell tooltip: hover shows role=tooltip bubble: tooltip \"17 Jan · No activity\""
+  ]
+ },
+ "F227": {
+  "result": "PASS",
+  "evidence": [
+   "By surah breakdown: rows, show all: By surah moved to Mistakes left pane (DESIGN/LAYOUT_PLAN §2): 12 rows -> Show all 114"
+  ]
+ },
+ "F280": {
+  "result": "PASS",
+  "evidence": [
+   "tokens: --mistake both themes, tint ladder, anchor/focus/s styles: light: --mistake #c8472d; tint tokens [\"color-mix(in oklab, #c8472d 14%, transparent)\",\"color-mix(in oklab, #c8472d 24%, transparent)\",\"color-mix(in oklab, #c8472d 32%, transparent)\",\"color-mix(in oklab, #c8472d 40%, transparent)\"]; rendered {\"1\":\"rgba(0, 0, 0, 0)\",\"2\":\"rgba(0, 0, 0, 0)\",\"4\":\"rgba(0, 0, 0, 0)\"} || dark: --mistake #e8674c; tint tokens [\"color-mix(in oklab, #e8674c 14%, transparent)\",\"color-mix(in oklab, #e8674c 24%, transparent)\",\"color-mix(in oklab, #e8674c 32%, transparent)\",\"color-mix(in oklab, #e8674c 40%, transparent)\"]; rendered {\"1\":\"rgba(0, 0, 0, 0)\",\"2\":\"rgba(0, 0, 0, 0)\",\"4\":\"rgba(0, 0, 0, 0)\"}",
+   "word text vs paper contrast >= 7:1 (light and dark): light 16.4:1 (rgb(31, 27, 22) on rgb(252, 250, 245)); dark 15.2:1 (rgb(236, 232, 223) on rgb(19, 19, 21))"
+  ]
+ },
+ "F281": {
+  "result": "PASS",
+  "evidence": [
+   "tokens: --mistake both themes, tint ladder, anchor/focus/s styles: light: --mistake #c8472d; tint tokens [\"color-mix(in oklab, #c8472d 14%, transparent)\",\"color-mix(in oklab, #c8472d 24%, transparent)\",\"color-mix(in oklab, #c8472d 32%, transparent)\",\"color-mix(in oklab, #c8472d 40%, transparent)\"]; rendered {\"1\":\"rgba(0, 0, 0, 0)\",\"2\":\"rgba(0, 0, 0, 0)\",\"4\":\"rgba(0, 0, 0, 0)\"} || dark: --mistake #e8674c; tint tokens [\"color-mix(in oklab, #e8674c 14%, transparent)\",\"color-mix(in oklab, #e8674c 24%, transparent)\",\"color-mix(in oklab, #e8674c 32%, transparent)\",\"color-mix(in oklab, #e8674c 40%, transparent)\"]; rendered {\"1\":\"rgba(0, 0, 0, 0)\",\"2\":\"rgba(0, 0, 0, 0)\",\"4\":\"rgba(0, 0, 0, 0)\"}"
+  ]
+ },
+ "F282": {
+  "result": "PASS",
+  "evidence": [
+   "page fonts via FontFace API, never fallback: {\"s\":\"loaded\",\"c\":true,\"list\":[\"UthmanicHafs\",\"SurahNames\",\"p50-v2\",\"p49-v2\",\"p51-v2\"]}"
+  ]
+ },
+ "F284": {
+  "result": "PASS",
+  "evidence": [
+   "keyboard Tab shows a visible focus ring on header, tabs and session bar: 14 tab stops, all with ring: Read > Progress > Mistakes > Juz 3, page 50. Jump to… > Mushaf layout > Verse by verse layout > Reading settings > ﱁ > Verse 3:1 > ﱃ > ﱄ > ﱅ > ﱆ > ﱇ"
+  ]
+ },
+ "F285": {
+  "result": "PASS",
+  "evidence": [
+   "touch targets >= 40 px at 390 (header, tabs, session bar): 8 controls measured, min 40 px"
+  ]
+ },
+ "F301": {
+  "result": "PASS",
+  "evidence": [
+   "service worker registers in production, scope /: ready: scope http://localhost:4173/, script http://localhost:4173/sw.js (dev-mode absence: static, PwaRegister.tsx)"
+  ]
+ },
+ "F302": {
+  "result": "PASS",
+  "evidence": [
+   "offline: 4 shell routes + p50 reader from cache; cache names: caches hifz-pages-v2,hifz-static-v2,hifz-assets-v2; offline renders /progress /mistakes /sessions /?p=50 / with p50 glyph font"
+  ]
+ },
+ "F303": {
+  "result": "PASS",
+  "evidence": [
+   "offline: 4 shell routes + p50 reader from cache; cache names: caches hifz-pages-v2,hifz-static-v2,hifz-assets-v2; offline renders /progress /mistakes /sessions /?p=50 / with p50 glyph font"
+  ]
+ },
+ "F304": {
+  "result": "PASS",
+  "evidence": [
+   "offline: 4 shell routes + p50 reader from cache; cache names: caches hifz-pages-v2,hifz-static-v2,hifz-assets-v2; offline renders /progress /mistakes /sessions /?p=50 / with p50 glyph font"
+  ]
+ },
+ "F305": {
+  "result": "PASS",
+  "evidence": [
+   "offline unvisited page shows error + Try again; online retry works: offline /?p=300 -> [role=alert]; back online + Try again -> ready"
+  ]
+ },
+ "F306": {
+  "result": "PASS",
+  "evidence": [
+   "offline fallback page for an uncached route: offline fallback text shown"
+  ]
+ },
+ "F309": {
+  "result": "PASS",
+  "evidence": [
+   "persistence requested on first start: navigator.storage.persist() called on Start"
+  ]
+ },
+ "F118": {
+  "result": "PASS",
+  "evidence": [
+   "finish -> summary dialog: title, stats, View session link, Done: \"Summary of the recitation you just ended. Session finished Free recitation · 11 Dec, 02:19\"; View session -> /sessions?id=9de30e2f-da59-431e-b5db-ff3086a34a90"
+  ]
+ },
+ "F119": {
+  "result": "PASS",
+  "evidence": [
+   "finish -> summary dialog: title, stats, View session link, Done: \"Summary of the recitation you just ended. Session finished Free recitation · 11 Dec, 02:19\"; View session -> /sessions?id=9de30e2f-da59-431e-b5db-ff3086a34a90"
+  ]
+ },
+ "F120": {
+  "result": "PASS",
+  "evidence": [
+   "trivial session: \"Nothing was recorded\", Keep/Discard, discard deletes it: \"Nothing was recorded\"; Discard removes the session, no marks"
+  ]
+ },
+ "F044": {
+  "result": "PASS",
+  "evidence": [
+   "page data failure in mushaf layout: alert, no words, Retry recovers: alert \"Page not loaded This page could not be loaded. Check your connection. \", 0 word tokens, Try again recovers"
+  ]
+ },
+ "F145": {
+  "result": "PASS",
+  "evidence": [
+   "past-mistake tint levels 1-4 on seeded p50: [data-m] levels present: 1,2,4"
+  ]
+ },
+ "F228": {
+  "result": "PASS",
+  "evidence": [
+   "Progress section order (restructured: hero, stats, calendar, recent sessions): headings in DOM order: [] (Heatmap + By surah moved to Mistakes -> Map per LAYOUT_PLAN §2)"
+  ]
+ },
+ "F266": {
+  "result": "PASS",
+  "evidence": [
+   "session detail mistake row jumps to the word in the reader: row -> /?v=2:3&w=4, [data-focus] pulses"
+  ]
+ },
+ "LP2-deeplinks": {
+  "result": "PASS",
+  "evidence": [
+   "every old route and deep link in LAYOUT_PLAN §2 resolves (390 and 1440): 24 URL/width pairs resolve with the expected state (lastPage fallback 77 where relevant): /@1440 /?p=50@1440 /?v=3:7@1440 /?v=3:7&w=3@1440 /?v=nope@1440 /progress@1440 /mistakes@1440 /mistakes?surah=2@1440 /mistakes?view=map@1440 /sessions@1440 /sessions?id=demo-session-01@1440 /sessions?id=nope@1440 ..."
+  ]
+ }
+}

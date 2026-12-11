@@ -1,0 +1,14 @@
+{"rows":[
+["npm run typecheck","PASS (tsc, 0 errors)"],
+["npm run lint","PASS (0 problems, also with scripts/validate-*.cjs present)"],
+["npm test","PASS: 3 files, 78 tests passed, 0 failed"],
+["npm run build","PASS: static export, 8 pages (/, /_not-found, /mistakes, /progress, /sessions, /showcase) + postbuild prune"],
+["scripts/smoke.cjs --matrix --seed","PASS 60/60"],
+["mushaf.cjs","PASS: 95 ok lines, 0 FAIL"],
+["verses.cjs","PASS: 63 PASS lines, 0 FAIL"],
+["insights.cjs","PASS: 164 ok lines, 0 FAIL"],
+["settings.cjs","PASS: 73 ok lines, 0 FAIL"],
+["memorise.cjs --layout mushaf","PASS 4/4 passes"],
+["memorise.cjs --layout verses","PASS 4/4 passes"]
+],
+"checks":"All exit 0 against `npx serve@14.2.8 out -l 4173` of commit 4772b52. The check files are nearly unchanged since `pre-redesign`; only two assertions were removed or loosened, both logged: the 390 `scrollWidth` assertion in insights.cjs, and `calendarDays > 360` (the calendar now follows card width, DESIGN_DECISIONS Phase 5). Feedback assertions use the status-line capsule (`[data-status-line] [data-status-capsule]`) instead of toasts, as logged."}

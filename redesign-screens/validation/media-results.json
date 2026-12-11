@@ -1,0 +1,1116 @@
+{
+ "motion": [
+  {
+   "name": "reduce: settings sheet @390",
+   "pass": false,
+   "detail": "running >120 ms: fadeIn|DIV.glass-scrim fixed inset-0 z-50 CSSAnimation 500ms x1"
+  },
+  {
+   "name": "reduce: ambient bloom keeps drifting while settings sheet @390",
+   "pass": false,
+   "detail": "hifz-drift-a 74000ms ; hifz-drift-b 92000ms ; hifz-drift-c 110000ms"
+  },
+  {
+   "name": "reduce: start sheet @390",
+   "pass": false,
+   "detail": "running >120 ms: fadeIn|DIV.glass-scrim fixed inset-0 z-50 CSSAnimation 500ms x1"
+  },
+  {
+   "name": "reduce: ambient bloom keeps drifting while start sheet @390",
+   "pass": false,
+   "detail": "hifz-drift-a 74000ms ; hifz-drift-b 92000ms ; hifz-drift-c 110000ms"
+  },
+  {
+   "name": "reduce: palette @390",
+   "pass": true,
+   "detail": "2 animations sampled; none >120 ms; 2 cross-fade(s) of 120 ms by design (hifz-fade-in, hifz-sheet-up); page-column x [0]"
+  },
+  {
+   "name": "reduce: ambient bloom keeps drifting while palette @390",
+   "pass": false,
+   "detail": "hifz-drift-a 74000ms ; hifz-drift-b 92000ms ; hifz-drift-c 110000ms"
+  },
+  {
+   "name": "reduce: ayah sheet @390",
+   "pass": false,
+   "detail": "running >120 ms: fadeIn|DIV.glass-scrim fixed inset-0 z-50 CSSAnimation 500ms x1"
+  },
+  {
+   "name": "reduce: ambient bloom keeps drifting while ayah sheet @390",
+   "pass": false,
+   "detail": "hifz-drift-a 74000ms ; hifz-drift-b 92000ms ; hifz-drift-c 110000ms"
+  },
+  {
+   "name": "reduce: word popover @390",
+   "pass": true,
+   "detail": "1 animations sampled; none >120 ms; 1 cross-fade(s) of 120 ms by design (hifz-pop); page-column x [0]"
+  },
+  {
+   "name": "reduce: ambient bloom keeps drifting while word popover @390",
+   "pass": false,
+   "detail": "hifz-drift-a 74000ms ; hifz-drift-b 92000ms ; hifz-drift-c 110000ms"
+  },
+  {
+   "name": "reduce: page turn (arrow key) @390",
+   "pass": true,
+   "detail": "1 animations sampled; none >120 ms; 0 cross-fade(s) of 120 ms by design (none); page-column x [0]"
+  },
+  {
+   "name": "reduce: ambient bloom keeps drifting while page turn (arrow key) @390",
+   "pass": false,
+   "detail": "hifz-drift-a 74000ms ; hifz-drift-b 92000ms ; hifz-drift-c 110000ms"
+  },
+  {
+   "name": "reduce: session start + mark (status capsule) @390",
+   "pass": true,
+   "detail": "0 animations sampled; none >120 ms; 0 cross-fade(s) of 120 ms by design (none); page-column x [0]"
+  },
+  {
+   "name": "reduce: ambient bloom keeps drifting while session start + mark (status capsule) @390",
+   "pass": false,
+   "detail": "hifz-drift-a 74000ms ; hifz-drift-b 92000ms ; hifz-drift-c 110000ms"
+  },
+  {
+   "name": "control (no preference): settings sheet @390 animates (>120 ms, sampler works)",
+   "pass": true,
+   "detail": "2 e.g. fadeIn 500ms ; slideFromBottom 500ms"
+  },
+  {
+   "name": "reduce: idle /progress has no running animations @390",
+   "pass": false,
+   "detail": "hifz-drift-a 74000 ; hifz-drift-b 92000 ; hifz-drift-c 110000 (ambient blooms: .ambient-bloom{animation:none} at globals.css:840 loses to .ambient-bloom[data-bloom] animation-name at :807-:822 on specificity)"
+  },
+  {
+   "name": "reduce: settings sheet @1440",
+   "pass": true,
+   "detail": "1 animations sampled; none >120 ms; 1 cross-fade(s) of 120 ms by design (hifz-fade-in); page-column x [0,-192]"
+  },
+  {
+   "name": "reduce: ambient bloom keeps drifting while settings sheet @1440",
+   "pass": false,
+   "detail": "hifz-drift-a 74000ms ; hifz-drift-b 92000ms ; hifz-drift-c 110000ms"
+  },
+  {
+   "name": "reduce: start sheet @1440",
+   "pass": true,
+   "detail": "2 animations sampled; none >120 ms; 2 cross-fade(s) of 120 ms by design (hifz-fade-in, hifz-pop); page-column x [0]"
+  },
+  {
+   "name": "reduce: ambient bloom keeps drifting while start sheet @1440",
+   "pass": false,
+   "detail": "hifz-drift-a 74000ms ; hifz-drift-b 92000ms ; hifz-drift-c 110000ms"
+  },
+  {
+   "name": "reduce: palette @1440",
+   "pass": true,
+   "detail": "2 animations sampled; none >120 ms; 2 cross-fade(s) of 120 ms by design (hifz-fade-in, hifz-pop); page-column x [0]"
+  },
+  {
+   "name": "reduce: ambient bloom keeps drifting while palette @1440",
+   "pass": false,
+   "detail": "hifz-drift-a 74000ms ; hifz-drift-b 92000ms ; hifz-drift-c 110000ms"
+  },
+  {
+   "name": "reduce: ayah sheet @1440",
+   "pass": true,
+   "detail": "2 animations sampled; none >120 ms; 2 cross-fade(s) of 120 ms by design (color, hifz-fade-in); page-column x [0,-192]"
+  },
+  {
+   "name": "reduce: ambient bloom keeps drifting while ayah sheet @1440",
+   "pass": false,
+   "detail": "hifz-drift-a 74000ms ; hifz-drift-b 92000ms ; hifz-drift-c 110000ms"
+  },
+  {
+   "name": "reduce: word popover @1440",
+   "pass": true,
+   "detail": "1 animations sampled; none >120 ms; 1 cross-fade(s) of 120 ms by design (hifz-pop); page-column x [0]"
+  },
+  {
+   "name": "reduce: ambient bloom keeps drifting while word popover @1440",
+   "pass": false,
+   "detail": "hifz-drift-a 74000ms ; hifz-drift-b 92000ms ; hifz-drift-c 110000ms"
+  },
+  {
+   "name": "reduce: page turn (arrow key) @1440",
+   "pass": true,
+   "detail": "1 animations sampled; none >120 ms; 0 cross-fade(s) of 120 ms by design (none); page-column x [0]"
+  },
+  {
+   "name": "reduce: ambient bloom keeps drifting while page turn (arrow key) @1440",
+   "pass": false,
+   "detail": "hifz-drift-a 74000ms ; hifz-drift-b 92000ms ; hifz-drift-c 110000ms"
+  },
+  {
+   "name": "reduce: session start + mark (status capsule) @1440",
+   "pass": true,
+   "detail": "2 animations sampled; none >120 ms; 2 cross-fade(s) of 120 ms by design (background-color, background-color); page-column x [0]"
+  },
+  {
+   "name": "reduce: ambient bloom keeps drifting while session start + mark (status capsule) @1440",
+   "pass": false,
+   "detail": "hifz-drift-a 74000ms ; hifz-drift-b 92000ms ; hifz-drift-c 110000ms"
+  },
+  {
+   "name": "control (no preference): settings sheet @1440 animates (>120 ms, sampler works)",
+   "pass": true,
+   "detail": "3 e.g. translate 680ms ; translate 680ms ; slideFromRight 500ms"
+  },
+  {
+   "name": "reduce: idle /progress has no running animations @1440",
+   "pass": false,
+   "detail": "hifz-drift-a 74000 ; hifz-drift-b 92000 ; hifz-drift-c 110000 (ambient blooms: .ambient-bloom{animation:none} at globals.css:840 loses to .ambient-bloom[data-bloom] animation-name at :807-:822 on specificity)"
+  }
+ ],
+ "transparency": [
+  {
+   "name": "reduce: reader idle @390 light",
+   "pass": true,
+   "detail": "0 backdrop-filter elements; 7 glass-classed surfaces, all opaque"
+  },
+  {
+   "name": "control: reader idle @390 light (no preference) has 5 blurred layers",
+   "pass": true,
+   "detail": "button[data-header-title] blur(36px) saturate(1.6) ; button[data-icon-toggle-cycle] blur(36px) saturate(1.6) ; button[data-settings-trigger] blur(36px) saturate(1.6)"
+  },
+  {
+   "name": "reduce: settings sheet @390 light",
+   "pass": true,
+   "detail": "0 backdrop-filter elements; 8 glass-classed surfaces, all opaque"
+  },
+  {
+   "name": "control: settings sheet @390 light (no preference) has 6 blurred layers",
+   "pass": true,
+   "detail": "button[data-header-title] blur(36px) saturate(1.6) ; button[data-icon-toggle-cycle] blur(36px) saturate(1.6) ; button[data-settings-trigger] blur(36px) saturate(1.6)"
+  },
+  {
+   "name": "reduce: start sheet @390 light",
+   "pass": true,
+   "detail": "0 backdrop-filter elements; 8 glass-classed surfaces, all opaque"
+  },
+  {
+   "name": "control: start sheet @390 light (no preference) has 6 blurred layers",
+   "pass": true,
+   "detail": "button[data-header-title] blur(36px) saturate(1.6) ; button[data-icon-toggle-cycle] blur(36px) saturate(1.6) ; button[data-settings-trigger] blur(36px) saturate(1.6)"
+  },
+  {
+   "name": "reduce: palette @390 light",
+   "pass": true,
+   "detail": "0 backdrop-filter elements; 10 glass-classed surfaces, all opaque"
+  },
+  {
+   "name": "control: palette @390 light (no preference) has 8 blurred layers",
+   "pass": true,
+   "detail": "button[data-header-title] blur(36px) saturate(1.6) ; button[data-icon-toggle-cycle] blur(36px) saturate(1.6) ; button[data-settings-trigger] blur(36px) saturate(1.6)"
+  },
+  {
+   "name": "reduce: ayah sheet @390 light",
+   "pass": true,
+   "detail": "0 backdrop-filter elements; 8 glass-classed surfaces, all opaque"
+  },
+  {
+   "name": "control: ayah sheet @390 light (no preference) has 6 blurred layers",
+   "pass": true,
+   "detail": "button[data-header-title] blur(36px) saturate(1.6) ; button[data-icon-toggle-cycle] blur(36px) saturate(1.6) ; button[data-settings-trigger] blur(36px) saturate(1.6)"
+  },
+  {
+   "name": "reduce: word popover @390 light",
+   "pass": true,
+   "detail": "0 backdrop-filter elements; 9 glass-classed surfaces, all opaque"
+  },
+  {
+   "name": "control: word popover @390 light (no preference) has 6 blurred layers",
+   "pass": true,
+   "detail": "button[data-header-title] blur(36px) saturate(1.6) ; button[data-icon-toggle-cycle] blur(36px) saturate(1.6) ; button[data-settings-trigger] blur(36px) saturate(1.6)"
+  },
+  {
+   "name": "reduce: live session + status capsule @390 light",
+   "pass": true,
+   "detail": "0 backdrop-filter elements; 6 glass-classed surfaces, all opaque"
+  },
+  {
+   "name": "control: live session + status capsule @390 light (no preference) has 5 blurred layers",
+   "pass": true,
+   "detail": "button[data-header-title] blur(36px) saturate(1.6) ; button[data-icon-toggle-cycle] blur(36px) saturate(1.6) ; button[data-settings-trigger] blur(36px) saturate(1.6)"
+  },
+  {
+   "name": "reduce: progress @390 light",
+   "pass": true,
+   "detail": "0 backdrop-filter elements; 3 glass-classed surfaces, all opaque"
+  },
+  {
+   "name": "control: progress @390 light (no preference) has 3 blurred layers",
+   "pass": true,
+   "detail": "nav[data-tab-bar,data-material] blur(36px) saturate(1.6) ; button[] blur(36px) saturate(1.6) ; button[data-settings-trigger,data-state] blur(36px) saturate(1.6)"
+  },
+  {
+   "name": "reduce: mistakes @390 light",
+   "pass": true,
+   "detail": "0 backdrop-filter elements; 5 glass-classed surfaces, all opaque"
+  },
+  {
+   "name": "control: mistakes @390 light (no preference) has 5 blurred layers",
+   "pass": true,
+   "detail": "nav[data-tab-bar,data-material] blur(36px) saturate(1.6) ; button[] blur(36px) saturate(1.6) ; button[data-settings-trigger,data-state] blur(36px) saturate(1.6)"
+  },
+  {
+   "name": "reduce: reader idle @390 dark",
+   "pass": true,
+   "detail": "0 backdrop-filter elements; 7 glass-classed surfaces, all opaque"
+  },
+  {
+   "name": "control: reader idle @390 dark (no preference) has 5 blurred layers",
+   "pass": true,
+   "detail": "button[data-header-title] blur(36px) saturate(1.6) ; button[data-icon-toggle-cycle] blur(36px) saturate(1.6) ; button[data-settings-trigger] blur(36px) saturate(1.6)"
+  },
+  {
+   "name": "reduce: settings sheet @390 dark",
+   "pass": true,
+   "detail": "0 backdrop-filter elements; 8 glass-classed surfaces, all opaque"
+  },
+  {
+   "name": "control: settings sheet @390 dark (no preference) has 6 blurred layers",
+   "pass": true,
+   "detail": "button[data-header-title] blur(36px) saturate(1.6) ; button[data-icon-toggle-cycle] blur(36px) saturate(1.6) ; button[data-settings-trigger] blur(36px) saturate(1.6)"
+  },
+  {
+   "name": "reduce: start sheet @390 dark",
+   "pass": true,
+   "detail": "0 backdrop-filter elements; 8 glass-classed surfaces, all opaque"
+  },
+  {
+   "name": "control: start sheet @390 dark (no preference) has 6 blurred layers",
+   "pass": true,
+   "detail": "button[data-header-title] blur(36px) saturate(1.6) ; button[data-icon-toggle-cycle] blur(36px) saturate(1.6) ; button[data-settings-trigger] blur(36px) saturate(1.6)"
+  },
+  {
+   "name": "reduce: palette @390 dark",
+   "pass": true,
+   "detail": "0 backdrop-filter elements; 10 glass-classed surfaces, all opaque"
+  },
+  {
+   "name": "control: palette @390 dark (no preference) has 8 blurred layers",
+   "pass": true,
+   "detail": "button[data-header-title] blur(36px) saturate(1.6) ; button[data-icon-toggle-cycle] blur(36px) saturate(1.6) ; button[data-settings-trigger] blur(36px) saturate(1.6)"
+  },
+  {
+   "name": "reduce: ayah sheet @390 dark",
+   "pass": true,
+   "detail": "0 backdrop-filter elements; 8 glass-classed surfaces, all opaque"
+  },
+  {
+   "name": "control: ayah sheet @390 dark (no preference) has 6 blurred layers",
+   "pass": true,
+   "detail": "button[data-header-title] blur(36px) saturate(1.6) ; button[data-icon-toggle-cycle] blur(36px) saturate(1.6) ; button[data-settings-trigger] blur(36px) saturate(1.6)"
+  },
+  {
+   "name": "reduce: word popover @390 dark",
+   "pass": true,
+   "detail": "0 backdrop-filter elements; 9 glass-classed surfaces, all opaque"
+  },
+  {
+   "name": "control: word popover @390 dark (no preference) has 6 blurred layers",
+   "pass": true,
+   "detail": "button[data-header-title] blur(36px) saturate(1.6) ; button[data-icon-toggle-cycle] blur(36px) saturate(1.6) ; button[data-settings-trigger] blur(36px) saturate(1.6)"
+  },
+  {
+   "name": "reduce: live session + status capsule @390 dark",
+   "pass": true,
+   "detail": "0 backdrop-filter elements; 6 glass-classed surfaces, all opaque"
+  },
+  {
+   "name": "control: live session + status capsule @390 dark (no preference) has 5 blurred layers",
+   "pass": true,
+   "detail": "button[data-header-title] blur(36px) saturate(1.6) ; button[data-icon-toggle-cycle] blur(36px) saturate(1.6) ; button[data-settings-trigger] blur(36px) saturate(1.6)"
+  },
+  {
+   "name": "reduce: progress @390 dark",
+   "pass": true,
+   "detail": "0 backdrop-filter elements; 3 glass-classed surfaces, all opaque"
+  },
+  {
+   "name": "control: progress @390 dark (no preference) has 3 blurred layers",
+   "pass": true,
+   "detail": "nav[data-tab-bar,data-material] blur(36px) saturate(1.6) ; button[] blur(36px) saturate(1.6) ; button[data-settings-trigger,data-state] blur(36px) saturate(1.6)"
+  },
+  {
+   "name": "reduce: mistakes @390 dark",
+   "pass": true,
+   "detail": "0 backdrop-filter elements; 5 glass-classed surfaces, all opaque"
+  },
+  {
+   "name": "control: mistakes @390 dark (no preference) has 5 blurred layers",
+   "pass": true,
+   "detail": "nav[data-tab-bar,data-material] blur(36px) saturate(1.6) ; button[] blur(36px) saturate(1.6) ; button[data-settings-trigger,data-state] blur(36px) saturate(1.6)"
+  },
+  {
+   "name": "reduce: reader idle @1440 light",
+   "pass": true,
+   "detail": "0 backdrop-filter elements; 9 glass-classed surfaces, all opaque"
+  },
+  {
+   "name": "control: reader idle @1440 light (no preference) has 7 blurred layers",
+   "pass": true,
+   "detail": "nav[data-tab-bar,data-material] blur(36px) saturate(1.6) ; button[data-header-title] blur(36px) saturate(1.6) ; div[data-icon-toggle] blur(36px) saturate(1.6)"
+  },
+  {
+   "name": "reduce: settings sheet @1440 light",
+   "pass": true,
+   "detail": "0 backdrop-filter elements; 10 glass-classed surfaces, all opaque"
+  },
+  {
+   "name": "control: settings sheet @1440 light (no preference) has 8 blurred layers",
+   "pass": true,
+   "detail": "nav[data-tab-bar,data-material] blur(36px) saturate(1.6) ; button[data-header-title] blur(36px) saturate(1.6) ; div[data-icon-toggle] blur(36px) saturate(1.6)"
+  },
+  {
+   "name": "reduce: start sheet @1440 light",
+   "pass": true,
+   "detail": "0 backdrop-filter elements; 10 glass-classed surfaces, all opaque"
+  },
+  {
+   "name": "control: start sheet @1440 light (no preference) has 8 blurred layers",
+   "pass": true,
+   "detail": "nav[data-tab-bar,data-material] blur(36px) saturate(1.6) ; button[data-header-title] blur(36px) saturate(1.6) ; div[data-icon-toggle] blur(36px) saturate(1.6)"
+  },
+  {
+   "name": "reduce: palette @1440 light",
+   "pass": true,
+   "detail": "0 backdrop-filter elements; 10 glass-classed surfaces, all opaque"
+  },
+  {
+   "name": "control: palette @1440 light (no preference) has 8 blurred layers",
+   "pass": true,
+   "detail": "nav[data-tab-bar,data-material] blur(36px) saturate(1.6) ; button[data-header-title] blur(36px) saturate(1.6) ; div[data-icon-toggle] blur(36px) saturate(1.6)"
+  },
+  {
+   "name": "reduce: ayah sheet @1440 light",
+   "pass": true,
+   "detail": "0 backdrop-filter elements; 10 glass-classed surfaces, all opaque"
+  },
+  {
+   "name": "control: ayah sheet @1440 light (no preference) has 8 blurred layers",
+   "pass": true,
+   "detail": "nav[data-tab-bar,data-material] blur(36px) saturate(1.6) ; button[data-header-title] blur(36px) saturate(1.6) ; div[data-icon-toggle] blur(36px) saturate(1.6)"
+  },
+  {
+   "name": "reduce: word popover @1440 light",
+   "pass": true,
+   "detail": "0 backdrop-filter elements; 11 glass-classed surfaces, all opaque"
+  },
+  {
+   "name": "control: word popover @1440 light (no preference) has 8 blurred layers",
+   "pass": true,
+   "detail": "nav[data-tab-bar,data-material] blur(36px) saturate(1.6) ; button[data-header-title] blur(36px) saturate(1.6) ; div[data-icon-toggle] blur(36px) saturate(1.6)"
+  },
+  {
+   "name": "reduce: live session + status capsule @1440 light",
+   "pass": true,
+   "detail": "0 backdrop-filter elements; 9 glass-classed surfaces, all opaque"
+  },
+  {
+   "name": "control: live session + status capsule @1440 light (no preference) has 8 blurred layers",
+   "pass": true,
+   "detail": "nav[data-tab-bar,data-material] blur(36px) saturate(1.6) ; button[data-header-title] blur(36px) saturate(1.6) ; div[data-icon-toggle] blur(36px) saturate(1.6)"
+  },
+  {
+   "name": "reduce: progress @1440 light",
+   "pass": true,
+   "detail": "0 backdrop-filter elements; 4 glass-classed surfaces, all opaque"
+  },
+  {
+   "name": "control: progress @1440 light (no preference) has 3 blurred layers",
+   "pass": true,
+   "detail": "nav[data-tab-bar,data-material] blur(36px) saturate(1.6) ; button[] blur(36px) saturate(1.6) ; button[data-settings-trigger,data-state] blur(36px) saturate(1.6)"
+  },
+  {
+   "name": "reduce: mistakes @1440 light",
+   "pass": true,
+   "detail": "0 backdrop-filter elements; 6 glass-classed surfaces, all opaque"
+  },
+  {
+   "name": "control: mistakes @1440 light (no preference) has 5 blurred layers",
+   "pass": true,
+   "detail": "nav[data-tab-bar,data-material] blur(36px) saturate(1.6) ; button[] blur(36px) saturate(1.6) ; button[data-settings-trigger,data-state] blur(36px) saturate(1.6)"
+  },
+  {
+   "name": "reduce: reader idle @1440 dark",
+   "pass": true,
+   "detail": "0 backdrop-filter elements; 9 glass-classed surfaces, all opaque"
+  },
+  {
+   "name": "control: reader idle @1440 dark (no preference) has 7 blurred layers",
+   "pass": true,
+   "detail": "nav[data-tab-bar,data-material] blur(36px) saturate(1.6) ; button[data-header-title] blur(36px) saturate(1.6) ; div[data-icon-toggle] blur(36px) saturate(1.6)"
+  },
+  {
+   "name": "reduce: settings sheet @1440 dark",
+   "pass": true,
+   "detail": "0 backdrop-filter elements; 10 glass-classed surfaces, all opaque"
+  },
+  {
+   "name": "control: settings sheet @1440 dark (no preference) has 8 blurred layers",
+   "pass": true,
+   "detail": "nav[data-tab-bar,data-material] blur(36px) saturate(1.6) ; button[data-header-title] blur(36px) saturate(1.6) ; div[data-icon-toggle] blur(36px) saturate(1.6)"
+  },
+  {
+   "name": "reduce: start sheet @1440 dark",
+   "pass": true,
+   "detail": "0 backdrop-filter elements; 10 glass-classed surfaces, all opaque"
+  },
+  {
+   "name": "control: start sheet @1440 dark (no preference) has 8 blurred layers",
+   "pass": true,
+   "detail": "nav[data-tab-bar,data-material] blur(36px) saturate(1.6) ; button[data-header-title] blur(36px) saturate(1.6) ; div[data-icon-toggle] blur(36px) saturate(1.6)"
+  },
+  {
+   "name": "reduce: palette @1440 dark",
+   "pass": true,
+   "detail": "0 backdrop-filter elements; 10 glass-classed surfaces, all opaque"
+  },
+  {
+   "name": "control: palette @1440 dark (no preference) has 8 blurred layers",
+   "pass": true,
+   "detail": "nav[data-tab-bar,data-material] blur(36px) saturate(1.6) ; button[data-header-title] blur(36px) saturate(1.6) ; div[data-icon-toggle] blur(36px) saturate(1.6)"
+  },
+  {
+   "name": "reduce: ayah sheet @1440 dark",
+   "pass": true,
+   "detail": "0 backdrop-filter elements; 10 glass-classed surfaces, all opaque"
+  },
+  {
+   "name": "control: ayah sheet @1440 dark (no preference) has 8 blurred layers",
+   "pass": true,
+   "detail": "nav[data-tab-bar,data-material] blur(36px) saturate(1.6) ; button[data-header-title] blur(36px) saturate(1.6) ; div[data-icon-toggle] blur(36px) saturate(1.6)"
+  },
+  {
+   "name": "reduce: word popover @1440 dark",
+   "pass": true,
+   "detail": "0 backdrop-filter elements; 11 glass-classed surfaces, all opaque"
+  },
+  {
+   "name": "control: word popover @1440 dark (no preference) has 8 blurred layers",
+   "pass": true,
+   "detail": "nav[data-tab-bar,data-material] blur(36px) saturate(1.6) ; button[data-header-title] blur(36px) saturate(1.6) ; div[data-icon-toggle] blur(36px) saturate(1.6)"
+  },
+  {
+   "name": "reduce: live session + status capsule @1440 dark",
+   "pass": true,
+   "detail": "0 backdrop-filter elements; 9 glass-classed surfaces, all opaque"
+  },
+  {
+   "name": "control: live session + status capsule @1440 dark (no preference) has 8 blurred layers",
+   "pass": true,
+   "detail": "nav[data-tab-bar,data-material] blur(36px) saturate(1.6) ; button[data-header-title] blur(36px) saturate(1.6) ; div[data-icon-toggle] blur(36px) saturate(1.6)"
+  },
+  {
+   "name": "reduce: progress @1440 dark",
+   "pass": true,
+   "detail": "0 backdrop-filter elements; 4 glass-classed surfaces, all opaque"
+  },
+  {
+   "name": "control: progress @1440 dark (no preference) has 3 blurred layers",
+   "pass": true,
+   "detail": "nav[data-tab-bar,data-material] blur(36px) saturate(1.6) ; button[] blur(36px) saturate(1.6) ; button[data-settings-trigger,data-state] blur(36px) saturate(1.6)"
+  },
+  {
+   "name": "reduce: mistakes @1440 dark",
+   "pass": true,
+   "detail": "0 backdrop-filter elements; 6 glass-classed surfaces, all opaque"
+  },
+  {
+   "name": "control: mistakes @1440 dark (no preference) has 5 blurred layers",
+   "pass": true,
+   "detail": "nav[data-tab-bar,data-material] blur(36px) saturate(1.6) ; button[] blur(36px) saturate(1.6) ; button[data-settings-trigger,data-state] blur(36px) saturate(1.6)"
+  }
+ ],
+ "shots": [
+  "sheet-ayah-over-scrolled-verses-390-light.png",
+  "sheet-settings-over-scrolled-progress-390-light.png",
+  "sheet-ayah-over-scrolled-verses-390-light-reduced-transparency.png",
+  "sheet-settings-over-scrolled-progress-390-light-reduced-transparency.png",
+  "sheet-ayah-over-scrolled-verses-390-dark.png",
+  "sheet-settings-over-scrolled-progress-390-dark.png",
+  "sheet-ayah-over-scrolled-verses-390-dark-reduced-transparency.png",
+  "sheet-settings-over-scrolled-progress-390-dark-reduced-transparency.png",
+  "sheet-ayah-over-scrolled-verses-1440-light.png",
+  "sheet-settings-over-scrolled-progress-1440-light.png",
+  "sheet-ayah-over-scrolled-verses-1440-light-reduced-transparency.png",
+  "sheet-settings-over-scrolled-progress-1440-light-reduced-transparency.png",
+  "sheet-ayah-over-scrolled-verses-1440-dark.png",
+  "sheet-settings-over-scrolled-progress-1440-dark.png",
+  "sheet-ayah-over-scrolled-verses-1440-dark-reduced-transparency.png",
+  "sheet-settings-over-scrolled-progress-1440-dark-reduced-transparency.png"
+ ],
+ "responsive": [
+  {
+   "name": "reader-mushaf @320",
+   "pass": true,
+   "detail": "scrollWidth 330 <= 330"
+  },
+  {
+   "name": "reader-mushaf-p1 @320",
+   "pass": true,
+   "detail": "scrollWidth 330 <= 330"
+  },
+  {
+   "name": "reader-verses @320",
+   "pass": true,
+   "detail": "scrollWidth 330 <= 330"
+  },
+  {
+   "name": "reader-focus-deeplink @320",
+   "pass": true,
+   "detail": "scrollWidth 330 <= 330"
+  },
+  {
+   "name": "reader-indopak @320",
+   "pass": true,
+   "detail": "scrollWidth 330 <= 330"
+  },
+  {
+   "name": "reader-fontscale-1.6 @320",
+   "pass": true,
+   "detail": "scrollWidth 330 <= 330"
+  },
+  {
+   "name": "progress @320",
+   "pass": true,
+   "detail": "scrollWidth 320 <= 320"
+  },
+  {
+   "name": "mistakes @320",
+   "pass": true,
+   "detail": "scrollWidth 320 <= 320"
+  },
+  {
+   "name": "mistakes-map @320",
+   "pass": true,
+   "detail": "scrollWidth 320 <= 320"
+  },
+  {
+   "name": "mistakes-surah @320",
+   "pass": true,
+   "detail": "scrollWidth 320 <= 320"
+  },
+  {
+   "name": "sessions @320",
+   "pass": true,
+   "detail": "scrollWidth 320 <= 320"
+  },
+  {
+   "name": "session-detail @320",
+   "pass": true,
+   "detail": "scrollWidth 320 <= 320"
+  },
+  {
+   "name": "session-not-found @320",
+   "pass": true,
+   "detail": "scrollWidth 320 <= 320"
+  },
+  {
+   "name": "showcase @320",
+   "pass": false,
+   "detail": "{\"doc\":320,\"vw\":320,\"escaping\":[],\"clipped\":[\"button[data-variant] \\\"Start recitation\\\" 292..439 in 16..304\",\"button[data-variant] \\\"Start recitation\\\" 453..594 in 16..304\",\"button[data-variant] \\\"Start recitation\\\" 609..755 in 16..304\",\"button[data-variant] \\\"Start recitation\\\" 767..914 in 16..304\",\"button[data-variant][data-loading] \\\"Start recitation\\\" 926..1072 in 16..304\",\"button[data-variant] \\\"Recite again\\\" 292..418 in 16..304\",\"button[data-variant] \\\"Recite again\\\" 453..574 in 16..304\",\"button[data-variant] \\\"Recite again\\\" 609..735 in 16..304\"]}"
+  },
+  {
+   "name": "reader+settings @320",
+   "pass": true,
+   "detail": "scrollWidth 325 <= 325"
+  },
+  {
+   "name": "reader+start-sheet @320",
+   "pass": true,
+   "detail": "scrollWidth 325 <= 325"
+  },
+  {
+   "name": "reader+palette @320",
+   "pass": false,
+   "detail": "{\"doc\":325,\"vw\":325,\"escaping\":[],\"clipped\":[\"button \\\"Close\\\" 269..317 in 0..310\",\"button[data-jump-chip] \\\"Fill the search with\\\" 298..367 in 8..317\"]}"
+  },
+  {
+   "name": "reader+live @320",
+   "pass": true,
+   "detail": "scrollWidth 320 <= 320"
+  },
+  {
+   "name": "reader+live-marks @320",
+   "pass": true,
+   "detail": "scrollWidth 320 <= 320"
+  },
+  {
+   "name": "reader-mushaf @390",
+   "pass": true,
+   "detail": "scrollWidth 390 <= 390"
+  },
+  {
+   "name": "reader-mushaf-p1 @390",
+   "pass": true,
+   "detail": "scrollWidth 390 <= 390"
+  },
+  {
+   "name": "reader-verses @390",
+   "pass": true,
+   "detail": "scrollWidth 390 <= 390"
+  },
+  {
+   "name": "reader-focus-deeplink @390",
+   "pass": true,
+   "detail": "scrollWidth 390 <= 390"
+  },
+  {
+   "name": "reader-indopak @390",
+   "pass": true,
+   "detail": "scrollWidth 390 <= 390"
+  },
+  {
+   "name": "reader-fontscale-1.6 @390",
+   "pass": true,
+   "detail": "scrollWidth 390 <= 390"
+  },
+  {
+   "name": "progress @390",
+   "pass": true,
+   "detail": "scrollWidth 390 <= 390"
+  },
+  {
+   "name": "mistakes @390",
+   "pass": true,
+   "detail": "scrollWidth 390 <= 390"
+  },
+  {
+   "name": "mistakes-map @390",
+   "pass": true,
+   "detail": "scrollWidth 390 <= 390"
+  },
+  {
+   "name": "mistakes-surah @390",
+   "pass": true,
+   "detail": "scrollWidth 390 <= 390"
+  },
+  {
+   "name": "sessions @390",
+   "pass": true,
+   "detail": "scrollWidth 390 <= 390"
+  },
+  {
+   "name": "session-detail @390",
+   "pass": true,
+   "detail": "scrollWidth 390 <= 390"
+  },
+  {
+   "name": "session-not-found @390",
+   "pass": true,
+   "detail": "scrollWidth 390 <= 390"
+  },
+  {
+   "name": "showcase @390",
+   "pass": false,
+   "detail": "{\"doc\":390,\"vw\":390,\"escaping\":[],\"clipped\":[\"button[data-variant] \\\"Start recitation\\\" 292..439 in 16..374\",\"button[data-variant] \\\"Start recitation\\\" 453..594 in 16..374\",\"button[data-variant] \\\"Start recitation\\\" 609..755 in 16..374\",\"button[data-variant] \\\"Start recitation\\\" 767..914 in 16..374\",\"button[data-variant][data-loading] \\\"Start recitation\\\" 926..1072 in 16..374\",\"button[data-variant] \\\"Recite again\\\" 292..418 in 16..374\",\"button[data-variant] \\\"Recite again\\\" 453..574 in 16..374\",\"button[data-variant] \\\"Recite again\\\" 609..735 in 16..374\"]}"
+  },
+  {
+   "name": "reader+settings @390",
+   "pass": true,
+   "detail": "scrollWidth 390 <= 390"
+  },
+  {
+   "name": "reader+start-sheet @390",
+   "pass": true,
+   "detail": "scrollWidth 390 <= 390"
+  },
+  {
+   "name": "reader+palette @390",
+   "pass": true,
+   "detail": "scrollWidth 390 <= 390"
+  },
+  {
+   "name": "reader+live @390",
+   "pass": true,
+   "detail": "scrollWidth 390 <= 390"
+  },
+  {
+   "name": "reader+live-marks @390",
+   "pass": true,
+   "detail": "scrollWidth 390 <= 390"
+  },
+  {
+   "name": "reader-mushaf @768",
+   "pass": true,
+   "detail": "scrollWidth 768 <= 768"
+  },
+  {
+   "name": "reader-mushaf-p1 @768",
+   "pass": true,
+   "detail": "scrollWidth 768 <= 768"
+  },
+  {
+   "name": "reader-verses @768",
+   "pass": true,
+   "detail": "scrollWidth 768 <= 768"
+  },
+  {
+   "name": "reader-focus-deeplink @768",
+   "pass": true,
+   "detail": "scrollWidth 768 <= 768"
+  },
+  {
+   "name": "reader-indopak @768",
+   "pass": true,
+   "detail": "scrollWidth 768 <= 768"
+  },
+  {
+   "name": "reader-fontscale-1.6 @768",
+   "pass": true,
+   "detail": "scrollWidth 768 <= 768"
+  },
+  {
+   "name": "progress @768",
+   "pass": true,
+   "detail": "scrollWidth 768 <= 768"
+  },
+  {
+   "name": "mistakes @768",
+   "pass": true,
+   "detail": "scrollWidth 768 <= 768"
+  },
+  {
+   "name": "mistakes-map @768",
+   "pass": true,
+   "detail": "scrollWidth 768 <= 768"
+  },
+  {
+   "name": "mistakes-surah @768",
+   "pass": true,
+   "detail": "scrollWidth 768 <= 768"
+  },
+  {
+   "name": "sessions @768",
+   "pass": true,
+   "detail": "scrollWidth 768 <= 768"
+  },
+  {
+   "name": "session-detail @768",
+   "pass": true,
+   "detail": "scrollWidth 768 <= 768"
+  },
+  {
+   "name": "session-not-found @768",
+   "pass": true,
+   "detail": "scrollWidth 768 <= 768"
+  },
+  {
+   "name": "showcase @768",
+   "pass": false,
+   "detail": "{\"doc\":768,\"vw\":768,\"escaping\":[],\"clipped\":[\"button[data-variant] \\\"Start recitation\\\" 631..777 in 32..736\",\"button[data-variant] \\\"Start recitation\\\" 789..936 in 32..736\",\"button[data-variant][data-loading] \\\"Start recitation\\\" 948..1094 in 32..736\",\"button[data-variant] \\\"Recite again\\\" 631..757 in 32..736\",\"button[data-variant] \\\"Recite again\\\" 789..915 in 32..736\",\"button[data-variant][data-loading] \\\"Recite again\\\" 948..1074 in 32..736\",\"button[data-variant] \\\"Cancel\\\" 789..875 in 32..736\",\"button[data-variant][data-loading] \\\"Cancel\\\" 948..1033 in 32..736\"]}"
+  },
+  {
+   "name": "reader+settings @768",
+   "pass": true,
+   "detail": "scrollWidth 768 <= 768"
+  },
+  {
+   "name": "reader+start-sheet @768",
+   "pass": true,
+   "detail": "scrollWidth 768 <= 768"
+  },
+  {
+   "name": "reader+palette @768",
+   "pass": true,
+   "detail": "scrollWidth 768 <= 768"
+  },
+  {
+   "name": "reader+live @768",
+   "pass": true,
+   "detail": "scrollWidth 768 <= 768"
+  },
+  {
+   "name": "reader+live-marks @768",
+   "pass": true,
+   "detail": "scrollWidth 768 <= 768"
+  },
+  {
+   "name": "reader-mushaf @1024",
+   "pass": true,
+   "detail": "scrollWidth 1024 <= 1024"
+  },
+  {
+   "name": "reader-mushaf-p1 @1024",
+   "pass": true,
+   "detail": "scrollWidth 1024 <= 1024"
+  },
+  {
+   "name": "reader-verses @1024",
+   "pass": true,
+   "detail": "scrollWidth 1024 <= 1024"
+  },
+  {
+   "name": "reader-focus-deeplink @1024",
+   "pass": true,
+   "detail": "scrollWidth 1024 <= 1024"
+  },
+  {
+   "name": "reader-indopak @1024",
+   "pass": true,
+   "detail": "scrollWidth 1024 <= 1024"
+  },
+  {
+   "name": "reader-fontscale-1.6 @1024",
+   "pass": true,
+   "detail": "scrollWidth 1024 <= 1024"
+  },
+  {
+   "name": "progress @1024",
+   "pass": true,
+   "detail": "scrollWidth 1024 <= 1024"
+  },
+  {
+   "name": "mistakes @1024",
+   "pass": true,
+   "detail": "scrollWidth 1024 <= 1024"
+  },
+  {
+   "name": "mistakes-map @1024",
+   "pass": true,
+   "detail": "scrollWidth 1024 <= 1024"
+  },
+  {
+   "name": "mistakes-surah @1024",
+   "pass": true,
+   "detail": "scrollWidth 1024 <= 1024"
+  },
+  {
+   "name": "sessions @1024",
+   "pass": true,
+   "detail": "scrollWidth 1024 <= 1024"
+  },
+  {
+   "name": "session-detail @1024",
+   "pass": true,
+   "detail": "scrollWidth 1024 <= 1024"
+  },
+  {
+   "name": "session-not-found @1024",
+   "pass": true,
+   "detail": "scrollWidth 1024 <= 1024"
+  },
+  {
+   "name": "showcase @1024",
+   "pass": false,
+   "detail": "{\"doc\":1024,\"vw\":1024,\"escaping\":[],\"clipped\":[\"button[data-variant][data-loading] \\\"Start recitation\\\" 948..1094 in 32..992\",\"button[data-variant][data-loading] \\\"Recite again\\\" 948..1074 in 32..992\",\"button[data-variant][data-loading] \\\"Cancel\\\" 948..1033 in 32..992\",\"button[data-variant][data-loading] \\\"Juz 3\\\" 948..1022 in 32..992\",\"button[data-variant][data-loading] \\\"See all\\\" 948..1030 in 32..992\",\"button[data-variant][data-loading] \\\"Delete session\\\" 948..1092 in 32..992\"]}"
+  },
+  {
+   "name": "reader+settings @1024",
+   "pass": true,
+   "detail": "scrollWidth 1024 <= 1024"
+  },
+  {
+   "name": "reader+start-sheet @1024",
+   "pass": true,
+   "detail": "scrollWidth 1024 <= 1024"
+  },
+  {
+   "name": "reader+palette @1024",
+   "pass": true,
+   "detail": "scrollWidth 1024 <= 1024"
+  },
+  {
+   "name": "reader+live @1024",
+   "pass": true,
+   "detail": "scrollWidth 1024 <= 1024"
+  },
+  {
+   "name": "reader+live-marks @1024",
+   "pass": true,
+   "detail": "scrollWidth 1024 <= 1024"
+  },
+  {
+   "name": "reader-mushaf @1280",
+   "pass": true,
+   "detail": "scrollWidth 1280 <= 1280"
+  },
+  {
+   "name": "reader-mushaf-p1 @1280",
+   "pass": true,
+   "detail": "scrollWidth 1280 <= 1280"
+  },
+  {
+   "name": "reader-verses @1280",
+   "pass": true,
+   "detail": "scrollWidth 1280 <= 1280"
+  },
+  {
+   "name": "reader-focus-deeplink @1280",
+   "pass": true,
+   "detail": "scrollWidth 1280 <= 1280"
+  },
+  {
+   "name": "reader-indopak @1280",
+   "pass": true,
+   "detail": "scrollWidth 1280 <= 1280"
+  },
+  {
+   "name": "reader-fontscale-1.6 @1280",
+   "pass": true,
+   "detail": "scrollWidth 1280 <= 1280"
+  },
+  {
+   "name": "progress @1280",
+   "pass": true,
+   "detail": "scrollWidth 1280 <= 1280"
+  },
+  {
+   "name": "mistakes @1280",
+   "pass": true,
+   "detail": "scrollWidth 1280 <= 1280"
+  },
+  {
+   "name": "mistakes-map @1280",
+   "pass": true,
+   "detail": "scrollWidth 1280 <= 1280"
+  },
+  {
+   "name": "mistakes-surah @1280",
+   "pass": true,
+   "detail": "scrollWidth 1280 <= 1280"
+  },
+  {
+   "name": "sessions @1280",
+   "pass": true,
+   "detail": "scrollWidth 1280 <= 1280"
+  },
+  {
+   "name": "session-detail @1280",
+   "pass": true,
+   "detail": "scrollWidth 1280 <= 1280"
+  },
+  {
+   "name": "session-not-found @1280",
+   "pass": true,
+   "detail": "scrollWidth 1280 <= 1280"
+  },
+  {
+   "name": "showcase @1280",
+   "pass": true,
+   "detail": "scrollWidth 1280 <= 1280; inner h-scrollers: div \"variantresthoverpres\" sw 1094 cw 1088"
+  },
+  {
+   "name": "reader+settings @1280",
+   "pass": true,
+   "detail": "scrollWidth 1280 <= 1280"
+  },
+  {
+   "name": "reader+start-sheet @1280",
+   "pass": true,
+   "detail": "scrollWidth 1280 <= 1280"
+  },
+  {
+   "name": "reader+palette @1280",
+   "pass": true,
+   "detail": "scrollWidth 1280 <= 1280"
+  },
+  {
+   "name": "reader+live @1280",
+   "pass": true,
+   "detail": "scrollWidth 1280 <= 1280"
+  },
+  {
+   "name": "reader+live-marks @1280",
+   "pass": true,
+   "detail": "scrollWidth 1280 <= 1280"
+  },
+  {
+   "name": "reader-mushaf @1440",
+   "pass": true,
+   "detail": "scrollWidth 1440 <= 1440"
+  },
+  {
+   "name": "reader-mushaf-p1 @1440",
+   "pass": true,
+   "detail": "scrollWidth 1440 <= 1440"
+  },
+  {
+   "name": "reader-verses @1440",
+   "pass": true,
+   "detail": "scrollWidth 1440 <= 1440"
+  },
+  {
+   "name": "reader-focus-deeplink @1440",
+   "pass": true,
+   "detail": "scrollWidth 1440 <= 1440"
+  },
+  {
+   "name": "reader-indopak @1440",
+   "pass": true,
+   "detail": "scrollWidth 1440 <= 1440"
+  },
+  {
+   "name": "reader-fontscale-1.6 @1440",
+   "pass": true,
+   "detail": "scrollWidth 1440 <= 1440"
+  },
+  {
+   "name": "progress @1440",
+   "pass": true,
+   "detail": "scrollWidth 1440 <= 1440"
+  },
+  {
+   "name": "mistakes @1440",
+   "pass": true,
+   "detail": "scrollWidth 1440 <= 1440"
+  },
+  {
+   "name": "mistakes-map @1440",
+   "pass": true,
+   "detail": "scrollWidth 1440 <= 1440"
+  },
+  {
+   "name": "mistakes-surah @1440",
+   "pass": true,
+   "detail": "scrollWidth 1440 <= 1440"
+  },
+  {
+   "name": "sessions @1440",
+   "pass": true,
+   "detail": "scrollWidth 1440 <= 1440"
+  },
+  {
+   "name": "session-detail @1440",
+   "pass": true,
+   "detail": "scrollWidth 1440 <= 1440"
+  },
+  {
+   "name": "session-not-found @1440",
+   "pass": true,
+   "detail": "scrollWidth 1440 <= 1440"
+  },
+  {
+   "name": "showcase @1440",
+   "pass": true,
+   "detail": "scrollWidth 1440 <= 1440; inner h-scrollers: div \"variantresthoverpres\" sw 1094 cw 1088"
+  },
+  {
+   "name": "reader+settings @1440",
+   "pass": true,
+   "detail": "scrollWidth 1440 <= 1440"
+  },
+  {
+   "name": "reader+start-sheet @1440",
+   "pass": true,
+   "detail": "scrollWidth 1440 <= 1440"
+  },
+  {
+   "name": "reader+palette @1440",
+   "pass": true,
+   "detail": "scrollWidth 1440 <= 1440"
+  },
+  {
+   "name": "reader+live @1440",
+   "pass": true,
+   "detail": "scrollWidth 1440 <= 1440"
+  },
+  {
+   "name": "reader+live-marks @1440",
+   "pass": true,
+   "detail": "scrollWidth 1440 <= 1440"
+  }
+ ]
+}
