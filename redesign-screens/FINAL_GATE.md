@@ -101,3 +101,105 @@ Round 2 (4):
 
 - 390 Mistakes rows wrap the Arabic onto two lines more often now (for example 3:7), at word boundaries. That's acceptable, but give the Arabic box a little more of the row.
 - Once fix 1 lands, re-check the 1024 inspector layout (settings open beside a now-smaller page) so the page stays centred under the tab bar.
+
+---
+
+# Round 2 (HEAD 29bc548)
+
+## VETO
+
+Both round-1 fixes are done, and done well. The glyph page now fits every tablet and laptop viewport I tried, and on small phones it sits in a closed card with the cue. The Recent sessions row is fixed too.
+
+But the same walkthrough at larger text found a second open edge, in the same family as the first. On **IndoPak mushaf at fontScale 1.3 to 1.6, from 1024 to about 1199 wide**, the margin page-turn arrows are pushed off the screen and the whole app scrolls sideways. On a touch tablet, a normal page-turn swipe turns the page *and* pans the app 83 px left. That cuts the Quran text off the left edge and clips the title capsule. The Size slider reaches these values (0.8 to 1.6), and readers who turn the text up are exactly the people this app serves. It breaks the brief ("Quran text never covered", nothing clipped or overflowing) and VALIDATION.md's own rule (`scrollWidth <= innerWidth`, primary controls inside the viewport).
+
+This is present at HEAD. Nothing in round 2 touched `FLOW_COLUMN` or `PageNav.tsx`, so it is older than round 2 and I missed it in every gate. Part of the blame is mine: my round-1 spec scoped the new vertical-fit checks to fontScale 1 (VALIDATION.md:443), so the validator was never asked about larger text.
+
+One required fix.
+
+## Round-1 fixes: verified
+
+**Fix 1, glyph page vertical fit: met.** I swept 78 combinations of 13 viewports × Uthmani/Tajweed/IndoPak × fontScale 1 and 1.5, on my own build of 29bc548.
+- At fontScale 1, the glyph page fits whole, rim and folio included, at:
+  - 1024x768: page bottom 637 = `main` bottom 637
+  - 1112x834
+  - 1180x820
+  - 1280x720
+  - 1366x650: 596 = 596, glyph text 17.2 px
+  - 1536x730
+  - 1440x900
+  - 1920x960
+  - 768x1024
+  - 390x844
+  - 430x932
+- At 375x667, 320x568 and any width at fontScale 1.5, the page is in `[data-paper-frame]` with `data-continues="on"` and a rounded rim. It is never square-cut.
+- The settings inspector at 1024x768 sits beside a whole, centred page (`after/reader-settings-open-p50-1024x768-light.jpg`).
+- Live runs at 1024x768 light with reduced transparency, 375x667 dark and 1366x650 dark all passed:
+  - page turn by button and arrow keys
+  - mark, then undo (400 → 401 → 400)
+  - palette to 2:255
+  - all three scripts
+  - session through Finish, summary and View session
+  - focus return
+  - zero page errors
+- IndoPak at fontScale 1.5 fails the same sweep only on the horizontal check: the 1024x768 and 1112x834 runs, which are part of the issue below.
+
+**Fix 2, live row: met.** "• In progress" now sits in the date column, and "Free recitation" stays on one line in every row at 390 light and dark and at 320 (`after/progress-with-live-session-390-light.jpg`, `-390-dark.jpg`, `-320x568-light.jpg`). Sessions at 320 moves to a two-line row, which reads cleanly.
+
+**Notes from round 1:**
+- The Mistakes Arabic box is wider at 390, and 3:7 is on one line.
+- At 320 the Arabic moves to its own line, and the segmented control no longer collides.
+- 206 after-shots, all looked at on contact sheets: no regressions, dark mode consistent.
+
+## Required fix
+
+### 1. Margin arrows leave the screen and the app pans sideways (IndoPak mushaf, large text, 1024 to 1199 wide)
+
+**Repro.** `/?p=50`, IndoPak, Mushaf, inspector closed, light. My sweep covered 133 combinations; these are the failures:
+
+| Width | fontScale | `scrollWidth` / `innerWidth` | Arrow circles (left, right) |
+|---|---|---|---|
+| 1024 | 1.3 | 1026 / 1024 | 22-70, 954-1002 (visible, 2 px overflow) |
+| 1024 | 1.4 | 1053 / 1024 | -5-43, 981-1029 |
+| 1024 | 1.5 | 1080 / 1024 | -32-16, 1008-1056 |
+| 1024 | 1.6 | 1107 / 1024 | -59 to -11 (fully off-screen), 1035-1083 (fully off-screen) |
+| 1100 | 1.5 | 1118 / 1100 | 6-54, 1046-1094 |
+| 1100 | 1.6 | 1145 / 1100 | -21-27, 1073-1121 |
+| 1180 | 1.6 | 1185 / 1180 | 19-67, 1113-1161 |
+
+The same failures happen with a live session running (1024 and 1180 at 1.6). Everything else in the sweep passes:
+- 1200 to 1440 wide at every scale from 0.8 to 1.6
+- every inspector-open case: settings or ayah, IndoPak, 1024 to 1366 wide, fontScale 1, 1.3 and 1.6. The arrows hide and the status chevrons take over.
+- verse by verse, with and without word by word, at 1.6, from 320 to 1440 wide, in all three scripts
+- glyph mushaf at 1.4 and 1.6, 1024 to 1279 wide
+
+**What the user sees.** At rest, at 1024 and 1.5 or 1.6, both page-turn circles are half or fully off the screen. Then:
+- A horizontal trackpad scroll shifts the app 83 px.
+- On a touch tablet, a swipe (simulated through CDP touch events at 1024x768, fontScale 1.6) turns the page and leaves the visual viewport panned 83 px (`visualViewport.offsetLeft` 83).
+- The result is ayat cut at the left edge and a clipped title capsule.
+
+Screens (scratchpad, not committed):
+- `/tmp/claude-0/s/281634926804/scratchpad/gate4ceo/r2/swipe-1024-f1.6.png`: after the swipe
+- `/tmp/claude-0/s/281634926804/scratchpad/gate4ceo/r2/hsw-1024-1.5.png`: at rest
+- `/tmp/claude-0/s/281634926804/scratchpad/gate4ceo/r2/hsw3-1024-f16-scrolled-false.png`: after a horizontal wheel scroll
+
+**Cause.**
+- The flowing page column is `min(width fit, 34rem × scale)` (`src/features/mushaf/geometry.ts:39`). At 1.6 that is about 934 px of paper.
+- The arrows are placed at `50% + paper/2 + 32px` with a 96 px strip (`src/components/shell/PageNav.tsx:117-118, 139, 147`). Nothing checks whether they fit.
+- The no-room fallback already exists, but only while an inspector is open. `useInspectorShift` returns `arrowsHidden: false` whenever `!open` (`src/components/shell/ReaderScreen.tsx:217-219`).
+
+**Exact fix.**
+1. Apply the existing no-room rule with the inspector closed as well. At ≥1024, if `cx - paper/2 - (ARROW_GAP + ARROW_STRIP) < 0`, or the mirror on the right, set `arrowsHidden: true`. `MarginArrows` then unmounts its strips (they're `hidden`), and the status-line chevrons take over, as they already do with an inspector open. The text stays at the size the reader chose.
+   - Do not "fix" it with `overflow-x: hidden` or `clip` on `html`/`body` alone. That would remove the sideways pan but leave the arrows unreachable.
+   - Do not shrink the IndoPak column below the chosen fontScale to make room for the arrows. The reader asked for bigger text.
+2. Add one criterion to the validator: no sideways scroll, and both page-turn controls (margin arrows or status chevrons) fully inside the viewport. Cover:
+   - every script and both layouts
+   - widths 1024, 1100, 1180, 1200, 1279, 1280, 1366, 1440 and the phone widths
+   - fontScale 0.8, 1, 1.3, 1.6
+   - inspector open and closed
+   Record it in VALIDATION.md, replacing the fontScale-1-only scope note at :443.
+3. Add after-shots: IndoPak mushaf at 1024x768, fontScale 1.6, at rest and after a horizontal swipe.
+
+## Polish notes (not blocking)
+
+- At 1024x768 with settings open, IndoPak's paper sits 16 px from the left edge (`scratchpad gate4ceo/r2/sweep-indopak-mushaf-1024-f1-settings.png`). It's correct, but tight. Consider a 24 px minimum.
+- The continues chevron under a framed glyph page on phones is very quiet against the paper-coloured background (`after/reader-uthmani-mushaf-p50-375x667-light.jpg`). It's legible, but could use one step more contrast.
