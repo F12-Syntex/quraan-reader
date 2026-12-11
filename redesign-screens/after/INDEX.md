@@ -2,7 +2,7 @@
 
 Captured by `scripts/capture-after.cjs` from the production build (`npm run build`, preview on :4173) with `window.__hifz.seedDemo()` data. Playwright Chromium, deviceScaleFactor 1, JPEG quality 82. Phone 390x844 touch, tablet 768x1024, desktop 1440x900. Naming `<screen>-<state>-<width>-<theme>.jpg`; baseline files are PNG with the same base names. Baseline = `redesign-screens/baseline`, wireframes = `redesign-screens/wireframes` (390 and 1440 only).
 
-183 shots, 0 missing.
+206 shots, 0 missing.
 
 | baseline file | wireframe file | after file | note |
 |---|---|---|---|
@@ -189,3 +189,26 @@ Captured by `scripts/capture-after.cjs` from the production build (`npm run buil
 | (new) |  | `settings-sheet-over-scrolled-verses-reduced-transparency-390-light.jpg` | settings sheet over a scrolled verse view, reduced-transparency: {"rt":true,"rm":false} |
 | (new) |  | `settings-sheet-over-scrolled-verses-reduced-motion-1440-light.jpg` | settings sheet over a scrolled verse view, reduced-motion: {"rt":false,"rm":true} |
 | (new) |  | `settings-sheet-over-scrolled-verses-reduced-transparency-1440-light.jpg` | settings sheet over a scrolled verse view, reduced-transparency: {"rt":true,"rm":false} |
+| (new) |  | `reader-uthmani-mushaf-p50-1024x768-light.jpg` | glyph mushaf must show the whole page or a closed card with the cue |
+| (new) |  | `reader-tajweed-mushaf-p50-1024x768-light.jpg` |  |
+| (new) |  | `reader-indopak-mushaf-p50-1024x768-light.jpg` |  |
+| (new) |  | `reader-settings-open-p50-1024x768-light.jpg` | settings inspector (from 1024) or bottom sheet over the reader |
+| (new) |  | `progress-1024x768-light.jpg` |  |
+| (new) |  | `mistakes-1024x768-light.jpg` |  |
+| (new) |  | `reader-uthmani-mushaf-p50-1366x650-light.jpg` | glyph mushaf must show the whole page or a closed card with the cue |
+| (new) |  | `reader-tajweed-mushaf-p50-1366x650-light.jpg` |  |
+| (new) |  | `reader-indopak-mushaf-p50-1366x650-light.jpg` |  |
+| (new) |  | `reader-settings-open-p50-1366x650-light.jpg` | settings inspector (from 1024) or bottom sheet over the reader |
+| (new) |  | `progress-1366x650-light.jpg` |  |
+| (new) |  | `mistakes-1366x650-light.jpg` |  |
+| (new) |  | `reader-uthmani-mushaf-p50-375x667-light.jpg` | glyph mushaf must show the whole page or a closed card with the cue |
+| (new) |  | `reader-tajweed-mushaf-p50-375x667-light.jpg` |  |
+| (new) |  | `reader-indopak-mushaf-p50-375x667-light.jpg` |  |
+| (new) |  | `reader-settings-open-p50-375x667-light.jpg` | settings inspector (from 1024) or bottom sheet over the reader |
+| (new) |  | `progress-375x667-light.jpg` |  |
+| (new) |  | `mistakes-375x667-light.jpg` |  |
+| (new) |  | `reader-uthmani-mushaf-p50-320x568-light.jpg` |  |
+| (new) |  | `mistakes-320x568-light.jpg` |  |
+| (new) |  | `sessions-320x568-light.jpg` |  |
+| (new) |  | `progress-320x568-light.jpg` |  |
+| (new) |  | `progress-with-live-session-320x568-light.jpg` | live (In progress) row at 320x568 |
