@@ -178,7 +178,9 @@ export function MistakesScreen(): React.JSX.Element {
                 <FilterRow tokens={tokens} className="mb-3">
                   <SegmentedControl options={CHIPS} value={chip} onValueChange={setChip} aria-label="Show" optionAttr="chip" className="min-w-0 flex-1 md:max-w-[360px]" />
                   <span className="flex-1 max-md:hidden" />
-                  <Menu>
+                  {/* non-modal: a modal menu aria-hides the rest of the page while its focusable
+                      controls stay in the tab order (axe aria-hidden-focus, VALIDATION 4.1) */}
+                  <Menu modal={false}>
                     <MenuTrigger asChild>
                       <FilterCircle active={activeFilters} />
                     </MenuTrigger>

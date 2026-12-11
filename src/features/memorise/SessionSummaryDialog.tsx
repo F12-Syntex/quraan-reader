@@ -14,7 +14,13 @@ import { formatDuration, formatPages, saveFailed, sessionTitle } from './session
  * phones, a centred card (420) from 768 px. Mistakes is the hero; Done is the one filled action and
  * "View session" a quiet text button. An accidental Start → Finish asks Keep or Discard instead.
  */
-export function SessionSummaryDialog({ sessionId, onClose }: { sessionId: string | null; onClose(): void }): React.JSX.Element {
+export function SessionSummaryDialog({ sessionId, onClose: close }: { sessionId: string | null; onClose(): void }): React.JSX.Element {
+  // The summary opens on Finish, and Finish goes away with the live pill, so the sheet has no
+  // opener to give focus back to. Without this, Esc or Done left focus on BODY (VALIDATION P1.1).
+  const onClose = () => {
+    close();
+    focusPillWhenClosed();
+  };
   const s = useSession(sessionId ?? '');
   const ready = sessionId !== null && s !== undefined && s !== null && s.id === sessionId;
   const trivial = ready && isTrivialSession(s, s.mistakes.length);
@@ -31,12 +37,42 @@ export function SessionSummaryDialog({ sessionId, onClose }: { sessionId: string
       width={420}
       data={{ 'data-session-summary': sessionId ?? '' }}
     >
-      {sessionId && <SummaryBody id={sessionId} onClose={onClose} />}
+      {sessionId && <SummaryBody id={sessionId} onClose={onClose} onLeave={close} />}
     </Sheet>
   );
 }
 
-function SummaryBody({ id, onClose }: { id: string; onClose(): void }): React.JSX.Element {
+/**
+ * Once the summary has gone, if focus was dropped (BODY, or an element no longer in the page) and
+ * nothing else took it, put it on the session pill, which stands where Finish was; failing that, the
+ * reader's main region. Focus that is somewhere real (a Sheet that returned it, a click) is left alone.
+ */
+function focusPillWhenClosed(): void {
+  const until = performance.now() + 1500;
+  const tick = () => {
+    const open = document.querySelector('[data-session-summary]');
+    const a = document.activeElement as HTMLElement | null;
+    const lost = !a || a === document.body || !a.isConnected;
+    if (!open && !lost) return;
+    const late = performance.now() >= until;
+    if (!open || late) {
+      if (!lost) return;
+      const target =
+        document.querySelector<HTMLElement>('[data-session-bar="idle"] button') ??
+        document.querySelector<HTMLElement>('[data-session-bar] button') ??
+        document.querySelector<HTMLElement>('main');
+      if (target) {
+        if (target.tagName === 'MAIN' && !target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+      }
+      return;
+    }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
+function SummaryBody({ id, onClose, onLeave }: { id: string; onClose(): void; onLeave(): void }): React.JSX.Element {
   const router = useRouter();
   const s = useSession(id);
   const end = s ? (s.endedAt ?? s.lastActiveAt) : 0;
@@ -106,7 +142,8 @@ function SummaryBody({ id, onClose }: { id: string; onClose(): void }): React.JS
           size="md"
           className="w-full"
           onClick={() => {
-            onClose();
+            // Leaving for the session page: that page takes focus, so the pill is not refocused.
+            onLeave();
             router.push(`/sessions?id=${encodeURIComponent(id)}`);
           }}
         >

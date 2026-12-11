@@ -106,8 +106,12 @@ export function ReaderStatusLine({ page, onNext, onPrev }: { page: number; onNex
     );
   } else {
     content = (
-      <span className="text-footnote tabular-nums text-label-secondary" aria-label={`Page ${page}`} data-folio>
+      // The digits are Arabic-Indic and hidden from assistive technology; the page is announced as
+      // sr-only text ("Page 50"). An aria-label on a span with no role is not allowed (axe
+      // aria-prohibited-attr, VALIDATION A1), and the hidden digits left screen readers nothing.
+      <span className="text-footnote tabular-nums text-label-secondary" data-folio>
         <span aria-hidden>{arabicNumeral(page)}</span>
+        <span className="sr-only">Page {page}</span>
       </span>
     );
   }

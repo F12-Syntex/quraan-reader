@@ -293,8 +293,11 @@ function PickList({
         id={listId}
         role="listbox"
         aria-label={label}
-        tabIndex={header ? -1 : 0}
-        onKeyDown={header ? undefined : onKeyDown}
+        // Always a tab stop, so the scrolling list is reachable by keyboard on its own (axe
+        // scrollable-region-focusable, VALIDATION 4.1); Arrow keys move the choice here as in the search.
+        tabIndex={0}
+        aria-activedescendant={items.some((it) => it.id === value) ? `${listId}-${value}` : undefined}
+        onKeyDown={onKeyDown}
         className="focus-ring-inset max-h-[min(36dvh,17rem)] overflow-y-auto overscroll-contain outline-none"
       >
         {items.length === 0 && empty && <p className="px-4 py-6 text-center text-subhead text-label-secondary">{empty}</p>}
