@@ -125,3 +125,17 @@
 - Phone palette: the results card is full width; only the field row narrows for the close circle.
 - Word popover: two equal capsules in a 300 px card, plus a visible arrow pointing at the word at every width.
 - Status line: one capsule. The newest message is in front. When the 8 s Clear-marks Undo and another message are both live, a +1 badge brings the other forward (keyboard focus follows), so both undos stay reachable for their full time (F143).
+
+## Phase 5 polish decisions (lead)
+- TabColumn (shell) is the single frame for every tab: mx-auto, md:px-8, lg:max-w-[1008px] lg:px-6. Title x is 16 / 32 / 32 / 240 at 390 / 768 / 1024 / 1440. TabHeader is its first child, above any split grid. Split grids sit inside it: Mistakes 300|1fr, Sessions 380|1fr. Non-split lists fill the 960 content box.
+- SectionHeader (system) gives one style per level: 'section' is sentence case, title 3, semibold; 'group' is footnote, secondary, sentence case (grouped lists, menus, palette). Caps stays only for labels (the translation credit, the surah heading caption).
+- The inspector form starts at 1024. Below it, settings and the ayah sheet are bottom sheets. All segmented rows in settings are stacked, in every form (this reverses "short segmented controls inline").
+- Toasts sit top-centre while an inspector is open, shifting left just enough to clear it below about 1156 px.
+- The page column slides with the smooth spring when an inspector opens, and jumps instantly under reduced motion.
+- Framed flowing pages show a small chevron below the card rim (never inside the card) while there is more to scroll.
+- Folio is 15 px medium; primary label colour in dark.
+- Mistake heat ramp: the top steps are 55% and 85%, and the highest step is about 3.1:1 against empty in both themes. Heat cells use data-level, not data-m, so the reader overlay rule can't repaint them; CountBadge does the same.
+- EmptyState is a card with an icon disc, balanced text and a filled Start recitation button.
+- Finish lives only on the pill at >=768 (the live marks card doesn't repeat it). This reverses a Gate 3 line.
+- The calendar's cell size and week count follow the card width.
+- Session Pages tiles always read "Pages"; session rows have fixed date and count columns.
