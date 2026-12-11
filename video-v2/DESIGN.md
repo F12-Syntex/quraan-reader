@@ -14,7 +14,7 @@ Contents: 17 as built (read this first for frame numbers), 1 brief, 2 what is al
 - **Audience**: huffaz, students and teachers. They know the Madani mushaf by sight and will notice anything wrong with the Arabic.
 - **One idea**: "calm paper, quiet glass" (the app's own design idea). The film is the app, filmed.
 - **Tone**: calm, reverent, premium, Apple-like pacing. No hype, no shake, no glitch.
-- **Formats**: main film 1920x1080, 30 fps, 1800 frames (60.0 s). Vertical cut 1080x1920, 30 fps, 840 frames (28.0 s). **As built (after the fix round): 1924 frames (64.13 s) and 960 frames (32.00 s); see §17.**
+- **Formats**: main film 1920x1080, 30 fps, 1800 frames (60.0 s). Vertical cut 1080x1920, 30 fps, 840 frames (28.0 s). **As built (after the fix round): 1924 frames (64.13 s); the vertical is 1000 frames (33.33 s) after the final vertical round; see §17.**
 - **What v1 got wrong** (video/REVIEW.md, verdict FAIL): constructed styleframes stood in for the product, text meant to be read was too small, one shot never came to rest. v2 answers each: real footage only, every readable text has a minimum size in the storyboard, every shot has a rest written into its frame budget.
 
 ## 2. What may appear on screen
@@ -240,7 +240,7 @@ Measured boxes (css px) to plan against; re-read them at capture time:
 - **1100x620**: with the inspector open paper [198,77,320,494], inspector [716,72,360,452], script control [748,350,296,36], theme control after a 600 px scroll [748,156,296,36]; IndoPak frame [62,68,592,432].
 - **390x844**: paper [12,64,366,652]; status line [12,703,366,40]; idle bar [208,776,170,56]; live bar [12,776,366,56]; tabs Read [16,780,60,48], Progress [76,780,60,48], Mistakes [136,780,60,48]; Aa [334,8,44,44]. Words on page 282: 17:5:6 at x 270-333, y 460; 17:7:2 at x 272-330 and 17:7:5 at x 118-145, y 588. Sheets are bottom sheets.
 
-## 11. Vertical cut 9:16 (840 frames, 28.0 s; as built 960 after the fix round, timeline in §17)
+## 11. Vertical cut 9:16 (840 frames, 28.0 s; as built 1000 after the final vertical round, timeline in §17)
 
 Made only from rig P takes: a real phone-width capture with real touch. Two framings:
 
@@ -377,18 +377,18 @@ Main: 1924 frames
 | S11 Both | 1775-1860 | 85 | W1 @0, dip | "Phone or desktop. Same reader." t12-80 (x96 y60) | none |
 | S12 Title | 1860-1924 | 64 | none | none | none |
 
-Vertical: 960 frames
+Vertical: 1000 frames
 | Shot | Film frames | Length | Take @take frame | Caption | SFX (src, event film frame) |
 |---|---|---|---|---|---|
 | V1 Mushaf | 0-105 | 105 | P1 @0 | "The Madani mushaf, line for line." t4-71 | none |
-| V1b Progress, before | 105-155 | 50 | P0 @0, dip | none | none |
-| V2 Start | 155-241 | 86 | P1 @105, dip | none | paper-move-quick 173, switch-tap 217 |
-| V3 Loop | 241-506 | 265 | P1 @191 | "Tap the word you missed." t8-118; "Long-press to mark a range." t124-226 | switch-tap 261, switch-tap 301, switch-tap 341, switch-light 381, pencil-write-trim 437, switch-click-quick 471 |
-| V4 Finish | 506-586 | 80 | P2 @0, dip | none | paper-move-quick 522, switch-tap 570 |
-| V5 Progress, after | 586-656 | 70 | P3 @0, dip | none | switch-tap 600 |
-| V6 Map | 656-766 | 110 | P3 @70 | none | switch-tap 678, switch-click-quick 726 |
-| V7 Jump | 766-896 | 130 | P3 @180 | "Tap one. Jump to the word." t52-128 | switch-click-quick 774, paper-page-turn 826 |
-| V8 Title | 896-960 | 64 | none | none | none |
+| V1b Progress, before | 105-185 | 80 | P0 @0, dip | "Today: nothing yet." t8-76 | none |
+| V2 Start | 185-271 | 86 | P1 @105, dip | none | paper-move-quick 203, switch-tap 247 |
+| V3 Loop | 271-536 | 265 | P1 @191 | "Tap the word you missed." t8-118; "Long-press to mark a range." t124-226 | switch-tap 291, switch-tap 331, switch-tap 371, switch-light 411, pencil-write-trim 467, switch-click-quick 501 |
+| V4 Finish | 536-616 | 80 | P2 @0, dip | none | paper-move-quick 552, switch-tap 600 |
+| V5 Progress, after | 616-708 | 92 | P3 @0 | "Today: logged." t24-92 | switch-tap 634 |
+| V6 Map | 708-808 | 100 | P3 @92 | none | switch-tap 730, switch-click-quick 768 |
+| V7 Jump | 808-936 | 128 | P3 @192 | "Tap one. Jump to the word." t58-126 | switch-click-quick 844, paper-page-turn 882 |
+| V8 Title | 936-1000 | 64 | none | none | none |
 
 Camera keys are in `CAM_KEYS` / `VCAM_KEYS` (`src/timeline.ts`); S1b and S8 use the same two framings (`PROG_WIDE` K(2.15,150,110) for the streak tile and heatmap, `PROG_TIP` K(2.5,512,280) for today's cell and its tip, with the caption in the free margin right of the heatmap card). S9 uses `MAP_K` K(2.41,483,102); S10 ends on the target word at K(2.5, word centre x − 384, word centre y − 205). V3 uses the `window` framing (`V_WINDOW`: s 2.585 at (36,275), 1008x1564, y0 239, top edge in the gap between two mushaf lines).
 
@@ -448,6 +448,29 @@ The independent review failed the first build on the 1 s hold rule. Changes:
     - the Arabic cut at the left edge in the S6 inspector hold;
     - the Recurring chip's top rows, which are the app's data;
     - the timer jump after S4.
+
+### Final vertical round (REVIEW.md, Round 2)
+
+The 16:9 film passed round 2 and was not touched or re-rendered: both 16:9 mp4s have the same sha256 before and after this round. The vertical changes are:
+
+- **Sound-off captions (P2-A).**
+  - V1b is 80 frames (was 50), with "Today: nothing yet." at t8-76 (film 113-181, fully visible 125-171).
+  - V5 has "Today: logged." at t24-92 (film 640-708, fully visible 652-698).
+  - Both shots now use the `framed` camera, so each caption sits above the phone, clear of the live UI and the ayahs. Takes P0 and P3 were re-shot for the new lengths.
+- **V4 to V5 (P3).**
+  - The dip is gone. V5 is a straight cut: P3 opens on the same reader frame that P2 ends on, so the cut at film 616 is invisible. A pixel diff of 615 against 616 shows only encoding noise.
+  - The camera then eases to `framed` (t0-16), and the Progress tab is pressed at t18.
+- **V7 Mistakes list (P3).**
+  - The camera now moves back to `framed` before Map off (v7 t14-32, press at t36), not during the list.
+  - Measured on the render, the list holds 38 frames on a still camera (v847-885) through to the jump at t74. The map before it is still for 44 frames.
+- **New lengths.** The vertical is 1000 frames (33.33 s). V5 is 92 frames, V6 100 (Map at t60) and V7 128.
+- **Checks after this round** (vertical only):
+  - `npm run check` passes.
+  - `measure-holds.py`: PASS on both vertical mp4s.
+  - `scan-blank.py`: 0 flashes.
+  - AV: 15 cues, max |delta| 0.47 frame.
+  - Loudness: -21.0 LUFS integrated, true peak -2.2 dBTP.
+  - The silent file's video is frame-for-frame identical to the foley file (framemd5, 1000 of 1000 frames).
 
 ### Checks run on the final takes and renders
 

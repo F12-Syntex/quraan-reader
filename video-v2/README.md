@@ -1,6 +1,6 @@
 # Hifz Reader film v2
 
-A 64 s promo (1920x1080) and a 32 s vertical cut (1080x1920) made only from frame-stepped captures of the real app, driven by real mouse, touch, keyboard and wheel input. The plan is `DESIGN.md`; §17 there records what was built and how it differs from the plan.
+A 64 s promo (1920x1080) and a 33 s vertical cut (1080x1920) made only from frame-stepped captures of the real app, driven by real mouse, touch, keyboard and wheel input. The plan is `DESIGN.md`; §17 there records what was built and how it differs from the plan.
 
 The capture clips are not in git (about 1 GB at 4K). Regenerate them as below.
 

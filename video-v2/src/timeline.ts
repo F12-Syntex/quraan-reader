@@ -223,13 +223,14 @@ export type VShotId = 'v1' | 'vb' | 'v2' | 'v3' | 'v4' | 'v5' | 'v6' | 'v7' | 'v
 type VShotDef = { id: VShotId; label: string; duration: number; take: TakeId | null; takeStart: number; dip?: boolean };
 const VERT: VShotDef[] = [
   { id: 'v1', label: 'V1 Mushaf', duration: 105, take: 'P1', takeStart: 0 },
-  { id: 'vb', label: 'V1b Progress, before', duration: 50, take: 'P0', takeStart: 0, dip: true },
+  { id: 'vb', label: 'V1b Progress, before', duration: 80, take: 'P0', takeStart: 0, dip: true },
   { id: 'v2', label: 'V2 Start', duration: 86, take: 'P1', takeStart: 105, dip: true },
   { id: 'v3', label: 'V3 Loop', duration: 265, take: 'P1', takeStart: 191 },
   { id: 'v4', label: 'V4 Finish', duration: 80, take: 'P2', takeStart: 0, dip: true },
-  { id: 'v5', label: 'V5 Progress, after', duration: 70, take: 'P3', takeStart: 0, dip: true },
-  { id: 'v6', label: 'V6 Map', duration: 110, take: 'P3', takeStart: 70 },
-  { id: 'v7', label: 'V7 Jump', duration: 130, take: 'P3', takeStart: 180 },
+  // V4 -> V5 is a straight cut: P3 starts on the same reader frame P2 ends on (REVIEW round 2, P3-1)
+  { id: 'v5', label: 'V5 Progress, after', duration: 92, take: 'P3', takeStart: 0 },
+  { id: 'v6', label: 'V6 Map', duration: 100, take: 'P3', takeStart: 92 },
+  { id: 'v7', label: 'V7 Jump', duration: 128, take: 'P3', takeStart: 192 },
   { id: 'v8', label: 'V8 Title', duration: 64, take: null, takeStart: 0 },
 ];
 export type VShot = VShotDef & { from: number };
@@ -258,11 +259,11 @@ export const VACTS: VAct[] = [
   { kind: 'press', shot: 'v3', at: 230, sel: '[data-status-line] [data-status-capsule] button', sfx: 'switch-click-quick', note: 'Undo' },
   { kind: 'press', shot: 'v4', at: 16, sel: 'role=button[name="Finish"]', sfx: 'paper-move-quick', note: 'Finish' },
   { kind: 'press', shot: 'v4', at: 64, sel: 'role=button[name="Done"]', sfx: 'switch-tap', note: 'Done' },
-  { kind: 'press', shot: 'v5', at: 14, sel: TAB('progress'), sfx: 'switch-tap', note: 'Progress tab' },
+  { kind: 'press', shot: 'v5', at: 18, sel: TAB('progress'), sfx: 'switch-tap', note: 'Progress tab' },
   { kind: 'press', shot: 'v6', at: 22, sel: TAB('mistakes'), sfx: 'switch-tap', note: 'Mistakes tab' },
-  { kind: 'press', shot: 'v6', at: 70, sel: 'role=button[name="Map"]', sfx: 'switch-click-quick', note: 'Map' },
-  { kind: 'press', shot: 'v7', at: 8, sel: 'role=button[name="Map"]', sfx: 'switch-click-quick', note: 'Map off' },
-  { kind: 'press', shot: 'v7', at: 60, sel: '[data-mistake-row]', sfx: 'paper-page-turn', note: 'jump' },
+  { kind: 'press', shot: 'v6', at: 60, sel: 'role=button[name="Map"]', sfx: 'switch-click-quick', note: 'Map' },
+  { kind: 'press', shot: 'v7', at: 36, sel: 'role=button[name="Map"]', sfx: 'switch-click-quick', note: 'Map off' },
+  { kind: 'press', shot: 'v7', at: 74, sel: '[data-mistake-row]', sfx: 'paper-page-turn', note: 'jump' },
 ];
 
 // Vertical framings (DESIGN §11). Phone take is 390x844 css.
@@ -277,28 +278,30 @@ export const VCAM_KEYS: VCamKey[] = [
   { shot: 'v1', t: 0, mode: 'framed' },
   { shot: 'v1', t: 72, mode: 'framed' },
   { shot: 'v1', t: 102, mode: 'bleed', y0: 151 },
-  { shot: 'vb', t: 0, mode: 'bleed', y0: 0 },
+  // V1b and V5 are framed, so their captions sit above the phone (REVIEW round 2, P2-A)
+  { shot: 'vb', t: 0, mode: 'framed' },
   { shot: 'v2', t: 0, mode: 'bleed', y0: 151 },
   { shot: 'v2', t: 66, mode: 'bleed', y0: 151 },
   { shot: 'v3', t: 0, mode: 'window', y0: 239 },
   { shot: 'v4', t: 0, mode: 'bleed', y0: 151 },
   { shot: 'v5', t: 0, mode: 'bleed', y0: 151 },
-  { shot: 'v5', t: 18, mode: 'bleed', y0: 151 },
-  { shot: 'v5', t: 40, mode: 'bleed', y0: 0 },
-  { shot: 'v6', t: 0, mode: 'bleed', y0: 0 },
-  { shot: 'v6', t: 18, mode: 'framed' },
-  { shot: 'v6', t: 74, mode: 'framed' },
-  { shot: 'v6', t: 92, mode: 'bleed', y0: 0 },
-  { shot: 'v7', t: 28, mode: 'bleed', y0: 0 },
-  { shot: 'v7', t: 50, mode: 'framed' },
+  { shot: 'v5', t: 16, mode: 'framed' },
+  { shot: 'v6', t: 60, mode: 'framed' },
+  { shot: 'v6', t: 76, mode: 'bleed', y0: 0 },
+  // the map holds in full bleed on a still camera for 38 f; the camera is back to framed before Map off, so the
+  // Mistakes list then holds on a still camera through the jump (REVIEW round 2)
+  { shot: 'v7', t: 14, mode: 'bleed', y0: 0 },
+  { shot: 'v7', t: 32, mode: 'framed' },
 ];
 
 export type VCaptionDef = { shot: VShotId; from: number; to: number; text: string };
 export const VCAPTIONS: VCaptionDef[] = [
   { shot: 'v1', from: 4, to: 71, text: 'The Madani mushaf,\nline for line.' },
+  { shot: 'vb', from: 8, to: 76, text: 'Today:\nnothing yet.' },
   { shot: 'v3', from: 8, to: 118, text: 'Tap the word\nyou missed.' },
   { shot: 'v3', from: 124, to: 226, text: 'Long-press to\nmark a range.' },
-  { shot: 'v7', from: 52, to: 128, text: 'Tap one.\nJump to the word.' },
+  { shot: 'v5', from: 24, to: 92, text: 'Today:\nlogged.' },
+  { shot: 'v7', from: 58, to: 126, text: 'Tap one.\nJump to the word.' },
 ];
 
 // ---------------------------------------------------------------------------------------------
