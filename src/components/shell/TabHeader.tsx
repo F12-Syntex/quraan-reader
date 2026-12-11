@@ -13,51 +13,10 @@
  *    is portalled into its leading slot. Here the large-title row keeps the title (or `titleSlot`),
  *    its subtitle and the screen's own `actions` trailing (Recite again, the ⋯ menu). It lines up
  *    with the left edge of the shared content column (`TabColumn`), the same x on every tab.
- *    As the page scrolls, the row fades out before its cap height meets the band's bottom edge, so
- *    a title is never left half under the glass (GATE4: `progress-bottom-1440`). A focused control
- *    in the row brings it back.
+ *    As the page scrolls, the title and subtitle fade out before the caps meet the band's bottom
+ *    edge, so a title is never left half under the glass (GATE4: `progress-bottom-1440`); the
+ *    actions stay until just before they would meet the edge, then fade too.
  */
-
-/** Distance (px) from the h1 box's top to its cap height, at the large-title size (34/41). */
-const CAP_INSET = 6;
-
-/**
- * Scroll-linked fade of the wide title row: opacity 1 at rest, 0 by the time the title's caps reach
- * the band's bottom edge. Linear in scroll, not an animation, so reduced motion does not apply.
- * Writes `--title-fade` on the row (no React state per frame).
- */
-function useUnderBandFade(row: React.RefObject<HTMLDivElement | null>, on: boolean): void {
-  useLayoutEffect(() => {
-    const el = row.current;
-    if (!on || !el) return;
-    let frame = 0;
-    const read = () => {
-      frame = 0;
-      const band = document.querySelector('header[data-top-band]');
-      const edge = band ? band.getBoundingClientRect().bottom : 0;
-      const h1 = el.querySelector('h1, [data-editable-title]') ?? el;
-      const top = h1.getBoundingClientRect().top + CAP_INSET;
-      const rest = top + window.scrollY; // where the caps sit with the page at the top
-      const span = Math.max(1, rest - edge);
-      const o = Math.min(1, Math.max(0, (top - edge) / span));
-      el.style.setProperty('--title-fade', o.toFixed(3));
-      el.toggleAttribute('data-under-band', o === 0);
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(read);
-    };
-    read();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-      if (frame) cancelAnimationFrame(frame);
-      el.style.removeProperty('--title-fade');
-      el.removeAttribute('data-under-band');
-    };
-  }, [row, on]);
-}
 
 import { useLayoutEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
@@ -83,6 +42,67 @@ export function useBackLink(): { href: string; label: string } | null {
   if (params.get('id') !== null && !split) return { href: '/sessions', label: 'Sessions' };
   return { href: '/progress', label: 'Progress' };
 }
+
+/** Distance (px) from the h1 box's top to its cap height, at the large-title size (34/41). */
+const CAP_INSET = 6;
+/** The row's top padding (`pt-2`): with the page at rest the h1 sits this far under the band. */
+const ROW_PAD = 8;
+/** The actions fade over the last 12 px before their top meets the band. */
+const ACTION_SPAN = 12;
+
+/**
+ * Scroll-linked fade of the wide header row, so nothing is ever left half under the band's glass:
+ * the title block (h1 and subtitle) goes from 1 at rest to 0 by the time its caps reach the band's
+ * bottom edge, over the first ROW_PAD + CAP_INSET px; the trailing actions (Recite again, ⋯) stay
+ * fully visible until just before their own top reaches the edge, then fade over ACTION_SPAN px.
+ * Linear in scroll, not an animation, so reduced motion does not apply. A capture listener sees
+ * the window and any pane that scrolls the header (the sticky Sessions list pane). Writes
+ * `--title-fade` per part (no React state per frame); a fully faded part takes no pointer input,
+ * and keyboard focus inside it brings it back.
+ */
+function useUnderBandFade(row: React.RefObject<HTMLDivElement | null>, on: boolean): void {
+  useLayoutEffect(() => {
+    const el = row.current;
+    if (!on || !el) return;
+    const parts = () => [...el.querySelectorAll<HTMLElement>('[data-tab-title], [data-tab-actions]')];
+    let frame = 0;
+    const read = () => {
+      frame = 0;
+      const band = document.querySelector('header[data-top-band]');
+      const edge = band ? band.getBoundingClientRect().bottom : 0;
+      for (const part of parts()) {
+        let o: number;
+        if (part.hasAttribute('data-tab-title')) {
+          const h1 = part.querySelector('h1, [data-editable-title]') ?? part;
+          o = (h1.getBoundingClientRect().top + CAP_INSET - edge) / (ROW_PAD + CAP_INSET);
+        } else {
+          o = (part.getBoundingClientRect().top - edge) / ACTION_SPAN;
+        }
+        o = Math.min(1, Math.max(0, o));
+        part.style.setProperty('--title-fade', o.toFixed(3));
+        part.toggleAttribute('data-under-band', o === 0);
+      }
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(read);
+    };
+    read();
+    document.addEventListener('scroll', onScroll, { capture: true, passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      document.removeEventListener('scroll', onScroll, { capture: true });
+      window.removeEventListener('resize', onScroll);
+      if (frame) cancelAnimationFrame(frame);
+      for (const part of parts()) {
+        part.style.removeProperty('--title-fade');
+        part.removeAttribute('data-under-band');
+      }
+    };
+  }, [row, on]);
+}
+
+/** Classes of a fading part: its opacity, no pointer input once gone, focus brings it back. */
+const FADE = 'opacity-[var(--title-fade,1)] focus-within:opacity-100 data-[under-band]:pointer-events-none data-[under-band]:focus-within:pointer-events-auto';
 
 export function TabHeader({
   title,
@@ -132,16 +152,16 @@ export function TabHeader({
   return (
     <>
     {lead && slot && createPortal(lead, slot)}
-    <div
-      ref={rowRef}
-      data-tab-header
-      className={cn('flex items-end gap-3 pt-2 pb-3 opacity-[var(--title-fade,1)] focus-within:opacity-100', className)}
-    >
-      <div className="min-w-0 flex-1">
+    <div ref={rowRef} data-tab-header className={cn('flex items-end gap-3 pt-2 pb-3', className)}>
+      <div data-tab-title className={cn('min-w-0 flex-1', FADE)}>
         {titleSlot ?? <h1 className="text-large-title text-label">{title}</h1>}
         {subtitle && <p className="mt-0.5 text-subhead text-label-secondary">{subtitle}</p>}
       </div>
-      {actions && <div className="flex shrink-0 items-center gap-2 pb-1">{actions}</div>}
+      {actions && (
+        <div data-tab-actions className={cn('flex shrink-0 items-center gap-2 pb-1', FADE)}>
+          {actions}
+        </div>
+      )}
     </div>
     </>
   );

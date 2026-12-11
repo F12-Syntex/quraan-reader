@@ -2,8 +2,8 @@
 
 /*
  * One settings sheet (LAYOUT_PLAN §1.8, §3.8), opened by Aa on the reader and by the gear on the
- * other tabs. Phone: the inset bottom sheet (88dvh cap, F180). From 768 px: the 360 px right
- * inspector under the top band, non-modal, beside the page and never over it.
+ * other tabs. Phone and tablet (< 1024 px): the inset bottom sheet (88dvh cap, F180). From 1024 px:
+ * the 360 px right inspector under the top band, non-modal, beside the page and never over it.
  *
  * The title is "Settings"; "Changes apply as you make them." is the dialog's accessible
  * description only. The gear opens it scrolled to Data (`openSettings('data')`).

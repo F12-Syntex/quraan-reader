@@ -14,7 +14,7 @@ function useMatchMedia(query: string): boolean {
   return useSyncExternalStore(subscribe, () => window.matchMedia(query).matches, () => false);
 }
 
-/** True at >= 768 px (right-hand Sheet); false on phones (bottom Drawer). */
+/** True at >= 768 px (the tablet and desktop forms). The settings inspector itself starts at 1024 (Sheet's INSPECTOR_MIN). */
 export function useIsDesktop(): boolean {
   return useMatchMedia('(min-width: 768px)');
 }
