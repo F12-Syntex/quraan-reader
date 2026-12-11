@@ -1,3 +1,12 @@
+### Resolved since the CEO final gate (FINAL_GATE.md veto; fixes dc16418, 30d9106, adae5ea; validated on HEAD adae5ea)
+
+| Veto item | Now |
+|---|---|
+| Fix 1: glyph mushaf (Uthmani QPC and Tajweed COLR) cut square by `main` at 1024x768, 1280x720, 1366x650, 1536x730, 1180x820, 375x667 | `validate-vfit.cjs` 24/24 PASS: at 1024x768, 1112x834, 1180x820, 1280x720, 1366x650, 1536x730, 1440x900 and 768x1024 the whole page, rim and folio sit inside main (overflow 0); at 375x667 and 320x568 the page is in a closed `[data-paper-frame]` with the cue on until the end of the page; with the settings inspector open at 1024x768 the page stays whole and clear of it |
+| Fix 2: live "In progress" row wrapped "Free recitation" in Recent sessions | `insights.cjs` 178 ok (14 new assertions); live dot is out of the title column |
+| Segmented labels overlapping or clipped at 320 | `validate-segments.cjs` 28/28 PASS (settings Script, Layout, Past mistakes, Theme; start sheet tabs; Mistakes Show; map unit) |
+| Hole in the validator: only horizontal overflow was checked, and every shot was 1440x900, 768x1024 or 390x844 | closed: vertical-fit row and `validate-vfit.cjs` added (section 5.1); `capture-after.cjs` now shoots 1024x768, 1366x650, 375x667 and 320x568 |
+
 ### Resolved since the first pass (commit f2945bc against HEAD b3253d5)
 
 | First-pass finding | Now |
@@ -25,3 +34,4 @@
 - The words are tab stops by design, so without the skip link a keyboard user needs about 150 Tab presses to reach Next page. Shift+Tab, ArrowLeft/Right and the skip link are the routes.
 - The two measured-contrast flags in section 4 are artifacts of the measurement (scrolled-out palette row, words under the translucent filter menu); I did not find a visible text that fails AA.
 - Gate scripts were run under `flock /tmp/hifz-build.lock` for the build only.
+- Vertical fit is measured only for the glyph scripts at fontScale 1 (as the veto specified), at the viewports listed in section 5.1. Larger font scales and other routes are covered by the horizontal check and the screenshots, not by an assertion.

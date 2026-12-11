@@ -1,0 +1,122 @@
+[
+  {
+    "name": "fit uthmani 1024x768",
+    "pass": true,
+    "detail": "page 78.5..637.5 (col 300.2) | main 74.5..637.5 overflow 0 | folio 647.5..667.5 | qpc"
+  },
+  {
+    "name": "fit uthmani 1112x834",
+    "pass": true,
+    "detail": "page 79.8..702.2 (col 335.9) | main 75.8..701.8 overflow 0 | folio 712.2..732.2 | qpc"
+  },
+  {
+    "name": "fit uthmani 1180x820",
+    "pass": true,
+    "detail": "page 79.5..688.5 (col 328.3) | main 75.5..688.5 overflow 0 | folio 698.5..718.5 | qpc"
+  },
+  {
+    "name": "fit uthmani 1280x720",
+    "pass": true,
+    "detail": "page 83..665 (col 313.2) | main 79..665 overflow 0 | folio 675..695 | qpc"
+  },
+  {
+    "name": "fit uthmani 1366x650",
+    "pass": true,
+    "detail": "page 81.6..596.4 (col 275.4) | main 77.6..596.6 overflow 0 | folio 606.4..626.4 | qpc"
+  },
+  {
+    "name": "fit uthmani 1536x730",
+    "pass": true,
+    "detail": "page 83.3..674.7 (col 318.6) | main 79.3..674.3 overflow 0 | folio 684.7..704.7 | qpc"
+  },
+  {
+    "name": "fit uthmani 1440x900",
+    "pass": true,
+    "detail": "page 86.5..841.5 (col 410.4) | main 82.5..841.5 overflow 0 | folio 851.5..871.5 | qpc"
+  },
+  {
+    "name": "fit uthmani 768x1024",
+    "pass": true,
+    "detail": "page 72..865.6 (col 429.8) | main 64..866 overflow 0 | folio 875.6..895.6 | qpc"
+  },
+  {
+    "name": "fit-or-framed uthmani 390x844",
+    "pass": true,
+    "detail": "fits: page 64..703.4 (col 349.9) | main 60..703 overflow 0 | folio 713.4..733.4 | qpc"
+  },
+  {
+    "name": "fit-or-framed uthmani 375x667",
+    "pass": true,
+    "detail": "framed: page 64..617.3 (col 301.5) | main 60..551 overflow 66 | folio 561..581 | qpc framed cue on → end page -2..551.3 (col 301.5) | main 60..551 overflow 66 | folio 561..581 | qpc framed cue off"
+  },
+  {
+    "name": "fit-or-framed uthmani 320x568",
+    "pass": true,
+    "detail": "framed: page 64..528.7 (col 252) | main 60..452 overflow 77 | folio 462..482 | qpc framed cue on → end page -13..451.7 (col 252) | main 60..452 overflow 77 | folio 462..482 | qpc framed cue off"
+  },
+  {
+    "name": "fit tajweed 1024x768",
+    "pass": true,
+    "detail": "page 86.5..629.5 (col 300.2) | main 82.5..629.5 overflow 0 | folio 639.5..659.5 | tajweed-colr"
+  },
+  {
+    "name": "fit tajweed 1112x834",
+    "pass": true,
+    "detail": "page 88.7..693.3 (col 335.9) | main 84.7..693.7 overflow 0 | folio 703.3..723.3 | tajweed-colr"
+  },
+  {
+    "name": "fit tajweed 1180x820",
+    "pass": true,
+    "detail": "page 88.2..679.8 (col 328.3) | main 84.2..680.2 overflow 0 | folio 689.8..709.8 | tajweed-colr"
+  },
+  {
+    "name": "fit tajweed 1280x720",
+    "pass": true,
+    "detail": "page 91.3..656.7 (col 313.2) | main 87.3..656.3 overflow 0 | folio 666.7..686.7 | tajweed-colr"
+  },
+  {
+    "name": "fit tajweed 1366x650",
+    "pass": true,
+    "detail": "page 88.9..589.1 (col 275.4) | main 84.9..588.9 overflow 0 | folio 599.1..619.1 | tajweed-colr"
+  },
+  {
+    "name": "fit tajweed 1536x730",
+    "pass": true,
+    "detail": "page 91.7..666.3 (col 318.6) | main 87.7..666.7 overflow 0 | folio 676.3..696.3 | tajweed-colr"
+  },
+  {
+    "name": "fit tajweed 1440x900",
+    "pass": true,
+    "detail": "page 97.3..830.7 (col 410.4) | main 93.3..830.3 overflow 0 | folio 840.7..860.7 | tajweed-colr"
+  },
+  {
+    "name": "fit tajweed 768x1024",
+    "pass": true,
+    "detail": "page 72..842.8 (col 429.8) | main 64..843 overflow 0 | folio 852.8..872.8 | tajweed-colr"
+  },
+  {
+    "name": "fit-or-framed tajweed 390x844",
+    "pass": true,
+    "detail": "fits: page 64..684.8 (col 349.9) | main 60..685 overflow 0 | folio 694.8..714.8 | tajweed-colr"
+  },
+  {
+    "name": "fit-or-framed tajweed 375x667",
+    "pass": true,
+    "detail": "framed: page 64..601.3 (col 301.5) | main 60..551 overflow 50 | folio 561..581 | tajweed-colr framed cue on → end page 14..551.3 (col 301.5) | main 60..551 overflow 50 | folio 561..581 | tajweed-colr framed cue off"
+  },
+  {
+    "name": "fit-or-framed tajweed 320x568",
+    "pass": true,
+    "detail": "framed: page 64..515.3 (col 252) | main 60..452 overflow 63 | folio 462..482 | tajweed-colr framed cue on → end page 1..452.3 (col 252) | main 60..452 overflow 63 | folio 462..482 | tajweed-colr framed cue off"
+  },
+  {
+    "name": "inspector uthmani 1024x768",
+    "pass": true,
+    "detail": "page 78.5..637.5 (col 300.2) | main 74.5..637.5 overflow 0 | folio 647.5..667.5 | qpc | inspector left 640, centre offset 0"
+  },
+  {
+    "name": "inspector tajweed 1024x768",
+    "pass": true,
+    "detail": "page 86.5..629.5 (col 300.2) | main 82.5..629.5 overflow 0 | folio 639.5..659.5 | tajweed-colr | inspector left 640, centre offset 0"
+  }
+]

@@ -371,50 +371,50 @@
  "F161": {
   "result": "PASS",
   "evidence": [
-   "palette: \"/\" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 265 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses",
+   "palette: \"/\" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 261 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses",
    "\"/\" typed into the start-sheet label input is not hijacked: typed a/b into label; palette stayed closed"
   ]
  },
  "F162": {
   "result": "PASS",
   "evidence": [
-   "palette: \"/\" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 265 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses"
+   "palette: \"/\" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 261 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses"
   ]
  },
  "F163": {
   "result": "PASS",
   "evidence": [
-   "palette: \"/\" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 265 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses"
+   "palette: \"/\" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 261 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses"
   ]
  },
  "F165": {
   "result": "PASS",
   "evidence": [
-   "palette: \"/\" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 265 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses"
+   "palette: \"/\" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 261 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses"
   ]
  },
  "F166": {
   "result": "PASS",
   "evidence": [
-   "palette: \"/\" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 265 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses"
+   "palette: \"/\" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 261 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses"
   ]
  },
  "F167": {
   "result": "PASS",
   "evidence": [
-   "palette: \"/\" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 265 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses"
+   "palette: \"/\" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 261 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses"
   ]
  },
  "F168": {
   "result": "PASS",
   "evidence": [
-   "palette: \"/\" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 265 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses"
+   "palette: \"/\" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 261 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses"
   ]
  },
  "F169": {
   "result": "PASS",
   "evidence": [
-   "palette: \"/\" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 265 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses"
+   "palette: \"/\" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 261 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses"
   ]
  },
  "A11Y-focus-return-settings": {
@@ -541,19 +541,19 @@
  "F260": {
   "result": "PASS",
   "evidence": [
-   "session list groups, rows, live row; detail stats + empty session: month headings [\"In progress\",\"Today03:23Free recitation0 mis\",\"December 20267 sessions\"]; live row present; rows {\"c\":\"0\",\"t\":\"Today 03:23 Free recitation 0 mistakes live · < 1 min\",\"h\":\"/sessions?id=8875bc86-8b57-4b71-af8c-8a325a6071d9\"}; detail stats duration,mistakes,pages,range; zero-mark session -> \"No mistakes in this session.\""
+   "session list groups, rows, live row; detail stats + empty session: month headings [\"In progress\",\"Today· 04:19Free recitation0 m\",\"December 20267 sessions\"]; live row present; rows {\"c\":\"0\",\"t\":\"Today 04:19 Free recitation 0 mistakes live · < 1 min\",\"h\":\"/sessions?id=6f4f888d-36ab-4cff-9fba-7718093dc7b0\"}; detail stats duration,mistakes,pages,range; zero-mark session -> \"No mistakes in this session.\""
   ]
  },
  "F261": {
   "result": "PASS",
   "evidence": [
-   "session list groups, rows, live row; detail stats + empty session: month headings [\"In progress\",\"Today03:23Free recitation0 mis\",\"December 20267 sessions\"]; live row present; rows {\"c\":\"0\",\"t\":\"Today 03:23 Free recitation 0 mistakes live · < 1 min\",\"h\":\"/sessions?id=8875bc86-8b57-4b71-af8c-8a325a6071d9\"}; detail stats duration,mistakes,pages,range; zero-mark session -> \"No mistakes in this session.\""
+   "session list groups, rows, live row; detail stats + empty session: month headings [\"In progress\",\"Today· 04:19Free recitation0 m\",\"December 20267 sessions\"]; live row present; rows {\"c\":\"0\",\"t\":\"Today 04:19 Free recitation 0 mistakes live · < 1 min\",\"h\":\"/sessions?id=6f4f888d-36ab-4cff-9fba-7718093dc7b0\"}; detail stats duration,mistakes,pages,range; zero-mark session -> \"No mistakes in this session.\""
   ]
  },
  "F263": {
   "result": "PASS",
   "evidence": [
-   "session list groups, rows, live row; detail stats + empty session: month headings [\"In progress\",\"Today03:23Free recitation0 mis\",\"December 20267 sessions\"]; live row present; rows {\"c\":\"0\",\"t\":\"Today 03:23 Free recitation 0 mistakes live · < 1 min\",\"h\":\"/sessions?id=8875bc86-8b57-4b71-af8c-8a325a6071d9\"}; detail stats duration,mistakes,pages,range; zero-mark session -> \"No mistakes in this session.\""
+   "session list groups, rows, live row; detail stats + empty session: month headings [\"In progress\",\"Today· 04:19Free recitation0 m\",\"December 20267 sessions\"]; live row present; rows {\"c\":\"0\",\"t\":\"Today 04:19 Free recitation 0 mistakes live · < 1 min\",\"h\":\"/sessions?id=6f4f888d-36ab-4cff-9fba-7718093dc7b0\"}; detail stats duration,mistakes,pages,range; zero-mark session -> \"No mistakes in this session.\""
   ]
  },
  "F264": {
@@ -608,7 +608,7 @@
  "F282": {
   "result": "PASS",
   "evidence": [
-   "page fonts via FontFace API, never fallback: {\"s\":\"loaded\",\"c\":true,\"list\":[\"UthmanicHafs\",\"SurahNames\",\"p49-v2\",\"p50-v2\",\"p51-v2\"]}"
+   "page fonts via FontFace API, never fallback: {\"s\":\"loaded\",\"c\":true,\"list\":[\"UthmanicHafs\",\"SurahNames\",\"p50-v2\",\"p49-v2\",\"p51-v2\"]}"
   ]
  },
  "F284": {
@@ -668,13 +668,13 @@
  "F118": {
   "result": "PASS",
   "evidence": [
-   "finish -> summary dialog: title, stats, View session link, Done: \"Summary of the recitation you just ended. Session finished Free recitation · 11 Dec, 03:23\"; View session -> /sessions?id=72d147b5-2c55-4c3e-a1b6-5c55f89f1752"
+   "finish -> summary dialog: title, stats, View session link, Done: \"Summary of the recitation you just ended. Session finished Free recitation · 11 Dec, 04:20\"; View session -> /sessions?id=353703d6-8db5-4150-b3a5-deebbe1fbf70"
   ]
  },
  "F119": {
   "result": "PASS",
   "evidence": [
-   "finish -> summary dialog: title, stats, View session link, Done: \"Summary of the recitation you just ended. Session finished Free recitation · 11 Dec, 03:23\"; View session -> /sessions?id=72d147b5-2c55-4c3e-a1b6-5c55f89f1752"
+   "finish -> summary dialog: title, stats, View session link, Done: \"Summary of the recitation you just ended. Session finished Free recitation · 11 Dec, 04:20\"; View session -> /sessions?id=353703d6-8db5-4150-b3a5-deebbe1fbf70"
   ]
  },
  "F120": {

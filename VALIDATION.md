@@ -9,19 +9,23 @@ Verify-only pass. No file under `src/` was edited. Scripts: `scripts/validate-*.
 | npm run typecheck | PASS (tsc --noEmit, 0 errors) |
 | npm run lint | PASS (eslint, 0 problems) |
 | npm test | PASS: 3 files, 78 tests passed |
-| npm run build | PASS: static export, 8 pages (/, /_not-found, /mistakes, /progress, /sessions, /showcase) + postbuild prune; built under flock /tmp/hifz-build.lock at b3253d5 |
+| npm run build | PASS: static export, 8 pages + postbuild prune; built under flock /tmp/hifz-build.lock at adae5ea |
 | scripts/smoke.cjs --matrix --seed | PASS 60/60 |
 | mushaf.cjs | PASS: 95 ok lines, 0 FAIL |
 | verses.cjs | PASS: 63 PASS lines, 0 FAIL |
-| insights.cjs | PASS: 164 ok lines, 0 FAIL |
+| insights.cjs | PASS: 178 ok lines, 0 FAIL (14 new assertions from 30d9106) |
 | settings.cjs | PASS: 73 ok lines, 0 FAIL |
 | memorise.cjs --layout mushaf | PASS 4/4 passes |
 | memorise.cjs --layout verses | PASS 4/4 passes |
+| scripts/validate-vfit.cjs (vertical fit) | PASS 24/24 |
+| scripts/validate-segments.cjs (segmented controls 320/390) | PASS 28/28 |
 | Feature parity (161 inventory IDs) | 113 PASS, 44 COVERED-BY-CHECK, 4 PASS (static) |
 | Extra parity tests (deep links, focus return) | 5 PASS, 0 FAIL (none) |
 | axe wcag2a+wcag2aa | 104 runs (26 states x 390/1440 x light/dark): 0 violations; 3 measured-contrast flags, all measurement artifacts (section 4); see section 4 |
 | Keyboard (Tab walk, rings, Esc, palette shortcuts) | 40 PASS, 0 FAIL |
 | Responsive (320/390/768/1024/1280/1440) | 114/114 PASS; 0 failure(s) outside /showcase |
+| Vertical fit (validate-vfit.cjs: glyph mushaf Uthmani and Tajweed, 1024x768 ... 320x568) | 24/24 PASS |
+| Segmented controls at 320/390 (validate-segments.cjs) | 28/28 PASS |
 | Reduced motion | 18/18 PASS (bloom stopped; only <=120 ms cross-fades run, by decision) |
 | Reduced transparency | 72/72 PASS |
 
@@ -96,8 +100,8 @@ PASS = verified by `scripts/validate-parity.cjs` in the running app. COVERED-BY-
 | F115 | Long-press suppresses the OS context menu on touch words | PASS | haptic tick on mark; contextmenu suppressed on touch word: vibrate([8]) on mark; contextmenu defaultPrevented |
 | F116 | Keyboard marking: Tab to a word (tabIndex 0), Enter/Space = tap, Shift+Enter/Space = range | PASS | keyboard: Tab focus ring, Enter marks in session, Shift+Enter starts range: word tabindex 0; Enter -> mark; Shift+Enter -> range anchor |
 | F117 | Live marks panel: tap the session bar toggle to list this session's marks per word (Arabic | COVERED-BY-CHECK | memorise.cjs "live list: A ×2; − removes one mark at a time, session stays live"; mushaf.cjs "marks card open" |
-| F118 | Finish: ends the session, clears any range, opens the summary dialog | PASS | finish -> summary dialog: title, stats, View session link, Done: "Summary of the recitation you just ended. Session finished Free recitation · 11 Dec, 03:23"; View session -> /sessions?id=72d147b5-2c55-4c3e-a1b6-5c55f89f1752 |
-| F119 | Summary dialog: "Session finished", title and start time, Duration / Mistakes / Pages, "Vi | PASS | finish -> summary dialog: title, stats, View session link, Done: "Summary of the recitation you just ended. Session finished Free recitation · 11 Dec, 03:23"; View session -> /sessions?id=72d147b5-2c55-4c3e-a1b6-5c55f89f1752 |
+| F118 | Finish: ends the session, clears any range, opens the summary dialog | PASS | finish -> summary dialog: title, stats, View session link, Done: "Summary of the recitation you just ended. Session finished Free recitation · 11 Dec, 04:20"; View session -> /sessions?id=353703d6-8db5-4150-b3a5-deebbe1fbf70 |
+| F119 | Summary dialog: "Session finished", title and start time, Duration / Mistakes / Pages, "Vi | PASS | finish -> summary dialog: title, stats, View session link, Done: "Summary of the recitation you just ended. Session finished Free recitation · 11 Dec, 04:20"; View session -> /sessions?id=353703d6-8db5-4150-b3a5-deebbe1fbf70 |
 | F120 | Trivial session (no marks and <30 s): "Nothing was recorded" with Keep / Discard (discard  | PASS | trivial session: "Nothing was recorded", Keep/Discard, discard deletes it: "Nothing was recorded"; Discard removes the session, no marks |
 | F121 | Page tracking: each page viewed during a session is added to session.pages and touches las | PASS | page tracking: pages viewed in a session are stored: session.pages = [50,51] |
 | F122 | Keep-alive: while interacting, session touched about once a minute; tab return/first inter | PASS | idle close shows message "Your session ended after 30 idle minutes.": toast text shown; session ended at lastActiveAt |
@@ -121,15 +125,15 @@ PASS = verified by `scripts/validate-parity.cjs` in the running app. COVERED-BY-
 | F094 | Footer: "Go to verse" (router push /?v=S:A, closes) and "Copy translation" (clipboard "tr\ | COVERED-BY-CHECK | verses.cjs "390/1440: copy puts the translation on the clipboard", "\"Go to verse\" navigates to /?v=3:2", "sheet closes after navigating" |
 | F095 | Esc / outside / drag closes; last verse stays rendered during close animation | PASS | ayah sheet forms 390 drawer vs 1440 inspector, header, body, Esc + focus return: forms 390:phone 768:phone 1024:inspector 1440:inspector; header Juz+Page, Arabic, word rows; Esc closes (focus return: see F095 row) ; Esc closes the ayah sheet: Esc -> [data-ayah-sheet] gone (outside click / drag-dismiss covered by verses.cjs for the open and close paths) |
 | F160 | Ctrl+K / Cmd+K toggles the palette anywhere (also from inputs; vim bindings off so Ctrl+K  | COVERED-BY-CHECK | settings.cjs "Ctrl+K, 2:255, Enter -> /?v=2:255", "Ctrl+K inside the palette closes it"; validate-keyboard Control/Meta+K |
-| F161 | "/" opens it unless typing in input/textarea/select/contentEditable or another dialog is o | PASS | palette: "/" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 265 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses ; "/" typed into the start-sheet label input is not hijacked: typed a/b into label; palette stayed closed |
-| F162 | Header search button and title button open it | PASS | palette: "/" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 265 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses |
-| F163 | Empty query lists: Actions (Start recitation, Toggle theme, Switch layout), Pages (Progres | PASS | palette: "/" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 265 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses |
+| F161 | "/" opens it unless typing in input/textarea/select/contentEditable or another dialog is o | PASS | palette: "/" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 261 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses ; "/" typed into the start-sheet label input is not hijacked: typed a/b into label; palette stayed closed |
+| F162 | Header search button and title button open it | PASS | palette: "/" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 261 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses |
+| F163 | Empty query lists: Actions (Start recitation, Toggle theme, Switch layout), Pages (Progres | PASS | palette: "/" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 261 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses |
 | F164 | Query grammar: 2:255 verse, p50/page 50/pg 50 page, j30/juz 30/para 30 juz, bare number -> | COVERED-BY-CHECK | settings.cjs "kahf -> first item Al-Kahf", "j 30 -> Juz 30 -> /?v=78:1", "50 -> page 50 and Surah 50", "mistakes -> /mistakes"; validate-parity amma / yas / p 12 |
-| F165 | No match shows "Nothing matches “q”." [data-jump-empty] | PASS | palette: "/" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 265 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses |
-| F166 | Arrow keys move selection (loop), Enter runs, Esc closes; Enter always runs the first draw | PASS | palette: "/" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 265 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses |
-| F167 | Actions: Start recitation opens F103 dialog; Toggle theme flips light/dark; Switch layout  | PASS | palette: "/" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 265 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses |
-| F168 | Surah jumps go to the surah's first verse (/?v=N:1), not its first page | PASS | palette: "/" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 265 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses |
-| F169 | Palette placement: top 12vh phone / 18vh desktop dialog, max-w-lg | PASS | palette: "/" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 265 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses |
+| F165 | No match shows "Nothing matches “q”." [data-jump-empty] | PASS | palette: "/" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 261 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses |
+| F166 | Arrow keys move selection (loop), Enter runs, Esc closes; Enter always runs the first draw | PASS | palette: "/" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 261 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses |
+| F167 | Actions: Start recitation opens F103 dialog; Toggle theme flips light/dark; Switch layout  | PASS | palette: "/" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 261 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses |
+| F168 | Surah jumps go to the surah's first verse (/?v=N:1), not its first page | PASS | palette: "/" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 261 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses |
+| F169 | Palette placement: top 12vh phone / 18vh desktop dialog, max-w-lg | PASS | palette: "/" gating, groups, no-match, Enter first, actions, surah jump, placement: headings Actions,Pages,Surahs; 120 items; palette top 261 px; p 12 -> page 12; query reset; amma -> Juz 30; yas -> /?v=36:1; Toggle theme -> dark; Switch layout from /progress -> reader verses |
 | F180 | Sheet: bottom Drawer <768 px (max 88 dvh), right Sheet >=768; title "Reading settings", "C | PASS | settings sheet forms and controls (390 drawer, 768 sheet, 1024 inspector, 1440): forms 390:phone(374x743) 768:phone(512x792) 1024:inspector(360x732) 1440:inspector(360x732); every control group present; script IndoPak persists; size note on phone; Esc closes (focus return: ok, see A11Y-focus-return-settings) ; changed as logged: DESIGN_DECISIONS Phase 5: inspector form from 1024 px (was 768); title is "Settings", accessible name of the Aa button stays "Reading settings" |
 | F181 | Script segmented: Uthmani / Tajweed / IndoPak (name=script); tajweed note when COLRv1 unsu | PASS | settings sheet forms and controls (390 drawer, 768 sheet, 1024 inspector, 1440): forms 390:phone(374x743) 768:phone(512x792) 1024:inspector(360x732) 1440:inspector(360x732); every control group present; script IndoPak persists; size note on phone; Esc closes (focus return: ok, see A11Y-focus-return-settings) |
 | F182 | Layout segmented: Mushaf / Verse by verse | PASS | settings sheet forms and controls (390 drawer, 768 sheet, 1024 inspector, 1440): forms 390:phone(374x743) 768:phone(512x792) 1024:inspector(360x732) 1440:inspector(360x732); every control group present; script IndoPak persists; size note on phone; Esc closes (focus return: ok, see A11Y-focus-return-settings) |
@@ -169,16 +173,16 @@ PASS = verified by `scripts/validate-parity.cjs` in the running app. COVERED-BY-
 | F245 | Summary line [data-summary][data-words][data-events] "N words · M mistakes"; "Clear filter | PASS | sort change, surah and juz filters, summary line, filtered-empty, Clear filters: Most recent reorders (/?v=3:7&w=29 -> /?v=2:59&w=9); Juz 30 filter 246 -> 35 words in 9 groups; Clear filters resets ; "Nothing matches these filters." with no recent data: Last 7 days with old data -> "Nothing matches these filters." |
 | F246 | Row click jumps to the word in the reader (F004) | COVERED-BY-CHECK | insights.cjs "first row lands on /?v=…&w=… (/?v=3:7&w=29)", "reader shows a [data-focus] element for the word" |
 | F247 | Surah text load failure shows "Could not load the text of this surah. Retry" | PASS | surah text failure shows Retry, recovery: abort surah/3.json -> "Could not load the text of this surah" + Retry; after unroute Retry recovers |
-| F260 | List newest first, grouped by month with counts; active session pinned in "In progress" wi | PASS | session list groups, rows, live row; detail stats + empty session: month headings ["In progress","Today03:23Free recitation0 mis","December 20267 sessions"]; live row present; rows {"c":"0","t":"Today 03:23 Free recitation 0 mistakes live · < 1 min","h":"/sessions?id=8875bc86-8b57-4b71-af8c-8a325a6071d9"}; detail stats duration,mistakes,pages,range; zero-mark session -> "No mistakes in this session." |
-| F261 | Row: title (label or range or "Free recitation"), date/time, mistakes count, duration; lin | PASS | session list groups, rows, live row; detail stats + empty session: month headings ["In progress","Today03:23Free recitation0 mis","December 20267 sessions"]; live row present; rows {"c":"0","t":"Today 03:23 Free recitation 0 mistakes live · < 1 min","h":"/sessions?id=8875bc86-8b57-4b71-af8c-8a325a6071d9"}; detail stats duration,mistakes,pages,range; zero-mark session -> "No mistakes in this session." |
+| F260 | List newest first, grouped by month with counts; active session pinned in "In progress" wi | PASS | session list groups, rows, live row; detail stats + empty session: month headings ["In progress","Today· 04:19Free recitation0 m","December 20267 sessions"]; live row present; rows {"c":"0","t":"Today 04:19 Free recitation 0 mistakes live · < 1 min","h":"/sessions?id=6f4f888d-36ab-4cff-9fba-7718093dc7b0"}; detail stats duration,mistakes,pages,range; zero-mark session -> "No mistakes in this session." |
+| F261 | Row: title (label or range or "Free recitation"), date/time, mistakes count, duration; lin | PASS | session list groups, rows, live row; detail stats + empty session: month headings ["In progress","Today· 04:19Free recitation0 m","December 20267 sessions"]; live row present; rows {"c":"0","t":"Today 04:19 Free recitation 0 mistakes live · < 1 min","h":"/sessions?id=6f4f888d-36ab-4cff-9fba-7718093dc7b0"}; detail stats duration,mistakes,pages,range; zero-mark session -> "No mistakes in this session." |
 | F262 | Loading skeleton and empty "No sessions yet..." [data-empty] | PASS | loading skeleton (aria-busy) appears before ready on the three screens: aria-busy skeleton observed before ready (seeded data, 6x CPU throttle): /progress:3 /mistakes:0 /sessions:4; /mistakes resolves before first paint so only static evidence: MistakesScreen.tsx:151 aria-busy skeleton |
-| F263 | Detail: back link "Sessions", editable label (F206), stats [data-stat] (duration, mistakes | PASS | session list groups, rows, live row; detail stats + empty session: month headings ["In progress","Today03:23Free recitation0 mis","December 20267 sessions"]; live row present; rows {"c":"0","t":"Today 03:23 Free recitation 0 mistakes live · < 1 min","h":"/sessions?id=8875bc86-8b57-4b71-af8c-8a325a6071d9"}; detail stats duration,mistakes,pages,range; zero-mark session -> "No mistakes in this session." |
+| F263 | Detail: back link "Sessions", editable label (F206), stats [data-stat] (duration, mistakes | PASS | session list groups, rows, live row; detail stats + empty session: month headings ["In progress","Today· 04:19Free recitation0 m","December 20267 sessions"]; live row present; rows {"c":"0","t":"Today 04:19 Free recitation 0 mistakes live · < 1 min","h":"/sessions?id=6f4f888d-36ab-4cff-9fba-7718093dc7b0"}; detail stats duration,mistakes,pages,range; zero-mark session -> "No mistakes in this session." |
 | F264 | Detail actions: Continue / Recite again (F208), Delete (F207) | PASS | detail actions: delete lives in the menu (covered by insights.cjs), Recite again present: [data-recite-again] + [data-session-menu] (Delete tucked in menu, logged LAYOUT_PLAN §3.14) |
 | F265 | Detail not found [data-not-found]; surah text retry button | COVERED-BY-CHECK | validate-parity F009 (?id=nope -> [data-not-found] + back link); surah text retry shares SurahGroup code covered by F247 |
 | F266 | Row click jumps to the word (F246) | PASS | session detail mistake row jumps to the word in the reader: row -> /?v=2:3&w=4, [data-focus] pulses |
 | F280 | Light "warm paper" and dark near-black themes; one accent --mistake used only for mistakes | PASS | tokens: --mistake both themes, tint ladder, anchor/focus/s styles: light: --mistake #c8472d; tint tokens ["color-mix(in oklab, #c8472d 14%, transparent)","color-mix(in oklab, #c8472d 24%, transparent)","color-mix(in oklab, #c8472d 32%, transparent)","color-mix(in oklab, #c8472d 40%, transparent)"]; rendered {"1":"rgba(0, 0, 0, 0)","2":"rgba(0, 0, 0, 0)","4":"rgba(0, 0, 0, 0)"} // dark: --mistake #e8674c; tint tokens ["color-mix(in oklab, #e8674c 14%, transparent)","color-mix(in oklab, #e8674c 24%, transparent)","color-mix(in oklab, #e8674c 32%, transparent)","color-mix(in oklab, #e8674c 40%, transparent)"]; rendered {"1":"rgba(0, 0, 0, 0)","2":"rgba(0, 0, 0, 0)","4":"rgba(0, 0, 0, 0)"} ; word text vs paper contrast >= 7:1 (light and dark): light 16.4:1 (rgb(31, 27, 22) on rgb(252, 250, 245)); dark 15.2:1 (rgb(236, 232, 223) on rgb(19, 19, 21)) |
 | F281 | Mistake tint levels [data-m] 14/24/32/40 % alpha; subtle mode = dotted underline; [data-s] | PASS | tokens: --mistake both themes, tint ladder, anchor/focus/s styles: light: --mistake #c8472d; tint tokens ["color-mix(in oklab, #c8472d 14%, transparent)","color-mix(in oklab, #c8472d 24%, transparent)","color-mix(in oklab, #c8472d 32%, transparent)","color-mix(in oklab, #c8472d 40%, transparent)"]; rendered {"1":"rgba(0, 0, 0, 0)","2":"rgba(0, 0, 0, 0)","4":"rgba(0, 0, 0, 0)"} // dark: --mistake #e8674c; tint tokens ["color-mix(in oklab, #e8674c 14%, transparent)","color-mix(in oklab, #e8674c 24%, transparent)","color-mix(in oklab, #e8674c 32%, transparent)","color-mix(in oklab, #e8674c 40%, transparent)"]; rendered {"1":"rgba(0, 0, 0, 0)","2":"rgba(0, 0, 0, 0)","4":"rgba(0, 0, 0, 0)"} |
-| F282 | Fonts: Uthmanic Hafs (font-uthmani), IndoPak, surah-names, per-page QPC V2/V4 loaded with  | PASS | page fonts via FontFace API, never fallback: {"s":"loaded","c":true,"list":["UthmanicHafs","SurahNames","p49-v2","p50-v2","p51-v2"]} |
+| F282 | Fonts: Uthmanic Hafs (font-uthmani), IndoPak, surah-names, per-page QPC V2/V4 loaded with  | PASS | page fonts via FontFace API, never fallback: {"s":"loaded","c":true,"list":["UthmanicHafs","SurahNames","p50-v2","p49-v2","p51-v2"]} |
 | F283 | prefers-reduced-motion respected (animations off) | COVERED-BY-CHECK | validate-media.cjs --part motion: 18/18 (the ambient bloom animations are none under reduce; settings/start/ayah sheets, palette, popover, page turn, capsule only run cross-fades of at most 120 ms; idle /progress has no running animation); was FAIL in the first pass |
 | F284 | Focus-visible rings on header buttons, words, rows, session bar | PASS | keyboard Tab shows a visible focus ring on header, tabs and session bar: 14 tab stops, all with ring: Read > Progress > Mistakes > Juz 3, page 50. Jump to… > Mushaf layout > Verse by verse layout > Reading settings > Skip to page controls > ﱁ > Verse 3:1 > ﱃ > ﱄ > ﱅ > ﱆ |
 | F285 | Touch targets >=40 px (header, nav, session bar 44 px) | PASS | touch targets >= 40 px at 390 (header, tabs, session bar): 8 controls measured, min 40 px |
@@ -205,11 +209,11 @@ PASS = verified by `scripts/validate-parity.cjs` in the running app. COVERED-BY-
 
 ## 3. Existing checks run against the build
 
-Final-state run on HEAD b3253d5 (build under the flock lock, served with `npx serve@14.2.8 out -l 4173`). All checks exit 0. The check files are nearly unchanged since `pre-redesign`; only two assertions were removed or loosened, both logged: the 390 `scrollWidth` assertion in insights.cjs, and `calendarDays > 360` (the calendar follows card width, DESIGN_DECISIONS Phase 5). Feedback assertions use the status-line capsule instead of toasts, as logged.
+Final-state run on HEAD adae5ea (after the CEO final-gate veto fixes dc16418, 30d9106, adae5ea) (build under the flock lock, served with `npx serve@14.2.8 out -l 4173`). All checks exit 0. The check files are nearly unchanged since `pre-redesign`; only two assertions were removed or loosened, both logged: the 390 `scrollWidth` assertion in insights.cjs, and `calendarDays > 360` (the calendar follows card width, DESIGN_DECISIONS Phase 5). Feedback assertions use the status-line capsule instead of toasts, as logged.
 
 ## 4. Accessibility
 
-axe-core (wcag2a, wcag2aa) was injected with `page.addScriptTag` on 26 screens and states (reader mushaf, marked, verses, IndoPak, error; ayah sheet; word popover; live session; live marks; start sheet; summary; settings; palette with and without a query; progress; mistakes words, map and filter menu; sessions list and detail; delete dialog; empty states) at 390 and 1440, light and dark: 104 runs, **0 violations**. Because axe cannot judge contrast over glass or gradients (it reports those as "incomplete"), text contrast was also measured on pixels: the element's own text is hidden, its box is screenshotted, the real foreground colour is composited over the sampled pixels, and the 5th percentile of the inner box is used. This pass: 1773 elements measured, 950 skipped (off-screen), 1531 occluded by a modal scrim (not visible), 3 flagged. The first pass had 7 flags; all real ones are fixed.
+axe-core (wcag2a, wcag2aa) was injected with `page.addScriptTag` on 26 screens and states (reader mushaf, marked, verses, IndoPak, error; ayah sheet; word popover; live session; live marks; start sheet; summary; settings; palette with and without a query; progress; mistakes words, map and filter menu; sessions list and detail; delete dialog; empty states) at 390 and 1440, light and dark: 104 runs, **0 violations**. Because axe cannot judge contrast over glass or gradients (it reports those as "incomplete"), text contrast was also measured on pixels: the element's own text is hidden, its box is screenshotted, the real foreground colour is composited over the sampled pixels, and the 5th percentile of the inner box is used. This pass: 1749 elements measured, 960 skipped (off-screen), 1531 occluded by a modal scrim (not visible), 3 flagged. The first pass had 7 flags; all real ones are fixed.
 
 **Still flagged by the measurement, all artifacts (no action)**
 
@@ -235,7 +239,7 @@ axe-core (wcag2a, wcag2aa) was injected with `page.addScriptTag` on 26 screens a
 
 axe "incomplete" (needs review) rule counts: color-contrast x104, aria-hidden-focus x34, scrollable-region-focusable x2.
 
-Measured contrast (pixel method, glass-aware): 1773 elements measured, 950 skipped (off-screen), 1531 occluded by a modal scrim, 3 below AA.
+Measured contrast (pixel method, glass-aware): 1749 elements measured, 960 skipped (off-screen), 1531 occluded by a modal scrim, 3 below AA.
 
 ### 4.2 Keyboard
 
@@ -292,6 +296,72 @@ Measured contrast (pixel method, glass-aware): 1773 elements measured, 950 skipp
 
 `/showcase` now fits at every width (decision: it ships, overflow fixed).
 
+### 5.1 Vertical fit (validate-vfit.cjs)
+
+The responsive checks above only look at horizontal overflow. The CEO final gate found that this missed the glyph mushaf (Uthmani QPC and Tajweed COLR) being cut square by `main` on short viewports: Gate 4 shots were all 1440x900, 768x1024 or 390x844, tall enough for the page to fit, so vertical fit was never measured. `scripts/validate-vfit.cjs` now measures it at fontScale 1: at 1024x768, 1112x834, 1180x820, 1280x720, 1366x650, 1536x730, 1440x900 and 768x1024 the whole page and its rim must sit inside main's visible box; at 390x844, 375x667 and 320x568 either it fits or it is in a closed `[data-paper-frame]` with the continues cue on until the end; and with the settings inspector open at 1024x768 the page stays whole and clear of the inspector. `capture-after.cjs` now also shoots short viewports (1024x768, 1366x650, 375x667, 320x568).
+
+| Check | Result | Detail |
+|---|---|---|
+| fit uthmani 1024x768 | PASS | page 78.5..637.5 (col 300.2) / main 74.5..637.5 overflow 0 / folio 647.5..667.5 / qpc |
+| fit uthmani 1112x834 | PASS | page 79.8..702.2 (col 335.9) / main 75.8..701.8 overflow 0 / folio 712.2..732.2 / qpc |
+| fit uthmani 1180x820 | PASS | page 79.5..688.5 (col 328.3) / main 75.5..688.5 overflow 0 / folio 698.5..718.5 / qpc |
+| fit uthmani 1280x720 | PASS | page 83..665 (col 313.2) / main 79..665 overflow 0 / folio 675..695 / qpc |
+| fit uthmani 1366x650 | PASS | page 81.6..596.4 (col 275.4) / main 77.6..596.6 overflow 0 / folio 606.4..626.4 / qpc |
+| fit uthmani 1536x730 | PASS | page 83.3..674.7 (col 318.6) / main 79.3..674.3 overflow 0 / folio 684.7..704.7 / qpc |
+| fit uthmani 1440x900 | PASS | page 86.5..841.5 (col 410.4) / main 82.5..841.5 overflow 0 / folio 851.5..871.5 / qpc |
+| fit uthmani 768x1024 | PASS | page 72..865.6 (col 429.8) / main 64..866 overflow 0 / folio 875.6..895.6 / qpc |
+| fit-or-framed uthmani 390x844 | PASS | fits: page 64..703.4 (col 349.9) / main 60..703 overflow 0 / folio 713.4..733.4 / qpc |
+| fit-or-framed uthmani 375x667 | PASS | framed: page 64..617.3 (col 301.5) / main 60..551 overflow 66 / folio 561..581 / qpc framed cue on → end page -2..551.3 (col 301.5) / main 60..551 overflow 66 / folio 561..581 / qpc framed cue off |
+| fit-or-framed uthmani 320x568 | PASS | framed: page 64..528.7 (col 252) / main 60..452 overflow 77 / folio 462..482 / qpc framed cue on → end page -13..451.7 (col 252) / main 60..452 overflow 77 / folio 462..482 / qpc framed cue off |
+| fit tajweed 1024x768 | PASS | page 86.5..629.5 (col 300.2) / main 82.5..629.5 overflow 0 / folio 639.5..659.5 / tajweed-colr |
+| fit tajweed 1112x834 | PASS | page 88.7..693.3 (col 335.9) / main 84.7..693.7 overflow 0 / folio 703.3..723.3 / tajweed-colr |
+| fit tajweed 1180x820 | PASS | page 88.2..679.8 (col 328.3) / main 84.2..680.2 overflow 0 / folio 689.8..709.8 / tajweed-colr |
+| fit tajweed 1280x720 | PASS | page 91.3..656.7 (col 313.2) / main 87.3..656.3 overflow 0 / folio 666.7..686.7 / tajweed-colr |
+| fit tajweed 1366x650 | PASS | page 88.9..589.1 (col 275.4) / main 84.9..588.9 overflow 0 / folio 599.1..619.1 / tajweed-colr |
+| fit tajweed 1536x730 | PASS | page 91.7..666.3 (col 318.6) / main 87.7..666.7 overflow 0 / folio 676.3..696.3 / tajweed-colr |
+| fit tajweed 1440x900 | PASS | page 97.3..830.7 (col 410.4) / main 93.3..830.3 overflow 0 / folio 840.7..860.7 / tajweed-colr |
+| fit tajweed 768x1024 | PASS | page 72..842.8 (col 429.8) / main 64..843 overflow 0 / folio 852.8..872.8 / tajweed-colr |
+| fit-or-framed tajweed 390x844 | PASS | fits: page 64..684.8 (col 349.9) / main 60..685 overflow 0 / folio 694.8..714.8 / tajweed-colr |
+| fit-or-framed tajweed 375x667 | PASS | framed: page 64..601.3 (col 301.5) / main 60..551 overflow 50 / folio 561..581 / tajweed-colr framed cue on → end page 14..551.3 (col 301.5) / main 60..551 overflow 50 / folio 561..581 / tajweed-colr framed cue off |
+| fit-or-framed tajweed 320x568 | PASS | framed: page 64..515.3 (col 252) / main 60..452 overflow 63 / folio 462..482 / tajweed-colr framed cue on → end page 1..452.3 (col 252) / main 60..452 overflow 63 / folio 462..482 / tajweed-colr framed cue off |
+| inspector uthmani 1024x768 | PASS | page 78.5..637.5 (col 300.2) / main 74.5..637.5 overflow 0 / folio 647.5..667.5 / qpc / inspector left 640, centre offset 0 |
+| inspector tajweed 1024x768 | PASS | page 86.5..629.5 (col 300.2) / main 82.5..629.5 overflow 0 / folio 639.5..659.5 / tajweed-colr / inspector left 640, centre offset 0 |
+
+### 5.2 Segmented controls at 320 and 390 (validate-segments.cjs)
+
+Every `[data-segmented]` (settings Script, Layout, Past mistakes, Theme; start sheet Surah/Pages/Juz; Mistakes Show; map Heatmap unit): no label clipped, no two segments overlapping, nothing outside the track or viewport.
+
+| Check | Result | Detail |
+|---|---|---|
+| settings sheet · Script @320 light | PASS | track 240: Uthmani 78/53, Tajweed 78/53, IndoPak 78/51 |
+| settings sheet · Layout @320 light | PASS | track 240: Mushaf 117/48, Verse by verse 117/94 |
+| settings sheet · Past mistakes @320 light | PASS | track 248: Off 81/20, Subtle 81/40, Full 81/22 |
+| settings sheet · Theme @320 light | PASS | track 240: Light 78/31, Dark 78/30, System 78/47 |
+| start sheet · Recite @320 light | PASS | track 272: Surah 89/37, Pages 89/39, Juz 89/23 |
+| mistakes · Show @320 light | PASS | track 184: All 43/16, Recurring 78/62, 7 days 57/41 |
+| mistakes map · Heatmap unit @320 light | PASS | track 236: Pages 77/39, Juz 77/23, Surahs 77/44 |
+| settings sheet · Script @320 dark | PASS | track 240: Uthmani 78/53, Tajweed 78/53, IndoPak 78/51 |
+| settings sheet · Layout @320 dark | PASS | track 240: Mushaf 117/48, Verse by verse 117/94 |
+| settings sheet · Past mistakes @320 dark | PASS | track 248: Off 81/20, Subtle 81/40, Full 81/22 |
+| settings sheet · Theme @320 dark | PASS | track 240: Light 78/31, Dark 78/30, System 78/47 |
+| start sheet · Recite @320 dark | PASS | track 272: Surah 89/37, Pages 89/39, Juz 89/23 |
+| mistakes · Show @320 dark | PASS | track 184: All 43/16, Recurring 78/62, 7 days 57/41 |
+| mistakes map · Heatmap unit @320 dark | PASS | track 236: Pages 77/39, Juz 77/23, Surahs 77/44 |
+| settings sheet · Script @390 light | PASS | track 310: Uthmani 101/61, Tajweed 101/61, IndoPak 101/59 |
+| settings sheet · Layout @390 light | PASS | track 310: Mushaf 152/55, Verse by verse 152/108 |
+| settings sheet · Past mistakes @390 light | PASS | track 318: Off 104/23, Subtle 104/46, Full 104/25 |
+| settings sheet · Theme @390 light | PASS | track 310: Light 101/36, Dark 101/34, System 101/54 |
+| start sheet · Recite @390 light | PASS | track 342: Surah 112/43, Pages 112/45, Juz 112/26 |
+| mistakes · Show @390 light | PASS | track 254: All 83/19, Recurring 83/71, 7 days 83/47 |
+| mistakes map · Heatmap unit @390 light | PASS | track 306: Pages 100/45, Juz 100/26, Surahs 100/51 |
+| settings sheet · Script @390 dark | PASS | track 310: Uthmani 101/61, Tajweed 101/61, IndoPak 101/59 |
+| settings sheet · Layout @390 dark | PASS | track 310: Mushaf 152/55, Verse by verse 152/108 |
+| settings sheet · Past mistakes @390 dark | PASS | track 318: Off 104/23, Subtle 104/46, Full 104/25 |
+| settings sheet · Theme @390 dark | PASS | track 310: Light 101/36, Dark 101/34, System 101/54 |
+| start sheet · Recite @390 dark | PASS | track 342: Surah 112/43, Pages 112/45, Juz 112/26 |
+| mistakes · Show @390 dark | PASS | track 254: All 83/19, Recurring 83/71, 7 days 83/47 |
+| mistakes map · Heatmap unit @390 dark | PASS | track 306: Pages 100/45, Juz 100/26, Surahs 100/51 |
+
 ## 6. Reduced motion and reduced transparency
 
 | Check | Result | Detail |
@@ -334,6 +404,15 @@ Compared `git show pre-redesign:src/app/globals.css` with HEAD and `git diff --s
 
 ## 8. Failures (prioritised)
 
+### Resolved since the CEO final gate (FINAL_GATE.md veto; fixes dc16418, 30d9106, adae5ea; validated on HEAD adae5ea)
+
+| Veto item | Now |
+|---|---|
+| Fix 1: glyph mushaf (Uthmani QPC and Tajweed COLR) cut square by `main` at 1024x768, 1280x720, 1366x650, 1536x730, 1180x820, 375x667 | `validate-vfit.cjs` 24/24 PASS: at 1024x768, 1112x834, 1180x820, 1280x720, 1366x650, 1536x730, 1440x900 and 768x1024 the whole page, rim and folio sit inside main (overflow 0); at 375x667 and 320x568 the page is in a closed `[data-paper-frame]` with the cue on until the end of the page; with the settings inspector open at 1024x768 the page stays whole and clear of it |
+| Fix 2: live "In progress" row wrapped "Free recitation" in Recent sessions | `insights.cjs` 178 ok (14 new assertions); live dot is out of the title column |
+| Segmented labels overlapping or clipped at 320 | `validate-segments.cjs` 28/28 PASS (settings Script, Layout, Past mistakes, Theme; start sheet tabs; Mistakes Show; map unit) |
+| Hole in the validator: only horizontal overflow was checked, and every shot was 1440x900, 768x1024 or 390x844 | closed: vertical-fit row and `validate-vfit.cjs` added (section 5.1); `capture-after.cjs` now shoots 1024x768, 1366x650, 375x667 and 320x568 |
+
 ### Resolved since the first pass (commit f2945bc against HEAD b3253d5)
 
 | First-pass finding | Now |
@@ -361,4 +440,5 @@ Compared `git show pre-redesign:src/app/globals.css` with HEAD and `git diff --s
 - The words are tab stops by design, so without the skip link a keyboard user needs about 150 Tab presses to reach Next page. Shift+Tab, ArrowLeft/Right and the skip link are the routes.
 - The two measured-contrast flags in section 4 are artifacts of the measurement (scrolled-out palette row, words under the translucent filter menu); I did not find a visible text that fails AA.
 - Gate scripts were run under `flock /tmp/hifz-build.lock` for the build only.
+- Vertical fit is measured only for the glyph scripts at fontScale 1 (as the veto specified), at the viewports listed in section 5.1. Larger font scales and other routes are covered by the horizontal check and the screenshots, not by an assertion.
 

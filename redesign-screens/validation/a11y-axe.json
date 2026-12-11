@@ -146,7 +146,7 @@
    "w": 390,
    "theme": "light",
    "n": 7,
-   "skipped": 4,
+   "skipped": 3,
    "occluded": 0,
    "fails": 0,
    "min": 6.79
@@ -165,9 +165,9 @@
    "state": "mistakes-words",
    "w": 390,
    "theme": "light",
-   "n": 9,
-   "skipped": 64,
-   "occluded": 7,
+   "n": 10,
+   "skipped": 62,
+   "occluded": 8,
    "fails": 0,
    "min": 3.9
   },
@@ -175,11 +175,11 @@
    "state": "mistakes-filter",
    "w": 390,
    "theme": "light",
-   "n": 6,
-   "skipped": 64,
-   "occluded": 10,
+   "n": 7,
+   "skipped": 62,
+   "occluded": 11,
    "fails": 0,
-   "min": 3.8
+   "min": 3.39
   },
   {
    "state": "mistakes-map",
@@ -205,8 +205,8 @@
    "state": "sessions-list",
    "w": 390,
    "theme": "light",
-   "n": 23,
-   "skipped": 57,
+   "n": 21,
+   "skipped": 59,
    "occluded": 0,
    "fails": 0,
    "min": 6.06
@@ -215,11 +215,11 @@
    "state": "session-detail",
    "w": 390,
    "theme": "light",
-   "n": 3,
-   "skipped": 5,
-   "occluded": 5,
+   "n": 5,
+   "skipped": 4,
+   "occluded": 4,
    "fails": 0,
-   "min": 6.06
+   "min": 3.9
   },
   {
    "state": "session-not-found",
@@ -246,8 +246,8 @@
    "w": 390,
    "theme": "light",
    "n": 5,
-   "skipped": 5,
-   "occluded": 10,
+   "skipped": 4,
+   "occluded": 11,
    "fails": 0,
    "min": 5.6
   },
@@ -406,7 +406,7 @@
    "w": 390,
    "theme": "dark",
    "n": 7,
-   "skipped": 4,
+   "skipped": 3,
    "occluded": 0,
    "fails": 0,
    "min": 8.3
@@ -425,9 +425,9 @@
    "state": "mistakes-words",
    "w": 390,
    "theme": "dark",
-   "n": 9,
-   "skipped": 64,
-   "occluded": 7,
+   "n": 10,
+   "skipped": 62,
+   "occluded": 8,
    "fails": 0,
    "min": 4.23
   },
@@ -435,11 +435,11 @@
    "state": "mistakes-filter",
    "w": 390,
    "theme": "dark",
-   "n": 6,
-   "skipped": 64,
-   "occluded": 10,
+   "n": 7,
+   "skipped": 62,
+   "occluded": 11,
    "fails": 0,
-   "min": 4.23
+   "min": 4.27
   },
   {
    "state": "mistakes-map",
@@ -465,8 +465,8 @@
    "state": "sessions-list",
    "w": 390,
    "theme": "dark",
-   "n": 23,
-   "skipped": 57,
+   "n": 21,
+   "skipped": 59,
    "occluded": 0,
    "fails": 0,
    "min": 6.62
@@ -475,11 +475,11 @@
    "state": "session-detail",
    "w": 390,
    "theme": "dark",
-   "n": 3,
-   "skipped": 5,
-   "occluded": 5,
+   "n": 5,
+   "skipped": 4,
+   "occluded": 4,
    "fails": 0,
-   "min": 6.62
+   "min": 4.23
   },
   {
    "state": "session-not-found",
@@ -506,8 +506,8 @@
    "w": 390,
    "theme": "dark",
    "n": 5,
-   "skipped": 5,
-   "occluded": 10,
+   "skipped": 4,
+   "occluded": 11,
    "fails": 0,
    "min": 5.25
   },
@@ -665,7 +665,7 @@
    "state": "progress",
    "w": 1440,
    "theme": "light",
-   "n": 28,
+   "n": 24,
    "skipped": 0,
    "occluded": 0,
    "fails": 0,
@@ -725,8 +725,8 @@
    "state": "sessions-list",
    "w": 1440,
    "theme": "light",
-   "n": 65,
-   "skipped": 15,
+   "n": 55,
+   "skipped": 25,
    "occluded": 0,
    "fails": 0,
    "min": 5.63
@@ -735,8 +735,8 @@
    "state": "session-detail",
    "w": 1440,
    "theme": "light",
-   "n": 27,
-   "skipped": 53,
+   "n": 25,
+   "skipped": 55,
    "occluded": 0,
    "fails": 0,
    "min": 5.63
@@ -765,11 +765,11 @@
    "state": "delete-dialog",
    "w": 1440,
    "theme": "light",
-   "n": 3,
-   "skipped": 26,
-   "occluded": 51,
+   "n": 5,
+   "skipped": 24,
+   "occluded": 49,
    "fails": 0,
-   "min": 6.28
+   "min": 5.53
   },
   {
    "state": "reader-error",
@@ -925,7 +925,7 @@
    "state": "progress",
    "w": 1440,
    "theme": "dark",
-   "n": 28,
+   "n": 24,
    "skipped": 0,
    "occluded": 0,
    "fails": 0,
@@ -985,8 +985,8 @@
    "state": "sessions-list",
    "w": 1440,
    "theme": "dark",
-   "n": 65,
-   "skipped": 15,
+   "n": 55,
+   "skipped": 25,
    "occluded": 0,
    "fails": 0,
    "min": 5.84
@@ -995,8 +995,8 @@
    "state": "session-detail",
    "w": 1440,
    "theme": "dark",
-   "n": 27,
-   "skipped": 53,
+   "n": 25,
+   "skipped": 55,
    "occluded": 0,
    "fails": 0,
    "min": 5.84
@@ -1025,11 +1025,11 @@
    "state": "delete-dialog",
    "w": 1440,
    "theme": "dark",
-   "n": 3,
-   "skipped": 26,
-   "occluded": 51,
+   "n": 5,
+   "skipped": 24,
+   "occluded": 49,
    "fails": 0,
-   "min": 7.59
+   "min": 5.18
   },
   {
    "state": "reader-error",
@@ -2299,35 +2299,35 @@
      "glass": true
     },
     {
-     "target": "a[data-recent-session=\"demo-session-44\"] > .items-end.text-right[data-count-col=\"true\"] > .text-subhead.text-label-secondary > .font-semibold.text-label",
+     "target": "a[data-recent-session=\"demo-session-44\"] > .items-end.text-right.max-\\[384px\\]\\:col-start-2 > .text-subhead.text-label-secondary > .font-semibold.text-label",
      "html": "<span class=\"font-semibold text-label\">5</span>",
      "msg": "Element's background color could not be determined due to a pseudo element",
      "expected": "4.5:1",
      "glass": false
     },
     {
-     "target": "a[data-recent-session=\"demo-session-44\"] > .items-end.text-right[data-count-col=\"true\"] > .text-footnote.text-label-secondary",
+     "target": "a[data-recent-session=\"demo-session-44\"] > .items-end.text-right.max-\\[384px\\]\\:col-start-2 > .text-footnote.text-label-secondary",
      "html": "<span class=\"text-footnote text-label-secondary\">7 min</span>",
      "msg": "Element's background color could not be determined due to a pseudo element",
      "expected": "4.5:1",
      "glass": false
     },
     {
-     "target": "a[data-recent-session=\"demo-session-43\"] > .items-end.text-right[data-count-col=\"true\"] > .text-subhead.text-label-secondary > .font-semibold.text-label",
+     "target": "a[data-recent-session=\"demo-session-43\"] > .items-end.text-right.max-\\[384px\\]\\:col-start-2 > .text-subhead.text-label-secondary > .font-semibold.text-label",
      "html": "<span class=\"font-semibold text-label\">6</span>",
      "msg": "Element's background color could not be determined due to a pseudo element",
      "expected": "4.5:1",
      "glass": false
     },
     {
-     "target": "a[data-recent-session=\"demo-session-43\"] > .items-end.text-right[data-count-col=\"true\"] > .text-footnote.text-label-secondary",
+     "target": "a[data-recent-session=\"demo-session-43\"] > .items-end.text-right.max-\\[384px\\]\\:col-start-2 > .text-footnote.text-label-secondary",
      "html": "<span class=\"text-footnote text-label-secondary\">21 min</span>",
      "msg": "Element's background color could not be determined due to a pseudo element",
      "expected": "4.5:1",
      "glass": false
     }
    ],
-   "count": 11
+   "count": 10
   },
   {
    "state": "progress-empty",
@@ -2390,7 +2390,7 @@
      "glass": false
     },
     {
-     "target": "a[data-mistake-row=\"3:5:4\"] > .justify-end.flex-1.min-w-0 > .max-w-full.bg-paper.px-2\\.5 > .text-label-tertiary:nth-child(1)",
+     "target": "a[data-mistake-row=\"3:5:4\"] > .max-\\[359px\\]\\:col-start-2.max-\\[359px\\]\\:row-start-2.justify-end > .max-w-full.bg-paper.px-2\\.5 > .text-label-tertiary:nth-child(1)",
      "html": "<span class=\"text-label-tertiary\">لَا </span>",
      "msg": "Element's background color could not be determined due to a pseudo element",
      "expected": "3:1",
@@ -2404,14 +2404,14 @@
      "glass": false
     },
     {
-     "target": "a[data-mistake-row=\"3:8:2\"] > .justify-end.flex-1.min-w-0 > .max-w-full.bg-paper.px-2\\.5 > .text-label",
+     "target": "a[data-mistake-row=\"3:8:2\"] > .max-\\[359px\\]\\:col-start-2.max-\\[359px\\]\\:row-start-2.justify-end > .max-w-full.bg-paper.px-2\\.5 > .text-label",
      "html": "<span class=\"text-label\">لَا</span>",
      "msg": "Element's background color could not be determined due to a pseudo element",
      "expected": "3:1",
      "glass": false
     }
    ],
-   "count": 261
+   "count": 262
   },
   {
    "state": "mistakes-filter",
@@ -2446,7 +2446,7 @@
      "glass": false
     },
     {
-     "target": "a[data-mistake-row=\"3:5:4\"] > .justify-end.flex-1.min-w-0 > .max-w-full.bg-paper.px-2\\.5 > .text-label-tertiary:nth-child(1)",
+     "target": "a[data-mistake-row=\"3:5:4\"] > .max-\\[359px\\]\\:col-start-2.max-\\[359px\\]\\:row-start-2.justify-end > .max-w-full.bg-paper.px-2\\.5 > .text-label-tertiary:nth-child(1)",
      "html": "<span class=\"text-label-tertiary\">لَا </span>",
      "msg": "Element's background color could not be determined due to a pseudo element",
      "expected": "3:1",
@@ -2460,14 +2460,14 @@
      "glass": false
     },
     {
-     "target": "a[data-mistake-row=\"3:8:2\"] > .justify-end.flex-1.min-w-0 > .max-w-full.bg-paper.px-2\\.5 > .text-label",
+     "target": "a[data-mistake-row=\"3:8:2\"] > .max-\\[359px\\]\\:col-start-2.max-\\[359px\\]\\:row-start-2.justify-end > .max-w-full.bg-paper.px-2\\.5 > .text-label",
      "html": "<span class=\"text-label\">لَا</span>",
      "msg": "Element's background color could not be determined due to a pseudo element",
      "expected": "3:1",
      "glass": false
     }
    ],
-   "count": 287
+   "count": 288
   },
   {
    "state": "mistakes-filter",
@@ -2597,7 +2597,7 @@
      "glass": true
     },
     {
-     "target": ".inline-flex",
+     "target": ".h-11",
      "html": "<a data-back=\"true\" class=\"press focus-ring glass-thick glass-flat inline-flex h-11 items-center gap-0.5 rounded-full pr-4 pl-2 text-callout",
      "msg": "Element's background color could not be determined due to a background gradient",
      "ratio": 0,
@@ -2605,28 +2605,28 @@
      "glass": true
     },
     {
-     "target": "a[data-session-row=\"demo-session-44\"] > .items-end.text-right[data-count-col=\"true\"] > .text-subhead.text-label-secondary > .font-semibold.text-label",
+     "target": "a[data-session-row=\"demo-session-44\"] > .items-end.text-right.max-\\[384px\\]\\:col-start-2 > .text-subhead.text-label-secondary > .font-semibold.text-label",
      "html": "<span class=\"font-semibold text-label\">5</span>",
      "msg": "Element's background color could not be determined due to a pseudo element",
      "expected": "4.5:1",
      "glass": false
     },
     {
-     "target": "a[data-session-row=\"demo-session-44\"] > .items-end.text-right[data-count-col=\"true\"] > .text-footnote.text-label-secondary",
+     "target": "a[data-session-row=\"demo-session-44\"] > .items-end.text-right.max-\\[384px\\]\\:col-start-2 > .text-footnote.text-label-secondary",
      "html": "<span class=\"text-footnote text-label-secondary\">7 min</span>",
      "msg": "Element's background color could not be determined due to a pseudo element",
      "expected": "4.5:1",
      "glass": false
     },
     {
-     "target": "a[data-session-row=\"demo-session-43\"] > .items-end.text-right[data-count-col=\"true\"] > .text-subhead.text-label-secondary > .font-semibold.text-label",
+     "target": "a[data-session-row=\"demo-session-43\"] > .items-end.text-right.max-\\[384px\\]\\:col-start-2 > .text-subhead.text-label-secondary > .font-semibold.text-label",
      "html": "<span class=\"font-semibold text-label\">6</span>",
      "msg": "Element's background color could not be determined due to a pseudo element",
      "expected": "4.5:1",
      "glass": false
     }
    ],
-   "count": 93
+   "count": 85
   },
   {
    "state": "session-detail",
@@ -2676,7 +2676,7 @@
      "glass": false
     },
     {
-     "target": "a[data-mistake-row=\"2:164:13\"] > .justify-end.flex-1.min-w-0 > .rounded-\\[var\\(--radius-sm\\)\\].bg-paper.px-2\\.5 > .text-label-tertiary:nth-child(1)",
+     "target": "a[data-mistake-row=\"2:164:13\"] > .max-\\[359px\\]\\:col-start-2.max-\\[359px\\]\\:row-start-2.justify-end > .rounded-\\[var\\(--radius-sm\\)\\].bg-paper.px-2\\.5 > .text-label-tertiary:nth-child(1)",
      "html": "<span class=\"text-label-tertiary\">فِى </span>",
      "msg": "Element's background color could not be determined due to a pseudo element",
      "expected": "3:1",
@@ -4129,35 +4129,35 @@
      "glass": true
     },
     {
-     "target": "a[data-recent-session=\"demo-session-44\"] > .items-end.text-right[data-count-col=\"true\"] > .text-subhead.text-label-secondary > .font-semibold.text-label",
+     "target": "a[data-recent-session=\"demo-session-44\"] > .items-end.text-right.max-\\[384px\\]\\:col-start-2 > .text-subhead.text-label-secondary > .font-semibold.text-label",
      "html": "<span class=\"font-semibold text-label\">5</span>",
      "msg": "Element's background color could not be determined due to a pseudo element",
      "expected": "4.5:1",
      "glass": false
     },
     {
-     "target": "a[data-recent-session=\"demo-session-44\"] > .items-end.text-right[data-count-col=\"true\"] > .text-footnote.text-label-secondary",
+     "target": "a[data-recent-session=\"demo-session-44\"] > .items-end.text-right.max-\\[384px\\]\\:col-start-2 > .text-footnote.text-label-secondary",
      "html": "<span class=\"text-footnote text-label-secondary\">7 min</span>",
      "msg": "Element's background color could not be determined due to a pseudo element",
      "expected": "4.5:1",
      "glass": false
     },
     {
-     "target": "a[data-recent-session=\"demo-session-43\"] > .items-end.text-right[data-count-col=\"true\"] > .text-subhead.text-label-secondary > .font-semibold.text-label",
+     "target": "a[data-recent-session=\"demo-session-43\"] > .items-end.text-right.max-\\[384px\\]\\:col-start-2 > .text-subhead.text-label-secondary > .font-semibold.text-label",
      "html": "<span class=\"font-semibold text-label\">6</span>",
      "msg": "Element's background color could not be determined due to a pseudo element",
      "expected": "4.5:1",
      "glass": false
     },
     {
-     "target": "a[data-recent-session=\"demo-session-43\"] > .items-end.text-right[data-count-col=\"true\"] > .text-footnote.text-label-secondary",
+     "target": "a[data-recent-session=\"demo-session-43\"] > .items-end.text-right.max-\\[384px\\]\\:col-start-2 > .text-footnote.text-label-secondary",
      "html": "<span class=\"text-footnote text-label-secondary\">21 min</span>",
      "msg": "Element's background color could not be determined due to a pseudo element",
      "expected": "4.5:1",
      "glass": false
     }
    ],
-   "count": 11
+   "count": 10
   },
   {
    "state": "progress-empty",
@@ -4220,7 +4220,7 @@
      "glass": false
     },
     {
-     "target": "a[data-mistake-row=\"3:5:4\"] > .justify-end.flex-1.min-w-0 > .max-w-full.bg-paper.px-2\\.5 > .text-label-tertiary:nth-child(1)",
+     "target": "a[data-mistake-row=\"3:5:4\"] > .max-\\[359px\\]\\:col-start-2.max-\\[359px\\]\\:row-start-2.justify-end > .max-w-full.bg-paper.px-2\\.5 > .text-label-tertiary:nth-child(1)",
      "html": "<span class=\"text-label-tertiary\">لَا </span>",
      "msg": "Element's background color could not be determined due to a pseudo element",
      "expected": "3:1",
@@ -4234,14 +4234,14 @@
      "glass": false
     },
     {
-     "target": "a[data-mistake-row=\"3:8:2\"] > .justify-end.flex-1.min-w-0 > .max-w-full.bg-paper.px-2\\.5 > .text-label",
+     "target": "a[data-mistake-row=\"3:8:2\"] > .max-\\[359px\\]\\:col-start-2.max-\\[359px\\]\\:row-start-2.justify-end > .max-w-full.bg-paper.px-2\\.5 > .text-label",
      "html": "<span class=\"text-label\">لَا</span>",
      "msg": "Element's background color could not be determined due to a pseudo element",
      "expected": "3:1",
      "glass": false
     }
    ],
-   "count": 261
+   "count": 262
   },
   {
    "state": "mistakes-filter",
@@ -4276,7 +4276,7 @@
      "glass": false
     },
     {
-     "target": "a[data-mistake-row=\"3:5:4\"] > .justify-end.flex-1.min-w-0 > .max-w-full.bg-paper.px-2\\.5 > .text-label-tertiary:nth-child(1)",
+     "target": "a[data-mistake-row=\"3:5:4\"] > .max-\\[359px\\]\\:col-start-2.max-\\[359px\\]\\:row-start-2.justify-end > .max-w-full.bg-paper.px-2\\.5 > .text-label-tertiary:nth-child(1)",
      "html": "<span class=\"text-label-tertiary\">لَا </span>",
      "msg": "Element's background color could not be determined due to a pseudo element",
      "expected": "3:1",
@@ -4290,14 +4290,14 @@
      "glass": false
     },
     {
-     "target": "a[data-mistake-row=\"3:8:2\"] > .justify-end.flex-1.min-w-0 > .max-w-full.bg-paper.px-2\\.5 > .text-label",
+     "target": "a[data-mistake-row=\"3:8:2\"] > .max-\\[359px\\]\\:col-start-2.max-\\[359px\\]\\:row-start-2.justify-end > .max-w-full.bg-paper.px-2\\.5 > .text-label",
      "html": "<span class=\"text-label\">لَا</span>",
      "msg": "Element's background color could not be determined due to a pseudo element",
      "expected": "3:1",
      "glass": false
     }
    ],
-   "count": 287
+   "count": 288
   },
   {
    "state": "mistakes-filter",
@@ -4427,7 +4427,7 @@
      "glass": true
     },
     {
-     "target": ".inline-flex",
+     "target": ".h-11",
      "html": "<a data-back=\"true\" class=\"press focus-ring glass-thick glass-flat inline-flex h-11 items-center gap-0.5 rounded-full pr-4 pl-2 text-callout",
      "msg": "Element's background color could not be determined due to a background gradient",
      "ratio": 0,
@@ -4435,28 +4435,28 @@
      "glass": true
     },
     {
-     "target": "a[data-session-row=\"demo-session-44\"] > .items-end.text-right[data-count-col=\"true\"] > .text-subhead.text-label-secondary > .font-semibold.text-label",
+     "target": "a[data-session-row=\"demo-session-44\"] > .items-end.text-right.max-\\[384px\\]\\:col-start-2 > .text-subhead.text-label-secondary > .font-semibold.text-label",
      "html": "<span class=\"font-semibold text-label\">5</span>",
      "msg": "Element's background color could not be determined due to a pseudo element",
      "expected": "4.5:1",
      "glass": false
     },
     {
-     "target": "a[data-session-row=\"demo-session-44\"] > .items-end.text-right[data-count-col=\"true\"] > .text-footnote.text-label-secondary",
+     "target": "a[data-session-row=\"demo-session-44\"] > .items-end.text-right.max-\\[384px\\]\\:col-start-2 > .text-footnote.text-label-secondary",
      "html": "<span class=\"text-footnote text-label-secondary\">7 min</span>",
      "msg": "Element's background color could not be determined due to a pseudo element",
      "expected": "4.5:1",
      "glass": false
     },
     {
-     "target": "a[data-session-row=\"demo-session-43\"] > .items-end.text-right[data-count-col=\"true\"] > .text-subhead.text-label-secondary > .font-semibold.text-label",
+     "target": "a[data-session-row=\"demo-session-43\"] > .items-end.text-right.max-\\[384px\\]\\:col-start-2 > .text-subhead.text-label-secondary > .font-semibold.text-label",
      "html": "<span class=\"font-semibold text-label\">6</span>",
      "msg": "Element's background color could not be determined due to a pseudo element",
      "expected": "4.5:1",
      "glass": false
     }
    ],
-   "count": 93
+   "count": 85
   },
   {
    "state": "session-detail",
@@ -4506,7 +4506,7 @@
      "glass": false
     },
     {
-     "target": "a[data-mistake-row=\"2:164:13\"] > .justify-end.flex-1.min-w-0 > .rounded-\\[var\\(--radius-sm\\)\\].bg-paper.px-2\\.5 > .text-label-tertiary:nth-child(1)",
+     "target": "a[data-mistake-row=\"2:164:13\"] > .max-\\[359px\\]\\:col-start-2.max-\\[359px\\]\\:row-start-2.justify-end > .rounded-\\[var\\(--radius-sm\\)\\].bg-paper.px-2\\.5 > .text-label-tertiary:nth-child(1)",
      "html": "<span class=\"text-label-tertiary\">فِى </span>",
      "msg": "Element's background color could not be determined due to a pseudo element",
      "expected": "3:1",
@@ -5943,21 +5943,21 @@
      "glass": true
     },
     {
-     "target": "a[data-recent-session=\"demo-session-44\"] > .flex-col.whitespace-nowrap.flex > .md\\:text-body.text-subhead.text-label",
-     "html": "<span class=\"text-subhead text-label md:text-body\">Wed 9 Dec</span>",
+     "target": "a[data-recent-session=\"demo-session-44\"] > .max-\\[384px\\]\\:row-start-2.max-\\[384px\\]\\:flex-row.max-\\[384px\\]\\:flex-wrap > .max-\\[384px\\]\\:text-footnote.max-\\[384px\\]\\:text-label-secondary.inline-flex",
+     "html": "<span class=\"inline-flex items-center gap-1 text-subhead text-label md:text-body max-[384px]:text-footnote max-[384px]:text-label-secondary\"",
      "msg": "Element's background color could not be determined due to a pseudo element",
      "expected": "4.5:1",
      "glass": false
     },
     {
-     "target": "a[data-recent-session=\"demo-session-44\"] > .flex-col.whitespace-nowrap.flex > .text-footnote.tabular-nums.text-label-secondary",
-     "html": "<span class=\"text-footnote text-label-secondary tabular-nums\">20:38</span>",
+     "target": "a[data-recent-session=\"demo-session-44\"] > .max-\\[384px\\]\\:row-start-2.max-\\[384px\\]\\:flex-row.max-\\[384px\\]\\:flex-wrap > .text-footnote.tabular-nums.text-label-secondary",
+     "html": "<span class=\"text-footnote text-label-secondary tabular-nums\"><span class=\"hidden max-[384px]:inline\" aria-hidden=\"true\">· </span>20:38</spa",
      "msg": "Element's background color could not be determined due to a pseudo element",
      "expected": "4.5:1",
      "glass": false
     }
    ],
-   "count": 28
+   "count": 24
   },
   {
    "state": "progress-empty",
@@ -6029,7 +6029,7 @@
      "glass": true
     },
     {
-     "target": ".pr-2\\.5",
+     "target": "button[aria-label=\"Jump to surah, verse or page\"]",
      "html": "<button type=\"button\" aria-label=\"Jump to surah, verse or page\" class=\"press focus-ring glass-thick glass-flat inline-flex h-11 shrink-0 ite",
      "msg": "Element's background color could not be determined due to a background gradient",
      "ratio": 0,
@@ -6072,7 +6072,7 @@
    "count": 1,
    "nodes": [
     {
-     "target": "a[data-mistake-row=\"3:3:2\"] > .justify-end.flex-1.min-w-0 > .max-w-full.px-2\\.5.py-0\\.5 > .text-label-tertiary:nth-child(1)",
+     "target": "a[data-mistake-row=\"3:3:2\"] > .max-\\[359px\\]\\:col-start-2.max-\\[359px\\]\\:row-start-2.justify-end > .max-w-full.px-2\\.5.py-0\\.5 > .text-label-tertiary:nth-child(1)",
      "html": "<span class=\"text-label-tertiary\">نَزَّلَ </span>",
      "msg": "measured worst 2.76:1 (median 3.21) < 3:1 for \"نَزَّلَ\" 26.4px",
      "ratio": 2.76,
@@ -6094,7 +6094,7 @@
    "count": 1,
    "nodes": [
     {
-     "target": "a[data-mistake-row=\"3:3:2\"] > .justify-end.flex-1.min-w-0 > .max-w-full.px-2\\.5.py-0\\.5 > .text-label-tertiary:nth-child(3)",
+     "target": "a[data-mistake-row=\"3:3:2\"] > .max-\\[359px\\]\\:col-start-2.max-\\[359px\\]\\:row-start-2.justify-end > .max-w-full.px-2\\.5.py-0\\.5 > .text-label-tertiary:nth-child(3)",
      "html": "<span class=\"text-label-tertiary\"> ٱلۡكِتَـٰبَ</span>",
      "msg": "measured worst 2.55:1 (median 3) < 3:1 for \"ٱلۡكِتَـٰبَ\" 26.4px",
      "ratio": 2.55,
@@ -6131,7 +6131,7 @@
      "glass": true
     },
     {
-     "target": ".pr-2\\.5",
+     "target": "button[aria-label=\"Jump to surah, verse or page\"]",
      "html": "<button type=\"button\" aria-label=\"Jump to surah, verse or page\" class=\"press focus-ring glass-thick glass-flat inline-flex h-11 shrink-0 ite",
      "msg": "Element's background color could not be determined due to a background gradient",
      "ratio": 0,
@@ -6315,14 +6315,14 @@
      "glass": true
     },
     {
-     "target": "a[data-session-row=\"demo-session-44\"] > .whitespace-nowrap.flex-col.flex > .md\\:text-body.text-label.text-subhead",
-     "html": "<span class=\"text-subhead text-label md:text-body\">Wed 9 Dec</span>",
+     "target": "a[data-session-row=\"demo-session-44\"] > .whitespace-nowrap.max-\\[384px\\]\\:row-start-2.max-\\[384px\\]\\:flex-row > .gap-1.max-\\[384px\\]\\:text-footnote.max-\\[384px\\]\\:text-label-secondary",
+     "html": "<span class=\"inline-flex items-center gap-1 text-subhead text-label md:text-body max-[384px]:text-footnote max-[384px]:text-label-secondary\"",
      "msg": "Element's background color could not be determined due to a pseudo element",
      "expected": "4.5:1",
      "glass": false
     }
    ],
-   "count": 251
+   "count": 210
   },
   {
    "state": "session-detail",
@@ -6358,7 +6358,7 @@
      "glass": true
     },
     {
-     "target": ".pr-2\\.5",
+     "target": "button[aria-label=\"Jump to surah, verse or page\"]",
      "html": "<button type=\"button\" aria-label=\"Jump to surah, verse or page\" class=\"press focus-ring glass-thick glass-flat inline-flex h-11 shrink-0 ite",
      "msg": "Element's background color could not be determined due to a background gradient",
      "ratio": 0,
@@ -6381,7 +6381,7 @@
      "glass": false
     }
    ],
-   "count": 130
+   "count": 122
   },
   {
    "state": "session-not-found",
@@ -6557,7 +6557,7 @@
      "glass": true
     },
     {
-     "target": ".pr-2\\.5",
+     "target": "button[aria-label=\"Jump to surah, verse or page\"]",
      "html": "<button type=\"button\" aria-label=\"Jump to surah, verse or page\" class=\"press focus-ring glass-thick glass-flat inline-flex h-11 shrink-0 ite",
      "msg": "Element's background color could not be determined due to a background gradient",
      "ratio": 0,
@@ -6580,7 +6580,7 @@
      "glass": false
     }
    ],
-   "count": 82
+   "count": 78
   },
   {
    "state": "reader-error",
@@ -7860,21 +7860,21 @@
      "glass": true
     },
     {
-     "target": "a[data-recent-session=\"demo-session-44\"] > .flex-col.whitespace-nowrap.flex > .md\\:text-body.text-subhead.text-label",
-     "html": "<span class=\"text-subhead text-label md:text-body\">Wed 9 Dec</span>",
+     "target": "a[data-recent-session=\"demo-session-44\"] > .max-\\[384px\\]\\:row-start-2.max-\\[384px\\]\\:flex-row.max-\\[384px\\]\\:flex-wrap > .max-\\[384px\\]\\:text-footnote.max-\\[384px\\]\\:text-label-secondary.inline-flex",
+     "html": "<span class=\"inline-flex items-center gap-1 text-subhead text-label md:text-body max-[384px]:text-footnote max-[384px]:text-label-secondary\"",
      "msg": "Element's background color could not be determined due to a pseudo element",
      "expected": "4.5:1",
      "glass": false
     },
     {
-     "target": "a[data-recent-session=\"demo-session-44\"] > .flex-col.whitespace-nowrap.flex > .text-footnote.tabular-nums.text-label-secondary",
-     "html": "<span class=\"text-footnote text-label-secondary tabular-nums\">20:38</span>",
+     "target": "a[data-recent-session=\"demo-session-44\"] > .max-\\[384px\\]\\:row-start-2.max-\\[384px\\]\\:flex-row.max-\\[384px\\]\\:flex-wrap > .text-footnote.tabular-nums.text-label-secondary",
+     "html": "<span class=\"text-footnote text-label-secondary tabular-nums\"><span class=\"hidden max-[384px]:inline\" aria-hidden=\"true\">· </span>20:38</spa",
      "msg": "Element's background color could not be determined due to a pseudo element",
      "expected": "4.5:1",
      "glass": false
     }
    ],
-   "count": 28
+   "count": 24
   },
   {
    "state": "progress-empty",
@@ -7946,7 +7946,7 @@
      "glass": true
     },
     {
-     "target": ".pr-2\\.5",
+     "target": "button[aria-label=\"Jump to surah, verse or page\"]",
      "html": "<button type=\"button\" aria-label=\"Jump to surah, verse or page\" class=\"press focus-ring glass-thick glass-flat inline-flex h-11 shrink-0 ite",
      "msg": "Element's background color could not be determined due to a background gradient",
      "ratio": 0,
@@ -8004,7 +8004,7 @@
      "glass": true
     },
     {
-     "target": ".pr-2\\.5",
+     "target": "button[aria-label=\"Jump to surah, verse or page\"]",
      "html": "<button type=\"button\" aria-label=\"Jump to surah, verse or page\" class=\"press focus-ring glass-thick glass-flat inline-flex h-11 shrink-0 ite",
      "msg": "Element's background color could not be determined due to a background gradient",
      "ratio": 0,
@@ -8188,14 +8188,14 @@
      "glass": true
     },
     {
-     "target": "a[data-session-row=\"demo-session-44\"] > .whitespace-nowrap.flex-col.flex > .md\\:text-body.text-label.text-subhead",
-     "html": "<span class=\"text-subhead text-label md:text-body\">Wed 9 Dec</span>",
+     "target": "a[data-session-row=\"demo-session-44\"] > .whitespace-nowrap.max-\\[384px\\]\\:row-start-2.max-\\[384px\\]\\:flex-row > .gap-1.max-\\[384px\\]\\:text-footnote.max-\\[384px\\]\\:text-label-secondary",
+     "html": "<span class=\"inline-flex items-center gap-1 text-subhead text-label md:text-body max-[384px]:text-footnote max-[384px]:text-label-secondary\"",
      "msg": "Element's background color could not be determined due to a pseudo element",
      "expected": "4.5:1",
      "glass": false
     }
    ],
-   "count": 251
+   "count": 210
   },
   {
    "state": "session-detail",
@@ -8231,7 +8231,7 @@
      "glass": true
     },
     {
-     "target": ".pr-2\\.5",
+     "target": "button[aria-label=\"Jump to surah, verse or page\"]",
      "html": "<button type=\"button\" aria-label=\"Jump to surah, verse or page\" class=\"press focus-ring glass-thick glass-flat inline-flex h-11 shrink-0 ite",
      "msg": "Element's background color could not be determined due to a background gradient",
      "ratio": 0,
@@ -8254,7 +8254,7 @@
      "glass": false
     }
    ],
-   "count": 130
+   "count": 122
   },
   {
    "state": "session-not-found",
@@ -8430,7 +8430,7 @@
      "glass": true
     },
     {
-     "target": ".pr-2\\.5",
+     "target": "button[aria-label=\"Jump to surah, verse or page\"]",
      "html": "<button type=\"button\" aria-label=\"Jump to surah, verse or page\" class=\"press focus-ring glass-thick glass-flat inline-flex h-11 shrink-0 ite",
      "msg": "Element's background color could not be determined due to a background gradient",
      "ratio": 0,
@@ -8453,7 +8453,7 @@
      "glass": false
     }
    ],
-   "count": 82
+   "count": 78
   },
   {
    "state": "reader-error",

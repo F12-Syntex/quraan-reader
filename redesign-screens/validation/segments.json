@@ -1,0 +1,142 @@
+[
+  {
+    "name": "settings sheet · Script @320 light",
+    "pass": true,
+    "detail": "track 240: Uthmani 78/53, Tajweed 78/53, IndoPak 78/51"
+  },
+  {
+    "name": "settings sheet · Layout @320 light",
+    "pass": true,
+    "detail": "track 240: Mushaf 117/48, Verse by verse 117/94"
+  },
+  {
+    "name": "settings sheet · Past mistakes @320 light",
+    "pass": true,
+    "detail": "track 248: Off 81/20, Subtle 81/40, Full 81/22"
+  },
+  {
+    "name": "settings sheet · Theme @320 light",
+    "pass": true,
+    "detail": "track 240: Light 78/31, Dark 78/30, System 78/47"
+  },
+  {
+    "name": "start sheet · Recite @320 light",
+    "pass": true,
+    "detail": "track 272: Surah 89/37, Pages 89/39, Juz 89/23"
+  },
+  {
+    "name": "mistakes · Show @320 light",
+    "pass": true,
+    "detail": "track 184: All 43/16, Recurring 78/62, 7 days 57/41"
+  },
+  {
+    "name": "mistakes map · Heatmap unit @320 light",
+    "pass": true,
+    "detail": "track 236: Pages 77/39, Juz 77/23, Surahs 77/44"
+  },
+  {
+    "name": "settings sheet · Script @320 dark",
+    "pass": true,
+    "detail": "track 240: Uthmani 78/53, Tajweed 78/53, IndoPak 78/51"
+  },
+  {
+    "name": "settings sheet · Layout @320 dark",
+    "pass": true,
+    "detail": "track 240: Mushaf 117/48, Verse by verse 117/94"
+  },
+  {
+    "name": "settings sheet · Past mistakes @320 dark",
+    "pass": true,
+    "detail": "track 248: Off 81/20, Subtle 81/40, Full 81/22"
+  },
+  {
+    "name": "settings sheet · Theme @320 dark",
+    "pass": true,
+    "detail": "track 240: Light 78/31, Dark 78/30, System 78/47"
+  },
+  {
+    "name": "start sheet · Recite @320 dark",
+    "pass": true,
+    "detail": "track 272: Surah 89/37, Pages 89/39, Juz 89/23"
+  },
+  {
+    "name": "mistakes · Show @320 dark",
+    "pass": true,
+    "detail": "track 184: All 43/16, Recurring 78/62, 7 days 57/41"
+  },
+  {
+    "name": "mistakes map · Heatmap unit @320 dark",
+    "pass": true,
+    "detail": "track 236: Pages 77/39, Juz 77/23, Surahs 77/44"
+  },
+  {
+    "name": "settings sheet · Script @390 light",
+    "pass": true,
+    "detail": "track 310: Uthmani 101/61, Tajweed 101/61, IndoPak 101/59"
+  },
+  {
+    "name": "settings sheet · Layout @390 light",
+    "pass": true,
+    "detail": "track 310: Mushaf 152/55, Verse by verse 152/108"
+  },
+  {
+    "name": "settings sheet · Past mistakes @390 light",
+    "pass": true,
+    "detail": "track 318: Off 104/23, Subtle 104/46, Full 104/25"
+  },
+  {
+    "name": "settings sheet · Theme @390 light",
+    "pass": true,
+    "detail": "track 310: Light 101/36, Dark 101/34, System 101/54"
+  },
+  {
+    "name": "start sheet · Recite @390 light",
+    "pass": true,
+    "detail": "track 342: Surah 112/43, Pages 112/45, Juz 112/26"
+  },
+  {
+    "name": "mistakes · Show @390 light",
+    "pass": true,
+    "detail": "track 254: All 83/19, Recurring 83/71, 7 days 83/47"
+  },
+  {
+    "name": "mistakes map · Heatmap unit @390 light",
+    "pass": true,
+    "detail": "track 306: Pages 100/45, Juz 100/26, Surahs 100/51"
+  },
+  {
+    "name": "settings sheet · Script @390 dark",
+    "pass": true,
+    "detail": "track 310: Uthmani 101/61, Tajweed 101/61, IndoPak 101/59"
+  },
+  {
+    "name": "settings sheet · Layout @390 dark",
+    "pass": true,
+    "detail": "track 310: Mushaf 152/55, Verse by verse 152/108"
+  },
+  {
+    "name": "settings sheet · Past mistakes @390 dark",
+    "pass": true,
+    "detail": "track 318: Off 104/23, Subtle 104/46, Full 104/25"
+  },
+  {
+    "name": "settings sheet · Theme @390 dark",
+    "pass": true,
+    "detail": "track 310: Light 101/36, Dark 101/34, System 101/54"
+  },
+  {
+    "name": "start sheet · Recite @390 dark",
+    "pass": true,
+    "detail": "track 342: Surah 112/43, Pages 112/45, Juz 112/26"
+  },
+  {
+    "name": "mistakes · Show @390 dark",
+    "pass": true,
+    "detail": "track 254: All 83/19, Recurring 83/71, 7 days 83/47"
+  },
+  {
+    "name": "mistakes map · Heatmap unit @390 dark",
+    "pass": true,
+    "detail": "track 306: Pages 100/45, Juz 100/26, Surahs 100/51"
+  }
+]

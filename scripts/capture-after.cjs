@@ -21,11 +21,17 @@ const ONLY = arg('--only', null);
 const T = 20000;
 fs.mkdirSync(OUT, { recursive: true });
 
-const SIZE = { 390: { width: 390, height: 844 }, 768: { width: 768, height: 1024 }, 1440: { width: 1440, height: 900 } };
+const SIZE = {
+  390: { width: 390, height: 844 }, 768: { width: 768, height: 1024 }, 1440: { width: 1440, height: 900 },
+  // short viewports (FINAL_GATE: vertical fit); keys are "WxH"
+  '1024x768': { width: 1024, height: 768 }, '1366x650': { width: 1366, height: 650 },
+  '375x667': { width: 375, height: 667 }, '320x568': { width: 320, height: 568 },
+};
+const isTouch = (w) => w === 390 || w === '375x667' || w === '320x568';
 const results = []; // { file, name, w, theme, ok, note }
 
 async function ctxFor(browser, w, theme, extra = {}) {
-  const touch = w === 390;
+  const touch = isTouch(w);
   return browser.newContext({
     viewport: SIZE[w],
     colorScheme: theme,
@@ -106,7 +112,7 @@ async function state(ctx, name, fn, settings = {}) {
   }
 }
 
-const touch = () => CUR.w === 390;
+const touch = () => isTouch(CUR.w);
 const press = (loc) => (touch() ? loc.tap() : loc.click());
 const wordKeys = (page) =>
   page.$$eval('main [data-reader-ready="true"] [data-word-key]:not([data-end])', (els) => [...new Set(els.map((e) => e.dataset.wordKey))]);
@@ -366,6 +372,41 @@ async function run768(browser) {
   await ctx.close();
 }
 
+// ---------------------------------------------------------------------------------- short viewports (vertical fit)
+async function runShort(browser) {
+  const theme = 'light';
+  for (const w of ['1024x768', '1366x650', '375x667']) {
+    CUR = { w, theme };
+    console.log(`== ${w} ${theme}`);
+    const ctx = await ctxFor(browser, w, theme);
+    await seed(ctx, theme);
+    await state(ctx, 'reader-uthmani-mushaf-p50', async (pg) => { await openReader(pg); await shot(pg, 'reader-uthmani-mushaf-p50', 'glyph mushaf must show the whole page or a closed card with the cue'); }, { script: 'uthmani' });
+    await state(ctx, 'reader-tajweed-mushaf-p50', async (pg) => { await openReader(pg); await shot(pg, 'reader-tajweed-mushaf-p50'); }, { script: 'tajweed' });
+    await state(ctx, 'reader-indopak-mushaf-p50', async (pg) => { await openReader(pg); await shot(pg, 'reader-indopak-mushaf-p50'); }, { script: 'indopak' });
+    await state(ctx, 'reader-settings-open-p50', async (pg) => { await openReader(pg); await openSettings(pg); await shot(pg, 'reader-settings-open-p50', 'settings inspector (from 1024) or bottom sheet over the reader'); });
+    await state(ctx, 'progress', async (pg) => { await openScreen(pg, '/progress'); await shot(pg, 'progress'); });
+    await state(ctx, 'mistakes', async (pg) => { await openScreen(pg, '/mistakes'); await shot(pg, 'mistakes'); });
+    await ctx.close();
+  }
+  CUR = { w: '320x568', theme };
+  console.log(`== 320x568 ${theme}`);
+  const ctx = await ctxFor(browser, '320x568', theme);
+  await seed(ctx, theme);
+  await state(ctx, 'reader-uthmani-mushaf-p50', async (pg) => { await openReader(pg); await shot(pg, 'reader-uthmani-mushaf-p50'); });
+  await state(ctx, 'mistakes', async (pg) => { await openScreen(pg, '/mistakes'); await shot(pg, 'mistakes'); });
+  await state(ctx, 'sessions', async (pg) => { await openScreen(pg, '/sessions'); await shot(pg, 'sessions'); });
+  await state(ctx, 'progress', async (pg) => { await openScreen(pg, '/progress'); await shot(pg, 'progress'); });
+  // a live session in the shared store, then Progress shows the in-progress row
+  await state(ctx, 'progress-with-live-session', async (pg) => {
+    await openReader(pg);
+    await pg.evaluate(() => window.__hifz.actions.startSession());
+    await pg.waitForSelector('[data-session-bar="active"]', { timeout: T });
+    await openScreen(pg, '/progress');
+    await shot(pg, 'progress-with-live-session', 'live (In progress) row at 320x568');
+  });
+  await ctx.close();
+}
+
 // ---------------------------------------------------------------------------------- reduced media
 async function runReduced(browser) {
   CUR = { w: 1440, theme: 'light' };
@@ -468,6 +509,7 @@ function writeIndex() {
     for (const w of [390, 1440]) for (const theme of ['light', 'dark']) await runMain(browser, w, theme);
     await run768(browser);
     await runReduced(browser);
+    await runShort(browser);
   } finally {
     await browser.close();
   }
