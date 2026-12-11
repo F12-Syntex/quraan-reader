@@ -451,9 +451,35 @@ The independent review failed the first build on the 1 s hold rule. Changes:
 
 ### Checks run on the final takes and renders
 
-- `npm run check`: camera limits (1676 frames), 38 presses on their planned frames and at least 24 px inside the frame, 605 caption frames against live UI boxes (zero hits), 36 key-state holds all at least 30 frames (main and vertical), 12 minimum-text holds at 32 px or more, ring never visible more than 10 frames after a press or move, 45 SFX cues on their events and at most 0.35.
-- Every take script's state expectations pass (states are read after stepping 12 frames on the app's clock).
-- Rendered picture against takes: film frames F390-395 compared with C1 frames at offsets -1, 0, +1; offset 0 matches (no trim off-by-one).
-- Today's heatmap cell at 1:1 in the tip holds (F225 before, F1440 after): empty before, filled (level 1) after, beside the app's tip bubble, not under it or the ring.
-- Not run here: the skill's independent final review (`references/final-review.md` needs a clean-context reviewer agent) and workbench `npm run parity` (needs the skill's workbench installed and opened, whose dev server uses port 5198). `src/workbench.ts` is typechecked only.
-- All four mp4s: H.264 yuv420p, bt709 primaries, transfer and matrix; 1805 and 875 frames at 30 fps.
+After the fix round:
+
+- **`npm run check`** passes. It covers:
+  - camera limits;
+  - 38 presses on their planned frames and at least 24 px inside the frame;
+  - captions against the live UI boxes, with zero hits;
+  - every caption fully visible for at least 45 frames and no more than 6 words;
+  - 45 key-state holds measured on the clips: all at least 30 frames, and at least 24 frames still after their own entrance;
+  - the minimum-text holds at 32 px or more;
+  - the ring never visible more than 10 frames after a press or move;
+  - 45 SFX cues on their events, each at a volume of 0.35 or less.
+- **Rendered holds.** `scripts/measure-holds.py` on all four mp4s: PASS. Every key state is at least 30 frames from its first frame to the next change on screen.
+  - Tap ×1, ×2 and ×3: 40, 40 and 55 frames (16:9), 40, 40 and 51 frames (9:16).
+  - Mistakes list: 34 frames (S9), 48 frames (V6) and 52 frames (V7).
+  - Shortest holds: S3 "after Undo" 31 frames; V3 "after Undo" 32 frames.
+- **Blank frames.** `scripts/scan-blank.py` on all four mp4s finds 0 flashes. The first build had five: m820, m1343, m1466, v572 and v757.
+- **Sound.**
+  - 30 + 15 cues; every audible peak is within 0.47 frame of its event. One exception: the S5 page turn (two near-equal transients 3 frames apart, 0.1 dB different) peaks at +2.18 frames, and its first transient is within 1 frame.
+  - Loudness, integrated: main -21.0 LUFS (true peak -3.2 dBTP); vertical -21.1 LUFS (true peak -2.2 dBTP).
+  - The silent versions have no audio stream.
+- **Takes.** Every take script's state expectations pass on the final takes.
+- **Stills.** These were looked at:
+  - S1b and S8: the caption sits right of the heatmap card, with the tip on today's cell.
+  - S6: both lines of 3:2's English are in frame.
+  - S9: the left column is off-frame.
+  - S10: the target word is centred, with the pulse on a still camera.
+  - V3: the window's top edge is between mushaf lines.
+- **Formats.** All four mp4s are H.264 yuv420p, with bt709 primaries, transfer and matrix.
+  - Main: 1924 frames.
+  - Vertical: 960 frames.
+  - Both at 30 fps.
+- **Not run here:** workbench `npm run parity`, for the same reason as before. `src/workbench.ts` is typechecked only.

@@ -238,7 +238,7 @@ byAct('v', 'Mistakes tab', 'V6 Mistakes list');
 byAct('v', 'Map', 'V6 page map');
 byAct('v', 'Map off', 'V7 list again');
 byAct('v', 'jump', 'V7 word after jump');
-const holdRows: { name: string; film: string; F0: number; F1: number; n: number }[] = [];
+const holdRows: { name: string; film: string; F0: number; F1: number; E1: number; n: number }[] = [];
 for (const h of HOLD_DEFS) {
   const list = (h.film === 'm' ? SHOT_LIST : VSHOT_LIST) as unknown as SL[];
   const ch = changes(h.take);
@@ -257,7 +257,7 @@ for (const h of HOLD_DEFS) {
   const F0 = shot.from + (start - shot.takeStart);
   // and settled: after its entrance animation ends, the state must still be on screen >= SETTLED frames
   const settled = end - after - 1;
-  holdRows.push({ name: h.name, film: h.film, F0, F1: F0 + n, n });
+  holdRows.push({ name: h.name, film: h.film, F0, F1: F0 + n, E1: F0 + (after - start), n });
   if (n < 30) fail(`hold "${h.name}" visible ${n} frames (< 30), ${h.film}${F0} to ${h.film}${F0 + n}`);
   if (settled < SETTLED) fail(`hold "${h.name}" settled only ${settled} frames (< ${SETTLED}) after its ${after - start + 1}-frame entrance`);
   info.push(`hold ${n.toString().padStart(3)} f (settled ${settled.toString().padStart(3)})  ${h.film}${F0}-${F0 + n}  ${h.name}`);

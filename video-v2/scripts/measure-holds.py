@@ -4,7 +4,7 @@ Reads .cache/holds.json and .cache/film-<m|v>.json (written by scripts/check.ts)
 1/8 size (gray) and counts, per frame, the pixels that moved by more than 10 from the frame before,
 outside the pointer ring and the captions. On camera-still frames a count >= T is a change of the app.
 For each key state: from its first frame (holds.json F0) to the first change after the state's own
-change has settled; frames where the camera moves cannot show a change and are counted as held.
+entrance animation (E1) has ended (and >= 24 frames settled); frames where the camera moves cannot show a change and are counted as held.
 usage: python3 scripts/measure-holds.py out/hifz-reader-v2.mp4 m   (or out/...-vertical.mp4 v)"""
 import json, subprocess, sys
 import numpy as np
@@ -33,10 +33,12 @@ print(f'{mp4}: {n} frames; change threshold {T} px at {W}x{H}')
 for h in holds:
     F0, F1 = h['F0'], h['F1']
     f = F0
-    # skip the state's own entrance: changes less than 4 frames apart, within its first 20 frames
+    # skip the state's own entrance: its animation as measured on the take (E1, from check.ts), then any
+    # change less than 4 frames after it
+    f = max(f, h.get('E1', F0))
     while True:
         nx = next((g for g in range(f + 1, min(f + 4, n)) if cnt[g] >= T), None)
-        if nx is None or nx > F0 + 20: break
+        if nx is None: break
         f = nx
     nxt = next((g for g in range(f + 1, min(n, F1 + 60)) if cnt[g] >= T), None)
     end = min(nxt if nxt is not None else F1, F1)
@@ -46,6 +48,8 @@ for h in holds:
     if held < 30: bad += 1
     note = f' (camera moving {moving} f)' if moving else ''
     early = f'  first change at {film}{nxt}, before the planned end {film}{F1}' if nxt is not None and nxt < F1 else ''
-    print(f'{flag} {held:3d} f  {film}{F0}-{film}{end}  {h["name"]}{note}{early}')
+    settled = end - f - 1
+    if settled < 24: bad += 1; flag = 'SHORT'
+    print(f'{flag} {held:3d} f (settled {settled:3d})  {film}{F0}-{film}{end}  {h["name"]}{note}{early}')
 print('PASS' if not bad else f'FAIL ({bad} short)')
 sys.exit(1 if bad else 0)
