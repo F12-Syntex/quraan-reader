@@ -207,7 +207,7 @@ async function rigC() {
   bx = await runActs(rig, actsForTake('C1'), async (n) => {
     const cap = () => text(rig, '[data-status-line] [data-status-capsule]');
     if (n === 'start sheet opens') { await L.frame(rig, 0); }
-    if (n === 'Start') { await L.quiesce(rig, { quiet: 4, max: 4000 }); expect(await exists(rig, '[data-session-bar="active"]'), 'C1 session live'); }
+    if (n === 'Start') { await to(rig, rig.frame + 12); expect(await exists(rig, '[data-session-bar="active"]'), 'C1 session live'); } // the bar swaps on the stepped clock, not in real time
     if (n.startsWith('tap')) { await L.quiesce(rig); log(n, 'level', await attr(rig, W('17:5:6'), 'data-m'), await cap()); }
     if (n === 'long-press: range anchor') expect(await exists(rig, '[data-range-hint]'), 'C1 range hint');
     if (n === 'range end: Marked 4 words') { await L.quiesce(rig); const c = await cap(); log('range capsule', c); expect(/Marked 4 words/.test(c), 'C1 capsule Marked 4 words'); }
@@ -223,7 +223,7 @@ async function rigC() {
   // C2: S4-S6
   dir = begin(rig, 'C2');
   bx = await runActs(rig, actsForTake('C2'), async (n) => {
-    if (n === 'Finish: summary') { const s = await text(rig, '[data-session-summary]'); log('summary', s); expect(/Mistakes\s*3/.test(s) && /7 min/.test(s), 'C2 summary: Mistakes 3, 7 min'); }
+    if (n === 'Finish: summary') { await to(rig, rig.frame + 12); const s = await text(rig, '[data-session-summary]'); log('summary', s); expect(/Mistakes\s*3/.test(s) && /7 min/.test(s), 'C2 summary: Mistakes 3, 7 min'); }
     if (n === 'typing') log('palette', await text(rig, '[data-palette]'));
     if (n === 'jump to p. 50') log('url', rig.page.url());
     if (n === 'word popover') expect(await exists(rig, '[data-word-popover]'), 'C2 word popover');
@@ -331,7 +331,7 @@ async function rigP() {
   await L.go(rig, '/?p=282', READER);
   dir = begin(rig, 'P1');
   let bx = await runActs(rig, vactsForTake('P1'), async (n) => {
-    if (n === 'Start') { await L.quiesce(rig, { quiet: 4, max: 4000 }); expect(await exists(rig, '[data-session-bar="active"]'), 'P1 session live'); }
+    if (n === 'Start') { await to(rig, rig.frame + 12); expect(await exists(rig, '[data-session-bar="active"]'), 'P1 session live'); }
     if (n === 'range end') { await L.quiesce(rig); log('P1 range capsule', await text(rig, '[data-status-line] [data-status-capsule]')); }
   });
   await to(rig, TAKE_LEN.P1 + HANDLES);

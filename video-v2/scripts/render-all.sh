@@ -7,7 +7,7 @@ WHAT=${1:-all}
 mkdir -p out .cache
 echo '{"sfx":false}' > .cache/silent.json
 render() { # comp out props
-  npx remotion render src/index.ts "$1" "out/.raw-$2" --codec h264 --crf 16 --x264-preset slow --audio-codec aac --audio-bitrate 192k $3
+  npx remotion render src/index.ts "$1" "out/.raw-$2" --codec h264 --crf 16 --x264-preset slow --audio-codec aac --audio-bitrate 192k --concurrency 2 $3
   sh scripts/tag-bt709.sh "out/.raw-$2" "out/$2"
 }
 if [ "$WHAT" = main ] || [ "$WHAT" = all ]; then

@@ -379,10 +379,10 @@ Vertical: 875 frames
 | V1 Mushaf | 0-95 | 95 | P1 @0 | "The Madani mushaf, line for line." t10-55 | none |
 | V1b Progress, before | 95-155 | 60 | P0 @0, dip | none | none |
 | V2 Start | 155-245 | 90 | P1 @95, dip | none | paper-move-quick 175, switch-tap 220 |
-| V3 Loop | 245-455 | 210 | P1 @185 | none | switch-tap 265, switch-tap 289, switch-tap 313, switch-light 345, pencil-write-short-gain 385, switch-click-quick 425 |
+| V3 Loop | 245-455 | 210 | P1 @185 | none | switch-tap 265, switch-tap 285, switch-tap 305, switch-light 339, pencil-write-short-gain 385, switch-click-quick 419 |
 | V4 Finish | 455-555 | 100 | P2 @0, dip | none | paper-move-quick 471, switch-tap 539 |
 | V5 Progress, after | 555-635 | 80 | P3 @0, dip | none | switch-tap 569 |
-| V6 Map | 635-720 | 85 | P3 @80 | none | switch-tap 657, switch-click-quick 677 |
+| V6 Map | 635-720 | 85 | P3 @80 | none | switch-tap 657, switch-click-quick 671 |
 | V7 Jump | 720-815 | 95 | P3 @165 | "Tap one. Jump to the word." t58-95 | switch-click-quick 728, paper-page-turn 754 |
 | V8 Title | 815-875 | 60 | none | none | none |
 
@@ -407,8 +407,16 @@ Each take is recorded by `capture/takes.mts` on `capture/stepper.cjs` (frame-ste
 
 1. **Caption positions.** The reader's page-turn arrow circles (`[data-margin-arrow] > span`) sit in the caption column at y about 520 to 620 on S1, S5 and S6. Those three captions moved up to y 340; S3 and S10 stay at y 476. The caption check now protects the arrows too and passes with zero hits.
 2. **Caption timings** follow the trims (S1 t60-138, S5 t100-150, S11 t30-70).
-3. **Sound.** No paper-slide on camera moves (§14 says no sound on camera moves; the §8 S1 and V1 cells listed one). Ctrl+K and the five typed letters use two single keystrokes cut from `keyboard.mp3` (`key-a`, `key-b`), one per real key event, instead of switch-light plus a trimmed keyboard bed. Levels are the §14 levels scaled by 7/6 so the loudest cue sits at the 0.35 cap; the track measures about -27 LUFS integrated, under the -24 target, because the cap wins. Every cue is placed from the recorded event frame; measured in the render, every peak lands within 0.5 frame of its event.
+3. **Sound.** No paper-slide on camera moves (§14 says no sound on camera moves; the §8 S1 and V1 cells listed one). Ctrl+K and the five typed letters use two single keystrokes cut from `keyboard.mp3` (`key-a`, `key-b`), one per real key event, instead of switch-light plus a trimmed keyboard bed. Levels are the §14 levels scaled by 7/6 so the loudest cue sits at the 0.35 cap. Measured in the final mp4s (`scripts/measure-av-offset.py`, ffmpeg ebur128): main -26.9 LUFS integrated, vertical -28.0 LUFS, true peak -9.3 dBFS; below the -24 target because the 0.35 cap wins. Every cue is placed from the recorded event frame; every peak lands within 0.48 frame of its event (45 cues), with the output offset measured at 1.28 frames.
 4. **Ring** per the lead's decision 2 instead of §12's 45-frame idle fade.
 5. **Helpers.** PageCam and ClipCard are copied and adapted (`src/lib/`, origin noted); FlashCut is not copied because the dip is a plain opacity layer; the skill's helpers module is not needed.
 6. **Capture intermediates** are PNG per frame, encoded per take to x264 crf 12, `-g 15 -bf 0`, then deleted.
-7. **Vertical**: V1b added (60 frames), the rest per §11 with the same press frames. 875 frames (29.17 s).
+7. **Vertical**: V1b added (60 frames). V3 presses retimed so every state holds 30 frames or more: taps at t20, 40, 60 (were 20, 44, 68), long-press at t94 (was 100), range end t140, Undo t174 (was 180). V6: Map at t36 (was 42), push to full-bleed t40-58 (was t46-66), so the map is camera-still for 35 frames before Map-off. 875 frames (29.17 s).
+8. **Fonts**: the font `delayRender` is taken in the root component, not at module load (a module-load handle was dropped by Remotion's own init and its timer killed the first full render after 118 s).
+
+### Checks run on the final takes and renders
+
+- `npm run check`: camera limits (1676 frames), 38 presses on their planned frames and at least 24 px inside the frame, 605 caption frames against live UI boxes (zero hits), 36 key-state holds all at least 30 frames (main and vertical), ring never visible more than 10 frames after a press or move, 45 SFX cues on their events and at most 0.35.
+- Every take script's state expectations pass (states are read after stepping 12 frames on the app's clock).
+- Rendered picture against takes: film frames F390-395 compared with C1 frames at offsets -1, 0, +1; offset 0 matches (no trim off-by-one).
+- All four mp4s: H.264 yuv420p, bt709 primaries, transfer and matrix; 1805 and 875 frames at 30 fps.

@@ -159,6 +159,23 @@ const HOLDS: [string, number, number][] = [
   ['S11 both, still', SHOTS.s11.from + 40, endOf('s11')],
   ['S12 title', SHOTS.s12.from + 28, endOf('s12')],
 ];
+// vertical cut
+const vPressAt = (note: string) => { const a = VACTS.find((x) => x.note === note)!; return VSHOTS[a.shot].from + a.at; };
+const vEndOf = (id: keyof typeof VSHOTS) => VSHOTS[id].from + VSHOTS[id].duration;
+HOLDS.push(
+  ['V1 page 282 framed, still', VSHOTS.v1.from, VSHOTS.v1.from + 55],
+  ['V1b streak 5 days', VSHOTS.vb.from + 10, vEndOf('vb')],
+  ['V2 start sheet', vPressAt('start sheet') + 6, vPressAt('Start')],
+  ['V3 Marked x3', vPressAt('tap ×3') + 4, vPressAt('long-press')],
+  ['V3 range hint', vPressAt('long-press') + 16, vPressAt('range end')],
+  ['V3 Marked 4 words', vPressAt('range end') + 4, vPressAt('Undo')],
+  ['V3 after Undo', vPressAt('Undo') + 4, vEndOf('v3')],
+  ['V4 summary', vPressAt('Finish') + 8, vPressAt('Done')],
+  ['V5 streak 6 days (camera still)', VSHOTS.v5.from + 40, vEndOf('v5')],
+  ['V6 map (camera still)', VSHOTS.v6.from + 58, vPressAt('Map off')],
+  ['V7 word after jump (camera still)', VSHOTS.v7.from + 64, vEndOf('v7')],
+  ['V8 title', VSHOTS.v8.from + 28, vEndOf('v8')],
+);
 for (const [name, a, b] of HOLDS) {
   const n = b - a;
   if (n < 30) fail(`hold "${name}" is ${n} frames (< 30)`);
