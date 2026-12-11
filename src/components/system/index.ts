@@ -14,6 +14,8 @@ export { GlassPalette, PaletteGroup, PaletteItem } from './Palette';
 export { GlassPopover, GlassPopoverAnchor, GlassPopoverClose, GlassPopoverContent, GlassPopoverTrigger } from './Popover';
 export { IconToggleGroup, TitleCapsule } from './ReaderChrome';
 export type { IconToggleOption } from './ReaderChrome';
+export { SectionHeader } from './SectionHeader';
+export type { SectionHeaderLevel, SectionHeaderProps } from './SectionHeader';
 export { SegmentedControl, segmentPanelProps } from './SegmentedControl';
 export type { SegmentOption } from './SegmentedControl';
 export { MiniPill, SessionPill, formatClock } from './SessionPill';

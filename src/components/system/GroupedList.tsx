@@ -4,7 +4,7 @@
  * Row anatomy adapted from the 21st.dev "Preferences Card" by ssych ui
  * (https://21st.dev/@ssychui/components/preferences-card): a leading tile, a title over a one-line
  * hint, and a trailing chevron, with a soft hover lift instead of a border. Rebuilt as an iOS inset
- * grouped list: caps section header, rounded surface card, hairlines inset to the text column, an
+ * grouped list: sentence-case group header, rounded surface card, hairlines inset to the text column, an
  * optional footnote, and real links or buttons per row. No motion library; the panel push is left out.
  */
 
@@ -13,8 +13,9 @@ import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Spinner } from './GlassButton';
+import { SectionHeader } from './SectionHeader';
 
-/** A titled group: caps header (with an optional trailing link), the inset card, a footnote. */
+/** A titled group: sentence-case footnote header (`SectionHeader level="group"`, optional trailing link), the inset card, a footnote. */
 export function ListSection({
   header,
   trailing,
@@ -32,10 +33,9 @@ export function ListSection({
   return (
     <section className={cn('flex flex-col', className)} {...rest}>
       {(header || trailing) && (
-        <div className="flex min-h-8 items-end justify-between gap-3 px-4 pb-1.5">
-          {header && <h3 className="text-footnote font-semibold tracking-[0.06em] text-label-secondary uppercase">{header}</h3>}
-          {trailing && <div className="text-subhead">{trailing}</div>}
-        </div>
+        <SectionHeader level="group" trailing={trailing}>
+          {header}
+        </SectionHeader>
       )}
       <ListGroup>{children}</ListGroup>
       {footer && <p className="px-4 pt-1.5 text-footnote text-label-secondary">{footer}</p>}
