@@ -154,3 +154,10 @@
 - Whether a page is framed now depends on whether it overflows, not on its script. Any glyph page that still has to scroll (375x667, 320x568, fontScale above 1) sits in the closed paper card with the "continues below" cue, the same as IndoPak. No page is ever cut square through Quran text at rest.
 - Glyphs never shrink below a 17rem column (about 17 px text). Below that the page frames and scrolls.
 - scripts/validate-vfit.cjs guards this across 11 viewports for Uthmani and Tajweed, plus the inspector-open case at 1024x768.
+
+## Final gate round 2: horizontal fit
+- **The document never scrolls sideways**, at any script, layout, width or fontScale, with the inspector open or closed. This is guarded by scripts/validate-hfit.cjs (687 states, including a real touch swipe at 1024 with IndoPak at 1.6).
+- **Margin arrows give way:** from 1024 px, when the arrow lanes don't fit beside the page, the arrows hide and the status-line chevrons take over. This happens with or without the inspector open. The reader's chosen text size is never reduced to make room.
+- **The inspector is truly non-modal:** a Radix `Dialog` with `modal={false}`. Before, vaul silently made it modal, which locked the page while settings was open. Now the page stays live beside it: words, chevrons and wheel scrolling all work. Esc or the close button dismisses it, and arrow keys stay reserved while it is open.
+- **Columns beside the inspector** are capped to the space left of it, with 24 px of air on both sides.
+- **The "continues below" cue** uses label-secondary, at least 5.4:1 in both themes.
