@@ -202,6 +202,58 @@ function PhoneSheet({ open, onOpenChange, title, subtitle, description, snapPoin
 /** The inspector's width plus its right inset: its left edge is this far from the viewport's right. */
 export const INSPECTOR_INSET = 360 + 24;
 
+/** Elements Tab can reach inside `root` (or the document), in DOM order, visible and enabled. */
+function tabbables(root: ParentNode = document): HTMLElement[] {
+  const sel = 'a[href], button, input, select, textarea, summary, [tabindex], [contenteditable="true"]';
+  return Array.from(root.querySelectorAll<HTMLElement>(sel)).filter(
+    (el) =>
+      el.tabIndex >= 0 &&
+      !(el as HTMLButtonElement).disabled &&
+      !el.closest('[inert], [hidden], [aria-hidden="true"]') &&
+      el.getClientRects().length > 0 &&
+      getComputedStyle(el).visibility !== 'hidden',
+  );
+}
+
+/**
+ * Keyboard side of the non-modal inspector (VALIDATION §4, A11Y-inspector-tab-reach). Radix's
+ * FocusScope `loop` would wrap Tab inside the dialog even with `modal={false}`; this runs first (in
+ * the capture phase) at the dialog's edges and hands focus back to the page instead: Shift+Tab from
+ * the first control returns to the opener, Tab past the last goes to whatever follows the opener in
+ * the page (the dialog is portalled to the end of <body>, so DOM order alone would leave the page).
+ * Focus has already left when FocusScope's own handler runs, so it no longer wraps.
+ */
+function useInspectorTabOut(): {
+  noteOpener(): void;
+  onKeyDownCapture(e: React.KeyboardEvent<HTMLElement>): void;
+} {
+  const opener = useRef<HTMLElement | null>(null);
+  const noteOpener = useCallback(() => {
+    const a = document.activeElement;
+    opener.current = a instanceof HTMLElement && a !== document.body ? a : null;
+  }, []);
+  const onKeyDownCapture = useCallback((e: React.KeyboardEvent<HTMLElement>) => {
+    if (e.key !== 'Tab' || e.altKey || e.ctrlKey || e.metaKey || e.nativeEvent.isComposing) return;
+    const own = tabbables(e.currentTarget);
+    if (!own.length) return;
+    const at = document.activeElement;
+    const first = own[0];
+    const last = own[own.length - 1];
+    if (e.shiftKey ? at !== first && at !== e.currentTarget : at !== last) return;
+    const from = opener.current?.isConnected ? opener.current : null;
+    const page = tabbables().filter((el) => !e.currentTarget.contains(el) && !el.closest('[role="dialog"]'));
+    let to: HTMLElement | undefined;
+    if (e.shiftKey) to = from ?? page[page.length - 1];
+    else if (from) {
+      to = page.find((el) => from.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) ?? page[0];
+    } else to = page[0];
+    if (!to) return;
+    e.preventDefault();
+    to.focus();
+  }, []);
+  return { noteOpener, onKeyDownCapture };
+}
+
 /**
  * The inspector starts under the top band (72) and ends 96 px above the bottom, 16 px clear of the
  * session pill wherever it docks (bottom-right margin, or the centred bottom band), so the pill never
@@ -210,18 +262,32 @@ export const INSPECTOR_INSET = 360 + 24;
  * It is a non-modal Radix dialog, not vaul (FINAL_GATE r2): vaul's Root never hands `modal={false}`
  * to Radix, so its "non-modal" drawer still set `pointer-events: none` on <body>, hid the page from
  * assistive tech and trapped focus, and the page-turn controls beside it could not be clicked.
- * Here the page stays live: no scrim, no focus trap, outside taps (words, verse keys, chevrons)
- * never close it; Esc and the close button do. It slides in with the page's spring (instant under
+ * Here the page stays live: no scrim, no focus trap (Tab and Shift+Tab leave it at its edges, see
+ * `useInspectorTabOut`), outside taps (words, verse keys, chevrons) never close it; Esc and the
+ * close button do. It slides in with the page's spring (instant under
  * reduced motion, where the token durations collapse) and fades out.
  */
 function InspectorSheet({ open, onOpenChange, title, subtitle, description, action, footer, data, returnFocus, children, className }: SheetProps): React.JSX.Element {
   const focus = useReturnFocus(returnFocus);
+  const tab = useInspectorTabOut();
+  const content = useRef<HTMLDivElement>(null);
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange} modal={false}>
       <Dialog.Portal>
         <Dialog.Content
+          ref={content}
           {...data}
           {...focus}
+          onOpenAutoFocus={(e) => {
+            tab.noteOpener();
+            focus.onOpenAutoFocus(e);
+          }}
+          onKeyDownCapture={tab.onKeyDownCapture}
+          // Esc dismisses the inspector from anywhere, also after Tab took the reader out to the page;
+          // either way focus goes back to the opener (pulled in first, so `useReturnFocus` returns it)
+          onEscapeKeyDown={() => {
+            if (content.current && !content.current.contains(document.activeElement)) content.current.focus();
+          }}
           data-sheet-form="inspector"
           onInteractOutside={(e) => e.preventDefault()}
           className={cn(

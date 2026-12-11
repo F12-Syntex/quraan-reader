@@ -4,7 +4,7 @@
  * controls stay on screen and clickable, at every script, layout, width and font scale. Verify only;
  * writes hfit.json into --out.
  *
- *   node scripts/validate-hfit.cjs [--base http://localhost:4173] [--out dir] [--shots dir]
+ *   node scripts/validate-hfit.cjs [--base http://localhost:4173] [--out dir] [--shots dir] [--states closed,inspector]
  *
  * Matrix: Uthmani, Tajweed and IndoPak × mushaf, verse by verse, verse by verse with word by word ×
  * fontScale 0.8, 1, 1.3, 1.6 × widths 1024, 1100, 1180, 1200, 1279, 1280, 1366, 1440 (inspector
@@ -20,6 +20,8 @@
 const L = require('./validate-lib.cjs');
 const { chromium, OUT, newCtx, openReader, settle, fs, path } = L;
 const shots = L.arg('--shots', '');
+/** `--states inspector` (or `closed`) runs only that half of the desktop matrix; phones run with `closed`. */
+const states = L.arg('--states', 'closed,inspector').split(',');
 
 const DESKTOP = [1024, 1100, 1180, 1200, 1279, 1280, 1366, 1440];
 const PHONE = [390, 375, 320];
@@ -84,7 +86,7 @@ function judge(g) {
   const browser = await chromium.launch();
   const sizes = [...DESKTOP.map((w) => [w, 768, false]), ...PHONE.map((w) => [w, w === 320 ? 568 : w === 375 ? 667 : 844, true])];
   for (const [w, h, touch] of sizes) {
-    for (const inspector of touch ? [false] : [false, true]) {
+    for (const inspector of (touch ? [false] : [false, true]).filter((i) => states.includes(i ? 'inspector' : 'closed'))) {
       const c = await newCtx(browser, { width: w, height: h, touch });
       const p = c.page;
       try {
