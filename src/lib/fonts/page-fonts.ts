@@ -253,7 +253,7 @@ export function usePageFont(page: number, mode: RenderMode): FontStatus {
   return status;
 }
 
-/** Clears failed font loads for a page/mode and starts them again (for ReaderError retry). */
+/** Clears failed font loads for a page/mode and starts them again (the reader's "Try again"). */
 export function retryPageFont(page: number, mode: RenderMode): void {
   for (const f of requiredFamilies(page, mode)) if (statuses.get(f) === 'error') statuses.delete(f);
   listeners.forEach((cb) => cb());

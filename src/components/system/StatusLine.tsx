@@ -7,6 +7,7 @@
  * stops under reduced motion.
  */
 
+import { useEffect, useRef } from 'react';
 import { AlertCircle, ChevronLeft, ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -84,6 +85,31 @@ export function StatusCapsule({
   );
 }
 
+/**
+ * Announces what the short slot between the chevrons says, except the folio. The page number is
+ * announced once, by PageNav's own "Page N of 604" live region; a live slot around the folio read
+ * the page a second time on every turn. So the slot itself is not live: this sr-only region mirrors
+ * its text whenever it holds a message (marks, Undo, range) and empties itself on the folio.
+ */
+function useMessageMirror(long: boolean): [React.RefObject<HTMLDivElement | null>, React.RefObject<HTMLSpanElement | null>] {
+  const slot = useRef<HTMLDivElement>(null);
+  const live = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const el = slot.current;
+    const out = live.current;
+    if (!el || !out) return;
+    const sync = () => {
+      const text = el.querySelector('[data-folio]') ? '' : (el.innerText ?? '').replace(/\s+/g, ' ').trim();
+      if (out.textContent !== text) out.textContent = text;
+    };
+    sync();
+    const mo = new MutationObserver(sync);
+    mo.observe(el, { childList: true, subtree: true, characterData: true });
+    return () => mo.disconnect();
+  }, [long]);
+  return [slot, live];
+}
+
 const ARABIC_DIGITS = '٠١٢٣٤٥٦٧٨٩';
 export function arabicNumeral(n: number): string {
   return String(n).replace(/\d/g, (d) => ARABIC_DIGITS[Number(d)]);
@@ -108,6 +134,7 @@ export function StatusLine({
   onPrev?(): void;
   className?: string;
 }): React.JSX.Element {
+  const [slot, live] = useMessageMirror(long);
   const chevron =
     'press focus-ring flex size-10 shrink-0 items-center justify-center rounded-full text-label-secondary outline-none hover:bg-fill-quaternary hover:text-label disabled:opacity-40';
   return (
@@ -131,7 +158,7 @@ export function StatusLine({
           <button type="button" aria-label="Next page" onClick={onNext} className={chevron} disabled={page >= 604}>
             <ChevronLeft className="size-5" aria-hidden />
           </button>
-          <div className="flex h-10 min-w-0 flex-1 items-center justify-center" role="status" aria-live="polite">
+          <div ref={slot} className="flex h-10 min-w-0 flex-1 items-center justify-center">
             {children ?? (
               // Arabic-Indic digits, hidden from assistive technology; the page is announced as sr-only
               // text. An aria-label on a role-less span is not allowed (axe aria-prohibited-attr, A1).
@@ -144,6 +171,7 @@ export function StatusLine({
           <button type="button" aria-label="Previous page" onClick={onPrev} className={chevron} disabled={page <= 1}>
             <ChevronRight className="size-5" aria-hidden />
           </button>
+          <span ref={live} role="status" aria-live="polite" aria-atomic className="sr-only" />
         </>
       )}
     </div>
