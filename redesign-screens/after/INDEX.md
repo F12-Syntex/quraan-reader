@@ -2,7 +2,7 @@
 
 Captured by `scripts/capture-after.cjs` from the production build (`npm run build`, preview on :4173) with `window.__hifz.seedDemo()` data. Playwright Chromium, deviceScaleFactor 1, JPEG quality 82. Phone 390x844 touch, tablet 768x1024, desktop 1440x900. Naming `<screen>-<state>-<width>-<theme>.jpg`; baseline files are PNG with the same base names. Baseline = `redesign-screens/baseline`, wireframes = `redesign-screens/wireframes` (390 and 1440 only).
 
-175 shots, 0 missing.
+183 shots, 0 missing.
 
 | baseline file | wireframe file | after file | note |
 |---|---|---|---|
@@ -23,6 +23,7 @@ Captured by `scripts/capture-after.cjs` from the production build (`npm run buil
 | `start-session-dialog-390-light.png` | `start-session-390.png` | `start-session-dialog-390-light.jpg` |  |
 | `settings-sheet-top-390-light.png` | `settings-390.png` | `settings-sheet-top-390-light.jpg` |  |
 | `settings-backup-section-390-light.png` | `settings-data-390.png` | `settings-backup-section-390-light.jpg` | sheet scrolled to the Data group |
+| (new) | `settings-data-390.png` | `settings-import-confirm-390-light.jpg` | Settings > Data > import a valid backup file: the confirm dialog (counts) is open |
 | `jump-palette-empty-390-light.png` | `jump-palette-390.png` | `jump-palette-empty-390-light.jpg` |  |
 | `jump-palette-query-390-light.png` | `jump-palette-query-390.png` | `jump-palette-query-390-light.jpg` |  |
 | `progress-390-light.png` | `progress-390.png` | `progress-390-light.jpg` |  |
@@ -64,6 +65,7 @@ Captured by `scripts/capture-after.cjs` from the production build (`npm run buil
 | `start-session-dialog-390-dark.png` | `start-session-390.png` | `start-session-dialog-390-dark.jpg` |  |
 | `settings-sheet-top-390-dark.png` | `settings-390.png` | `settings-sheet-top-390-dark.jpg` |  |
 | `settings-backup-section-390-dark.png` | `settings-data-390.png` | `settings-backup-section-390-dark.jpg` | sheet scrolled to the Data group |
+| (new) | `settings-data-390.png` | `settings-import-confirm-390-dark.jpg` | Settings > Data > import a valid backup file: the confirm dialog (counts) is open |
 | `jump-palette-empty-390-dark.png` | `jump-palette-390.png` | `jump-palette-empty-390-dark.jpg` |  |
 | `jump-palette-query-390-dark.png` | `jump-palette-query-390.png` | `jump-palette-query-390-dark.jpg` |  |
 | `progress-390-dark.png` | `progress-390.png` | `progress-390-dark.jpg` |  |
@@ -105,6 +107,7 @@ Captured by `scripts/capture-after.cjs` from the production build (`npm run buil
 | `start-session-dialog-1440-light.png` | `start-session-1440.png` | `start-session-dialog-1440-light.jpg` |  |
 | `settings-sheet-top-1440-light.png` | `settings-1440.png` | `settings-sheet-top-1440-light.jpg` |  |
 | `settings-backup-section-1440-light.png` | `settings-data-1440.png` | `settings-backup-section-1440-light.jpg` | sheet scrolled to the Data group |
+| (new) | `settings-data-1440.png` | `settings-import-confirm-1440-light.jpg` | Settings > Data > import a valid backup file: the confirm dialog (counts) is open |
 | `jump-palette-empty-1440-light.png` | `jump-palette-1440.png` | `jump-palette-empty-1440-light.jpg` |  |
 | `jump-palette-query-1440-light.png` | `jump-palette-query-1440.png` | `jump-palette-query-1440-light.jpg` |  |
 | `progress-1440-light.png` | `progress-1440.png` | `progress-1440-light.jpg` |  |
@@ -146,6 +149,7 @@ Captured by `scripts/capture-after.cjs` from the production build (`npm run buil
 | `start-session-dialog-1440-dark.png` | `start-session-1440.png` | `start-session-dialog-1440-dark.jpg` |  |
 | `settings-sheet-top-1440-dark.png` | `settings-1440.png` | `settings-sheet-top-1440-dark.jpg` |  |
 | `settings-backup-section-1440-dark.png` | `settings-data-1440.png` | `settings-backup-section-1440-dark.jpg` | sheet scrolled to the Data group |
+| (new) | `settings-data-1440.png` | `settings-import-confirm-1440-dark.jpg` | Settings > Data > import a valid backup file: the confirm dialog (counts) is open |
 | `jump-palette-empty-1440-dark.png` | `jump-palette-1440.png` | `jump-palette-empty-1440-dark.jpg` |  |
 | `jump-palette-query-1440-dark.png` | `jump-palette-query-1440.png` | `jump-palette-query-1440-dark.jpg` |  |
 | `progress-1440-dark.png` | `progress-1440.png` | `progress-1440-dark.jpg` |  |
@@ -181,3 +185,7 @@ Captured by `scripts/capture-after.cjs` from the production build (`npm run buil
 | (new) |  | `progress-reduced-motion-1440-light.jpg` | media emulation reduced-motion: {"rt":false,"rm":true} |
 | (new) |  | `reader-mushaf-p50-reduced-transparency-1440-light.jpg` | media emulation reduced-transparency: {"rt":true,"rm":false} |
 | (new) |  | `progress-reduced-transparency-1440-light.jpg` | media emulation reduced-transparency: {"rt":true,"rm":false} |
+| (new) |  | `settings-sheet-over-scrolled-verses-reduced-motion-390-light.jpg` | settings sheet over a scrolled verse view, reduced-motion: {"rt":false,"rm":true} |
+| (new) |  | `settings-sheet-over-scrolled-verses-reduced-transparency-390-light.jpg` | settings sheet over a scrolled verse view, reduced-transparency: {"rt":true,"rm":false} |
+| (new) |  | `settings-sheet-over-scrolled-verses-reduced-motion-1440-light.jpg` | settings sheet over a scrolled verse view, reduced-motion: {"rt":false,"rm":true} |
+| (new) |  | `settings-sheet-over-scrolled-verses-reduced-transparency-1440-light.jpg` | settings sheet over a scrolled verse view, reduced-transparency: {"rt":true,"rm":false} |

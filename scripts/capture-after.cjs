@@ -194,6 +194,30 @@ async function runMain(browser, w, theme) {
     await pg.locator('[data-section="backup"]').scrollIntoViewIfNeeded();
     await shot(pg, 'settings-backup-section', 'sheet scrolled to the Data group');
   });
+  await state(ctx, 'settings-import-confirm', async (pg) => {
+    await openReader(pg); await openSettings(pg);
+    await pg.locator('[data-section="backup"]').scrollIntoViewIfNeeded();
+    // export, then remove a few sessions and mistakes locally so the file holds entries that are new to this device
+    const json = await pg.evaluate(async () => {
+      const f = await window.__hifz.backup.exportBackup();
+      const db = window.__hifz.db;
+      await db.sessions.bulkDelete(f.sessions.slice(0, 3).map((x) => x.id));
+      await db.mistakes.bulkDelete(f.mistakes.slice(0, 12).map((x) => x.id));
+      return JSON.stringify(f);
+    });
+    const dir = fs.mkdtempSync(path.join(require('os').tmpdir(), 'hifz-cap-'));
+    const file = path.join(dir, 'hifz-backup-2026-12-11.json');
+    fs.writeFileSync(file, json);
+    try {
+      await pg.locator('[data-backup-input]').setInputFiles(file);
+      await pg.locator('[data-import-confirm]').waitFor({ state: 'visible', timeout: T });
+      await shot(pg, 'settings-import-confirm', 'Settings > Data > import a valid backup file: the confirm dialog (counts) is open');
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+      // put the removed rows back so later shots see the full demo data
+      await pg.evaluate(async (j) => { const f = JSON.parse(j); await window.__hifz.db.sessions.bulkPut(f.sessions); await window.__hifz.db.mistakes.bulkPut(f.mistakes); }, json);
+    }
+  });
   await state(ctx, 'jump-palette-empty', async (pg) => {
     await openReader(pg);
     await pg.keyboard.press('Control+k');
@@ -365,6 +389,32 @@ async function runReduced(browser) {
     }
     await ctx.close();
   }
+  // a sheet open over scrolled content, under each media preference, phone and desktop
+  for (const w of [390, 1440]) {
+    CUR = { w, theme: 'light' };
+    console.log(`== reduced sheets ${w} light`);
+    for (const mode of ['reduced-motion', 'reduced-transparency']) {
+      const ctx = await ctxFor(browser, w, 'light', { reducedMotion: mode === 'reduced-motion' ? 'reduce' : 'no-preference' });
+      await seed(ctx, 'light');
+      await state(ctx, `settings-sheet-over-scrolled-verses-${mode}`, async (pg) => {
+        if (mode === 'reduced-transparency') {
+          const cdp = await ctx.newCDPSession(pg);
+          await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-transparency', value: 'reduce' }] });
+        }
+        await openReader(pg, '/?p=50');
+        await pg.evaluate(() => {
+          for (const el of document.querySelectorAll('*')) if (el.scrollHeight > el.clientHeight + 40 && /(auto|scroll)/.test(getComputedStyle(el).overflowY)) el.scrollTop = el.scrollHeight / 2;
+          window.scrollTo(0, document.documentElement.scrollHeight / 2);
+        });
+        await pg.waitForTimeout(300);
+        await openSettings(pg);
+        const mq = await pg.evaluate(() => ({ rt: matchMedia('(prefers-reduced-transparency: reduce)').matches, rm: matchMedia('(prefers-reduced-motion: reduce)').matches }));
+        if (!(mode === 'reduced-motion' ? mq.rm : mq.rt)) throw new Error(`${mode} media query did not apply (${JSON.stringify(mq)})`);
+        await shot(pg, `settings-sheet-over-scrolled-verses-${mode}`, `settings sheet over a scrolled verse view, ${mode}: ${JSON.stringify(mq)}`);
+      }, { layout: 'verses' });
+      await ctx.close();
+    }
+  }
 }
 
 // ---------------------------------------------------------------------------------- INDEX.md
@@ -374,7 +424,7 @@ const WF = {
   'reader-verses-p50': 'reader-verses', 'reader-verses-wbw-p50': 'reader-verses', 'reader-deeplink-focus': 'reader',
   'word-popover': 'word-popover', 'ayah-sheet-mushaf': 'ayah-sheet', 'ayah-sheet-verses': 'ayah-sheet',
   'session-active-marks-toast': 'reader-session-undo', 'session-range-in-progress': 'reader-session-range', 'session-live-marks-panel': 'reader-live-marks',
-  'session-summary-dialog': 'session-summary', 'start-session-dialog': 'start-session', 'settings-sheet-top': 'settings', 'settings-backup-section': 'settings-data',
+  'session-summary-dialog': 'session-summary', 'start-session-dialog': 'start-session', 'settings-sheet-top': 'settings', 'settings-backup-section': 'settings-data', 'settings-import-confirm': 'settings-data',
   'jump-palette-empty': 'jump-palette', 'jump-palette-query': 'jump-palette-query', progress: 'progress', 'progress-bottom': 'progress-scrolled',
   'progress-with-live-session': 'progress-live', 'progress-empty': 'progress-empty', mistakes: 'mistakes', 'mistakes-words': 'mistakes', 'mistakes-empty': 'mistakes-empty',
   'mistakes-map-page': 'mistakes-map', 'mistakes-map-juz': 'mistakes-map', 'mistakes-map-surah': 'mistakes-map', sessions: 'sessions', 'sessions-empty': 'sessions-empty',
