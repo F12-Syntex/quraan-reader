@@ -2,6 +2,8 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { Activity, Play } from 'lucide-react';
+import { TabColumn } from '@/components/shell/TabColumn';
 import { TabHeader } from '@/components/shell/TabHeader';
 import { GlassButton } from '@/components/system/GlassButton';
 import { EmptyState, Skeleton } from '@/components/system/States';
@@ -25,10 +27,7 @@ export function ProgressScreen(): React.JSX.Element {
   const empty = loaded && activity.totals.sessions === 0 && activity.totals.mistakes === 0;
 
   return (
-    <div
-      className="mx-auto w-full pb-[calc(6rem+env(safe-area-inset-bottom))] md:px-8 md:pb-16 lg:max-w-[1008px] lg:px-6"
-      data-screen-ready={ready ? 'true' : undefined}
-    >
+    <TabColumn data-screen-ready={ready ? 'true' : undefined}>
       <TabHeader title="Progress" />
 
       <div className="px-4 md:px-0">
@@ -47,11 +46,15 @@ export function ProgressScreen(): React.JSX.Element {
         {empty && (
           <EmptyState
             data-empty
-            className="mt-6"
+            className="mt-2"
+            icon={<Activity aria-hidden />}
             message="No sessions yet. Start a recitation from the reader."
             action={
-              <GlassButton asChild variant="tinted">
-                <Link href="/">Start recitation</Link>
+              <GlassButton asChild variant="filled">
+                <Link href="/">
+                  <Play className="fill-current" aria-hidden />
+                  Start recitation
+                </Link>
               </GlassButton>
             }
           />
@@ -65,6 +68,6 @@ export function ProgressScreen(): React.JSX.Element {
           </div>
         )}
       </div>
-    </div>
+    </TabColumn>
   );
 }

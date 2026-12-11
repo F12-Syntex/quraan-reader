@@ -1,5 +1,6 @@
 'use client';
 
+import { HEAT_FILL, HEAT_INK } from '@/components/system/HeatmapShells';
 import { JUZS, TOTAL_PAGES } from '@/lib/quran/meta';
 
 export type Level = 0 | 1 | 2 | 3 | 4;
@@ -16,25 +17,12 @@ export function relativeLevel(n: number, max: number): Level {
 }
 
 /**
- * The mistake scale as classes: the same fills as the page overlay (`--mistake-1..4`), and a quiet
- * fill for an empty cell. The legend (system `Legend scale="mistake"`) draws the same swatches.
+ * The mistake heat ramp as classes, from the system heatmap (`HEAT_FILL`, `HEAT_INK`), so the map's
+ * tiles, its page grid and its legend draw the same five steps. The labels on the Juz and Surah tiles
+ * keep at least 4.5:1 on every step.
  */
-export const MISTAKE_FILL: Record<Level, string> = {
-  0: 'bg-fill-tertiary',
-  1: 'bg-mistake-1',
-  2: 'bg-mistake-2',
-  3: 'bg-mistake-3',
-  4: 'bg-mistake-4',
-};
-
-/** Ink for a label printed on a cell. Every level keeps ink above 8:1 (DESIGN_SYSTEM §1). */
-export const CELL_INK: Record<Level, string> = {
-  0: 'text-label-secondary',
-  1: 'text-label',
-  2: 'text-label',
-  3: 'text-label',
-  4: 'text-label',
-};
+export const MISTAKE_FILL: Record<Level, string> = { 0: HEAT_FILL[0], 1: HEAT_FILL[1], 2: HEAT_FILL[2], 3: HEAT_FILL[3], 4: HEAT_FILL[4] };
+export const CELL_INK: Record<Level, string> = { 0: HEAT_INK[0], 1: HEAT_INK[1], 2: HEAT_INK[2], 3: HEAT_INK[3], 4: HEAT_INK[4] };
 
 const JUZ_START = new Map(JUZS.map((j) => [j.page, j.id]));
 
@@ -45,14 +33,16 @@ export function juzStartingOn(p: number): number | undefined {
 
 /**
  * Rows of the page map, `columns` pages each, starting at page 1. A row is labelled by the juz whose
- * first page falls in it: at 20 columns one row is one juz ("Juz 3"), at 40 two ("Juz 3·4").
+ * first page falls in it: at 20 columns one row is one juz ("Juz 3"), at 40 two ("Juz 3·4"). A row
+ * in which no juz begins (pages 601-604, the end of Juz 30) is `continued`: it carries on the row
+ * above, and the map marks it so rather than leaving it unlabelled.
  */
-export function pageRows(columns: number): { marker: string; pages: number[] }[] {
-  const rows: { marker: string; pages: number[] }[] = [];
+export function pageRows(columns: number): { marker: string; continued: boolean; pages: number[] }[] {
+  const rows: { marker: string; continued: boolean; pages: number[] }[] = [];
   for (let start = 1; start <= TOTAL_PAGES; start += columns) {
     const pages = Array.from({ length: Math.min(columns, TOTAL_PAGES - start + 1) }, (_, i) => start + i);
     const juzs = pages.map(juzStartingOn).filter((j): j is number => j !== undefined);
-    rows.push({ marker: juzs.length ? `Juz ${juzs.join('·')}` : '', pages });
+    rows.push({ marker: juzs.length ? `Juz ${juzs.join('·')}` : '', continued: juzs.length === 0 && start > 1, pages });
   }
   return rows;
 }

@@ -13,7 +13,9 @@ import { lastSeen, wordInContext } from './model';
  * verse key over when it was last marked, and the word in Uthmanic Hafs with one word of context
  * each side, set on a slip of paper so the Arabic sits on the same surface as the mushaf. The whole
  * row opens the reader on that word. The phrase is never cut with "…": when it does not fit on one
- * line it wraps between whole words onto a second (GATE4 D1).
+ * line it wraps between whole words onto a second (GATE4 D1). The badge and verse columns are fixed
+ * and every slip is the same width (the column on phones, 14rem from 640 px), right-aligned with the
+ * same padding, so the slips line up on both edges instead of hugging their text (GATE4 polish).
  */
 export const MistakeRow = memo(function MistakeRow({
   stat,
@@ -35,11 +37,11 @@ export const MistakeRow = memo(function MistakeRow({
       data-count={stat.count}
       className="focus-ring-inset flex min-h-16 items-center gap-3 py-2.5 pr-3 pl-4 outline-none transition-colors duration-[var(--dur-fast)] [--row-inset:4.25rem] hover:bg-fill-quaternary active:bg-fill-tertiary"
     >
-      <span aria-hidden>
+      <span aria-hidden className="flex w-10 shrink-0">
         <CountBadge count={stat.count} level={stat.level} />
       </span>
       <span className="sr-only">Marked {stat.count === 1 ? 'once' : `${stat.count} times`},</span>
-      <span className="flex min-w-0 shrink-0 flex-col">
+      <span className="flex w-[7rem] shrink-0 flex-col">
         <span className="text-body text-label tabular-nums">{stat.verseKey}</span>
         <span className="text-footnote text-label-secondary">{lastSeen(stat.lastAt, now)}</span>
       </span>
@@ -49,7 +51,7 @@ export const MistakeRow = memo(function MistakeRow({
             dir="rtl"
             lang="ar"
             translate="no"
-            className="block max-w-full rounded-[var(--radius-sm)] bg-paper px-2.5 text-start font-uthmani text-[1.5rem] leading-[2.5rem] break-normal whitespace-normal text-balance shadow-[0_0_0_0.5px_var(--paper-edge)] sm:text-[1.65rem]"
+            className="block w-full max-w-full rounded-[var(--radius-sm)] bg-paper px-2.5 py-0.5 text-start font-uthmani text-[1.5rem] leading-[2.5rem] break-normal whitespace-normal text-balance shadow-[0_0_0_0.5px_var(--paper-edge)] sm:w-[14rem] sm:text-[1.65rem]"
           >
             {ctx.before && <span className="text-label-tertiary">{ctx.before} </span>}
             <span className="text-label">{ctx.word}</span>

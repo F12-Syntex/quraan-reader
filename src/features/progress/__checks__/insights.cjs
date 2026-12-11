@@ -427,6 +427,48 @@ const tipText = (page) => page.locator('[data-cell-tip-bubble]').textContent().c
       await ctx.close();
     }
 
+    // ---------------------------------------------------------------- Phase 5 polish
+    // One title edge for every tab (TabColumn): x = 16 at 390, 32 at 768 and 1024, 240 at 1440, with
+    // and without the split panes. Session rows keep one title column (fixed date and count columns),
+    // the calendar fills its card, and the rows after the last juz start read as its continuation.
+    for (const width of [390, 768, 1024, 1440]) {
+      const { ctx, page } = await newPage(browser, width);
+      await seed(page);
+      const want = { 390: 16, 768: 32, 1024: 32, 1440: 240 }[width];
+      const titleX = () =>
+        page.evaluate(() => {
+          const h = document.querySelector('[data-tab-column] h1, [data-tab-column] [data-editable-title]');
+          return h ? Math.round(h.getBoundingClientRect().left) : null;
+        });
+      for (const route of ['/progress', '/mistakes', '/mistakes?view=map', '/sessions', '/sessions?id=demo-session-45']) {
+        await open(page, route);
+        const x = await titleX();
+        // the session detail beside the list pane has its own column; its title sits on that column
+        if (route.includes('?id') && width >= 1024) {
+          const paneX = await page.evaluate(() => Math.round(document.querySelector('[data-session-list]')?.getBoundingClientRect().left ?? -1));
+          check(paneX === want, `${width}: ${route} list pane on the title edge (x ${paneX}, want ${want})`);
+        } else check(x === want, `${width}: ${route} large title at x ${x} (want ${want})`);
+      }
+      await open(page, '/sessions');
+      const cols = await page.$$eval('[data-session-row]', (els) => [...new Set(els.map((e) => { const r = e.children[1].getBoundingClientRect(); return `${Math.round(r.left)}-${Math.round(r.right)}`; }))]);
+      check(cols.length === 1, `${width}: every session row has the same title column (${cols.join(', ')})`);
+      const free = await page.$$eval('[data-session-row]', (els) => els.filter((e) => e.children[1].textContent.trim() === 'Free recitation').map((e) => Math.round(e.children[1].getBoundingClientRect().height)));
+      check(free.length > 0 && Math.max(...free) <= 24, `${width}: "Free recitation" sits on one line in every row (heights ${[...new Set(free)].join(', ')})`);
+      await open(page, '/progress');
+      const recent = await page.$$eval('[data-recent-session]', (els) => [...new Set(els.map((e) => { const r = e.children[1].getBoundingClientRect(); return `${Math.round(r.left)}-${Math.round(r.right)}`; }))]);
+      check(recent.length === 1, `${width}: every recent session row has the same title column (${recent.join(', ')})`);
+      const fill = await page.evaluate(() => {
+        const card = document.querySelector('[data-recitation-card]').getBoundingClientRect();
+        const grid = document.querySelector('[data-calendar]').getBoundingClientRect();
+        return Math.round(card.right - 16 - grid.right);
+      });
+      check(Math.abs(fill) <= 1, `${width}: the calendar fills its card (${fill} px short)`);
+      await open(page, '/mistakes?view=map');
+      const rows = await page.$$eval('[data-page-map] > div > span:first-child', (els) => els.map((e) => (e.querySelector('[data-map-continued]') ? 'cont' : e.textContent)));
+      check(rows.every((m) => m !== '') && rows[rows.length - 1] === 'cont', `${width}: no unlabelled map row; the last row continues the one above (${rows.slice(-2).join(', ')})`);
+      await ctx.close();
+    }
+
     // ---------------------------------------------------------------- 390px overflow + screenshots
     {
       const { ctx, page } = await newPage(browser, 390);

@@ -86,8 +86,9 @@ function SummaryBody({ id, onClose }: { id: string; onClose(): void }): React.JS
         <div className="grid grid-cols-2 gap-2">
           <StatTile label="Duration" value={s ? formatDuration(end - s.startedAt) : '–'} />
           {/* A count; the pages themselves are listed in full under the tiles, never cut or hidden
-              behind a tooltip (GATE4 D5, as in the session detail). */}
-          <StatTile label={pageCount === 1 ? 'Page' : 'Pages'} value={s ? String(pageCount) : '–'} data-summary-page-count />
+              behind a tooltip (GATE4 D5, as in the session detail). The label stays "Pages" for one
+              page too: "Page / 1" above "Read on page 50" read as page 1 (GATE4 round 2, condition 1). */}
+          <StatTile label="Pages" value={s ? String(pageCount) : '–'} data-summary-page-count />
         </div>
         {s && pageCount > 0 && (
           <p data-summary-pages className="px-1 text-subhead text-label-secondary tabular-nums">

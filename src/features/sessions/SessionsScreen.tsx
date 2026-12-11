@@ -2,7 +2,9 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
+import { History, Play } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
+import { TabColumn } from '@/components/shell/TabColumn';
 import { TabHeader } from '@/components/shell/TabHeader';
 import { BackCapsule } from '@/components/system/LargeTitle';
 import { GlassButton } from '@/components/system/GlassButton';
@@ -13,8 +15,6 @@ import { cn } from '@/lib/utils';
 import { SessionDetail } from './SessionDetail';
 import { SessionList } from './SessionList';
 import { useScreenReady } from './useScreenReady';
-
-const PAGE_BOTTOM = 'pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-16';
 
 function ListPane({ selectedId, compact, onReady }: { selectedId: string | null; compact: boolean; onReady(ready: boolean): void }): React.JSX.Element {
   const sessions = useSessions();
@@ -35,10 +35,14 @@ function ListPane({ selectedId, compact, onReady }: { selectedId: string | null;
           <EmptyState
             data-empty
             className="mt-2"
+            icon={<History aria-hidden />}
             message="No sessions yet. Start a recitation from the reader."
             action={
-              <GlassButton asChild variant="tinted">
-                <Link href="/">Start recitation</Link>
+              <GlassButton asChild variant="filled">
+                <Link href="/">
+                  <Play className="fill-current" aria-hidden />
+                  Start recitation
+                </Link>
               </GlassButton>
             }
           />
@@ -67,24 +71,21 @@ export function SessionsScreen(): React.JSX.Element {
   const ready = (!showList || listReady) && (!id || detailReady);
 
   return (
-    <div
-      data-screen-ready={ready ? 'true' : undefined}
-      className={cn(
-        'mx-auto w-full md:px-8',
-        PAGE_BOTTOM,
-        id && split ? 'grid max-w-[1172px] grid-cols-[380px_minmax(0,720px)] justify-center gap-6 lg:px-6' : 'md:max-w-[704px] lg:max-w-[784px]',
-      )}
-    >
-      {showList && (
-        <div className={cn(id && split && 'sticky top-[calc(4rem+env(safe-area-inset-top))] max-h-[calc(100dvh-4rem-env(safe-area-inset-top))] self-start overflow-y-auto overscroll-contain pb-8')}>
-          <ListPane selectedId={id} compact={!!id && split} onReady={onListReady} />
-        </div>
-      )}
-      {id && (
-        <div className="min-w-0">
-          <SessionDetail key={id} id={id} inSplit={split} onReady={onDetailReady} />
-        </div>
-      )}
-    </div>
+    // One content column for every tab (TabColumn). With `?id` from 1024 px the split grid sits inside
+    // it: the list pane (its large title on top) and the detail, so every title shares the left edge.
+    <TabColumn data-screen-ready={ready ? 'true' : undefined}>
+      <div className={cn(id && split && 'grid grid-cols-[380px_minmax(0,1fr)] gap-6')}>
+        {showList && (
+          <div className={cn(id && split && 'sticky top-[calc(4rem+env(safe-area-inset-top))] max-h-[calc(100dvh-4rem-env(safe-area-inset-top))] self-start overflow-y-auto overscroll-contain pb-8')}>
+            <ListPane selectedId={id} compact={!!id && split} onReady={onListReady} />
+          </div>
+        )}
+        {id && (
+          <div className="min-w-0">
+            <SessionDetail key={id} id={id} inSplit={split} onReady={onDetailReady} />
+          </div>
+        )}
+      </div>
+    </TabColumn>
   );
 }

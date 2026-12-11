@@ -15,12 +15,14 @@
  * the calendar, `MapCell.data` on the map.
  *
  * CalendarGrid uses the neutral ink ramp (--chart-2..5 for levels 1-4, a fill for empty days). PageMapGrid uses the
- * mistake scale (--mistake-1..4), the same fills as the page overlay, with a juz marker column.
+ * mistake heat ramp (`HEAT_FILL`: the overlay's first two fills, then two steeper steps), with a juz
+ * marker column.
  */
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
+import { CornerDownRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { DataAttrs } from './Sheet';
 
@@ -28,7 +30,27 @@ export type Level = 0 | 1 | 2 | 3 | 4;
 
 // Level 0 is an empty day: a fill, not chart-1, so it stays visible on the dark surface.
 const INK = ['bg-fill-tertiary', 'bg-chart-2', 'bg-chart-3', 'bg-chart-4', 'bg-chart-5'] as const;
-const MISTAKE = ['bg-fill-tertiary', 'bg-mistake-1', 'bg-mistake-2', 'bg-mistake-3', 'bg-mistake-4'] as const;
+/**
+ * The mistake heat ramp. Levels 1-2 are the overlay's fills (--mistake-1, -2: 14 / 24 %). The top two
+ * steps are steeper than the overlay's 32 / 40 %, because a grid of small cells needs more range than
+ * a tint behind a word: 40 % was only about 1.4:1 against an empty cell (GATE4 polish). 55 % and 85 %
+ * of --mistake put the top step at 3.1:1 against empty in light and dark, with each step about 1.6x
+ * the one below. The reader overlay keeps its own levels (--mistake-1..4 are unchanged).
+ */
+export const HEAT_FILL = [
+  'bg-fill-tertiary',
+  'bg-mistake-1',
+  'bg-mistake-2',
+  'bg-[color-mix(in_oklab,var(--mistake)_55%,transparent)]',
+  'bg-[color-mix(in_oklab,var(--mistake)_85%,transparent)]',
+] as const;
+/**
+ * Ink for a label printed on a heat cell (the Juz and Surah tiles). The top step is a full terracotta
+ * in both themes, so its label is near-black in both: 5.2:1 (light), 4.8:1 (dark), where the theme's
+ * own label would be 4.5 (light) and 3.4 (dark).
+ */
+export const HEAT_INK = ['text-label-secondary', 'text-label', 'text-label', 'text-label', 'text-[#0b0b0c]'] as const;
+const MISTAKE = HEAT_FILL;
 
 export function Legend({ scale, low = 'Less', high = 'More', className }: { scale: 'ink' | 'mistake'; low?: string; high?: string; className?: string }): React.JSX.Element {
   const sw = scale === 'ink' ? INK : MISTAKE;
@@ -274,7 +296,8 @@ export function PageMapGrid({
   data,
   className,
 }: {
-  rows: { marker: string; cells: MapCell[] }[];
+  /** `continued`: a row that carries on the one above (the last pages of Juz 30), marked with a hook. */
+  rows: { marker: string; continued?: boolean; cells: MapCell[] }[];
   columns: number;
   /** Minimum marker column width in px (34 at 20 columns, 52 at 40); it grows to fit the labels. */
   marker?: number;
@@ -326,7 +349,13 @@ export function PageMapGrid({
       {rows.map((r, ri) => (
         <div key={ri} className="contents">
           <span aria-hidden className="col-start-1 pr-1 text-caption-2 whitespace-nowrap text-label-secondary tabular-nums" style={{ minWidth: marker }}>
-            {r.marker}
+            {r.continued ? (
+              // the row's cells carry on the row above: a hook under its label, indented, so they read
+              // as the end of that juz and not as an unlabelled row (GATE4 round 2 polish)
+              <CornerDownRight data-map-continued className="ml-2 block size-3 text-label-tertiary" strokeWidth={2.4} />
+            ) : (
+              r.marker
+            )}
           </span>
           {r.cells.map((c) => {
             const i = index++;
@@ -339,7 +368,9 @@ export function PageMapGrid({
                 aria-label={c.label}
                 data-cell-tip={c.tip ?? c.label}
                 data-cell-index={i}
-                data-m={c.level || undefined}
+                // `data-level`, not `data-m`: the reader overlay's global `[data-m]` rule would paint the
+                // overlay fill over the heat ramp
+                data-level={c.level}
                 tabIndex={i === roving ? 0 : -1}
                 onFocus={() => setFocus(i)}
                 className={cn(

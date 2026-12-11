@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { format } from 'date-fns';
 import { ChevronRight } from 'lucide-react';
 import { ListGroup } from '@/components/system/GroupedList';
+import { SectionHeader } from '@/components/system/SectionHeader';
 import { sessionMinutes } from '@/lib/db/derive';
 import type { Session } from '@/lib/db/schema';
 import { cn } from '@/lib/utils';
@@ -31,10 +32,15 @@ function SessionRow({ s, now, selected, compact }: { s: Row; now: number; select
       data-live={live ? 'true' : undefined}
       aria-current={selected ? 'page' : undefined}
       className={cn(
-        'focus-ring-inset grid min-h-14 items-center gap-x-2.5 px-4 md:gap-x-3 py-2 outline-none transition-colors duration-[var(--dur-fast)] hover:bg-fill-quaternary active:bg-fill-tertiary',
-        // The date column fits the longest day ("Wed 28 May": about 89 px at subhead, 100 at body)
-        // with slack; a year moves to the line under it, so the day never truncates (GATE4 D4).
-        compact ? 'grid-cols-[7rem_minmax(0,1fr)_auto_auto]' : 'grid-cols-[6rem_minmax(0,1fr)_auto_auto] md:grid-cols-[8rem_minmax(0,1fr)_auto_auto]',
+        'focus-ring-inset grid min-h-14 items-center px-4 py-2 outline-none transition-colors duration-[var(--dur-fast)] hover:bg-fill-quaternary active:bg-fill-tertiary',
+        // Every column but the title is a fixed width, so the title column is the same in every row
+        // and a title wraps only because it is long (GATE4 round 2, condition 2). The date column fits
+        // the longest day ("Wed 28 May": 89 px at subhead, 100 at body; a year moves to the line under
+        // it, GATE4 D4); the count column fits "14 mistakes" (86 px). That leaves "Free recitation"
+        // (102 px) and "Morning review" (110 px) one line at 390 and in the 380 px split pane.
+        compact
+          ? 'grid-cols-[6.5rem_minmax(0,1fr)_5.5rem_auto] gap-x-2.5'
+          : 'grid-cols-[5.75rem_minmax(0,1fr)_5.5rem_auto] gap-x-1.5 md:grid-cols-[8rem_minmax(0,1fr)_5.5rem_auto] md:gap-x-3',
         selected && 'bg-fill-tertiary hover:bg-fill-tertiary',
       )}
     >
@@ -46,7 +52,7 @@ function SessionRow({ s, now, selected, compact }: { s: Row; now: number; select
         {live && <span className="size-2 shrink-0 rounded-full bg-tint" aria-label="Live" role="img" data-live-dot />}
         <span className={cn('min-w-0 text-subhead break-words', !compact && 'md:text-body', scoped ? 'text-label' : 'text-label-secondary')}>{title}</span>
       </span>
-      <span className="flex flex-col items-end text-right tabular-nums">
+      <span className="flex min-w-0 flex-col items-end text-right tabular-nums" data-count-col>
         <span className="text-subhead text-label-secondary">
           <span className="font-semibold text-label">{s.mistakeCount}</span> {s.mistakeCount === 1 ? 'mistake' : 'mistakes'}
         </span>
@@ -61,10 +67,9 @@ function SessionRow({ s, now, selected, compact }: { s: Row; now: number; select
 
 function GroupHeader({ title, detail }: { title: string; detail?: string }): React.JSX.Element {
   return (
-    <div className="flex min-h-8 items-end justify-between gap-3 px-4 pb-1.5">
-      <h2 className="text-headline text-label">{title}</h2>
-      {detail && <span className="text-subhead text-label-secondary tabular-nums">{detail}</span>}
-    </div>
+    <SectionHeader trailing={detail ? <span className="tabular-nums">{detail}</span> : undefined}>
+      {title}
+    </SectionHeader>
   );
 }
 

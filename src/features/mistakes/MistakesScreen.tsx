@@ -3,7 +3,8 @@
 import { useCallback, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { Grid3x3 } from 'lucide-react';
+import { FilterX, Grid3x3, MessageSquareWarning, Play } from 'lucide-react';
+import { TabColumn } from '@/components/shell/TabColumn';
 import { TabHeader } from '@/components/shell/TabHeader';
 import { FilterCircle, FilterRow, FilterToken } from '@/components/system/FilterRow';
 import { GlassButton } from '@/components/system/GlassButton';
@@ -129,133 +130,135 @@ export function MistakesScreen(): React.JSX.Element {
     ) : null;
 
   return (
-    <div
-      data-screen-ready={ready ? 'true' : undefined}
-      data-mistakes-view={view}
-      className={cn(
-        'mx-auto w-full pb-[calc(6rem+env(safe-area-inset-bottom))] md:px-8 md:pb-16',
-        split ? 'lg:grid lg:max-w-[1092px] lg:grid-cols-[300px_minmax(0,720px)] lg:justify-center lg:gap-6 lg:px-6' : 'md:max-w-[704px] lg:max-w-[784px]',
-      )}
-    >
-      {split && density && (
-        <aside
-          aria-label="Surahs"
-          className="sticky top-[calc(4rem+env(safe-area-inset-top))] max-h-[calc(100dvh-4rem-env(safe-area-inset-top))] self-start overflow-y-auto overscroll-contain pt-3 pb-8"
-        >
-          <SurahBreakdown variant="pane" surahs={density.surahs} selected={view === 'words' ? surah : -1} total={allEvents} />
-        </aside>
-      )}
+    // One content column for every tab (TabColumn): the large title first, then, from 1024 px with
+    // data, the split grid of the Surahs pane and the list, so the title and the pane share one left edge.
+    <TabColumn data-screen-ready={ready ? 'true' : undefined} data-mistakes-view={view}>
+      <TabHeader title="Mistakes" subtitle={summary} />
 
-      <div className="min-w-0">
-        <TabHeader title="Mistakes" subtitle={summary} />
+      <div className={cn(split && 'lg:grid lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-6')}>
+        {split && density && (
+          <aside
+            aria-label="Surahs"
+            className="sticky top-[calc(4rem+env(safe-area-inset-top))] max-h-[calc(100dvh-4rem-env(safe-area-inset-top))] self-start overflow-y-auto overscroll-contain pb-8"
+          >
+            <SurahBreakdown variant="pane" surahs={density.surahs} selected={view === 'words' ? surah : -1} total={allEvents} />
+          </aside>
+        )}
 
-        <div className="px-4 md:px-0">
-          {!loaded && (
-            <div className="mt-2 flex flex-col gap-3" aria-busy="true">
-              <Skeleton className="h-9 w-full rounded-full" />
-              <Skeleton className="h-11 w-1/2" />
-              <Skeleton className="h-16 w-full rounded-[var(--radius-xl)]" />
-              <Skeleton className="h-16 w-full rounded-[var(--radius-xl)]" />
-            </div>
-          )}
+        <div className="min-w-0">
+          <div className="px-4 md:px-0">
+            {!loaded && (
+              <div className="mt-2 flex flex-col gap-3" aria-busy="true">
+                <Skeleton className="h-9 w-full rounded-full" />
+                <Skeleton className="h-11 w-1/2" />
+                <Skeleton className="h-16 w-full rounded-[var(--radius-xl)]" />
+                <Skeleton className="h-16 w-full rounded-[var(--radius-xl)]" />
+              </div>
+            )}
 
-          {loaded && !hasData && (
-            <EmptyState
-              data-empty
-              className="mt-6"
-              message="No mistakes yet. Start a recitation from the reader."
-              action={
-                <GlassButton asChild variant="tinted">
-                  <Link href="/">Start recitation</Link>
-                </GlassButton>
-              }
-            />
-          )}
+            {loaded && !hasData && (
+              <EmptyState
+                data-empty
+                className="mt-2"
+                icon={<MessageSquareWarning aria-hidden />}
+                message="No mistakes yet. Start a recitation from the reader."
+                action={
+                  <GlassButton asChild variant="filled">
+                    <Link href="/">
+                      <Play className="fill-current" aria-hidden />
+                      Start recitation
+                    </Link>
+                  </GlassButton>
+                }
+              />
+            )}
 
-          {hasData && view === 'words' && (
-            <>
-              <FilterRow tokens={tokens} className="mb-3">
-                <SegmentedControl options={CHIPS} value={chip} onValueChange={setChip} aria-label="Show" optionAttr="chip" className="min-w-0 flex-1 md:max-w-[360px]" />
-                <span className="flex-1 max-md:hidden" />
-                <Menu>
-                  <MenuTrigger asChild>
-                    <FilterCircle active={activeFilters} />
-                  </MenuTrigger>
-                  {/* The system MenuContent refocuses the circle only after a keyboard close, so a tap
-                      never reopens its "Sort & filter" tooltip over the filter tokens. */}
-                  <MenuContent className="max-h-[min(32rem,var(--radix-dropdown-menu-content-available-height))] overflow-y-auto">
-                    <MenuLabel>Sort</MenuLabel>
-                    <MenuRadioGroup value={sort} onValueChange={(v) => setSort(v as SortKey)}>
-                      <MenuRadioItem value="repeated">Most repeated</MenuRadioItem>
-                      <MenuRadioItem value="recent">Most recent</MenuRadioItem>
-                    </MenuRadioGroup>
-                    {menuSurah && (
-                      <>
-                        <MenuSeparator />
-                        <MenuLabel>Surah</MenuLabel>
-                        <MenuRadioGroup value={surah === null ? ALL : String(surah)} onValueChange={(v) => setSurah(v === ALL ? null : Number(v))}>
-                          <MenuRadioItem value={ALL}>All surahs</MenuRadioItem>
-                          {options.surahs.map((s) => (
-                            <MenuRadioItem key={s} value={String(s)}>
-                              <span className="w-7 text-footnote text-label-secondary tabular-nums">{s}</span>
-                              {SURAHS[s - 1]?.name}
-                            </MenuRadioItem>
-                          ))}
-                        </MenuRadioGroup>
-                      </>
-                    )}
-                    <MenuSeparator />
-                    <MenuLabel>Juz</MenuLabel>
-                    <MenuRadioGroup value={juz === null ? ALL : String(juz)} onValueChange={(v) => setJuz(v === ALL ? null : Number(v))}>
-                      <MenuRadioItem value={ALL}>All juz</MenuRadioItem>
-                      {options.juzs.map((j) => (
-                        <MenuRadioItem key={j} value={String(j)}>
-                          Juz {j}
-                        </MenuRadioItem>
-                      ))}
-                    </MenuRadioGroup>
-                  </MenuContent>
-                </Menu>
-                {mapToggle}
-              </FilterRow>
+            {hasData && view === 'words' && (
+              <>
+                <FilterRow tokens={tokens} className="mb-3">
+                  <SegmentedControl options={CHIPS} value={chip} onValueChange={setChip} aria-label="Show" optionAttr="chip" className="min-w-0 flex-1 md:max-w-[360px]" />
+                  <span className="flex-1 max-md:hidden" />
+                  <Menu>
+                    <MenuTrigger asChild>
+                      <FilterCircle active={activeFilters} />
+                    </MenuTrigger>
+                    {/* The system MenuContent refocuses the circle only after a keyboard close, so a tap
+                        never reopens its "Sort & filter" tooltip over the filter tokens. */}
+                    <MenuContent className="max-h-[min(32rem,var(--radix-dropdown-menu-content-available-height))] overflow-y-auto">
+                      <MenuLabel>Sort</MenuLabel>
+                      <MenuRadioGroup value={sort} onValueChange={(v) => setSort(v as SortKey)}>
+                        <MenuRadioItem value="repeated">Most repeated</MenuRadioItem>
+                        <MenuRadioItem value="recent">Most recent</MenuRadioItem>
+                      </MenuRadioGroup>
+                      {menuSurah && (
+                        <>
+                          <MenuSeparator />
+                          <MenuLabel>Surah</MenuLabel>
+                          <MenuRadioGroup value={surah === null ? ALL : String(surah)} onValueChange={(v) => setSurah(v === ALL ? null : Number(v))}>
+                            <MenuRadioItem value={ALL}>All surahs</MenuRadioItem>
+                            {options.surahs.map((s) => (
+                              <MenuRadioItem key={s} value={String(s)}>
+                                <span className="w-7 text-footnote text-label-secondary tabular-nums">{s}</span>
+                                {SURAHS[s - 1]?.name}
+                              </MenuRadioItem>
+                            ))}
+                          </MenuRadioGroup>
+                        </>
+                      )}
+                      <MenuSeparator />
+                      <MenuLabel>Juz</MenuLabel>
+                      <MenuRadioGroup value={juz === null ? ALL : String(juz)} onValueChange={(v) => setJuz(v === ALL ? null : Number(v))}>
+                        <MenuRadioItem value={ALL}>All juz</MenuRadioItem>
+                        {options.juzs.map((j) => (
+                          <MenuRadioItem key={j} value={String(j)}>
+                            Juz {j}
+                          </MenuRadioItem>
+                        ))}
+                      </MenuRadioGroup>
+                    </MenuContent>
+                  </Menu>
+                  {mapToggle}
+                </FilterRow>
 
-              {groups.length === 0 ? (
-                <EmptyState
-                  data-filtered-empty
-                  message="Nothing matches these filters."
-                  action={
-                    <GlassButton variant="tinted" onClick={clearFilters}>
-                      Clear filters
-                    </GlassButton>
-                  }
-                />
-              ) : (
-                <div className="flex flex-col gap-4" data-mistake-list>
-                  {groups.map((g) => (
-                    <SurahGroup key={g.surah} surah={g.surah} rows={g.rows} count={g.count} now={now} onSettled={onSettled} />
-                  ))}
-                </div>
-              )}
-            </>
-          )}
+                {groups.length === 0 ? (
+                  <EmptyState
+                    data-filtered-empty
+                    icon={<FilterX aria-hidden />}
+                    message="Nothing matches these filters."
+                    action={
+                      <GlassButton variant="tinted" onClick={clearFilters}>
+                        Clear filters
+                      </GlassButton>
+                    }
+                  />
+                ) : (
+                  <div className="flex flex-col gap-4" data-mistake-list>
+                    {groups.map((g) => (
+                      <SurahGroup key={g.surah} surah={g.surah} rows={g.rows} count={g.count} now={now} onSettled={onSettled} />
+                    ))}
+                  </div>
+                )}
+              </>
+            )}
 
-          {hasData && view === 'map' && density && (
-            <>
-              <FilterRow className="mb-3">
-                <SegmentedControl options={UNITS} value={unit} onValueChange={setUnit} aria-label="Heatmap unit" className="min-w-0 flex-1 md:max-w-[360px]" />
-                <span className="flex-1 max-md:hidden" />
-                {mapToggle}
-              </FilterRow>
-              <QuranMap density={density} unit={unit} columns={wide ? 40 : 20} />
-              {!desktop && (
-                <div className="mt-6">
-                  <SurahBreakdown variant="card" surahs={density.surahs} />
-                </div>
-              )}
-            </>
-          )}
+            {hasData && view === 'map' && density && (
+              <>
+                <FilterRow className="mb-3">
+                  <SegmentedControl options={UNITS} value={unit} onValueChange={setUnit} aria-label="Heatmap unit" className="min-w-0 flex-1 md:max-w-[360px]" />
+                  <span className="flex-1 max-md:hidden" />
+                  {mapToggle}
+                </FilterRow>
+                <QuranMap density={density} unit={unit} columns={wide ? 40 : 20} />
+                {!desktop && (
+                  <div className="mt-6">
+                    <SurahBreakdown variant="card" surahs={density.surahs} />
+                  </div>
+                )}
+              </>
+            )}
+          </div>
         </div>
       </div>
-    </div>
+    </TabColumn>
   );
 }

@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Minus } from 'lucide-react';
-import { GlassButton, ListGroup, Sheet, StatusCapsule, formatClock } from '@/components/system';
+import { GlassButton, ListGroup, Sheet, StatusCapsule, formatClock, useMediaQuery } from '@/components/system';
 import { removeLatestSessionMistake, restoreMistakes } from '@/lib/db/actions';
 import type { MistakeEvent } from '@/lib/db/schema';
 import { readerHref } from '@/lib/nav';
@@ -55,8 +55,9 @@ interface Removal {
 /**
  * The expanded mini player (LAYOUT_PLAN §3.5, F117): the live session's marks, one row per word with
  * its count in this session. "−" removes that word's latest mark without leaving the session, with
- * its own Undo line in the sheet; a tap on the row jumps to the word and closes the sheet. Finish is
- * mirrored in the header, because on phones the sheet covers the pill. Phone: a bottom sheet.
+ * its own Undo line in the sheet; a tap on the row jumps to the word and closes the sheet. On phones
+ * Finish is mirrored in the header, because the sheet covers the pill; from 768 px the pill's Finish
+ * stays in view under the card and is the only one. Phone: a bottom sheet.
  * Laptop and tablet: a non-modal card above the pill; words stay tappable and Esc closes it.
  */
 export function LiveMarksSheet({
@@ -77,6 +78,8 @@ export function LiveMarksSheet({
   onFinish(): void;
 }): React.JSX.Element {
   const router = useRouter();
+  // the Sheet's own breakpoint for its desktop forms (here the anchored card above the pill)
+  const wide = useMediaQuery('(min-width: 768px)');
   const words = useMemo(() => group(events), [events]);
   const [removal, setRemoval] = useState<Removal | null>(null);
   const seq = useRef(0);
@@ -113,10 +116,14 @@ export function LiveMarksSheet({
       desktop="anchored"
       data={{ 'data-live-panel': true }}
       className="max-md:max-h-[62dvh]"
+      // Finish is mirrored here only on phones, where the sheet covers the pill. From 768 px the card
+      // sits above the pill and its Finish stays visible, so a second one would repeat it (GATE4 polish).
       action={
-        <GlassButton variant="gray" size="sm" onClick={onFinish}>
-          Finish
-        </GlassButton>
+        wide ? undefined : (
+          <GlassButton variant="gray" size="sm" onClick={onFinish}>
+            Finish
+          </GlassButton>
+        )
       }
     >
       <p className="mb-2 px-1 text-footnote text-label-secondary" data-live-scope>

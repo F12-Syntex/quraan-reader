@@ -10,7 +10,7 @@ import type { VerseKey, WordKey } from '@/lib/quran/types';
 
 // Same row as src/features/mistakes/MistakeRow.tsx (features may not import each other). The badge
 // counts this session; the line under the verse key gives the all-time count (`data-count`). The
-// Arabic wraps between whole words rather than being cut with "…" (GATE4 D1).
+// Arabic wraps between whole words rather than being cut with "…" (GATE4 D1), on slips of one width.
 
 export interface SessionWord {
   wordKey: WordKey;
@@ -54,10 +54,10 @@ export const SessionMistakeRow = memo(function SessionMistakeRow({
       data-count={w.count}
       className="focus-ring-inset flex min-h-16 items-center gap-3 py-2.5 pr-3 pl-4 outline-none transition-colors duration-[var(--dur-fast)] [--row-inset:4.25rem] hover:bg-fill-quaternary active:bg-fill-tertiary"
     >
-      <span aria-hidden>
+      <span aria-hidden className="flex w-10 shrink-0">
         <CountBadge count={w.inSession} level={w.level} />
       </span>
-      <span className="flex w-[6.75rem] shrink-0 flex-col sm:w-auto">
+      <span className="flex w-[6.75rem] shrink-0 flex-col sm:w-[10rem]">
         <span className="text-body text-label tabular-nums">{w.verseKey}</span>
         <span className="text-footnote text-label-secondary">
           <span className="sr-only">Marked {w.inSession === 1 ? 'once' : `${w.inSession} times`} </span>
@@ -71,7 +71,7 @@ export const SessionMistakeRow = memo(function SessionMistakeRow({
             dir="rtl"
             lang="ar"
             translate="no"
-            className="block max-w-full rounded-[var(--radius-sm)] bg-paper px-2.5 text-start font-uthmani text-[1.5rem] leading-[2.5rem] break-normal whitespace-normal text-balance shadow-[0_0_0_0.5px_var(--paper-edge)] sm:text-[1.65rem]"
+            className="block w-full max-w-full rounded-[var(--radius-sm)] bg-paper px-2.5 py-0.5 text-start font-uthmani text-[1.5rem] leading-[2.5rem] break-normal whitespace-normal text-balance shadow-[0_0_0_0.5px_var(--paper-edge)] sm:w-[14rem] sm:text-[1.65rem]"
           >
             {before && <span className="text-label-tertiary">{before} </span>}
             <span className="text-label">{word}</span>

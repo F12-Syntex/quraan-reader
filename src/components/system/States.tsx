@@ -29,11 +29,22 @@ export function EmptyState({
   action?: React.ReactNode;
   className?: string;
 } & Omit<React.HTMLAttributes<HTMLDivElement>, 'children' | 'title'>): React.JSX.Element {
+  // A card with an icon disc, one balanced sentence and the action (GATE4 polish, wireframes
+  // progress-empty / mistakes-empty / sessions-empty). `text-balance` evens the two lines on a phone,
+  // and the 44ch measure keeps the app's one-sentence copy on one line on wide screens, so no word
+  // ("reader.") is left alone on the last line.
   return (
-    <div data-empty-state className={cn('flex flex-col items-center gap-3 px-6 py-12 text-center', className)} {...rest}>
-      {icon && <span className="flex size-14 items-center justify-center rounded-[var(--radius-xl)] bg-fill-tertiary text-label-secondary [&_svg]:size-6">{icon}</span>}
+    <div
+      data-empty-state
+      className={cn(
+        'corner-continuous flex flex-col items-center gap-3 rounded-[var(--radius-2xl)] bg-surface px-6 py-10 text-center shadow-[0_0_0_0.5px_var(--separator)]',
+        className,
+      )}
+      {...rest}
+    >
+      {icon && <span className="mb-1 flex size-14 items-center justify-center rounded-full bg-fill-tertiary text-label-secondary [&_svg]:size-6">{icon}</span>}
       {title && <p className="text-headline text-label">{title}</p>}
-      <p className="max-w-[34ch] text-subhead text-label-secondary">{message}</p>
+      <p className="max-w-[44ch] text-subhead text-balance text-label-secondary">{message}</p>
       {action && <div className="mt-1 flex flex-wrap items-center justify-center gap-2">{action}</div>}
     </div>
   );

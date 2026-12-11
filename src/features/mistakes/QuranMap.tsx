@@ -30,6 +30,7 @@ function PageGrid({ pages, columns }: { pages: number[]; columns: 20 | 40 }): Re
     () =>
       pageRows(columns).map((r) => ({
         marker: r.marker,
+        continued: r.continued,
         cells: r.pages.map((p): MapCell => {
           const n = pages[p - 1] ?? 0;
           const surah = SURAHS[surahsOfPage(p)[0] - 1];

@@ -24,9 +24,10 @@ function rangeLabel(weeks: number, first: Date, today: Date): string {
 }
 
 /**
- * The recitation calendar (F223-F225, LAYOUT_PLAN §3.10). Weeks are columns, Monday first; 53 weeks
- * at 13 px from 1024 px, 30 at 12 px from 768 px, 20 at 11 px on phones, and fewer if the card is
- * narrower still, so the range label always states the weeks actually shown. Month labels sit over
+ * The recitation calendar (F223-F225, LAYOUT_PLAN §3.10). Weeks are columns, Monday first; about
+ * 53 weeks at 13-15 px from 1024 px, as many 12 px weeks as fill the card from 768 px (43 at 768),
+ * 20 at 11-13 px on phones, and fewer if the card is narrower still. The grid always fills the card,
+ * and the range label always states the weeks actually shown. Month labels sit over
  * the week a month begins in, Mon/Wed/Fri at the left. Drawn by the system `CalendarGrid`: one
  * labelled cell per day (`data-day`, `data-level`), one tab stop with arrow-key roving focus (↑/↓ a
  * day, ←/→ a week, Home/End), and the day's sentence as a tip on hover and keyboard focus.
@@ -35,7 +36,7 @@ export function ActivityCalendar({ days, now }: { days: Map<string, DayActivity>
   const desktop = useMediaQuery('(min-width: 1024px)');
   const tablet = useMediaQuery('(min-width: 768px)');
   const target = desktop ? 53 : tablet ? 30 : 20;
-  const cell = desktop ? 13 : tablet ? 12 : 11;
+  const base = desktop ? 13 : tablet ? 12 : 11;
 
   const box = useRef<HTMLDivElement | null>(null);
   const [width, setWidth] = useState(0);
@@ -46,8 +47,18 @@ export function ActivityCalendar({ days, now }: { days: Map<string, DayActivity>
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
-  const fits = width > 0 ? Math.floor((width - WEEKDAY_COL + GAP) / (cell + GAP)) : target;
-  const weekCount = Math.max(8, Math.min(target, fits));
+  // The grid fills the card's width (GATE4 polish). Start from the planned weeks and stretch the
+  // cells to the width; if that would grow them by more than 2 px (768 px: 30 weeks would be 18 px
+  // squares), show more weeks at the planned size instead, up to a year; if the card is narrower,
+  // fewer. The range label always states the weeks shown.
+  const avail = width - WEEKDAY_COL + GAP; // = weeks × (cell + gap)
+  let weekCount = target;
+  let cell = base;
+  if (width > 0) {
+    const stretched = avail / target - GAP;
+    if (stretched < base || stretched > base + 2) weekCount = Math.max(8, Math.min(53, Math.floor(avail / (base + GAP))));
+    cell = Math.min(base + 3, avail / weekCount - GAP);
+  }
 
   const today = useMemo(() => new Date(now), [now]);
   const weeks = useMemo(() => calendarWeeks(today, weekCount), [today, weekCount]);

@@ -4,12 +4,13 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { format } from 'date-fns';
-import { ChevronLeft, Ellipsis, Play, RotateCcw, Trash2 } from 'lucide-react';
+import { ChevronLeft, Ellipsis, Play, RotateCcw, SearchX, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { SurahName } from '@/components/quran/SurahName';
 import { TabHeader } from '@/components/shell/TabHeader';
 import { GlassButton } from '@/components/system/GlassButton';
 import { ListGroup } from '@/components/system/GroupedList';
+import { SectionHeader } from '@/components/system/SectionHeader';
 import { EditableTitle } from '@/components/system/LargeTitle';
 import { Menu, MenuContent, MenuItem, MenuTrigger } from '@/components/system/Menu';
 import { useMediaQuery } from '@/components/system/Sheet';
@@ -194,7 +195,8 @@ export function SessionDetail({ id, inSplit = false, onReady }: { id: string; in
       <div>
         <TabHeader title="Session" leading={leading} />
         <EmptyState
-          className="mt-2"
+          className="mx-4 mt-2 md:mx-0"
+          icon={<SearchX aria-hidden />}
           message={<span data-not-found>This session no longer exists.</span>}
           action={
             <GlassButton asChild variant="tinted">
@@ -253,6 +255,10 @@ export function SessionDetail({ id, inSplit = false, onReady }: { id: string; in
             }}
             aria-label="Session label"
             data-session-label
+            // The scope placeholder ("Free recitation") in the secondary label colour, not tertiary:
+            // tertiary measured 3.82:1 and read as disabled (GATE4 polish). The pencil beside it keeps
+            // it reading as a placeholder you can edit.
+            className="[&_input::placeholder]:text-label-secondary"
           />
         }
         subtitle={
@@ -312,9 +318,7 @@ export function SessionDetail({ id, inSplit = false, onReady }: { id: string; in
         </section>
 
         <section aria-labelledby="session-mistakes">
-          <h2 id="session-mistakes" className="px-4 pb-1 text-headline text-label">
-            Mistakes in reading order
-          </h2>
+          <SectionHeader id="session-mistakes">Mistakes in reading order</SectionHeader>
           {groups.length === 0 ? (
             <p className="px-4 py-2 text-subhead text-label-secondary">
               No mistakes in this session.{' '}

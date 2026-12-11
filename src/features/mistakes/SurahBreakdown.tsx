@@ -6,6 +6,7 @@ import { ChevronRight } from 'lucide-react';
 import { SurahName } from '@/components/quran/SurahName';
 import { GlassButton } from '@/components/system/GlassButton';
 import { MeterBar } from '@/components/system/GroupedList';
+import { SectionHeader } from '@/components/system/SectionHeader';
 import { readerHref } from '@/lib/nav';
 import { SURAHS } from '@/lib/quran/meta';
 import type { SurahMeta } from '@/lib/quran/types';
@@ -43,9 +44,15 @@ function Row({
       className={cn(ROW, pane && 'gap-2', selected && 'bg-fill-tertiary hover:bg-fill-tertiary')}
     >
       <span className={cn('shrink-0 text-footnote text-label-secondary tabular-nums', pane ? 'w-6' : 'w-7')}>{s.id}</span>
-      <span className="flex min-w-0 flex-1 flex-col gap-1.5">
+      <span className="flex min-w-0 flex-1 flex-col gap-1">
         {/* never cut: a name too long even for that ("Al-Mumtahanah") wraps (GATE4 D3) */}
-        <span className="text-body break-words text-label">{s.name}</span>
+        <span className="flex flex-col break-words">
+          <span className="text-body text-label">{s.name}</span>
+          {/* the English meaning in secondary text, as in the wireframe and the baseline, on its own
+              line so a phrase ("The Cow") never breaks after the name; the 300 px desktop pane keeps
+              the name alone (wireframe mistakes-1440) */}
+          {!pane && <span className="text-footnote text-label-secondary">{s.meaning}</span>}
+        </span>
         {meter && count > 0 && <MeterBar value={count} max={max} className="max-w-40" />}
       </span>
       <span className="grid h-8 shrink-0 place-items-center rounded-[var(--radius-sm)] bg-paper px-1.5 shadow-[0_0_0_0.5px_var(--paper-edge)]">
@@ -91,16 +98,13 @@ export function SurahBreakdown({
   return (
     <section aria-labelledby={`surahs-${variant}`} data-surah-breakdown={variant}>
       {pane ? (
-        <h2 id="surahs-pane" className="px-1 pb-3 text-title-2 text-label">
+        <SectionHeader id="surahs-pane" className="px-1">
           Surahs
-        </h2>
+        </SectionHeader>
       ) : (
-        <div className="flex min-h-8 items-end justify-between gap-3 px-4 pb-1.5">
-          <h2 id="surahs-card" className="text-footnote font-semibold tracking-[0.06em] text-label-secondary uppercase">
-            By surah
-          </h2>
-          <span className="text-subhead text-label-secondary tabular-nums">{withMistakes.length} with mistakes</span>
-        </div>
+        <SectionHeader id="surahs-card" trailing={<span className="tabular-nums">{withMistakes.length} with mistakes</span>}>
+          By surah
+        </SectionHeader>
       )}
       <div className={cn(CARD, DIVIDED)}>
         {pane && (

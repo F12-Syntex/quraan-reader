@@ -271,6 +271,8 @@ async function desktopPass(browser, theme) {
     const pagesLine = await page.locator('[data-summary-pages]').textContent();
     const want = [...new Set(s.pages)].length;
     assert((await page.locator('[data-summary-page-count]').textContent()).includes(String(want)), 'summary page count');
+    // GATE4 round 2, condition 1: the tile says "Pages" for one page too, so "1" never reads as a page number
+    assert(/^Pages\b/.test((await page.locator('[data-summary-page-count]').innerText()).trim()), 'summary tile label is "Pages" for every count');
     assert(pagesLine && !pagesLine.includes('…') && pagesLine.includes(String(s.pages[0])), `summary pages line "${pagesLine}"`);
     await shot(page, `${tag}-06-summary`);
     await page.getByRole('button', { name: 'Done' }).click();
@@ -540,6 +542,8 @@ async function mobilePass(browser, theme) {
     const pagesLine = await page.locator('[data-summary-pages]').textContent();
     const want = [...new Set(s.pages)].length;
     assert((await page.locator('[data-summary-page-count]').textContent()).includes(String(want)), 'summary page count');
+    // GATE4 round 2, condition 1: the tile says "Pages" for one page too, so "1" never reads as a page number
+    assert(/^Pages\b/.test((await page.locator('[data-summary-page-count]').innerText()).trim()), 'summary tile label is "Pages" for every count');
     assert(pagesLine && !pagesLine.includes('…') && pagesLine.includes(String(s.pages[0])), `summary pages line "${pagesLine}"`);
     await shot(page, `${tag}-06-summary`);
     await page.getByRole('button', { name: 'Done' }).tap();
