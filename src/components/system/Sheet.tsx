@@ -206,19 +206,32 @@ export const INSPECTOR_INSET = 360 + 24;
  * The inspector starts under the top band (72) and ends 96 px above the bottom, 16 px clear of the
  * session pill wherever it docks (bottom-right margin, or the centred bottom band), so the pill never
  * peeks out under it (Gate 4, B1). Its body scrolls inside.
+ *
+ * It is a non-modal Radix dialog, not vaul (FINAL_GATE r2): vaul's Root never hands `modal={false}`
+ * to Radix, so its "non-modal" drawer still set `pointer-events: none` on <body>, hid the page from
+ * assistive tech and trapped focus, and the page-turn controls beside it could not be clicked.
+ * Here the page stays live: no scrim, no focus trap, outside taps (words, verse keys, chevrons)
+ * never close it; Esc and the close button do. It slides in with the page's spring (instant under
+ * reduced motion, where the token durations collapse) and fades out.
  */
 function InspectorSheet({ open, onOpenChange, title, subtitle, description, action, footer, data, returnFocus, children, className }: SheetProps): React.JSX.Element {
   const focus = useReturnFocus(returnFocus);
   return (
-    <Drawer.Root open={open} onOpenChange={onOpenChange} direction="right" modal={false} autoFocus>
-      <Drawer.Portal>
-        <Drawer.Content
+    <Dialog.Root open={open} onOpenChange={onOpenChange} modal={false}>
+      <Dialog.Portal>
+        <Dialog.Content
           {...data}
           {...focus}
           data-sheet-form="inspector"
-          className="fixed top-[72px] right-6 z-40 flex max-h-[calc(100dvh-168px)] w-[360px] flex-col outline-none"
+          onInteractOutside={(e) => e.preventDefault()}
+          className={cn(
+            'fixed top-[72px] right-6 z-40 flex max-h-[calc(100dvh-168px)] w-[360px] flex-col outline-none',
+            'transition-[translate,opacity] duration-(--dur-spring-smooth) ease-(--ease-spring-smooth)',
+            'starting:translate-x-[calc((100%+24px)*var(--motion-distance,1))] starting:opacity-0',
+            'data-[state=closed]:animate-[hifz-fade-out_var(--dur-fast)_var(--ease-in-soft)_both]',
+          )}
         >
-          <Drawer.Description className="sr-only">{description ?? title}</Drawer.Description>
+          <Dialog.Description className="sr-only">{description ?? title}</Dialog.Description>
           <SheetSurface
             title={title}
             subtitle={subtitle}
@@ -227,13 +240,13 @@ function InspectorSheet({ open, onOpenChange, title, subtitle, description, acti
             onClose={() => onOpenChange(false)}
             footer={footer}
             className={cn('[--glass-elevation:var(--elev-overlay)]', className)}
-            titleSlot={<Drawer.Title className="truncate text-headline text-label">{title}</Drawer.Title>}
+            titleSlot={<Dialog.Title className="truncate text-headline text-label">{title}</Dialog.Title>}
           >
             {children}
           </SheetSurface>
-        </Drawer.Content>
-      </Drawer.Portal>
-    </Drawer.Root>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
   );
 }
 

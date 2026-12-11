@@ -164,18 +164,6 @@ function useDock(probe: React.RefObject<HTMLDivElement | null>): 'margin' | 'ban
   return dock;
 }
 
-/** Room kept between the page (or its arrows) and the inspector's edge, and the viewport's edge. */
-const INSPECTOR_AIR = 16;
-
-/**
- * Gate 4 (A1, B1): from 1024 px the settings and ayah inspectors (360 px at the right, under the top
- * band) must never cover a page arrow or leave one clickable under their edge. While one is open the
- * page column, its arrows and its status line slide left, re-centred in the space beside the
- * inspector as far as both arrows stay on screen (or, when nothing overlaps, they stay put). Where
- * the arrows cannot both fit (narrow desktops, the 640 px verse column), they are hidden, the page
- * turn falls back to the status-line chevrons, and the page alone moves out from under the glass as
- * far as it can. Measured from the paper frame, so it follows the script, layout and font scale.
- */
 /**
  * Whether the page overflows its scrollport (`main`). A glyph page is drawn exact and normally fits;
  * where it cannot (a small phone under the floor, fontScale above 1, a very short window) it scrolls,
@@ -203,6 +191,27 @@ function useOverflows(enabled: boolean, key: string): boolean {
   return enabled && over;
 }
 
+/** Room kept between the page (or its arrows) and the inspector's edge. */
+const INSPECTOR_AIR = 16;
+/** Room kept between the page (or its arrows) and the viewport's left edge while it slides (GATE r2). */
+const EDGE_AIR = 24;
+
+/**
+ * Gate 4 (A1, B1): from 1024 px the settings and ayah inspectors (360 px at the right, under the top
+ * band) must never cover a page arrow or leave one clickable under their edge. While one is open the
+ * page column, its arrows and its status line slide left, re-centred in the space beside the
+ * inspector as far as both arrows stay on screen (or, when nothing overlaps, they stay put). Where
+ * the arrows cannot both fit (narrow desktops, the 640 px verse column), they are hidden, the page
+ * turn falls back to the status-line chevrons, and the page alone moves out from under the glass as
+ * far as it can. Measured from the paper frame, so it follows the script, layout and font scale.
+ *
+ * The same no-room rule holds with no inspector open (FINAL_GATE round 2): a large IndoPak page at
+ * 1024 to 1199 px leaves the margins too narrow for the arrow lanes, so the arrows are hidden and
+ * the status-line chevrons turn the page. The text keeps the size the reader chose, and the
+ * document never scrolls sideways. Beside an open inspector the verse column and the flowing
+ * mushaf column are capped to the room left of it (`--verse-max`, `--flow-max`), so they reflow
+ * there instead of running under the glass, and both status-line chevrons stay clickable.
+ */
 function useInspectorShift(
   root: React.RefObject<HTMLDivElement | null>,
   frame: React.RefObject<HTMLDivElement | null>,
@@ -215,18 +224,25 @@ function useInspectorShift(
     if (!r || !f) return;
     const decide = () => {
       const vw = document.documentElement.clientWidth;
-      if (!open || vw < DESKTOP_MIN) {
+      if (vw < DESKTOP_MIN) {
         setState((s) => (s.shift === 0 && !s.arrowsHidden ? s : { shift: 0, arrowsHidden: false }));
         return;
       }
       const box = r.getBoundingClientRect();
       const cx = box.left + box.width / 2;
       const half = f.offsetWidth / 2;
+      if (!open) {
+        // both arrow lanes must fit beside the page inside the viewport, or they give way
+        const reach = ARROW_GAP + ARROW_STRIP;
+        const hide = cx - half - reach < 0 || cx + half + reach > vw;
+        setState((s) => (s.shift === 0 && s.arrowsHidden === hide ? s : { shift: 0, arrowsHidden: hide }));
+        return;
+      }
       const edge = vw - INSPECTOR_INSET; // the inspector's left edge
       const centre = cx - edge / 2; // the shift that centres the page beside the inspector
       const fit = (reach: number): { min: number; max: number } => ({
         min: cx + half + reach + INSPECTOR_AIR - edge,
-        max: cx - half - reach - INSPECTOR_AIR,
+        max: cx - half - reach - EDGE_AIR,
       });
       const pick = ({ min, max }: { min: number; max: number }) => (min <= 0 ? 0 : Math.max(0, Math.round(Math.min(max, Math.max(min, centre)))));
       const arrows = fit(ARROW_GAP + ARROW_STRIP);
@@ -311,6 +327,8 @@ export function ReaderScreen(): React.JSX.Element {
       ref={rootRef}
       data-reader-root
       data-dock={dock}
+      data-snug={mushaf && inspectorOpen ? '' : undefined}
+      data-inspector={inspectorOpen ? '' : undefined}
       className={cn(
         'relative flex w-full flex-col',
         // page geometry per breakpoint (geometry.ts): gutter, paper padding, gap under the band, bottom band
@@ -321,6 +339,13 @@ export function ReaderScreen(): React.JSX.Element {
         'md:[--band-b:88px] md:[--page-gutter:32px] md:[--page-pad-x:24px] md:[--page-pad-y:14px] md:[--page-top:8px] md:[--verse-max:600px]',
         'lg:[--band-b:80px] lg:[--page-gutter:24px] lg:[--page-pad-x:32px] lg:[--page-pad-y:12px] lg:[--page-top:4px] lg:[--verse-max:640px]',
         'lg:data-[dock=margin]:[--band-b:var(--band-margin)]',
+        // beside an open inspector the mushaf paper's side margins tighten (32 to 24 px, the text
+        // keeps its size), so a 1024 px window still leaves 24 px each side of the page (GATE r2)
+        'lg:data-[snug]:[--page-pad-x:24px]',
+        // beside an open inspector the flowing page and the verse column reflow (same text size) into
+        // the room left of it: viewport less the inspector (384), its air (16) and the edge air (24)
+        'lg:data-[inspector]:[--verse-max:min(640px,calc(100vw-424px))]',
+        'lg:data-[inspector]:[--flow-max:calc(100vw-424px-2*var(--page-pad-x))]',
       )}
       style={
         {

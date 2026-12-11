@@ -62,7 +62,8 @@ export function ContinuesCue({ enabled, gap, page, layout }: { enabled: boolean;
       aria-hidden
       data-continues={more ? 'on' : 'off'}
       className={cn(
-        'pointer-events-none absolute left-1/2 flex h-[7px] w-4 -translate-x-1/2 items-center justify-center text-label-tertiary',
+        // secondary label: >= 3:1 against the canvas and the paper (a non-text UI cue, WCAG 1.4.11; GATE r2)
+        'pointer-events-none absolute left-1/2 flex h-[7px] w-4 -translate-x-1/2 items-center justify-center text-label-secondary',
         'transition-opacity duration-[var(--dur-fast)] ease-[var(--ease-standard)]',
         more ? 'opacity-100' : 'opacity-0',
       )}

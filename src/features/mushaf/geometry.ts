@@ -35,8 +35,12 @@ export function glyphColumn(band = 'var(--band-b, 0px)'): string {
   return `min(${WIDTH_FIT}, clamp(min(var(--glyph-floor, 22rem), ${WIDTH_FIT} * 0.9), ${heightFit(band)}, 34rem) * var(--mushaf-scale, 1))`;
 }
 
-/** Flowing scripts (IndoPak, CSS tajweed) have no exact page height: width only. */
-export const FLOW_COLUMN = `min(${WIDTH_FIT}, 34rem * var(--mushaf-scale, 1))`;
+/**
+ * Flowing scripts (IndoPak, CSS tajweed) have no exact page height: width only. `--flow-max` caps
+ * the column beside an open inspector (ReaderScreen), so the page reflows into the room left of it
+ * at the same text size instead of running under it (FINAL_GATE r2).
+ */
+export const FLOW_COLUMN = `min(${WIDTH_FIT}, 34rem * var(--mushaf-scale, 1), var(--flow-max, 100cqw))`;
 
 /** Paper width around a column. */
 export function paperWidth(column: string): string {
