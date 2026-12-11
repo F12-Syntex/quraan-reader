@@ -140,3 +140,11 @@
 - The calendar's cell size and week count follow the card width.
 - Session Pages tiles always read "Pages"; session rows have fixed date and count columns.
 - At >=768, once the large title scrolls away, the band shows a compact title at its leading edge (after the back capsule), as in iPadOS 18 where the top tab bar holds the centre. The screen's actions move into the band's trailing area as icon-only circles. Below 1024 the tab pill goes icon-only while the band is compact, and long custom session labels may truncate in the band; they are never Quran text. Under reduced motion the hand-off is an instant cut.
+
+## Validation decisions (Phase 5)
+- **/showcase ships.** It is the design-system reference route the overhaul requires. It stays noindex and unlinked, and its horizontal overflow gets fixed.
+- **Reduced motion:** motion is replaced by cross-fades of at most 120 ms, the way iOS's Reduce Motion does it. These are accepted. Anything longer, plus the ambient bloom drift, gets removed under `prefers-reduced-motion`.
+- **Dead code:** unused shadcn files in src/components/ui and the orphaned ReaderError/PageSkeleton are deleted, so nothing of the old visual layer survives in the tree.
+- **Keyboard reach:** words stay tab stops, because word marking by keyboard is a baseline feature. A "Skip to page controls" link is added at the start of the reader instead.
+- **Focus return:** every sheet, palette and dialog returns focus to its opener on Esc or close. A dialog with no opener returns focus to the reader's main region, never to BODY.
+- **Commit trailers:** subagent commits carry the trailer of the model that ran them. That is accepted.
